@@ -14,7 +14,7 @@
 | [involuntary-conversion-gain](https://haitokutaishi-lgtm.github.io/diagram-site/topics/involuntary-conversion-gain/) | FAR | v1 | involuntary-conversion-gain |  |  |  | — |
 | [deferred-tax-asset-dta](https://haitokutaishi-lgtm.github.io/diagram-site/topics/deferred-tax-asset-dta/) | FAR | v1 | deferred-tax-asset-dta |  |  |  | — |
 | [inventory-lcm-reading-drill](https://haitokutaishi-lgtm.github.io/diagram-site/topics/inventory-lcm-reading-drill/) | FAR | v1 | inventory-lcm-reading-drill |  |  |  | — |
-| [ppe-impairment-held-for-use](https://haitokutaishi-lgtm.github.io/diagram-site/topics/ppe-impairment-held-for-use/) | FAR | v2 | 固定資産の減損：保有目的で判定と測定が変わる | FAR1-3_全範囲サンプル.md 5-17〜5-19 | ASC 360-10 | 2026-12-20 | — |
+| [ppe-impairment-held-for-use](https://haitokutaishi-lgtm.github.io/diagram-site/topics/ppe-impairment-held-for-use/) | FAR | v2 | 固定資産の減損：保有目的で判定と測定が変わる | FAR1-3_全範囲サンプル.md 5-17〜5-19 | ASC 360-10 | 2026-12-20 | [ノート](topics/ppe-impairment-held-for-use.md) |
 | [loss-contingency-accrual](https://haitokutaishi-lgtm.github.io/diagram-site/topics/loss-contingency-accrual/) | FAR | v1 | loss-contingency-accrual |  |  |  | — |
 | [subsequent-events-recognized](https://haitokutaishi-lgtm.github.io/diagram-site/topics/subsequent-events-recognized/) | FAR | v1(spec) | 後発事象の分岐—recognized（条件確認）と nonrecognized（注記）を決算日で切る |  |  |  | — |
 | [lease-lessee-finance-initial](https://haitokutaishi-lgtm.github.io/diagram-site/topics/lease-lessee-finance-initial/) | FAR | v1(spec) | 借手の finance lease—開始時は lease liability を PV で測り、ROU asset に初期直接費用などを足す |  |  |  | — |
@@ -50,4 +50,4 @@
 | [aud-icfr-integrated](https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-icfr-integrated/) | AUD | v2 | 内部統制監査　テストする統制を絞り、2つの意見を別々に判断する | Ch10 内部統制監査 | PCAOB AS 2201 | 2026-11-15 | [ノート](topics/aud-icfr-integrated.md) |
 | [nfp-contributions-net-assets](https://haitokutaishi-lgtm.github.io/diagram-site/topics/nfp-contributions-net-assets/) | FAR | v2 | 非営利組織の寄付と正味資産 | FARロードマップ Ch20 | ASC 958-605-25、958-605-45、958-205-45 | 2026-11-15 | [ノート](topics/nfp-contributions-net-assets.md) |
 | [government-funds-basis](https://haitokutaishi-lgtm.github.io/diagram-site/topics/government-funds-basis/) | FAR | v2 | 政府会計のファンド区分と認識基準 | FARロードマップ Ch21 | GASB Statement No. 34（政府全体・ファンド財務諸表）、No. 54（政府系ファンド）、No. 84（受託活動） | 2026-11-15 | [ノート](topics/government-funds-basis.md) |
-| [aud-review-compilation](https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-review-compilation/) | AUD | v2 | レビュー・調製・作成業務：保証・独立性・報告を見分ける | AUD論点まとめ.md 15-1〜15-12 | AR-C 70 / AR-C 80 / AR-C 90; SSARS No. 27 | 2026-12-20 | — |
+| [aud-review-compilation](https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-review-compilation/) | AUD | v2 | レビュー・調製・作成業務：保証・独立性・報告を見分ける | AUD論点まとめ.md 15-1〜15-12 | AR-C 70 / AR-C 80 / AR-C 90; SSARS No. 27 | 2026-12-20 | [ノート](topics/aud-review-compilation.md) |
