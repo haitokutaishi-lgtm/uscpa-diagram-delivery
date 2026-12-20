@@ -1,7 +1,7 @@
 {
  "_comment": "自動生成（ops/build_daily_bank.py）。手で直さない。追加の問題は daily-extra-questions.json へ。",
  "counts": {
-  "FAR": 58,
+  "FAR": 66,
   "AUD": 34
  },
  "questions": [
@@ -1539,6 +1539,90 @@
    }
   },
   {
+   "id": "loss-contingency-accrual#1",
+   "subject": "FAR",
+   "slug": "loss-contingency-accrual",
+   "topic": "偶発損失：認識・開示・レンジの測定｜範囲",
+   "text": "A probable litigation loss is reasonably estimated at $75,000 to $125,000, with no amount a better estimate. What liability is accrued?",
+   "choiceA": "$100,000",
+   "choiceB": "$0",
+   "choiceC": "$75,000",
+   "choiceD": "$125,000",
+   "correctAnswer": "C",
+   "explanation": "正解：C",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "偶発損失：認識・開示・レンジの測定｜範囲",
+    "conceptBody": "【和訳】\nprobable、範囲75,000〜125,000、最善なし。計上額は？",
+    "steps": "下限75,000。Aは未認識、Cは中央値、Dは上限。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/loss-contingency-accrual/"
+   }
+  },
+  {
+   "id": "loss-contingency-accrual#2",
+   "subject": "FAR",
+   "slug": "loss-contingency-accrual",
+   "topic": "偶発損失：認識・開示・レンジの測定｜最善見積",
+   "text": "A probable loss ranges from $90,000 to $140,000, and $120,000 is the best estimate. What is accrued?",
+   "choiceA": "$90,000",
+   "choiceB": "$120,000",
+   "choiceC": "$140,000",
+   "choiceD": "$115,000",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "偶発損失：認識・開示・レンジの測定｜最善見積",
+    "conceptBody": "【和訳】\n範囲90,000〜140,000、最善120,000。計上額は？",
+    "steps": "最善120,000。Aは下限、Bは中央値、Dは上限。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/loss-contingency-accrual/"
+   }
+  },
+  {
+   "id": "loss-contingency-accrual#3",
+   "subject": "FAR",
+   "slug": "loss-contingency-accrual",
+   "topic": "偶発損失：認識・開示・レンジの測定｜開示",
+   "text": "A material loss is reasonably possible but not probable. It can be estimated. What should the entity generally do?",
+   "choiceA": "Accrue and disclose",
+   "choiceB": "Disclose the contingency without accrual",
+   "choiceC": "Accrue without disclosure",
+   "choiceD": "Neither accrue nor disclose",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "偶発損失：認識・開示・レンジの測定｜開示",
+    "conceptBody": "【和訳】\n重要な損失がreasonably possibleで見積可能。処理は？",
+    "steps": "注記のみ。A/Bは認識条件不足、Cは必要な開示を省略。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/loss-contingency-accrual/"
+   }
+  },
+  {
+   "id": "loss-contingency-accrual#4",
+   "subject": "FAR",
+   "slug": "loss-contingency-accrual",
+   "topic": "偶発損失：認識・開示・レンジの測定｜複合",
+   "text": "A material probable and estimable loss is $60,000, with an additional loss of up to $25,000 reasonably possible. What treatment is appropriate?",
+   "choiceA": "Disclose $85,000 without accrual",
+   "choiceB": "Accrue $25,000",
+   "choiceC": "Accrue $85,000 without disclosure",
+   "choiceD": "Accrue $60,000 and disclose the additional exposure",
+   "correctAnswer": "D",
+   "explanation": "正解：D",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "偶発損失：認識・開示・レンジの測定｜複合",
+    "conceptBody": "【和訳】\nprobable見積60,000、追加最大25,000がreasonably possible。処理は？",
+    "steps": "60,000認識・追加可能性開示。Bは追加を先取り、Cは認識漏れ、Dは額違い。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/loss-contingency-accrual/"
+   }
+  },
+  {
    "id": "nfp-contributions-net-assets#1",
    "subject": "FAR",
    "slug": "nfp-contributions-net-assets",
@@ -1851,6 +1935,90 @@
     "steps": "配分：設備 90,000 × 80/120 ＝ 60,000、保守 90,000 × 40/120 ＝ 30,000\n保守の Year 1 分：30,000 ÷ 3年 × 6/12 ＝ 5,000\n合計 60,000 ＋ 5,000 ＝ 65,000\nA：保守の半年分を入れていない\nC：入金額を全額収益にしている\nD：保守を1年分（10,000）入れている",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/revenue-five-step/"
+   }
+  },
+  {
+   "id": "revenue-over-time-poc#1",
+   "subject": "FAR",
+   "slug": "revenue-over-time-poc",
+   "topic": "長期工事：進捗による収益認識と損失契約｜収益",
+   "text": "The contract price is $900,000, expected total cost $600,000 and costs incurred to date $180,000. Cost-to-cost faithfully depicts over-time progress. What cumulative revenue is recognized?",
+   "choiceA": "$270,000",
+   "choiceB": "$720,000",
+   "choiceC": "$180,000",
+   "choiceD": "$300,000",
+   "correctAnswer": "A",
+   "explanation": "正解：A",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "長期工事：進捗による収益認識と損失契約｜収益",
+    "conceptBody": "【和訳】\n契約900,000、総原価600,000、累積原価180,000。累積収益は？",
+    "steps": "30%×900,000=270,000。Aは原価、Cは総利益、Dは原価と契約額の差。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/revenue-over-time-poc/"
+   }
+  },
+  {
+   "id": "revenue-over-time-poc#2",
+   "subject": "FAR",
+   "slug": "revenue-over-time-poc",
+   "topic": "長期工事：進捗による収益認識と損失契約｜当期収益",
+   "text": "Cumulative revenue at the end of Year 2 is $720,000; Year 1 revenue was $320,000. What revenue is recognized in Year 2?",
+   "choiceA": "$1,040,000",
+   "choiceB": "$400,000",
+   "choiceC": "$320,000",
+   "choiceD": "$720,000",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "長期工事：進捗による収益認識と損失契約｜当期収益",
+    "conceptBody": "【和訳】\n累積720,000、前年320,000。当年収益は？",
+    "steps": "差400,000。Bは累積、Cは前年、Dは合算。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/revenue-over-time-poc/"
+   }
+  },
+  {
+   "id": "revenue-over-time-poc#3",
+   "subject": "FAR",
+   "slug": "revenue-over-time-poc",
+   "topic": "長期工事：進捗による収益認識と損失契約｜損失契約",
+   "text": "For a contract subject to ASC 605-35 loss provisions, total estimated costs are now $1,060,000 versus revenue of $1,000,000. Previous cumulative profit is $25,000. What loss in the current period brings cumulative profit/loss to the required amount?",
+   "choiceA": "$60,000",
+   "choiceB": "$25,000",
+   "choiceC": "$85,000",
+   "choiceD": "$35,000",
+   "correctAnswer": "C",
+   "explanation": "正解：C",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "長期工事：進捗による収益認識と損失契約｜損失契約",
+    "conceptBody": "【和訳】\n総原価1,060,000、収益1,000,000、過年度利益25,000。この期の損失は？",
+    "steps": "累積損失60,000を達成するには85,000。Aは総損失のみ、Bは誤って過年度利益を引く、Dは前年戻しのみ。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/revenue-over-time-poc/"
+   }
+  },
+  {
+   "id": "revenue-over-time-poc#4",
+   "subject": "FAR",
+   "slug": "revenue-over-time-poc",
+   "topic": "長期工事：進捗による収益認識と損失契約｜契約残高",
+   "text": "A contract has cumulative revenue $460,000 and unconditional billings $510,000, with no other adjustments. What net contract position exists, apart from receivables?",
+   "choiceA": "Revenue $510,000",
+   "choiceB": "Accounts payable $50,000",
+   "choiceC": "Contract liability $50,000",
+   "choiceD": "Contract asset $50,000",
+   "correctAnswer": "C",
+   "explanation": "正解：C",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "長期工事：進捗による収益認識と損失契約｜契約残高",
+    "conceptBody": "【和訳】\n累積収益460,000、無条件請求510,000。債権を除く契約残高は？",
+    "steps": "請求が収益を50,000超過するため契約負債。Aは方向逆、Bは請求額、Cは買掛金ではない。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/revenue-over-time-poc/"
    }
   },
   {
