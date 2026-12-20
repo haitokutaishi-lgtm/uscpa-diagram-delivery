@@ -15,7 +15,7 @@
       "label": "FAR図解",
       "require_v2": true,
       "emoji": "📘",
-      "lookahead_slots": 4
+      "lookahead_slots": 8
     },
     "AUD": {
       "enabled": true,
@@ -27,7 +27,7 @@
       "label": "AUD図解",
       "require_v2": true,
       "emoji": "📗",
-      "lookahead_slots": 4
+      "lookahead_slots": 8
     }
   }
 }
