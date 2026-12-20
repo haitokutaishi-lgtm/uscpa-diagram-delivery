@@ -182,5 +182,21 @@
   {
     "slug": "aud-review-compilation",
     "source": "publish-html/aud-review-compilation.html"
+  },
+  {
+    "slug": "discontinued-operations",
+    "source": "publish-html/discontinued-operations.html"
+  },
+  {
+    "slug": "aud-pps-sampling",
+    "source": "publish-html/aud-pps-sampling.html"
+  },
+  {
+    "slug": "aud-subsequent-events",
+    "source": "publish-html/aud-subsequent-events.html"
+  },
+  {
+    "slug": "aud-fraud-risk",
+    "source": "publish-html/aud-fraud-risk.html"
   }
 ]
