@@ -1,0 +1,368 @@
+{
+  "version": 2,
+  "subject": "FAR",
+  "knowledge": {
+    "far_text": "FAR1-3_全範囲サンプル.md 5-17〜5-19",
+    "asc": "ASC 360-10",
+    "updated": "2026-12-20",
+    "sources": [
+      "Deloitte, On the Radar: Impairments and Disposals of Long-Lived Assets and Discontinued Operations (2024)",
+      "https://www.deloitte.com/content/dam/assets-zone3/us/en/docs/services/audit-assurance/2024/us-on-the-radar-disc-ops-2024.pdf"
+    ]
+  },
+  "post": {
+    "name": "固定資産の減損",
+    "hook_q": "帳簿価額が $120,000、公正価値が $80,000。使用を続ける資産で、割引前CFは $130,000。減損は $40,000 ですか、それともゼロですか？",
+    "hook_where": "全体図と確認問題1",
+    "bullets": [
+      "保有目的から減損の判定・測定までのフローを整理",
+      "減損後の償却、売却予定資産の評価回復、非継続事業との違いを確認",
+      "初見の英語MC4問＋TBS（入力すると自動で答え合わせ）"
+    ]
+  },
+  "meta": {
+    "page_title": "【復習シート】固定資産の減損：保有目的で判定と測定が変わる",
+    "badge": "FAR 復習シート｜Impairment of Long-Lived Assets（ASC 360）",
+    "h1_html": "固定資産の減損：保有目的で判定と測定が変わる",
+    "lead_html": "減損の有無を決める金額と、損失額を測る金額は別です。使用目的と売却目的を比較して、減損後の処理まで復習します。"
+  },
+  "sections": [
+    {
+      "id": "map",
+      "nav": "全体図",
+      "title_html": "全体図：保有目的 → 判定 → 損失額",
+      "blocks": [
+        {
+          "type": "facts",
+          "title_html": "例：同じ機械を使用し続ける場合と売却予定の場合（別々の仮定）",
+          "items": [
+            "帳簿価額 $120,000／割引前CF $100,000／公正価値 $80,000／売却費用 $5,000",
+            "残存耐用年数4年・残存価額ゼロ。使用予定なら減損の兆候あり。売却予定なら分類基準6要件をすべて満たしている。"
+          ]
+        },
+        {
+          "type": "matrix",
+          "corner_html": "判定順序",
+          "col_heads": [
+            "使用目的（held and used）",
+            "売却目的（held for sale）"
+          ],
+          "row_heads": [
+            "認識",
+            "測定",
+            "その後"
+          ],
+          "cells": [
+            [
+              {
+                "html": "120,000 > 100,000<br>回収不能",
+                "tone": "ng"
+              },
+              {
+                "html": "120,000 > 75,000<br>評価減",
+                "tone": "ng"
+              }
+            ],
+            [
+              {
+                "html": "120,000 − 80,000<br><b>損失 $40,000</b>",
+                "tone": "key"
+              },
+              {
+                "html": "120,000 − (80,000 − 5,000)<br><b>損失 $45,000</b>",
+                "tone": "key"
+              }
+            ],
+            [
+              {
+                "html": "新簿価 $80,000<br>年償却 $20,000",
+                "tone": "ok"
+              },
+              {
+                "html": "新簿価 $75,000<br>償却停止",
+                "tone": "ok"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "rule",
+          "html": "同じ使用目的でも割引前CFが $130,000 なら回収可能と判定するため、公正価値が $80,000 でも損失はゼロです。"
+        }
+      ]
+    },
+    {
+      "id": "judge",
+      "nav": "判定",
+      "title_html": "分類を先に決める",
+      "blocks": [
+        {
+          "type": "cards2",
+          "cards": [
+            {
+              "title": "使用目的（held and used）",
+              "tone": "teal",
+              "items": [
+                "市場価格の大幅低下、物理的劣化、悪化した事業環境、営業赤字等の兆候があればテスト",
+                "廃棄予定の資産も処分するまで原則として使用目的の測定。残存耐用年数の見直しを検討",
+                "独立したCFを識別できる最小単位（asset group）で評価"
+              ]
+            },
+            {
+              "title": "売却目的（held for sale）",
+              "tone": "red",
+              "items": [
+                "権限のある経営者が売却計画を承認し確約",
+                "通常条件のみで即時売却可能、買い手探しを開始",
+                "売却がprobableで原則1年以内、合理的価格で販売活動、計画の大幅変更・撤回の可能性が低い"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "rule",
+          "html": "6要件をすべて満たすまで、売却の意思だけでは売却目的に切り替えません。1年要件には限定的な例外があります。"
+        }
+      ]
+    },
+    {
+      "id": "je",
+      "nav": "仕訳",
+      "title_html": "全体図の数字で仕訳をつなげる",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "場面",
+            "仕訳",
+            "金額"
+          ],
+          "en_cols": [
+            1
+          ],
+          "rows": [
+            [
+              "使用目的：減損",
+              "Dr. Impairment loss / Cr. Asset (or accumulated impairment)",
+              "$40,000"
+            ],
+            [
+              "使用目的：翌年償却",
+              "Dr. Depreciation expense / Cr. Accumulated depreciation",
+              "$20,000"
+            ],
+            [
+              "売却目的：評価減",
+              "Dr. Loss on write-down / Cr. Asset (or allowance)",
+              "$45,000"
+            ],
+            [
+              "売却目的：翌期償却",
+              "No depreciation",
+              "$0"
+            ]
+          ]
+        },
+        {
+          "type": "rule",
+          "html": "減損後は使用目的なら新簿価を基礎に償却。売却目的に分類された時点から償却を停止します。"
+        }
+      ]
+    },
+    {
+      "id": "points",
+      "nav": "差がつく論点",
+      "title_html": "金額とタイミングで区別する",
+      "blocks": [
+        {
+          "type": "point",
+          "no": "論点1",
+          "title_html": "使用目的：CFは判定、公正価値は測定",
+          "rule_html": "回収可能性テストは将来の割引前正味CF（使用と最終処分によるCF）と帳簿価額を比較。回収不能なら公正価値まで減額します。",
+          "calc_html": "120,000 ＞ 100,000 なので減損。120,000 − 80,000 ＝ 40,000。",
+          "miss_html": "120,000 − 100,000 ＝ 20,000 を減損額にしてしまう。"
+        },
+        {
+          "type": "point",
+          "no": "論点2",
+          "title_html": "売却目的：売却費用まで引く",
+          "rule_html": "割引前CFを使う二段階テストは行わず、帳簿価額と fair value less cost to sell の低い方に測定します。",
+          "calc_html": "80,000 − 5,000 ＝ 75,000。損失は45,000。",
+          "miss_html": "売却費用5,000を無視し、40,000を答える。"
+        },
+        {
+          "type": "point",
+          "no": "論点3",
+          "title_html": "回復は売却目的のみ、上限あり",
+          "rule_html": "使用目的として認識した減損は戻し入れ不可。売却目的では公正価値から売却費用を引いた価額の回復について、それまでの累積評価損の範囲で利益を認識します。",
+          "calc_html": "売却目的の翌期の正味売却価額が130,000に回復しても、当初分類時の帳簿価額120,000を上限とし、回復益は45,000。",
+          "miss_html": "75,000→130,000の55,000全額を利益にする。"
+        },
+        {
+          "type": "point",
+          "no": "論点4",
+          "title_html": "売却予定＝非継続事業ではない",
+          "rule_html": "処分が企業の事業・財務成績に重大な影響を与える戦略的転換であるか等、別途ASC 205-20の条件を確認します。",
+          "calc_html": "機械1台の売却だけでは通常は非継続事業になりません。",
+          "miss_html": "売却目的に分類したというだけで損失を税引後の非継続事業区分へ移す。"
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "nav": "引っかけ一覧",
+      "title_html": "英語の手掛かりから比較式を選ぶ",
+      "blocks": [
+        {
+          "type": "traps",
+          "rows": [
+            [
+              "undiscounted future net cash flows",
+              "使用目的の回収可能性",
+              "直接測定に使う"
+            ],
+            [
+              "carrying amount is recoverable",
+              "使用目的の損失ゼロ",
+              "公正価値低下だけで認識"
+            ],
+            [
+              "fair value",
+              "使用目的の測定",
+              "割引前CFを引く"
+            ],
+            [
+              "costs to sell",
+              "売却目的の公正価値から控除",
+              "控除しない"
+            ],
+            [
+              "classified as held for sale",
+              "償却停止",
+              "翌年も償却"
+            ],
+            [
+              "previously recognized impairment loss",
+              "使用目的は戻し入れ禁止",
+              "回復時に利益認識"
+            ],
+            [
+              "strategic shift with a major effect",
+              "非継続事業の判定",
+              "売却目的だけで決める"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc",
+      "nav": "確認問題",
+      "title_html": "確認問題（初見の数字）",
+      "blocks": [
+        {
+          "type": "mcq",
+          "label": "問題1｜回収可能なら減損なし",
+          "stem": "A held-and-used machine has a carrying amount of $96,000 and estimated undiscounted net cash flows of $105,000. Its fair value is $70,000. An impairment indicator exists. What loss should be recognized?",
+          "choices": [
+            "A. $0",
+            "B. $9,000",
+            "C. $26,000",
+            "D. $35,000"
+          ],
+          "ja_html": "使用目的の機械の簿価96,000、割引前正味CF105,000、公正価値70,000。減損の兆候あり。損失はいくら？",
+          "answer_html": "<b>正解：A</b><br>96,000 ≤ 105,000で回収可能。B：CFと簿価の差。C：回収可能性を無視。D：CFと公正価値の差。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題2｜使用目的：減損後の償却",
+          "stem": "A held-and-used asset has a carrying amount of $150,000, undiscounted cash flows of $132,000, and fair value of $90,000. Its remaining useful life is five years and residual value is $10,000. Immediately after impairment, what are the impairment loss and annual straight-line depreciation, respectively?",
+          "choices": [
+            "A. $18,000 and $28,000",
+            "B. $60,000 and $16,000",
+            "C. $60,000 and $18,000",
+            "D. $18,000 and $24,400"
+          ],
+          "ja_html": "使用目的の資産：簿価150,000、割引前CF132,000、公正価値90,000。残存5年・残存価額10,000。減損額と減損直後の年間定額償却額は？",
+          "answer_html": "<b>正解：B</b><br>回収不能→150,000 − 90,000＝60,000。年償却は (90,000 − 10,000)÷5＝16,000。A：誤った損失と旧簿価で償却。C：残存価額を無視。D：CFを簿価にしている。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題3｜売却目的の測定",
+          "stem": "A machine qualified as held for sale at year-end. Carrying amount was $78,000, fair value was $73,000, and costs to sell were $4,000. What is the write-down?",
+          "choices": [
+            "A. $4,000",
+            "B. $5,000",
+            "C. $9,000",
+            "D. $0"
+          ],
+          "ja_html": "売却目的分類時、簿価78,000、公正価値73,000、売却費用4,000。評価損はいくら？",
+          "answer_html": "<b>正解：C</b><br>78,000 − (73,000 − 4,000)＝9,000。A：売却費用だけ。B：売却費用を無視。D：評価減が必要。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題4｜累積評価損の回復上限",
+          "stem": "An asset with an initial carrying amount of $200,000 was classified as held for sale and written down to $162,000. At the next reporting date, its fair value less costs to sell is $210,000. What gain should be recognized?",
+          "choices": [
+            "A. $48,000",
+            "B. $10,000",
+            "C. $0",
+            "D. $38,000"
+          ],
+          "ja_html": "分類時の簿価200,000から162,000に評価減。翌期、売却費用控除後の公正価値が210,000。認識する回復益は？",
+          "answer_html": "<b>正解：D</b><br>累積評価損38,000が上限。A：回復幅の全額。B：旧簿価超過分だけ。C：使用目的の規則と混同。"
+        },
+        {
+          "type": "tbs",
+          "label": "問題5｜TBS形式：減損と分類",
+          "intro_html": "全体図の例とは別の機械です。単一資産。Year 1末、使用目的で簿価 $240,000、割引前正味CF $210,000、公正価値 $168,000。残存耐用年数4年、残存価額ゼロ。Year 2は1年間定額償却し、その年末に売却目的の6要件をすべて満たします。Year 2末の公正価値は $125,000、売却費用は $9,000。税効果なし。損失は正の数で入力。",
+          "rows": [
+            {
+              "label": "Year 1 減損損失",
+              "ans": 72000
+            },
+            {
+              "label": "Year 1末の簿価",
+              "ans": 168000
+            },
+            {
+              "label": "Year 2の減価償却費",
+              "ans": 42000
+            },
+            {
+              "label": "売却目的分類直前の簿価",
+              "ans": 126000
+            },
+            {
+              "label": "Year 2の評価損",
+              "ans": 10000
+            },
+            {
+              "label": "Year 2末の簿価",
+              "ans": 116000,
+              "head": true
+            }
+          ],
+          "explain_html": "240,000 ＞ 210,000 → 減損72,000、新簿価168,000。<br>翌年償却168,000÷4＝42,000。分類直前126,000、正味売却価額125,000 − 9,000＝116,000。評価損10,000。分類以降は償却停止。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "nav": "チェック",
+      "title_html": "見ないで言えるかチェック",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "使用目的の二段階テストで、それぞれどの数値を比較するか説明できる",
+            "売却目的の分類6要件を確認できる",
+            "減損後の償却と戻し入れを保有目的別に説明できる",
+            "売却目的と非継続事業の条件を区別できる",
+            "TBSの仕訳・計算を再現できる"
+          ]
+        }
+      ]
+    }
+  ]
+}

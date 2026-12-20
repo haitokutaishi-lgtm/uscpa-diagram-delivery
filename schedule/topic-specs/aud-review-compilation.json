@@ -1,0 +1,395 @@
+{
+  "version": 2,
+  "subject": "AUD",
+  "knowledge": {
+    "aud_text": "AUD論点まとめ.md 15-1〜15-12",
+    "asc": "AR-C 70 / AR-C 80 / AR-C 90; SSARS No. 27",
+    "updated": "2026-12-20",
+    "sources": [
+      "https://www.aicpa-cima.com/professional-insights/video/what-is-the-difference-among-a-compilation-review-and-audit",
+      "https://www.aicpa-cima.com/resources/article/ssars-27-clarifying-the-application-of-ar-c-70-to-cas-engagements",
+      "https://assets.ctfassets.net/rb9cdnjh59cm/30H0g7T5e1Rbd00RW9YJxE/2238c50381052f7c7748fabaef4fa205/ps-ar-c-sections.pdf.pdf"
+    ]
+  },
+  "post": {
+    "name": "レビュー・調製・作成業務",
+    "hook_q": "独立性を欠くCPAでも調製業務は実施できますか？作成業務なら独立性の判定は必要ですか？",
+    "hook_where": "全体図と差がつく論点1",
+    "bullets": [
+      "保証・独立性・報告書の比較を1枚で確認",
+      "レビューの中心手続、範囲制約、開示省略への対応を整理",
+      "初見の英語MC4問＋TBS（選ぶと自動で答え合わせ）"
+    ]
+  },
+  "meta": {
+    "page_title": "【復習シート】レビュー・調製・作成業務：保証・独立性・報告を見分ける",
+    "badge": "AUD 復習シート｜Review / Compilation / Preparation（SSARS）",
+    "h1_html": "レビュー・調製・作成業務：保証・独立性・報告を見分ける",
+    "lead_html": "非公開会社の財務諸表に対するSSARSの業務を比較します。保証水準と独立性、報告の形式を別々に判断するのがポイントです。"
+  },
+  "sections": [
+    {
+      "id": "map",
+      "nav": "全体図",
+      "title_html": "全体図：3つの軸を別々に見る",
+      "blocks": [
+        {
+          "type": "matrix",
+          "corner_html": "比較軸",
+          "col_heads": [
+            "Review",
+            "Compilation",
+            "Preparation"
+          ],
+          "row_heads": [
+            "保証水準",
+            "独立性",
+            "報告"
+          ],
+          "cells": [
+            [
+              {
+                "html": "<b>限定的保証</b><br>Limited assurance",
+                "tone": "ok"
+              },
+              {
+                "html": "保証なし<br>No assurance",
+                "tone": "mid"
+              },
+              {
+                "html": "保証なし<br>No assurance",
+                "tone": "mid"
+              }
+            ],
+            [
+              {
+                "html": "独立性が必要",
+                "tone": "ok"
+              },
+              {
+                "html": "評価は必要<br>欠如は報告で開示",
+                "tone": "mid"
+              },
+              {
+                "html": "評価不要",
+                "tone": "ok"
+              }
+            ],
+            [
+              {
+                "html": "Review report",
+                "tone": "ok"
+              },
+              {
+                "html": "Compilation report",
+                "tone": "ok"
+              },
+              {
+                "html": "原則報告書なし<br>各頁に保証なし",
+                "tone": "mid"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "rule",
+          "html": "比較：監査（audit）は合理的保証・独立性必要・監査意見。レビューは監査ではなく、意見ではなく結論を表します。"
+        }
+      ]
+    },
+    {
+      "id": "judge",
+      "nav": "手続",
+      "title_html": "実施する手続から判別する",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "業務",
+            "主な作業",
+            "必要な書面"
+          ],
+          "rows": [
+            [
+              "Review",
+              "質問・分析的手続。財務諸表を読み、重要性を設定。必要に応じ追加手続。",
+              "契約の書面合意・経営者確認書・レビュー報告書"
+            ],
+            [
+              "Compilation",
+              "財務諸表作成を支援し、提出前に財務諸表を読み、明らかな重要な誤り等を検討。通常、検証は不要。",
+              "書面合意・調製報告書"
+            ],
+            [
+              "Preparation",
+              "経営者提供情報を基に特定の財務報告の枠組みで財務諸表を作成。通常、検証不要。",
+              "書面合意・財務諸表各頁に保証なし（例外あり）"
+            ]
+          ]
+        },
+        {
+          "type": "rule",
+          "html": "いずれも経営者が財務諸表に責任を負います。調製・作成でも、提供情報の重要な誤り・不足に気付いたら必要な追加・修正情報を求めます。"
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "nav": "報告書",
+      "title_html": "結論と保証の文言を区別する",
+      "blocks": [
+        {
+          "type": "cards2",
+          "cards": [
+            {
+              "title": "Review report",
+              "tone": "teal",
+              "items": [
+                "限定的保証：重要な修正が必要だという事実に気付いたかを述べる（情報に問題がない場合には気付かなかった旨）",
+                "重要なGAAP等からの逸脱では、影響が広範でなければ限定結論、広範なら不適正結論"
+              ]
+            },
+            {
+              "title": "Compilation / Preparation",
+              "tone": "red",
+              "items": [
+                "Compilation：監査もレビューもせず、いかなる保証も提供しない旨を報告書に記載",
+                "Preparation：報告書ではなく、原則として財務諸表の各頁に保証が提供されていない旨を表示"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "points",
+      "nav": "差がつく論点",
+      "title_html": "混同しやすい5つの判定",
+      "blocks": [
+        {
+          "type": "point",
+          "no": "論点1",
+          "title_html": "独立性欠如の扱い",
+          "rule_html": "レビューでは独立性が必要。調製では独立性を評価し、欠如していてもその旨を調製報告書に記載して実施できます。作成では独立性の評価を求められません。",
+          "calc_html": "依頼人の株式を保有するなど独立性が欠けているCPAは、レビュー不可、調製は独立性欠如の開示で可。",
+          "miss_html": "保証なしだから調製でも独立性の検討不要と答える。"
+        },
+        {
+          "type": "point",
+          "no": "論点2",
+          "title_html": "レビューは何でも質問・分析だけで終わらない",
+          "rule_html": "基本手続は質問・分析的手続。重要な虚偽表示を疑う事実を知れば、適切な追加手続を実施し、結論の基礎を得ます。十分かつ適切なレビュー証拠を得られなければ業務から辞退します。",
+          "calc_html": "売上が倍増した理由を経営者に尋ねたが説明に合理性がない → 疑問を解く追加手続を実施。",
+          "miss_html": "調製のように不自然な数値を放置する／監査の意見差控えをそのままレビューに適用。"
+        },
+        {
+          "type": "point",
+          "no": "論点3",
+          "title_html": "開示を実質的にすべて省略した財務諸表",
+          "rule_html": "CPAの職業的専門家としての判断（professional judgment）で、省略により財務諸表が誤解を招くものとならない場合には、調製・作成業務は可能です。調製報告書、または作成した財務諸表もしくはそれに添付したdisclaimerで省略の事実を明示します。",
+          "calc_html": "経営者が注記の実質的全部の省略を選択 → CPAが省略によって誤解を招くかどうかを判断。誤解を招かないと判断した場合に適切な省略表示を行います。",
+          "miss_html": "「経営者に悪意がない」と聞いただけで省略を許容する／注記を省略した場合は必ず辞退、と判断する。"
+        },
+        {
+          "type": "point",
+          "no": "論点4",
+          "title_html": "作成業務の「報告書なし」には注意",
+          "rule_html": "各頁に保証なしを表示できない場合は、無保証の旨を記載したdisclaimerを発行するか、業務を辞退します。",
+          "calc_html": "作成用システムの都合で表示ができなければ、単に無表示で配布するのではありません。",
+          "miss_html": "報告書不要なので財務諸表に何も記載しなくてよいと判断する。"
+        },
+        {
+          "type": "point",
+          "no": "論点5",
+          "title_html": "契約変更は理由が重要／CASの例外",
+          "rule_html": "監査からレビューへの変更は合理的な理由が必要で、証拠不足を隠すための変更は受け入れません。SSARS 27 は、CS 100に基づくコンサルティング業務で財務諸表作成が主目的でない場合には AR-C 70 の適用を求めないことを明確化しています。",
+          "calc_html": "融資条件の変更で監査の必要性がなくなった場合と、重要な証拠を出さないためにレビューへ変えたい場合は別です。",
+          "miss_html": "財務諸表の作成を伴うサービスなら例外なく AR-C 70 が適用される、と決めつける。"
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "nav": "引っかけ一覧",
+      "title_html": "英語の手掛かりで業務・対応を決める",
+      "blocks": [
+        {
+          "type": "traps",
+          "rows": [
+            [
+              "limited assurance",
+              "レビュー",
+              "調製と混同"
+            ],
+            [
+              "inquiries and analytical procedures",
+              "レビューの中心手続",
+              "監査の詳細テストが必須と考える"
+            ],
+            [
+              "not independent",
+              "レビュー不可・調製は開示",
+              "すべての業務が不可"
+            ],
+            [
+              "no assurance on each page",
+              "作成",
+              "監査意見の差控えと混同"
+            ],
+            [
+              "compilation report",
+              "保証なしでも報告書あり",
+              "作成と混同"
+            ],
+            [
+              "unable to obtain sufficient appropriate review evidence",
+              "レビューの辞退",
+              "意見差控え"
+            ],
+            [
+              "substantially all disclosures omitted",
+              "CPAの専門的判断で誤解を招かないか＋省略表示",
+              "自動的に業務不可"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc",
+      "nav": "確認問題",
+      "title_html": "確認問題（初見の状況）",
+      "blocks": [
+        {
+          "type": "mcq",
+          "label": "問題1｜保証と報告",
+          "stem": "Which engagement under SSARS provides limited assurance regarding a nonissuer’s financial statements?",
+          "choices": [
+            "A. Preparation",
+            "B. Compilation",
+            "C. Review",
+            "D. Bookkeeping"
+          ],
+          "ja_html": "非公開会社の財務諸表に関するSSARSの業務で、限定的保証を提供するものは？",
+          "answer_html": "<b>正解：C</b><br>レビューは限定的保証。A・Bは保証なし、Dは帳簿記帳であり限定的保証を提供するレビューではない。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題2｜独立性と調製",
+          "stem": "A CPA is not independent of a nonissuer client. Management requests a compilation engagement under SSARS, and all other requirements are satisfied. What should the CPA do?",
+          "choices": [
+            "A. Issue a review report disclosing the lack of independence",
+            "B. Perform the compilation and disclose the lack of independence in the compilation report",
+            "C. Perform the compilation but omit any disclosure of independence",
+            "D. Decline every engagement involving the client’s financial statements"
+          ],
+          "ja_html": "独立性を欠くCPAに調製業務の依頼。他の要件は満たす。CPAはどうすべきか？",
+          "answer_html": "<b>正解：B</b><br>独立性欠如を報告書に記載すれば調製は可能。A：レビューは不可。C：欠如を開示。D：作成や調製まで一律不可ではない。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題3｜複合：業務の判定と報告",
+          "stem": "A nonissuer hires a CPA to prepare financial statements as a separate engagement under SSARS. Management does not request a report or assurance. The CPA can include a statement on each page that no assurance is provided. Which action is appropriate?",
+          "choices": [
+            "A. Issue a compilation report",
+            "B. Obtain limited assurance and issue a review report",
+            "C. Decline the engagement unless the CPA is independent",
+            "D. Perform a preparation engagement with the no-assurance statement on each page and ordinarily no report"
+          ],
+          "ja_html": "非公開会社は独立したSSARS財務諸表作成業務を依頼し、報告書も保証も求めない。各頁に無保証の記載可。適切な対応は？",
+          "answer_html": "<b>正解：D</b><br>作成業務では各頁に無保証を表示し通常報告書を出さない。A：調製とは別業務。B：レビューの要求なし。C：独立性評価は不要。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題4｜レビューの証拠不足",
+          "stem": "During a review engagement under SSARS, the accountant is unable to obtain sufficient appropriate review evidence to form a conclusion, even after attempting additional procedures. What is the appropriate response?",
+          "choices": [
+            "A. Withdraw from the engagement",
+            "B. Issue an unmodified review conclusion",
+            "C. Issue a disclaimer of audit opinion in a review report",
+            "D. Issue an adverse conclusion solely because evidence is unavailable"
+          ],
+          "ja_html": "レビュー中、追加手続でも結論の基礎となる十分かつ適切なレビュー証拠を入手できない。適切な対応は？",
+          "answer_html": "<b>正解：A</b><br>十分な証拠が得られなければ業務を辞退する。B：結論の基礎がない。C：監査の意見差控えとは異なる。D：証拠不足は重要な虚偽表示が判明したケースとは異なる。"
+        },
+        {
+          "type": "tbs",
+          "label": "問題5｜TBS形式：依頼内容と対応",
+          "select": true,
+          "value_head": "適切な業務・対応",
+          "intro_html": "いずれも非公開会社の財務諸表に関する独立した業務です。それぞれの依頼・条件から適切な業務または対応を選びます。",
+          "rows": [
+            {
+              "label": "① 銀行が限定的保証とCPAの報告書を求める。CPAは独立。",
+              "options": [
+                "Review",
+                "Compilation",
+                "Preparation",
+                "辞退"
+              ],
+              "ans": "Review"
+            },
+            {
+              "label": "② 保証不要だが業務の報告書が必要。CPAは独立性欠如を開示できる。",
+              "options": [
+                "Review",
+                "Compilation",
+                "Preparation",
+                "辞退"
+              ],
+              "ans": "Compilation"
+            },
+            {
+              "label": "③ 財務諸表作成のみで報告書不要。各頁に保証なしの表示可。",
+              "options": [
+                "Review",
+                "Compilation",
+                "Preparation",
+                "辞退"
+              ],
+              "ans": "Preparation"
+            },
+            {
+              "label": "④ レビューに必要な証拠が追加手続でも得られない。",
+              "options": [
+                "無修正結論",
+                "意見差控え",
+                "辞退",
+                "限定結論"
+              ],
+              "ans": "辞退"
+            },
+            {
+              "label": "⑤ 調製業務で、注記省略が財務諸表の利用者に誤解を招くとCPAが判断し、経営者が修正に応じない。",
+              "options": [
+                "無条件で報告",
+                "辞退",
+                "レビューに変更",
+                "意見差控え"
+              ],
+              "ans": "辞退"
+            }
+          ],
+          "explain_html": "①限定的保証→レビュー。②報告書あり・保証なし・独立性欠如を開示→調製。③財務諸表作成のみ→作成。④結論の基礎なし→辞退。⑤CPAの専門的判断で誤解を招く省略は受け入れられず、修正にも応じないため辞退。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "nav": "チェック",
+      "title_html": "見ないで言えるかチェック",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "3業務の保証水準・独立性・報告の表を再現できる",
+            "レビューの中心手続と追加手続が必要な状況を言える",
+            "調製で独立性が欠けている場合の対応を言える",
+            "開示省略と作成業務の無保証表示を説明できる",
+            "監査からレビューへの変更を受け入れてよい場合を説明できる"
+          ]
+        }
+      ]
+    }
+  ]
+}
