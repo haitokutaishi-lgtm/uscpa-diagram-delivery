@@ -15,7 +15,7 @@
 | [deferred-tax-asset-dta](https://haitokutaishi-lgtm.github.io/diagram-site/topics/deferred-tax-asset-dta/) | FAR | v1 | deferred-tax-asset-dta |  |  |  | — |
 | [inventory-lcm-reading-drill](https://haitokutaishi-lgtm.github.io/diagram-site/topics/inventory-lcm-reading-drill/) | FAR | v1 | inventory-lcm-reading-drill |  |  |  | — |
 | [ppe-impairment-held-for-use](https://haitokutaishi-lgtm.github.io/diagram-site/topics/ppe-impairment-held-for-use/) | FAR | v2 | 固定資産の減損：保有目的で判定と測定が変わる | FAR1-3_全範囲サンプル.md 5-17〜5-19 | ASC 360-10 | 2026-12-20 | [ノート](topics/ppe-impairment-held-for-use.md) |
-| [loss-contingency-accrual](https://haitokutaishi-lgtm.github.io/diagram-site/topics/loss-contingency-accrual/) | FAR | v2 | 偶発損失：認識・開示・レンジの測定 | FAR1-3_全範囲サンプル.md 4-8〜4-9 | ASC 450-20 | 2026-12-20 | — |
+| [loss-contingency-accrual](https://haitokutaishi-lgtm.github.io/diagram-site/topics/loss-contingency-accrual/) | FAR | v2 | 偶発損失：認識・開示・レンジの測定 | FAR1-3_全範囲サンプル.md 4-8〜4-9 | ASC 450-20 | 2026-12-20 | [ノート](topics/loss-contingency-accrual.md) |
 | [subsequent-events-recognized](https://haitokutaishi-lgtm.github.io/diagram-site/topics/subsequent-events-recognized/) | FAR | v1(spec) | 後発事象の分岐—recognized（条件確認）と nonrecognized（注記）を決算日で切る |  |  |  | — |
 | [lease-lessee-finance-initial](https://haitokutaishi-lgtm.github.io/diagram-site/topics/lease-lessee-finance-initial/) | FAR | v1(spec) | 借手の finance lease—開始時は lease liability を PV で測り、ROU asset に初期直接費用などを足す |  |  |  | — |
 | [bond-effective-interest](https://haitokutaishi-lgtm.github.io/diagram-site/topics/bond-effective-interest/) | FAR | v2 | 社債：払う利息は「額面 × 表面利率」、費用は「期首の簿価 × 市場利率」。差額で簿価が額面に近づく | Ch8 8-2 利率の種類／8-3 発行価格／8-4〜8-7 実効金利法・プレミアム・ディスカウント／8-8・8-9 利払日間の発行／8-11・8-12 発行費／8-15 早期償還 | ASC 835-30 / ASC 470-50 | 2026-10-07 | [ノート](topics/bond-effective-interest.md) |
@@ -28,7 +28,7 @@
 | [eps-basic](https://haitokutaishi-lgtm.github.io/diagram-site/topics/eps-basic/) | FAR | v1(spec) | 基本EPS—分子は当期純利益から優先配当を引き、分母は加重平均した普通株式数 |  |  |  | — |
 | [accounting-changes-error](https://haitokutaishi-lgtm.github.io/diagram-site/topics/accounting-changes-error/) | FAR | v1(spec) | 見積り・原則・誤謬—いつから直すかが3通りに分かれる |  |  |  | — |
 | [stock-dividend-vs-split](https://haitokutaishi-lgtm.github.io/diagram-site/topics/stock-dividend-vs-split/) | FAR | v1(spec) | 株式配当と株式分割—小配当は利益剰余金を時価で振り替え、分割は株数と額面のメモ |  |  |  | — |
-| [revenue-over-time-poc](https://haitokutaishi-lgtm.github.io/diagram-site/topics/revenue-over-time-poc/) | FAR | v2 | 長期工事：進捗による収益認識と損失契約 | FAR追加録画_20261003 収益認識・既存revenue-over-time-poc spec | ASC 606 / ASC 605-35 | 2026-12-20 | — |
+| [revenue-over-time-poc](https://haitokutaishi-lgtm.github.io/diagram-site/topics/revenue-over-time-poc/) | FAR | v2 | 長期工事：進捗による収益認識と損失契約 | FAR追加録画_20261003 収益認識・既存revenue-over-time-poc spec | ASC 606 / ASC 605-35 | 2026-12-20 | [ノート](topics/revenue-over-time-poc.md) |
 | [r-and-d-costs](https://haitokutaishi-lgtm.github.io/diagram-site/topics/r-and-d-costs/) | FAR | v1(spec) | 研究開発費—原則は使った期の費用。他社のため・将来の転用設備だけ資産 |  |  |  | — |
 | [ppe-held-for-sale](https://haitokutaishi-lgtm.github.io/diagram-site/topics/ppe-held-for-sale/) | FAR | v1(spec) | 売却予定の固定資産—帳簿価額と FV − cost to sell の低い方。減価償却は止める |  |  |  | — |
 | [revenue-five-step](https://haitokutaishi-lgtm.github.io/diagram-site/topics/revenue-five-step/) | FAR | v2 | 収益認識の5ステップ：取引価格は「独立販売価格の比率」で配り、配った額を支配が移った時に収益にする | Ch11 11-1 収益認識の5ステップ／11-2 契約資産・契約負債／11-3 均等発生／11-8 一定期間にわたる履行 | ASC 606 | 2026-10-07 | [ノート](topics/revenue-five-step.md) |
