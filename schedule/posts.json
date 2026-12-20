@@ -623,5 +623,23 @@
     "queue_id": "government-funds-basis-v2",
     "subject": "FAR",
     "_auto": true
+  },
+  "2026-12-22": {
+    "title": "【AUD図解】レビュー・調製・作成業務の違い（保証水準と報告書）",
+    "description": "",
+    "url": "https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-review-compilation/",
+    "slug": "aud-review-compilation",
+    "queue_id": "aud-review-compilation-v2",
+    "subject": "AUD",
+    "_auto": true
+  },
+  "2026-12-23": {
+    "title": "【図解】固定資産の減損—held for use と held for sale",
+    "description": "",
+    "url": "https://haitokutaishi-lgtm.github.io/diagram-site/topics/ppe-impairment-held-for-use/",
+    "slug": "ppe-impairment-held-for-use",
+    "queue_id": "ppe-impairment-held-for-use-v2",
+    "subject": "FAR",
+    "_auto": true
   }
 }
