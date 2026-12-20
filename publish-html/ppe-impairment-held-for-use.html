@@ -3,325 +3,288 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>【図解】固定資産の減損（held for use）— 2段階テストと impairment loss</title>
+  <title>【復習シート】固定資産の減損：保有目的で判定と測定が変わる</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Noto Sans JP', sans-serif; }
-    .header-gradient { background: linear-gradient(90deg, hsl(200, 70%, 38%), hsl(168, 55%, 38%)); }
-    .student-bubble { background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 2px solid #ea580c; border-radius: 1rem; padding: 1.25rem 1.5rem; margin: 1rem 0; }
-    .coach-bubble { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid #2563eb; border-radius: 1rem; padding: 1.25rem 1.5rem; margin: 1rem 0; }
-    .mc-card { border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 1.25rem; margin-bottom: 1.25rem; background: #fafafa; }
-    details summary { cursor: pointer; font-weight: 600; color: #1d4ed8; }
-    .en-stem { font-family: ui-sans-serif, system-ui, sans-serif; border-left: 3px solid #64748b; padding-left: 1rem; margin: 0.75rem 0; color: #334155; font-size: 0.875rem; line-height: 1.65; }
-    .worries-box { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 2px solid #d97706; border-radius: 1rem; padding: 1.25rem 1.5rem; margin: 1rem 0; }
-    .dlg-row { display: grid; grid-template-columns: 4.25rem 1fr; gap: 0.85rem; align-items: start; margin: 1rem 0; }
-    .avatar-frame { border-radius: 0.75rem; width: 56px; height: 56px; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
-    .role-line { font-size: 0.7rem; font-weight: 700; margin-bottom: 0.35rem; }
-    .student-bubble .role-line { color: #c2410c; }
-    .coach-bubble .role-line { color: #1d4ed8; }
-    .persona-strip { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.75rem 1rem; font-size: 0.8rem; color: #475569; margin-bottom: 1rem; line-height: 1.5; }
-    .persona-strip strong { color: #0f172a; }
-    .mistake-label { display: block; font-size: 0.75rem; font-weight: 700; color: #9a3412; margin-bottom: 0.35rem; }
-    .part-lead { font-size: 0.8rem; color: #64748b; border-left: 3px solid #94a3b8; padding-left: 0.75rem; margin-bottom: 1rem; line-height: 1.6; }
-    .section-card { background: #fff; border-radius: 1rem; box-shadow: 0 1px 3px rgba(15,23,42,.08); border: 1px solid #e2e8f0; padding: 1.5rem 2rem; }
-    .diagram-visual--flow { padding: 0.75rem 1rem; margin: 0.75rem 0; }
-    .diagram-visual--flow svg { display: block; width: 100%; max-width: 36rem; margin: 0 auto; }
-    table.roll { width: 100%; font-size: 0.875rem; border-collapse: collapse; margin-top: 0.75rem; }
-    table.roll th, table.roll td { border: 1px solid #e2e8f0; padding: 0.5rem 0.75rem; text-align: left; }
-    table.roll th { background: #f1f5f9; }
-    table.roll td.num { text-align: right; font-variant-numeric: tabular-nums; }
-    .step-pill { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 9999px; background: #1d4ed8; color: #fff; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
-    .mc-preview-box { background: rgba(255,255,255,.92); border: 2px solid #b45309; border-radius: 0.75rem; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
-    .mc-preview-box h3 { font-size: 0.95rem; font-weight: 700; color: #92400e; margin-bottom: 0.75rem; }
-    .term-en { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 600; color: #1e3a5f; }
-    .theory-block { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1rem 0; }
-    .theory-block h3 { font-size: 0.9rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.35rem; }
-    .je-line { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; padding: 0.4rem 0.65rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 0.375rem; margin: 0.35rem 0; color: #1e293b; }
-    .timeline-mini { font-size: 0.8rem; color: #475569; border-left: 3px solid #6366f1; padding-left: 0.75rem; margin: 0.75rem 0; line-height: 1.65; }
+/* 復習シート型（v2）図解の共通スタイル。ops/generate_diagram_v2.py がインラインで埋め込む */
+body { font-family: 'Noto Sans JP', sans-serif; background: #f1f5f9; color: #0f172a; }
+.header-gradient { background: linear-gradient(90deg, hsl(200, 70%, 38%), hsl(168, 55%, 38%)); }
+.section-card { background: #fff; border-radius: 1rem; box-shadow: 0 1px 3px rgba(15,23,42,.08); border: 1px solid #e2e8f0; padding: 1.5rem 1.25rem; }
+@media (min-width: 768px) { .section-card { padding: 1.75rem 2rem; } }
+.section-card h2 { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.sec-no { display: inline-flex; align-items: center; justify-content: center; min-width: 1.9rem; height: 1.9rem; border-radius: .5rem; background: #0f766e; color: #fff; font-size: .85rem; font-weight: 700; }
+.lead { font-size: .875rem; color: #475569; line-height: 1.75; margin-bottom: 1rem; }
+.term-en { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 600; color: #1e3a5f; }
+.en { font-family: ui-sans-serif, system-ui, sans-serif; }
+
+/* 全体図 */
+.map-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .map-grid { grid-template-columns: 1.25fr 1fr; align-items: stretch; } }
+.taccount { border: 2px solid #0f172a; border-radius: .75rem; overflow: hidden; background: #fff; }
+.taccount-title { background: #0f172a; color: #fff; text-align: center; font-weight: 700; font-size: .9rem; padding: .5rem; }
+.taccount-body { display: grid; grid-template-columns: 1fr 1fr; }
+.t-side { padding: .5rem .6rem .75rem; }
+.t-side + .t-side { border-left: 2px solid #0f172a; }
+.t-head { font-size: .7rem; font-weight: 700; color: #64748b; text-align: center; margin-bottom: .4rem; }
+.t-row { border-radius: .5rem; padding: .45rem .5rem; margin-bottom: .4rem; font-size: .78rem; line-height: 1.45; }
+.t-row .amt { display: block; font-family: ui-sans-serif, system-ui; font-weight: 700; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.t-row .tag { display: inline-block; font-size: .65rem; font-weight: 700; border-radius: .25rem; padding: 0 .3rem; margin-top: .2rem; }
+.row-base { background: #f1f5f9; border: 1px solid #cbd5e1; }
+.row-up { background: #ecfdf5; border: 1px solid #6ee7b7; }
+.row-down { background: #fef2f2; border: 1px solid #fca5a5; }
+.row-cash { background: #fffbeb; border: 1px dashed #f59e0b; }
+.tag-pl { background: #0f766e; color: #fff; }
+.tag-nopl { background: #b45309; color: #fff; }
+.t-balance { border-top: 2px solid #0f172a; display: flex; justify-content: space-between; align-items: center; padding: .55rem .75rem; background: #f8fafc; font-weight: 700; font-size: .9rem; }
+.t-balance .amt { font-family: ui-sans-serif, system-ui; font-size: 1.1rem; color: #0f766e; font-variant-numeric: tabular-nums; }
+.pl-box { border: 2px solid #0f766e; border-radius: .75rem; background: #f0fdfa; padding: .9rem 1rem; }
+.pl-box h3, .cash-box h3 { font-size: .85rem; font-weight: 700; margin-bottom: .5rem; }
+.pl-line { display: flex; justify-content: space-between; font-size: .82rem; padding: .2rem 0; font-variant-numeric: tabular-nums; }
+.pl-line.total { border-top: 1px solid #0f766e; margin-top: .3rem; padding-top: .45rem; font-weight: 700; }
+.cash-box { border: 2px dashed #f59e0b; border-radius: .75rem; background: #fffbeb; padding: .9rem 1rem; margin-top: .75rem; }
+.facts { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .75rem; padding: .85rem 1rem; font-size: .8rem; line-height: 1.7; margin-bottom: 1rem; }
+.facts li { margin-left: 1.1rem; list-style: disc; }
+
+/* 影響力のものさし */
+.ruler { display: grid; grid-template-columns: 1fr 1.4fr 1fr; border-radius: .75rem; overflow: hidden; font-size: .78rem; text-align: center; }
+.ruler > div { padding: .7rem .4rem; line-height: 1.5; }
+.ruler .r1 { background: #e2e8f0; }
+.ruler .r2 { background: #0f766e; color: #fff; }
+.ruler .r3 { background: #1e3a5f; color: #fff; }
+.ruler b { display: block; font-size: .85rem; }
+
+/* 表 */
+table.je { width: 100%; border-collapse: collapse; font-size: .8rem; }
+table.je th, table.je td { border: 1px solid #e2e8f0; padding: .5rem .6rem; vertical-align: top; text-align: left; }
+table.je th { background: #f1f5f9; font-size: .75rem; }
+table.je td.en { white-space: nowrap; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* 差がつく論点 */
+.point { border: 1px solid #e2e8f0; border-radius: .9rem; padding: 1rem 1.1rem; margin-bottom: 1rem; background: #fff; }
+.point-head { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .98rem; margin-bottom: .6rem; }
+.point-no { background: #1e3a5f; color: #fff; border-radius: .4rem; font-size: .75rem; padding: .1rem .45rem; }
+.rule { background: #f0fdfa; border-left: 4px solid #0f766e; padding: .6rem .8rem; font-size: .85rem; line-height: 1.75; border-radius: 0 .5rem .5rem 0; }
+.calc { font-size: .82rem; line-height: 1.8; margin-top: .6rem; }
+.calc .en { font-variant-numeric: tabular-nums; }
+.miss { background: #fef2f2; border-left: 4px solid #dc2626; padding: .6rem .8rem; font-size: .82rem; line-height: 1.75; margin-top: .6rem; border-radius: 0 .5rem .5rem 0; }
+.miss b { color: #b91c1c; }
+
+/* 引っかけ表 */
+table.traps { width: 100%; border-collapse: collapse; font-size: .8rem; }
+table.traps th, table.traps td { border: 1px solid #e2e8f0; padding: .55rem .6rem; vertical-align: top; text-align: left; line-height: 1.6; }
+table.traps th { background: #1e3a5f; color: #fff; font-size: .75rem; }
+table.traps td:first-child { font-family: ui-sans-serif, system-ui; font-weight: 600; color: #1e3a5f; }
+
+/* MC */
+.mc-card { border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1.1rem; margin-bottom: 1.1rem; background: #fafafa; }
+.mc-label { font-size: .75rem; font-weight: 700; color: #0f766e; margin-bottom: .4rem; }
+.en-stem { font-family: ui-sans-serif, system-ui, sans-serif; border-left: 3px solid #64748b; padding-left: .9rem; margin: .5rem 0 .75rem; color: #1e293b; font-size: .875rem; line-height: 1.7; }
+.choices { font-family: ui-sans-serif, system-ui; font-size: .875rem; line-height: 1.9; margin-left: .25rem; }
+details { margin-top: .5rem; }
+details summary { cursor: pointer; font-weight: 600; font-size: .85rem; color: #1d4ed8; }
+details .body { font-size: .82rem; line-height: 1.8; padding: .6rem .8rem; background: #fff; border: 1px solid #e2e8f0; border-radius: .5rem; margin-top: .4rem; }
+
+/* TBS */
+table.tbs { width: 100%; border-collapse: collapse; font-size: .82rem; }
+table.tbs th, table.tbs td { border: 1px solid #cbd5e1; padding: .45rem .6rem; }
+table.tbs th { background: #f1f5f9; text-align: left; }
+table.tbs td.num { text-align: right; font-family: ui-sans-serif, system-ui; font-variant-numeric: tabular-nums; }
+table.tbs input { width: 7.5rem; text-align: right; border: 1px solid #94a3b8; border-radius: .35rem; padding: .2rem .4rem; font-family: ui-sans-serif, system-ui; }
+table.tbs input.ok { border-color: #16a34a; background: #f0fdf4; }
+table.tbs input.ng { border-color: #dc2626; background: #fef2f2; }
+.btn { display: inline-flex; align-items: center; gap: .35rem; background: #0f766e; color: #fff; font-weight: 700; font-size: .82rem; border-radius: .5rem; padding: .5rem .9rem; }
+
+.check li { display: flex; gap: .5rem; align-items: flex-start; font-size: .85rem; line-height: 1.7; margin-bottom: .35rem; }
+.check input { margin-top: .4rem; width: 1rem; height: 1rem; accent-color: #0f766e; flex-shrink: 0; }
+nav.toc a { display: inline-block; font-size: .78rem; background: #fff; border: 1px solid #cbd5e1; border-radius: 9999px; padding: .25rem .7rem; margin: 0 .3rem .4rem 0; color: #334155; }
+nav.toc a:hover { background: #f0fdfa; border-color: #0f766e; }
+
+/* 時系列（timeline block） */
+.tl { display: flex; flex-direction: column; gap: .5rem; }
+@media (min-width: 768px) { .tl { flex-direction: row; } .tl-item { flex: 1; } }
+.tl-item { border: 1px solid #cbd5e1; border-top: 4px solid #94a3b8; border-radius: .6rem; padding: .55rem .65rem; background: #fff; font-size: .78rem; line-height: 1.55; }
+.tl-item .tl-date { display: block; font-family: ui-sans-serif, system-ui; font-weight: 700; font-size: .85rem; color: #0f172a; }
+.tl-item.key { border-top-color: #0f766e; background: #f0fdfa; }
+.tl-item.warn { border-top-color: #dc2626; background: #fef2f2; }
+.tl-item.muted { opacity: .75; }
+.tl-window { margin-top: .5rem; background: #0f766e; color: #fff; font-size: .78rem; font-weight: 700; border-radius: .5rem; padding: .4rem .7rem; text-align: center; }
+
+/* 内訳バー（splitbar block） */
+.split-wrap { margin: .6rem 0; }
+.split-title { font-size: .8rem; font-weight: 700; margin-bottom: .3rem; }
+.split { display: flex; height: 2.6rem; border-radius: .5rem; overflow: hidden; border: 1px solid #cbd5e1; }
+.split > div { display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; padding: 0 .25rem; }
+.split .s-teal { background: #0f766e; } .split .s-navy { background: #1e3a5f; } .split .s-sky { background: #0284c7; }
+.split .s-amber { background: #d97706; } .split .s-red { background: #dc2626; } .split .s-gray { background: #94a3b8; }
+.split-legend { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .76rem; margin-top: .35rem; }
+.split-legend span::before { content: ""; display: inline-block; width: .65rem; height: .65rem; border-radius: .15rem; margin-right: .3rem; vertical-align: middle; background: var(--c); }
+
+/* flow：手順・判定の流れ */
+.flow { display: flex; flex-direction: column; gap: .9rem; margin-bottom: .8rem; }
+.flow-step { position: relative; display: flex; gap: .7rem; align-items: flex-start; border: 1px solid #cbd5e1; border-left: 5px solid #1e3a5f; border-radius: .6rem; padding: .6rem .8rem; background: #fff; }
+.flow-step + .flow-step::before { content: "▼"; position: absolute; top: -1rem; left: 1.1rem; font-size: .6rem; color: #94a3b8; }
+.flow-step.key { border-left-color: #0f766e; background: #f0fdfa; }
+.flow-step.warn { border-left-color: #dc2626; background: #fef2f2; }
+.flow-no { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: #1e3a5f; color: #fff; font-size: .8rem; font-weight: 700; }
+.flow-step.key .flow-no { background: #0f766e; }
+.flow-step b { font-size: .88rem; }
+.flow-step p { font-size: .8rem; line-height: 1.65; color: #334155; margin-top: .15rem; }
+/* matrix：2軸の判定表 */
+.matrix { display: grid; gap: 3px; background: #0f172a; border: 2px solid #0f172a; border-radius: .7rem; overflow: hidden; margin-bottom: .8rem; font-size: .8rem; }
+.matrix > div { background: #fff; padding: .55rem .5rem; line-height: 1.5; }
+.matrix .mx-corner { background: #f1f5f9; font-size: .7rem; color: #475569; }
+.matrix .mx-col, .matrix .mx-row { background: #1e3a5f; color: #fff; font-weight: 700; text-align: center; }
+.matrix .mx-row { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.matrix > div { overflow-wrap: anywhere; min-width: 0; }
+.matrix .en { display: block; font-size: .68rem; font-weight: 500; opacity: .85; }
+@media (max-width: 480px) { .matrix { font-size: .72rem; } .matrix > div { padding: .45rem .3rem; } .matrix .mx-cell b { font-size: .8rem; } }
+.matrix .mx-cell { text-align: center; }
+.matrix .mx-cell.ok { background: #ecfdf5; }
+.matrix .mx-cell.mid { background: #fffbeb; }
+.matrix .mx-cell.ng { background: #fef2f2; }
+.matrix .mx-cell b { display: block; font-size: .92rem; }
+table.tbs select { border: 1px solid #94a3b8; border-radius: .35rem; padding: .25rem .3rem; font-size: .8rem; max-width: 100%; }
+table.tbs select.ok { border-color: #059669; background: #ecfdf5; }
+table.tbs select.ng { border-color: #dc2626; background: #fef2f2; }
+
+.ruler > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .ruler { font-size: .72rem; } .ruler b { font-size: .78rem; } }
+
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
-  <header class="header-gradient text-white py-10 px-4">
-    <div class="max-w-3xl mx-auto">
-      <p class="text-xs font-semibold tracking-wide uppercase opacity-95 mb-3 py-2 px-3 rounded-lg bg-white/15 border border-white/20 inline-block">今回のテーマ：Long-lived Assets — <span class="font-bold normal-case">held for use の 2段階 impairment test</span></p>
-      <p class="text-sm opacity-90 mb-2 flex items-center gap-2"><i data-lucide="book-marked" class="w-5 h-5"></i> USCPA FAR / PPE Impairment（ASC 360-10）</p>
-      <h1 class="text-2xl md:text-3xl font-bold leading-snug"><strong>保有継続</strong>の固定資産減損—<span class="term-en">recoverability test</span> と <span class="term-en">impairment loss</span> の比較相手を切り替える</h1>
-      <p class="mt-3 text-sm opacity-95 max-w-2xl leading-relaxed">試験では、<strong>ステップ1</strong>で帳簿価額（<span class="term-en">carrying amount</span>）と<strong>割引しない</strong>将来 CF 合計を比べ、不合格なら<strong>ステップ2</strong>で <span class="term-en">fair value</span> を使って損失額を測ります。</p>
+<body>
+  <header class="header-gradient text-white">
+    <div class="max-w-4xl mx-auto px-4 py-7">
+      <p class="text-xs font-bold bg-white/20 inline-block rounded px-2 py-1 mb-3">FAR 復習シート｜Impairment of Long-Lived Assets（ASC 360）</p>
+      <h1 class="text-xl md:text-2xl font-bold leading-snug">固定資産の減損：保有目的で判定と測定が変わる</h1>
+      <p class="text-sm mt-3 leading-relaxed text-white/90">減損の有無を決める金額と、損失額を測る金額は別です。使用目的と売却目的を比較して、減損後の処理まで復習します。</p>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 py-10 space-y-10">
-    <nav class="rounded-xl bg-white border border-slate-200 p-4 text-sm">
-      <ul class="list-disc list-inside space-y-1 text-slate-600">
-        <li><a href="#worries" class="text-blue-700 hover:underline">① よくある悩み</a></li>
-        <li><a href="#three" class="text-blue-700 hover:underline">② まず覚える3つ</a></li>
-        <li><a href="#theory" class="text-blue-700 hover:underline">③ 会計の背景と仕訳</a></li>
-        <li><a href="#reading" class="text-blue-700 hover:underline">④ 計算の型</a></li>
-        <li><a href="#process" class="text-blue-700 hover:underline">⑤ 対話で整理</a></li>
-        <li><a href="#mc" class="text-blue-700 hover:underline">⑥ 理解確認MC</a></li>
-        <li><a href="#summary" class="text-blue-700 hover:underline">⑦ まとめ</a></li>
-      </ul>
-    </nav>
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+    <nav class="toc" aria-label="目次"><a href="#map">1 全体図</a><a href="#judge">2 判定</a><a href="#je">3 仕訳</a><a href="#points">4 差がつく論点</a><a href="#traps">5 引っかけ一覧</a><a href="#mc">6 確認問題</a><a href="#check">7 チェック</a></nav>
 
-    <section id="worries" class="section-card worries-box border-amber-300">
-      <h2 class="text-lg font-bold text-amber-950 mb-3 flex items-center gap-2"><i data-lucide="coffee" class="w-5 h-5"></i> ① よくある悩み</h2>
-
-      <div class="mc-preview-box">
-        <h3><i data-lucide="file-question" class="w-4 h-4"></i> 試験でよく出る問題文の例</h3>
-        <div class="en-stem mb-3">
-          Cove Co. tests a <strong>long-lived asset</strong> that is <strong>held for use</strong>. The asset's <strong>carrying amount</strong> is <strong>$650,000</strong>. The <strong>total undiscounted expected future cash flows</strong> are estimated at <strong>$580,000</strong>. The asset's <strong>fair value</strong> is <strong>$500,000</strong>. What <strong>impairment loss</strong> should Cove recognize under U.S. GAAP?
-        </div>
-        <ul class="text-sm space-y-1.5">
-          <li><strong>A.</strong> $0</li>
-          <li><strong>B.</strong> $70,000</li>
-          <li><strong>C.</strong> $150,000</li>
-          <li><strong>D.</strong> $650,000</li>
-        </ul>
-      </div>
-
-      <p class="text-sm text-amber-950/90 mb-4 leading-relaxed">このあと、たくまがつまずきやすい<strong>3つの考え方の誤り</strong>を対話で整理します。<strong>誤解①〜③</strong>は、試験でよく見かける間違いの番号です（選択肢 A〜D の記号とは別です）。</p>
-
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-sky-100 bg-sky-50 p-0" aria-hidden="true"><img src="avatars/takuma-dialog.png" alt="たくま" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="student-bubble mb-0">
-          <p class="role-line">たくま（受講生）</p>
-          <span class="mistake-label">誤解①　ステップ1 から fair value で比べる</span>
-          <p class="text-sm leading-relaxed">fair value が $500,000 と出ているので、最初から CV $650,000 と比べて $150,000 が損失では？ ステップ1 を飛ばしてよい気がします。</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-slate-200 bg-slate-100 p-0" aria-hidden="true"><img src="avatars/aoi-dialog.png" alt="あおい先生" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="coach-bubble mb-0">
-          <p class="role-line">あおい先生（コーチ）</p>
-          <p class="text-sm leading-relaxed">held for use では<strong>必ずステップ1 から</strong>です。ステップ1 の比較相手は<strong>割引しない CF 合計</strong>であり、fair value ではありません。ステップ1 不合格のあと、初めて fair value で損失を測ります。</p>
-        </div>
-      </div>
-
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-sky-100 bg-sky-50 p-0" aria-hidden="true"><img src="avatars/takuma-dialog.png" alt="たくま" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="student-bubble mb-0">
-          <p class="role-line">たくま（受講生）</p>
-          <span class="mistake-label">誤解②　CV − undiscounted CF ＝ impairment loss</span>
-          <p class="text-sm leading-relaxed">$650,000 − $580,000 ＝ $70,000（選択肢 B）が損失額ではないですか？</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-slate-200 bg-slate-100 p-0" aria-hidden="true"><img src="avatars/aoi-dialog.png" alt="あおい先生" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="coach-bubble mb-0">
-          <p class="role-line">あおい先生（コーチ）</p>
-          <p class="text-sm leading-relaxed">$650,000 と $580,000 の差は、<strong>ステップ1 で「回収可能性テスト不合格」と判断する材料</strong>です。損失額の計算式ではありません。損失は <strong>CV − fair value</strong> です。</p>
-        </div>
-      </div>
-
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-sky-100 bg-sky-50 p-0" aria-hidden="true"><img src="avatars/takuma-dialog.png" alt="たくま" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="student-bubble mb-0">
-          <p class="role-line">たくま（受講生）</p>
-          <span class="mistake-label">誤解③　CF が $0 でなければ減損なし（選択肢 A）</span>
-          <p class="text-sm leading-relaxed">将来 CF が $580,000 もあるので、まだ回収できるから impairment loss は $0 では？</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-slate-200 bg-slate-100 p-0" aria-hidden="true"><img src="avatars/aoi-dialog.png" alt="あおい先生" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="coach-bubble mb-0">
-          <p class="role-line">あおい先生（コーチ）</p>
-          <p class="text-sm leading-relaxed">ステップ1 は「CF がゼロか」ではなく、<strong>CV が undiscounted CF 合計を上回るか</strong>です。$650,000 &gt; $580,000 なので不合格。A はステップ1 の見落としです。</p>
-        </div>
-      </div>
+    <section id="map" class="section-card">
+      <h2><span class="sec-no">1</span>全体図：保有目的 → 判定 → 損失額</h2>
+      
+      <div class="facts"><p class="font-bold mb-1">例：同じ機械を使用し続ける場合と売却予定の場合（別々の仮定）</p><ul><li>帳簿価額 $120,000／割引前CF $100,000／公正価値 $80,000／売却費用 $5,000</li><li>残存耐用年数4年・残存価額ゼロ。使用予定なら減損の兆候あり。売却予定なら分類基準6要件をすべて満たしている。</li></ul></div>
+      <div class="matrix diagram-visual" style="grid-template-columns:minmax(4.2rem,.7fr) repeat(2,minmax(0,1fr))"><div class="mx-corner">判定順序</div><div class="mx-col">使用目的（held and used）</div><div class="mx-col">売却目的（held for sale）</div><div class="mx-row">認識</div><div class="mx-cell ng">120,000 > 100,000<br>回収不能</div><div class="mx-cell ng">120,000 > 75,000<br>評価減</div><div class="mx-row">測定</div><div class="mx-cell key">120,000 − 80,000<br><b>損失 $40,000</b></div><div class="mx-cell key">120,000 − (80,000 − 5,000)<br><b>損失 $45,000</b></div><div class="mx-row">その後</div><div class="mx-cell ok">新簿価 $80,000<br>年償却 $20,000</div><div class="mx-cell ok">新簿価 $75,000<br>償却停止</div></div>
+      <div class="rule">同じ使用目的でも割引前CFが $130,000 なら回収可能と判定するため、公正価値が $80,000 でも損失はゼロです。</div>
+      
     </section>
 
-    <section id="three" class="section-card">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="star" class="w-6 h-6 text-amber-500"></i> ② まず覚える3つ</h2>
-      <p class="part-lead">held for use の長期資産（ASC 360-10）です。</p>
-      <ol class="space-y-5 text-sm leading-relaxed">
-        <li class="flex gap-3">
-          <span class="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center font-bold flex-shrink-0">1</span>
-          <div>
-            <p class="font-bold text-slate-900">ステップ1：CV vs 割引しない CF 合計</p>
-            <p class="text-slate-600 mt-1"><strong>CV &gt; undiscounted CF 合計</strong> なら回収可能性テスト不合格。ここでは fair value は使いません。</p>
-          </div>
-        </li>
-        <li class="flex gap-3">
-          <span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold flex-shrink-0">2</span>
-          <div>
-            <p class="font-bold text-slate-900">ステップ2：impairment loss ＝ CV − fair value</p>
-            <p class="text-slate-600 mt-1">ステップ1 不合格の場合のみ。fair value が与えられていればその数字を使います。</p>
-          </div>
-        </li>
-        <li class="flex gap-3">
-          <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold flex-shrink-0">3</span>
-          <div>
-            <p class="font-bold text-slate-900">割引 PV はステップ1 に使わない</p>
-            <p class="text-slate-600 mt-1">present value of discounted cash flows は、held for use の回収可能性テストの比較相手ではありません。</p>
-          </div>
-        </li>
-      </ol>
+    <section id="judge" class="section-card">
+      <h2><span class="sec-no">2</span>分類を先に決める</h2>
+      
+      <div class="grid md:grid-cols-2 gap-3 mt-3 text-sm leading-relaxed"><div class="point mb-0"><p class="font-bold text-teal-800 mb-1">使用目的（held and used）</p><ul class="list-disc ml-5 text-[13px]"><li>市場価格の大幅低下、物理的劣化、悪化した事業環境、営業赤字等の兆候があればテスト</li><li>廃棄予定の資産も処分するまで原則として使用目的の測定。残存耐用年数の見直しを検討</li><li>独立したCFを識別できる最小単位（asset group）で評価</li></ul></div><div class="point mb-0"><p class="font-bold text-red-700 mb-1">売却目的（held for sale）</p><ul class="list-disc ml-5 text-[13px]"><li>権限のある経営者が売却計画を承認し確約</li><li>通常条件のみで即時売却可能、買い手探しを開始</li><li>売却がprobableで原則1年以内、合理的価格で販売活動、計画の大幅変更・撤回の可能性が低い</li></ul></div></div>
+      <div class="rule">6要件をすべて満たすまで、売却の意思だけでは売却目的に切り替えません。1年要件には限定的な例外があります。</div>
+      
     </section>
 
-    <section id="theory" class="section-card border-indigo-100">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="landmark" class="w-6 h-6 text-indigo-600"></i> ③ 会計の背景と仕訳</h2>
-      <p class="part-lead">②の3つは、ここでの<strong>帳簿価額が回収見込みを超えたときの write-down</strong>に対応します。</p>
-      <div class="theory-block">
-        <h3><i data-lucide="help-circle" class="w-4 h-4 text-indigo-600"></i> なぜこの処理か（会計の背景）</h3>
-        <p class="text-sm text-slate-700 leading-relaxed">保有継続の長期資産は、将来キャッシュフローで回収できない見込みがあれば、帳簿価額を<strong>回収可能な金額</strong>まで下げます。まず割引しない CF 合計で回収可能性を確認し、不合格なら fair value 等で損失額を測定します（ASC 360-10）。</p>
-      </div>
-      <p class="timeline-mini"><strong>処理の順序：</strong> ①CV と undiscounted CF 合計を比較（回収可能性テスト） → ②不合格なら impairment loss ＝ CV − fair value → ③資産の帳簿価額を減らす</p>
-      <div class="theory-block">
-        <h3><i data-lucide="book-open" class="w-4 h-4 text-indigo-600"></i> 典型仕訳（Cove Co 例）</h3>
-        <p class="text-sm text-slate-600 mb-2 leading-relaxed"><strong>減損認識時（loss $150,000）：</strong></p>
-        <p class="je-line">Dr. Impairment loss &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 150,000</p>
-        <p class="je-line">&nbsp;&nbsp;&nbsp;&nbsp;Cr. Accumulated depreciation (or Asset) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 150,000</p>
-        <p class="text-xs text-slate-500 mt-2 leading-relaxed">ステップ1：$650,000 &gt; $580,000 → 不合格。ステップ2：$650,000 − $500,000 ＝ <strong>$150,000</strong>（誤解②の $70,000 ではない）。</p>
-      </div>
-      <p class="text-sm text-slate-700 leading-relaxed mt-4">次の<strong>④ 計算の型</strong>は、この impairment loss $150,000 を求める手順です。</p>
+    <section id="je" class="section-card">
+      <h2><span class="sec-no">3</span>全体図の数字で仕訳をつなげる</h2>
+      
+      <div class="table-wrap"><table class="je"><thead><tr><th>場面</th><th>仕訳</th><th>金額</th></tr></thead><tbody><tr><td>使用目的：減損</td><td class="en">Dr. Impairment loss / Cr. Asset (or accumulated impairment)</td><td>$40,000</td></tr><tr><td>使用目的：翌年償却</td><td class="en">Dr. Depreciation expense / Cr. Accumulated depreciation</td><td>$20,000</td></tr><tr><td>売却目的：評価減</td><td class="en">Dr. Loss on write-down / Cr. Asset (or allowance)</td><td>$45,000</td></tr><tr><td>売却目的：翌期償却</td><td class="en">No depreciation</td><td>$0</td></tr></tbody></table></div>
+      <div class="rule">減損後は使用目的なら新簿価を基礎に償却。売却目的に分類された時点から償却を停止します。</div>
+      
     </section>
 
-    <section id="reading" class="section-card">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="calculator" class="w-6 h-6 text-indigo-600"></i> ④ 計算の型</h2>
-      <p class="text-sm text-slate-700 mb-4 leading-relaxed"><span class="term-en">Impairment loss</span> を求める<strong>4ステップ</strong>です。</p>
-
-      <ol class="space-y-3 text-sm text-slate-800 mb-6 leading-relaxed">
-        <li class="flex gap-2 items-start"><span class="step-pill">1</span><span>資産が <strong>held for use</strong> か確認する（held for sale 等は別ルール）。</span></li>
-        <li class="flex gap-2 items-start"><span class="step-pill">2</span><span><strong>CV &gt; total undiscounted expected future cash flows</strong> なら回収可能性テスト不合格。</span></li>
-        <li class="flex gap-2 items-start"><span class="step-pill">3</span><span>不合格の場合、<strong>fair value</strong>（問題文の数字）を確認する。</span></li>
-        <li class="flex gap-2 items-start"><span class="step-pill">4</span><span><strong>Impairment loss</strong> ＝ CV − fair value。合格なら loss ＝ $0。</span></li>
-      </ol>
-
-      <div class="diagram-visual diagram-visual--flow rounded-xl border-2 border-indigo-200/90 bg-gradient-to-br from-white via-indigo-50/40 to-emerald-50/30 shadow-sm" role="img" aria-label="2段階 impairment test のフロー">
-        <svg viewBox="0 0 520 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="10" y="10" width="140" height="50" rx="8" fill="#64748b"/>
-          <text x="80" y="30" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">Step 1</text>
-          <text x="80" y="46" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700">CV $650,000</text>
-          <text x="80" y="58" text-anchor="middle" fill="#cbd5e1" font-size="9">vs undisc. CF $580,000</text>
-          <text x="175" y="38" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="700">不合格</text>
-          <rect x="200" y="10" width="150" height="50" rx="8" fill="#1d4ed8"/>
-          <text x="275" y="30" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">Step 2</text>
-          <text x="275" y="46" text-anchor="middle" fill="#bfdbfe" font-size="10" font-weight="700">CV − FV</text>
-          <text x="275" y="58" text-anchor="middle" fill="#93c5fd" font-size="9">$650,000 − $500,000</text>
-          <rect x="370" y="10" width="140" height="50" rx="8" fill="#166534"/>
-          <text x="440" y="30" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">Loss</text>
-          <text x="440" y="48" text-anchor="middle" fill="#bbf7d0" font-size="13" font-weight="700">$150,000</text>
-          <rect x="80" y="85" width="360" height="70" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-          <text x="260" y="108" text-anchor="middle" fill="#475569" font-size="10">合格の場合 → impairment loss = $0（Step 2 不要）</text>
-          <text x="260" y="128" text-anchor="middle" fill="#475569" font-size="10">$70,000 = CV − undisc. CF → 損失額ではない（誤解②）</text>
-          <text x="260" y="148" text-anchor="middle" fill="#475569" font-size="10">fair value は Step 2 のみ（誤解①）</text>
-        </svg>
-      </div>
-
-      <p class="text-sm font-semibold text-slate-800 mt-6 mb-2">計算例（Cove Co・上の試験問題と同じ数字）</p>
-      <table class="roll">
-        <thead>
-          <tr><th>項目</th><th class="num">金額</th><th>メモ</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Carrying amount</td><td class="num">$650,000</td><td>問題文</td></tr>
-          <tr><td>Undiscounted CF（合計）</td><td class="num">$580,000</td><td>Step 1：CV &gt; CF → 不合格</td></tr>
-          <tr><td>Fair value</td><td class="num">$500,000</td><td>Step 2</td></tr>
-          <tr><td><strong>Impairment loss</strong></td><td class="num"><strong>$150,000</strong></td><td>正解 C</td></tr>
-        </tbody>
-      </table>
+    <section id="points" class="section-card">
+      <h2><span class="sec-no">4</span>金額とタイミングで区別する</h2>
+      
+      <div class="point"><div class="point-head"><span class="point-no">論点1</span>使用目的：CFは判定、公正価値は測定</div><div class="rule">回収可能性テストは将来の割引前正味CF（使用と最終処分によるCF）と帳簿価額を比較。回収不能なら公正価値まで減額します。</div><div class="calc">120,000 ＞ 100,000 なので減損。120,000 − 80,000 ＝ 40,000。</div><div class="miss"><b>こう間違える：</b>120,000 − 100,000 ＝ 20,000 を減損額にしてしまう。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点2</span>売却目的：売却費用まで引く</div><div class="rule">割引前CFを使う二段階テストは行わず、帳簿価額と fair value less cost to sell の低い方に測定します。</div><div class="calc">80,000 − 5,000 ＝ 75,000。損失は45,000。</div><div class="miss"><b>こう間違える：</b>売却費用5,000を無視し、40,000を答える。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点3</span>回復は売却目的のみ、上限あり</div><div class="rule">使用目的として認識した減損は戻し入れ不可。売却目的では公正価値から売却費用を引いた価額の回復について、それまでの累積評価損の範囲で利益を認識します。</div><div class="calc">売却目的の翌期の正味売却価額が130,000に回復しても、当初分類時の帳簿価額120,000を上限とし、回復益は45,000。</div><div class="miss"><b>こう間違える：</b>75,000→130,000の55,000全額を利益にする。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点4</span>売却予定＝非継続事業ではない</div><div class="rule">処分が企業の事業・財務成績に重大な影響を与える戦略的転換であるか等、別途ASC 205-20の条件を確認します。</div><div class="calc">機械1台の売却だけでは通常は非継続事業になりません。</div><div class="miss"><b>こう間違える：</b>売却目的に分類したというだけで損失を税引後の非継続事業区分へ移す。</div></div>
+      
     </section>
 
-    <section id="process" class="section-card">
-      <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2"><i data-lucide="message-circle" class="w-6 h-6 text-rose-500"></i> ⑤ 対話で整理</h2>
-      <div class="persona-strip">
-        <span><strong>たくま</strong>：誤解①〜③のあと、2段階の切り替えを確認したいです。</span>
-        <span><strong>あおい先生</strong>：Cove の例では Step 1 不合格 → loss <strong>$150,000</strong> です。</span>
-      </div>
-
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-sky-100 bg-sky-50 p-0" aria-hidden="true"><img src="avatars/takuma-dialog.png" alt="たくま" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="student-bubble mb-0">
-          <p class="role-line">たくま（受講生）</p>
-          <p class="text-sm leading-relaxed">選択肢 D の $650,000 は、帳簿価額を全部失う、という意味ですか？</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-slate-200 bg-slate-100 p-0" aria-hidden="true"><img src="avatars/aoi-dialog.png" alt="あおい先生" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="coach-bubble mb-0">
-          <p class="role-line">あおい先生（コーチ）</p>
-          <p class="text-sm leading-relaxed">fair value が $500,000 あるので、資産はゼロになりません。loss は <strong>CV と FV の差</strong>だけです。D は帳簿価額そのものを loss と取り違えた誤答です。</p>
-        </div>
-      </div>
-
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-sky-100 bg-sky-50 p-0" aria-hidden="true"><img src="avatars/takuma-dialog.png" alt="たくま" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="student-bubble mb-0">
-          <p class="role-line">たくま（受講生）</p>
-          <p class="text-sm leading-relaxed">割引した present value が問題文に出た場合はどうしますか？</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-slate-200 bg-slate-100 p-0" aria-hidden="true"><img src="avatars/aoi-dialog.png" alt="あおい先生" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="coach-bubble mb-0">
-          <p class="role-line">あおい先生（コーチ）</p>
-          <p class="text-sm leading-relaxed">held for use の<strong>ステップ1 には使いません</strong>。英文が discounted や present value と言っていても、recoverability test の比較相手は <strong>undiscounted 合計</strong>です（②の3点目）。</p>
-        </div>
-      </div>
+    <section id="traps" class="section-card">
+      <h2><span class="sec-no">5</span>英語の手掛かりから比較式を選ぶ</h2>
+      
+      <div class="table-wrap"><table class="traps"><thead><tr><th>問題文の言葉</th><th>確認すること</th><th>よくある誤答</th></tr></thead><tbody><tr><td>undiscounted future net cash flows</td><td>使用目的の回収可能性</td><td>直接測定に使う</td></tr><tr><td>carrying amount is recoverable</td><td>使用目的の損失ゼロ</td><td>公正価値低下だけで認識</td></tr><tr><td>fair value</td><td>使用目的の測定</td><td>割引前CFを引く</td></tr><tr><td>costs to sell</td><td>売却目的の公正価値から控除</td><td>控除しない</td></tr><tr><td>classified as held for sale</td><td>償却停止</td><td>翌年も償却</td></tr><tr><td>previously recognized impairment loss</td><td>使用目的は戻し入れ禁止</td><td>回復時に利益認識</td></tr><tr><td>strategic shift with a major effect</td><td>非継続事業の判定</td><td>売却目的だけで決める</td></tr></tbody></table></div>
+      
     </section>
 
     <section id="mc" class="section-card">
-      <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2"><i data-lucide="clipboard-check" class="w-6 h-6 text-teal-600"></i> ⑥ 理解確認MC</h2>
-      <p class="text-sm text-slate-600 mb-6 leading-relaxed">オリジナル問題です。<strong>ASC 360-10</strong> の考え方に沿って作成しています。</p>
-
+      <h2><span class="sec-no">6</span>確認問題（初見の数字）</h2>
+      
       <div class="mc-card">
-        <p class="font-bold text-slate-900 mb-2">問題 1（計算 — impairment loss）</p>
-        <div class="en-stem mb-4">
-          Cove Co. tests a <strong>long-lived asset</strong> that is <strong>held for use</strong>. The asset's <strong>carrying amount</strong> is <strong>$650,000</strong>. The <strong>total undiscounted expected future cash flows</strong> are estimated at <strong>$580,000</strong>. The asset's <strong>fair value</strong> is <strong>$500,000</strong>. What <strong>impairment loss</strong> should Cove recognize under U.S. GAAP?
-        </div>
-        <ul class="text-sm space-y-2 mb-4">
-          <li><strong>A.</strong> $0</li>
-          <li><strong>B.</strong> $70,000</li>
-          <li><strong>C.</strong> $150,000</li>
-          <li><strong>D.</strong> $650,000</li>
-        </ul>
-        <details>
-          <summary>解説を開く</summary>
-          <div class="mt-3 text-sm text-slate-700 border-t pt-3 space-y-2 leading-relaxed">
-            <p>Step 1：$650,000 &gt; $580,000 → 回収可能性テスト<strong>不合格</strong>。</p>
-            <p>Step 2：Impairment loss ＝ $650,000 − $500,000 ＝ <strong>$150,000</strong>。正解 <strong>C</strong>。</p>
-            <p class="text-slate-600">A＝誤解③。B＝誤解②。D＝CV そのもの。</p>
-          </div>
-        </details>
+        <p class="mc-label">問題1｜回収可能なら減損なし</p>
+        <p class="en-stem">A held-and-used machine has a carrying amount of $96,000 and estimated undiscounted net cash flows of $105,000. Its fair value is $70,000. An impairment indicator exists. What loss should be recognized?</p>
+        <div class="choices">A. $0<br>B. $9,000<br>C. $26,000<br>D. $35,000</div>
+        <details><summary>和訳を見る</summary><div class="body">使用目的の機械の簿価96,000、割引前正味CF105,000、公正価値70,000。減損の兆候あり。損失はいくら？</div></details>
+        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：A</b><br>96,000 ≤ 105,000で回収可能。B：CFと簿価の差。C：回収可能性を無視。D：CFと公正価値の差。</div></details>
       </div>
-
       <div class="mc-card">
-        <p class="font-bold text-slate-900 mb-2">問題 2（概念 — recoverability test）</p>
-        <div class="en-stem mb-4">
-          For a long-lived asset <strong>held for use</strong>, the <strong>recoverability test</strong> under U.S. GAAP compares the carrying amount to which amount?
-        </div>
-        <ul class="text-sm space-y-2 mb-4">
-          <li><strong>A.</strong> Fair value</li>
-          <li><strong>B.</strong> Present value of expected future cash flows discounted at a market rate</li>
-          <li><strong>C.</strong> Sum of undiscounted expected future cash flows</li>
-          <li><strong>D.</strong> Replacement cost</li>
-        </ul>
-        <details>
-          <summary>解説を開く</summary>
-          <div class="mt-3 text-sm text-slate-700 border-t pt-3 leading-relaxed">
-            <p><strong>C</strong> が回収可能性テストの比較対象です。正解 <strong>C</strong>（誤解①の回避）。</p>
-            <p class="text-slate-600">A は Step 2 側。B は割引が入り Step 1 と別物。D は標準の比較相手ではありません。</p>
-          </div>
-        </details>
+        <p class="mc-label">問題2｜使用目的：減損後の償却</p>
+        <p class="en-stem">A held-and-used asset has a carrying amount of $150,000, undiscounted cash flows of $132,000, and fair value of $90,000. Its remaining useful life is five years and residual value is $10,000. Immediately after impairment, what are the impairment loss and annual straight-line depreciation, respectively?</p>
+        <div class="choices">A. $18,000 and $28,000<br>B. $60,000 and $16,000<br>C. $60,000 and $18,000<br>D. $18,000 and $24,400</div>
+        <details><summary>和訳を見る</summary><div class="body">使用目的の資産：簿価150,000、割引前CF132,000、公正価値90,000。残存5年・残存価額10,000。減損額と減損直後の年間定額償却額は？</div></details>
+        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：B</b><br>回収不能→150,000 − 90,000＝60,000。年償却は (90,000 − 10,000)÷5＝16,000。A：誤った損失と旧簿価で償却。C：残存価額を無視。D：CFを簿価にしている。</div></details>
       </div>
+      <div class="mc-card">
+        <p class="mc-label">問題3｜売却目的の測定</p>
+        <p class="en-stem">A machine qualified as held for sale at year-end. Carrying amount was $78,000, fair value was $73,000, and costs to sell were $4,000. What is the write-down?</p>
+        <div class="choices">A. $4,000<br>B. $5,000<br>C. $9,000<br>D. $0</div>
+        <details><summary>和訳を見る</summary><div class="body">売却目的分類時、簿価78,000、公正価値73,000、売却費用4,000。評価損はいくら？</div></details>
+        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：C</b><br>78,000 − (73,000 − 4,000)＝9,000。A：売却費用だけ。B：売却費用を無視。D：評価減が必要。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題4｜累積評価損の回復上限</p>
+        <p class="en-stem">An asset with an initial carrying amount of $200,000 was classified as held for sale and written down to $162,000. At the next reporting date, its fair value less costs to sell is $210,000. What gain should be recognized?</p>
+        <div class="choices">A. $48,000<br>B. $10,000<br>C. $0<br>D. $38,000</div>
+        <details><summary>和訳を見る</summary><div class="body">分類時の簿価200,000から162,000に評価減。翌期、売却費用控除後の公正価値が210,000。認識する回復益は？</div></details>
+        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：D</b><br>累積評価損38,000が上限。A：回復幅の全額。B：旧簿価超過分だけ。C：使用目的の規則と混同。</div></details>
+      </div>
+      <div class="mc-card tbs-block" data-tbs="17">
+        <p class="mc-label">問題5｜TBS形式：減損と分類</p>
+        <p class="text-[13px] leading-relaxed mb-2">全体図の例とは別の機械です。単一資産。Year 1末、使用目的で簿価 $240,000、割引前正味CF $210,000、公正価値 $168,000。残存耐用年数4年、残存価額ゼロ。Year 2は1年間定額償却し、その年末に売却目的の6要件をすべて満たします。Year 2末の公正価値は $125,000、売却費用は $9,000。税効果なし。損失は正の数で入力。（マイナスは「-」を付けて入力）</p>
+        <div class="table-wrap"><table class="tbs"><thead><tr><th>項目</th><th class="text-right">金額</th></tr></thead><tbody><tr><td>Year 1 減損損失</td><td class="num"><input inputmode="numeric" data-ans="72000" aria-label="Year 1 減損損失"></td></tr><tr><td>Year 1末の簿価</td><td class="num"><input inputmode="numeric" data-ans="168000" aria-label="Year 1末の簿価"></td></tr><tr><td>Year 2の減価償却費</td><td class="num"><input inputmode="numeric" data-ans="42000" aria-label="Year 2の減価償却費"></td></tr><tr><td>売却目的分類直前の簿価</td><td class="num"><input inputmode="numeric" data-ans="126000" aria-label="売却目的分類直前の簿価"></td></tr><tr><td>Year 2の評価損</td><td class="num"><input inputmode="numeric" data-ans="10000" aria-label="Year 2の評価損"></td></tr><tr><th>Year 2末の簿価</th><td class="num"><input inputmode="numeric" data-ans="116000" aria-label="Year 2末の簿価"></td></tr></tbody></table></div>
+        <div class="mt-3 flex flex-wrap items-center gap-3">
+          <button type="button" class="btn tbs-check"><i data-lucide="check-circle" class="w-4 h-4"></i>答え合わせ</button>
+          <span class="tbs-result text-sm font-bold"></span>
+        </div>
+        <details><summary>解説を見る</summary><div class="body">240,000 ＞ 210,000 → 減損72,000、新簿価168,000。<br>翌年償却168,000÷4＝42,000。分類直前126,000、正味売却価額125,000 − 9,000＝116,000。評価損10,000。分類以降は償却停止。</div></details>
+      </div>
+      
     </section>
 
-    <section id="summary" class="section-card border-2 border-slate-300">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="circle-check" class="w-6 h-6 text-emerald-600"></i> ⑦ この図解のまとめ</h2>
-      <ol class="list-decimal list-inside space-y-3 text-sm text-slate-700 leading-relaxed">
-        <li>held for use の減損は<strong>2段階</strong>。ステップ1 と 2 で比較相手が変わる（③の背景）。</li>
-        <li>ステップ1：CV vs <strong>undiscounted CF 合計</strong>。fair value は使わない（誤解①）。</li>
-        <li>CV − undiscounted CF は損失額ではない。loss ＝ CV − fair value（誤解②）。</li>
-        <li>CF がゼロでなくても、CV が CF 合計を上回れば不合格（誤解③）。</li>
-        <li>仕訳：<strong>Dr. Impairment loss / Cr. Accumulated depreciation（or Asset）</strong>。</li>
-        <li>held for sale や資産グループの問題は、英文の追加事実で別ルールに分岐する。</li>
-      </ol>
+    <section id="check" class="section-card">
+      <h2><span class="sec-no">7</span>見ないで言えるかチェック</h2>
+      
+      <ul class="check"><li><input type="checkbox" id="c18-1"><label for="c18-1">使用目的の二段階テストで、それぞれどの数値を比較するか説明できる</label></li><li><input type="checkbox" id="c18-2"><label for="c18-2">売却目的の分類6要件を確認できる</label></li><li><input type="checkbox" id="c18-3"><label for="c18-3">減損後の償却と戻し入れを保有目的別に説明できる</label></li><li><input type="checkbox" id="c18-4"><label for="c18-4">売却目的と非継続事業の条件を区別できる</label></li><li><input type="checkbox" id="c18-5"><label for="c18-5">TBSの仕訳・計算を再現できる</label></li></ul>
+      <p class="text-xs text-slate-500 mt-4">オリジナル教材。第三者問題・商用テキストの転載なし。</p>
     </section>
 
-    <footer class="text-center text-xs text-slate-500 pb-12"><p>オリジナル教材。第三者問題・商用テキストの転載なし。</p></footer>
   </main>
-  <script>lucide.createIcons();</script>
+
+  <script>
+    lucide.createIcons();
+    document.querySelectorAll('.tbs-block').forEach((box) => {
+      box.querySelector('.tbs-check').addEventListener('click', () => {
+        const inputs = box.querySelectorAll('table.tbs input, table.tbs select');
+        let ok = 0;
+        inputs.forEach((el) => {
+          if (el.tagName === 'SELECT') {
+            const hitSel = el.value !== '' && el.value === el.dataset.ans;
+            el.classList.toggle('ok', hitSel);
+            el.classList.toggle('ng', !hitSel);
+            if (hitSel) ok++;
+            return;
+          }
+          const v = Number(String(el.value).replace(/[,\s$＄]/g, '').replace(/[−ー–]/g, '-').replace(/^\((.*)\)$/, '-$1'));
+          const hit = el.value.trim() !== '' && v === Number(el.dataset.ans);
+          el.classList.toggle('ok', hit);
+          el.classList.toggle('ng', !hit);
+          if (hit) ok++;
+        });
+        box.querySelector('.tbs-result').textContent = `${inputs.length}問中 ${ok}問正解`;
+      });
+    });
+  </script>
 </body>
 </html>
