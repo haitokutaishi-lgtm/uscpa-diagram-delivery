@@ -1,7 +1,7 @@
 <!-- 自動生成（ops/build_knowledge_index.py）。手で編集しない -->
 # 図解ナレッジ索引
 
-全 46 テーマ／v2（復習シート型）28 本。
+全 50 テーマ／v2（復習シート型）32 本。
 
 | slug | 科目 | 型 | タイトル | テキスト | 基準 | 更新日 | ノート |
 |---|---|---|---|---|---|---|---|
@@ -51,3 +51,7 @@
 | [nfp-contributions-net-assets](https://haitokutaishi-lgtm.github.io/diagram-site/topics/nfp-contributions-net-assets/) | FAR | v2 | 非営利組織の寄付と正味資産 | FARロードマップ Ch20 | ASC 958-605-25、958-605-45、958-205-45 | 2026-11-15 | [ノート](topics/nfp-contributions-net-assets.md) |
 | [government-funds-basis](https://haitokutaishi-lgtm.github.io/diagram-site/topics/government-funds-basis/) | FAR | v2 | 政府会計のファンド区分と認識基準 | FARロードマップ Ch21 | GASB Statement No. 34（政府全体・ファンド財務諸表）、No. 54（政府系ファンド）、No. 84（受託活動） | 2026-11-15 | [ノート](topics/government-funds-basis.md) |
 | [aud-review-compilation](https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-review-compilation/) | AUD | v2 | レビュー・調製・作成業務：保証・独立性・報告を見分ける | AUD論点まとめ.md 15-1〜15-12 | AR-C 70 / AR-C 80 / AR-C 90; SSARS No. 27 | 2026-12-20 | [ノート](topics/aud-review-compilation.md) |
+| [discontinued-operations](https://haitokutaishi-lgtm.github.io/diagram-site/topics/discontinued-operations/) | FAR | v2 | 非継続事業：判定と税引後表示 | FAR1-3_全範囲サンプル.md 2-4〜2-9 | ASC 205-20 | 2026-12-20 | [ノート](topics/discontinued-operations.md) |
+| [aud-pps-sampling](https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-pps-sampling/) | AUD | v2 | 金額単位サンプリング：抽出と虚偽表示の推定 | AUD論点まとめ.md 18-12〜18-14 | AU-C 530 / MUS（PPS） | 2026-12-20 | [ノート](topics/aud-pps-sampling.md) |
+| [aud-subsequent-events](https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-subsequent-events/) | AUD | v2 | 後発事象：監査手続と報告書の日付 | AUD論点まとめ.md 11-10〜11-14 | AU-C 560 / ASC 855 | 2026-12-20 | [ノート](topics/aud-subsequent-events.md) |
+| [aud-fraud-risk](https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-fraud-risk/) | AUD | v2 | 不正リスク：財務報告の不正と資産の横領 | AUD論点まとめ.md 2-14〜2-20 | AU-C 240（非公開会社の財務諸表監査） | 2026-12-20 | [ノート](topics/aud-fraud-risk.md) |

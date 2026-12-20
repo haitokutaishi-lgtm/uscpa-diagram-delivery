@@ -1,8 +1,8 @@
 {
  "_comment": "自動生成（ops/build_daily_bank.py）。手で直さない。追加の問題は daily-extra-questions.json へ。",
  "counts": {
-  "FAR": 66,
-  "AUD": 34
+  "FAR": 70,
+  "AUD": 46
  },
  "questions": [
   {
@@ -363,6 +363,90 @@
    }
   },
   {
+   "id": "aud-fraud-risk#1",
+   "subject": "AUD",
+   "slug": "aud-fraud-risk",
+   "topic": "不正リスク：財務報告の不正と資産の横領｜分類",
+   "text": "Which example best represents fraudulent financial reporting rather than misappropriation of assets?",
+   "choiceA": "A clerk steals petty cash",
+   "choiceB": "Management records fictitious revenue to meet a profit target",
+   "choiceC": "An employee uses a company card for personal purchases",
+   "choiceD": "A cashier takes customer receipts",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "不正リスク：財務報告の不正と資産の横領｜分類",
+    "conceptBody": "【和訳】\n資産横領ではなく不正な財務報告の例は？",
+    "steps": "架空売上は意図的財務報告操作。A/B/Dは資産の横領。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-fraud-risk/"
+   }
+  },
+  {
+   "id": "aud-fraud-risk#2",
+   "subject": "AUD",
+   "slug": "aud-fraud-risk",
+   "topic": "不正リスク：財務報告の不正と資産の横領｜不正リスク要因",
+   "text": "A bonus plan strongly rewards achieving a sales target. Which fraud risk factor is most directly illustrated?",
+   "choiceA": "Opportunity",
+   "choiceB": "Sampling risk",
+   "choiceC": "Incentive or pressure",
+   "choiceD": "Rationalization",
+   "correctAnswer": "C",
+   "explanation": "正解：C",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "不正リスク：財務報告の不正と資産の横領｜不正リスク要因",
+    "conceptBody": "【和訳】\n売上目標を強く報奨する賞与制度。どの要因？",
+    "steps": "動機・プレッシャー。Bは仕組み上の機会、Cは正当化、Dは監査サンプリング概念。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-fraud-risk/"
+   }
+  },
+  {
+   "id": "aud-fraud-risk#3",
+   "subject": "AUD",
+   "slug": "aud-fraud-risk",
+   "topic": "不正リスク：財務報告の不正と資産の横領｜override",
+   "text": "Which procedure addresses management override risk even when controls appear effective?",
+   "choiceA": "Reduce skepticism because controls are strong",
+   "choiceB": "Rely solely on management representations",
+   "choiceC": "Test selected journal entries and other adjustments",
+   "choiceD": "Omit journal entry testing",
+   "correctAnswer": "C",
+   "explanation": "正解：C",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "不正リスク：財務報告の不正と資産の横領｜override",
+    "conceptBody": "【和訳】\n統制が有効でもoverrideに対応する手続は？",
+    "steps": "仕訳等をテスト。Aは省略、Cは証拠不足、Dは懐疑心を下げる。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-fraud-risk/"
+   }
+  },
+  {
+   "id": "aud-fraud-risk#4",
+   "subject": "AUD",
+   "slug": "aud-fraud-risk",
+   "topic": "不正リスク：財務報告の不正と資産の横領｜収益・文書化",
+   "text": "An auditor concludes that the presumed fraud risk related to revenue recognition is not applicable in a particular engagement. What is required?",
+   "choiceA": "Automatically qualify the audit opinion",
+   "choiceB": "Document the reasons for the conclusion",
+   "choiceC": "Discontinue the audit in all circumstances",
+   "choiceD": "No further consideration or documentation",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "不正リスク：財務報告の不正と資産の横領｜収益・文書化",
+    "conceptBody": "【和訳】\n収益認識の不正リスク推定が該当しないと判断。必要な対応は？",
+    "steps": "理由を文書化。Aは記録漏れ、B/Cは自動的な意見修正・辞退不要。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-fraud-risk/"
+   }
+  },
+  {
    "id": "aud-icfr-integrated#1",
    "subject": "AUD",
    "slug": "aud-icfr-integrated",
@@ -570,6 +654,90 @@
     "steps": "重要な疑義があっても開示が適切なら意見は修正せず、継続企業の区分を追加する。会計方針の変更も適切に処理・開示されていれば虚偽表示ではない（論点3）\nA・C：疑義そのものや適切な方針変更は修正の理由にならない\nA：不確実性は範囲の制限ではない",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-opinion-types/"
+   }
+  },
+  {
+   "id": "aud-pps-sampling#1",
+   "subject": "AUD",
+   "slug": "aud-pps-sampling",
+   "topic": "金額単位サンプリング：抽出と虚偽表示の推定｜間隔",
+   "text": "The population book value is $360,000 and sample size is 90. What is the sampling interval?",
+   "choiceA": "$4,000",
+   "choiceB": "$40",
+   "choiceC": "$90",
+   "choiceD": "$3,240",
+   "correctAnswer": "A",
+   "explanation": "正解：A",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "金額単位サンプリング：抽出と虚偽表示の推定｜間隔",
+    "conceptBody": "【和訳】\n母集団360,000、サンプル90。間隔は？",
+    "steps": "360,000÷90=4,000。Bは桁違い、Cは別計算、Dは件数。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-pps-sampling/"
+   }
+  },
+  {
+   "id": "aud-pps-sampling#2",
+   "subject": "AUD",
+   "slug": "aud-pps-sampling",
+   "topic": "金額単位サンプリング：抽出と虚偽表示の推定｜推定",
+   "text": "An item with book value $2,000 is audited at $1,600. The sampling interval is $5,000. What is the projected overstatement?",
+   "choiceA": "$2,000",
+   "choiceB": "$1,000",
+   "choiceC": "$400",
+   "choiceD": "$5,000",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "金額単位サンプリング：抽出と虚偽表示の推定｜推定",
+    "conceptBody": "【和訳】\n帳簿2,000、監査値1,600、間隔5,000。推定過大額は？",
+    "steps": "400÷2,000×5,000=1,000。Aは実額のみ、Cは率なし、Dは帳簿全額。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-pps-sampling/"
+   }
+  },
+  {
+   "id": "aud-pps-sampling#3",
+   "subject": "AUD",
+   "slug": "aud-pps-sampling",
+   "topic": "金額単位サンプリング：抽出と虚偽表示の推定｜確実抽出項目",
+   "text": "An item with book value $14,000 is audited at $12,000. The interval is $7,000. What amount is included as the overstatement for this certainty item?",
+   "choiceA": "$7,000",
+   "choiceB": "$14,000",
+   "choiceC": "$2,000",
+   "choiceD": "$1,000",
+   "correctAnswer": "C",
+   "explanation": "正解：C",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "金額単位サンプリング：抽出と虚偽表示の推定｜確実抽出項目",
+    "conceptBody": "【和訳】\n帳簿14,000、監査値12,000、間隔7,000の確実抽出項目。虚偽表示額は？",
+    "steps": "14,000−12,000=2,000。Aは間隔×率、Bは間隔、Dは残高。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-pps-sampling/"
+   }
+  },
+  {
+   "id": "aud-pps-sampling#4",
+   "subject": "AUD",
+   "slug": "aud-pps-sampling",
+   "topic": "金額単位サンプリング：抽出と虚偽表示の推定｜複合：結果の評価",
+   "text": "Projected overstatement is $3,000, the calculated upper misstatement limit is $8,000, and tolerable misstatement is $6,000. What is the appropriate conclusion?",
+   "choiceA": "Accept because projected amount is smaller",
+   "choiceB": "Ignore the allowance for sampling risk",
+   "choiceC": "Conclude fraud occurred automatically",
+   "choiceD": "Consider additional procedures or adjustments because the upper limit exceeds tolerable misstatement",
+   "correctAnswer": "D",
+   "explanation": "正解：D",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "金額単位サンプリング：抽出と虚偽表示の推定｜複合：結果の評価",
+    "conceptBody": "【和訳】\n推定3,000、上限8,000、許容6,000。結論は？",
+    "steps": "上限が許容額超過、追加手続等を検討。A/Bはリスクを無視、Cは不正と断定不可。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-pps-sampling/"
    }
   },
   {
@@ -801,6 +969,90 @@
     "steps": "RMM が高いほど DR は低い（論点1）\nA：重要な勘定の実証手続は省略できない（論点2）\nB：固有リスクは手続では下がらない（論点4）\nC：最大より低く評価するには統制テストが必要（論点3）",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-risk-model/"
+   }
+  },
+  {
+   "id": "aud-subsequent-events#1",
+   "subject": "AUD",
+   "slug": "aud-subsequent-events",
+   "topic": "後発事象：監査手続と報告書の日付｜期末状況",
+   "text": "A customer was in severe financial distress at year-end and went bankrupt before the auditor report date. What is the likely appropriate treatment of the related receivable?",
+   "choiceA": "Adjust the year-end allowance if necessary",
+   "choiceB": "Recognize sales again",
+   "choiceC": "Do nothing because bankruptcy occurred after year-end",
+   "choiceD": "Only disclose regardless of collectibility",
+   "correctAnswer": "A",
+   "explanation": "正解：A",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "後発事象：監査手続と報告書の日付｜期末状況",
+    "conceptBody": "【和訳】\n期末時点で財政悪化、監査報告書日前に破産。売掛金は？",
+    "steps": "既存状況の追加証拠、必要なら引当修正。B/Dは時点誤認、Cは無関係。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-subsequent-events/"
+   }
+  },
+  {
+   "id": "aud-subsequent-events#2",
+   "subject": "AUD",
+   "slug": "aud-subsequent-events",
+   "topic": "後発事象：監査手続と報告書の日付｜期末後に発生",
+   "text": "A fire after year-end destroys a material factory that was undamaged at year-end. What is generally appropriate?",
+   "choiceA": "Disclose the material nonrecognized subsequent event",
+   "choiceB": "Backdate the financial statements to the fire date",
+   "choiceC": "Recognize a year-end liability equal to replacement cost",
+   "choiceD": "Write down the factory at year-end",
+   "correctAnswer": "A",
+   "explanation": "正解：A",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "後発事象：監査手続と報告書の日付｜期末後に発生",
+    "conceptBody": "【和訳】\n期末後に初めて発生した火災。期末は損傷なし。処理は？",
+    "steps": "新規状況なので重要なら開示。A/Cは遡及認識、Dは日付変更不適切。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-subsequent-events/"
+   }
+  },
+  {
+   "id": "aud-subsequent-events#3",
+   "subject": "AUD",
+   "slug": "aud-subsequent-events",
+   "topic": "後発事象：監査手続と報告書の日付｜二重日付",
+   "text": "A material event becomes known after the original report date but before release. Management revises a note. Which approach may limit the auditor’s additional dating responsibility to that revision?",
+   "choiceA": "Use the new date alone",
+   "choiceB": "Use the original date without addressing the revision",
+   "choiceC": "Dual-date the report for the revision",
+   "choiceD": "Use the release date for all sections",
+   "correctAnswer": "C",
+   "explanation": "正解：C",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "後発事象：監査手続と報告書の日付｜二重日付",
+    "conceptBody": "【和訳】\n報告書日後・発行前、重要事象を知り注記改訂。責任を改訂部分に限定する方法は？",
+    "steps": "二重日付。A/Bは責任の延長、Dは改訂を反映しない。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-subsequent-events/"
+   }
+  },
+  {
+   "id": "aud-subsequent-events#4",
+   "subject": "AUD",
+   "slug": "aud-subsequent-events",
+   "topic": "後発事象：監査手続と報告書の日付｜発行後",
+   "text": "After release, an auditor learns a fact that may have affected the report had it been known at the report date. What should the auditor do first?",
+   "choiceA": "Discuss the matter with management and determine whether revision is needed",
+   "choiceB": "Ignore it because the report was released",
+   "choiceC": "Send a revised report without management involvement",
+   "choiceD": "Automatically disclaim the prior opinion",
+   "correctAnswer": "A",
+   "explanation": "正解：A",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "後発事象：監査手続と報告書の日付｜発行後",
+    "conceptBody": "【和訳】\n発行後に当初報告に影響し得る事実を知った。まず？",
+    "steps": "経営者等と協議して修正必要性を判断。Aは無視、Bは自動判断、Cは経営者との協議を省く。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-subsequent-events/"
    }
   },
   {
@@ -1179,6 +1431,90 @@
     "steps": "DTA 50,000 × 21% ＝ 10,500、評価性引当金 10,500 × 40% ＝ 4,200\n純額 10,500 − 4,200 ＝ 6,300（論点3）\nA：評価性引当金の額を答えている\nB：評価性引当金を引いていない\nD：一部が実現しないだけで、全額を消している",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/deferred-taxes-temporary-differences/"
+   }
+  },
+  {
+   "id": "discontinued-operations#1",
+   "subject": "FAR",
+   "slug": "discontinued-operations",
+   "topic": "非継続事業：判定と税引後表示｜判定",
+   "text": "Which disposal is most likely to qualify as a discontinued operation under ASC 205-20?",
+   "choiceA": "Sale of excess office furniture",
+   "choiceB": "Sale of one delivery truck",
+   "choiceC": "Disposal of a major geographic operation representing a strategic shift with a major effect",
+   "choiceD": "Replacement of an obsolete machine",
+   "correctAnswer": "C",
+   "explanation": "正解：C",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "非継続事業：判定と税引後表示｜判定",
+    "conceptBody": "【和訳】\n非継続事業に該当する可能性が最も高い処分は？",
+    "steps": "Bは戦略的転換かつ重大な影響。A/C/Dは単なる資産処分で条件がない。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/discontinued-operations/"
+   }
+  },
+  {
+   "id": "discontinued-operations#2",
+   "subject": "FAR",
+   "slug": "discontinued-operations",
+   "topic": "非継続事業：判定と税引後表示｜金額",
+   "text": "A qualifying discontinued component earned $45,000 before tax and incurred a disposal loss of $65,000. Tax rate is 20%. What is the net-of-tax loss?",
+   "choiceA": "$13,000",
+   "choiceB": "$52,000",
+   "choiceC": "$16,000",
+   "choiceD": "$20,000",
+   "correctAnswer": "C",
+   "explanation": "正解：C",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "非継続事業：判定と税引後表示｜金額",
+    "conceptBody": "【和訳】\n営業利益45,000、処分損65,000、税率20%。税引後損失は？",
+    "steps": "(65,000−45,000)×80%=16,000。Aは処分損だけ、Bは税引前、Dは処分損の税額。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/discontinued-operations/"
+   }
+  },
+  {
+   "id": "discontinued-operations#3",
+   "subject": "FAR",
+   "slug": "discontinued-operations",
+   "topic": "非継続事業：判定と税引後表示｜売却目的の測定",
+   "text": "A qualifying component has a long-lived asset carrying amount of $170,000, fair value $150,000, and costs to sell $7,000 when classified as held for sale. What write-down is recognized?",
+   "choiceA": "$0",
+   "choiceB": "$27,000",
+   "choiceC": "$7,000",
+   "choiceD": "$20,000",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "非継続事業：判定と税引後表示｜売却目的の測定",
+    "conceptBody": "【和訳】\n分類時、簿価170,000、時価150,000、売却費用7,000。評価損は？",
+    "steps": "170,000−(150,000−7,000)=27,000。Bは売却費用なし、Cは費用のみ、Dは認識漏れ。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/discontinued-operations/"
+   }
+  },
+  {
+   "id": "discontinued-operations#4",
+   "subject": "FAR",
+   "slug": "discontinued-operations",
+   "topic": "非継続事業：判定と税引後表示｜比較表示",
+   "text": "A major business disposal qualifies as a discontinued operation in Year 2. How is Year 1 comparative income presented?",
+   "choiceA": "Do not change Year 1 presentation",
+   "choiceB": "Offset its results against disposal liabilities",
+   "choiceC": "Remove the component results from net income",
+   "choiceD": "Reclassify the component results to discontinued operations",
+   "correctAnswer": "D",
+   "explanation": "正解：D",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "非継続事業：判定と税引後表示｜比較表示",
+    "conceptBody": "【和訳】\nYear 2に非継続事業となった場合、Year 1の比較損益表示は？",
+    "steps": "比較期間も組替表示。Aは未組替、Bは純利益を誤変更、Cは相殺誤り。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/discontinued-operations/"
    }
   },
   {
