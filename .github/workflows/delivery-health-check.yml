@@ -1,29 +1,129 @@
-# 図解配信に必要な Secrets を自動検証（Discord 投稿・diagram-site 同期は行わない）
-# 手動確認は不要: 週1回 + 各配信 cron の prepare でも同様のチェックを実施
-
+# 図解配信: Secrets・在庫・未配信を毎日監視。受講生には投稿しない。
 name: 図解配信 Secrets ヘルスチェック
 
 on:
   schedule:
-    # 毎週月曜 09:00 JST（月曜 00:00 UTC）
-    - cron: "0 0 * * 1"
+    - cron: "17 4 * * *" # 13:17 JST
   workflow_dispatch:
+  workflow_run:
+    workflows: ["図解 自動生成→配信"]
+    types: [completed]
 
 permissions:
   contents: read
+  issues: write
+
+concurrency:
+  group: diagram-delivery-health
+  cancel-in-progress: false
 
 jobs:
   secrets:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Verify secrets (presence + smoke)
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DIAGRAM_SITE_DEPLOY_KEY: ${{ secrets.DIAGRAM_SITE_DEPLOY_KEY }}
         run: python ops/verify_delivery_secrets.py
+  monitor:
+    needs: secrets
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check 4 weeks of stock and delivery state
+        env:
+          SECRETS_RESULT: ${{ needs.secrets.result }}
+          DELIVERY_RESULT: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          from datetime import datetime, date, timedelta
+          from zoneinfo import ZoneInfo
+          sys.path.insert(0, 'ops')
+          from maintain_posts_queue import fill_subject, is_v2_spec, subject_of
+          def load(p):
+              return json.loads(Path(p).read_text(encoding='utf-8'))
+          issues = []
+          now = datetime.now(ZoneInfo('Asia/Tokyo'))
+          today = now.date()
+          start = date(2026, 12, 21)
+          if os.environ.get('SECRETS_RESULT') != 'success':
+              issues.append('認証・同期先のヘルスチェック失敗')
+          result = os.environ.get('DELIVERY_RESULT', '')
+          if result and result != 'success':
+              issues.append('直近の配信ワークフロー失敗: ' + result)
+          try:
+              config = load('schedule/delivery-config.json')
+              posts = load('schedule/posts.json')
+              last = load('schedule/discord-post-state.json')['last_posted_date']
+              manifest = {r['slug']: r['source'] for r in load('ops/diagram-publish-manifest.json')}
+              active = {n:s for n,s in config['subjects'].items() if s.get('enabled', True)}
+              cutoff = today if now.hour >= 13 else today - timedelta(days=1)
+              for name, sub in active.items():
+                  weekdays = set(sub['post_weekdays'])
+                  target = 4 * len(weekdays)
+                  # 実際の補充処理でローカルのコピーのみを先読み。公開・投稿・予約の変更はしない。
+                  preview = dict(posts)
+                  fill_subject(name, dict(sub, lookahead_slots=target), preview, last, today, config, manifest)
+                  pending = sorted(k for k,v in preview.items() if not k.startswith('_') and k > last and subject_of(v) == name)
+                  ready = 0
+                  for k in pending:
+                      slug = preview[k].get('slug')
+                      if not slug or slug not in manifest or (sub.get('require_v2') and not is_v2_spec(slug)) or not (Path(manifest[slug]).is_file() or Path(f'schedule/topic-specs/{slug}.json').is_file()):
+                          issues.append(f'{name}: {k} {slug} の配信素材またはmanifest不足')
+                          break
+                      ready += 1
+                  print(f'{name}: {ready}/{target} 本の連続した配信可能在庫')
+                  if ready < target:
+                      scheduled = {v.get('queue_id') for k,v in preview.items() if not k.startswith('_')}
+                      upcoming = [x['slug'] for x in load(sub['queue'])['items'] if x['id'] not in scheduled and x['slug'] not in config.get('excluded_slugs', [])][:max(1,target-ready)]
+                      issues.append(f'{name}: 在庫 {ready}/{target} 本。補充候補: ' + ', '.join(upcoming))
+                  # 復旧後の配信曜日を検査。前日まで（13時以降は当日も）の未配信を検出。
+                  due = cutoff
+                  while due.weekday() not in weekdays:
+                      due -= timedelta(days=1)
+                  if due >= start and (due.isoformat() > last or due.isoformat() not in posts):
+                      issues.append(f'{name}: {due.isoformat()} の予定配信が未確認（最終投稿 {last}）')
+          except Exception as exc:
+              issues.append(f'在庫監視処理エラー: {type(exc).__name__}: {exc}')
+          body = '\n'.join('- ' + x for x in issues)
+          Path('/tmp/delivery-alert.txt').write_text(body, encoding='utf-8')
+          print(body or '配信監視 OK')
+          PY
+      - name: Alert owner and fail visibly when unhealthy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          TITLE='[図解配信監視] 在庫不足・配信異常'
+          NUMBER=$(gh issue list --state open --limit 100 --json number,title --jq '.[] | select(.title == "[図解配信監視] 在庫不足・配信異常") | .number' | head -1)
+          if [ -s /tmp/delivery-alert.txt ]; then
+            if [ -z "$NUMBER" ]; then
+              gh issue create --title "$TITLE" --body-file /tmp/delivery-alert.txt --assignee "$OWNER"
+            else
+              CURRENT=$(gh issue view "$NUMBER" --json body --jq .body)
+              if [ "$CURRENT" != "$(cat /tmp/delivery-alert.txt)" ]; then
+                gh issue edit "$NUMBER" --body-file /tmp/delivery-alert.txt
+              fi
+            fi
+            echo "::error::図解配信に異常があります。GitHub Issues を確認してください。"
+            exit 1
+          elif [ -n "$NUMBER" ]; then
+            gh issue close "$NUMBER" --comment '監視結果が正常に戻りました。'
+          fi
