@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【復習シート】金額単位サンプリング：抽出と虚偽表示の推定</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+/* 復習シート型（v2）図解の共通スタイル。ops/generate_diagram_v2.py がインラインで埋め込む */
+body { font-family: 'Noto Sans JP', sans-serif; background: #f1f5f9; color: #0f172a; }
+.header-gradient { background: linear-gradient(90deg, hsl(200, 70%, 38%), hsl(168, 55%, 38%)); }
+.section-card { background: #fff; border-radius: 1rem; box-shadow: 0 1px 3px rgba(15,23,42,.08); border: 1px solid #e2e8f0; padding: 1.5rem 1.25rem; }
+@media (min-width: 768px) { .section-card { padding: 1.75rem 2rem; } }
+.section-card h2 { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.sec-no { display: inline-flex; align-items: center; justify-content: center; min-width: 1.9rem; height: 1.9rem; border-radius: .5rem; background: #0f766e; color: #fff; font-size: .85rem; font-weight: 700; }
+.lead { font-size: .875rem; color: #475569; line-height: 1.75; margin-bottom: 1rem; }
+.term-en { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 600; color: #1e3a5f; }
+.en { font-family: ui-sans-serif, system-ui, sans-serif; }
+
+/* 全体図 */
+.map-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .map-grid { grid-template-columns: 1.25fr 1fr; align-items: stretch; } }
+.taccount { border: 2px solid #0f172a; border-radius: .75rem; overflow: hidden; background: #fff; }
+.taccount-title { background: #0f172a; color: #fff; text-align: center; font-weight: 700; font-size: .9rem; padding: .5rem; }
+.taccount-body { display: grid; grid-template-columns: 1fr 1fr; }
+.t-side { padding: .5rem .6rem .75rem; }
+.t-side + .t-side { border-left: 2px solid #0f172a; }
+.t-head { font-size: .7rem; font-weight: 700; color: #64748b; text-align: center; margin-bottom: .4rem; }
+.t-row { border-radius: .5rem; padding: .45rem .5rem; margin-bottom: .4rem; font-size: .78rem; line-height: 1.45; }
+.t-row .amt { display: block; font-family: ui-sans-serif, system-ui; font-weight: 700; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.t-row .tag { display: inline-block; font-size: .65rem; font-weight: 700; border-radius: .25rem; padding: 0 .3rem; margin-top: .2rem; }
+.row-base { background: #f1f5f9; border: 1px solid #cbd5e1; }
+.row-up { background: #ecfdf5; border: 1px solid #6ee7b7; }
+.row-down { background: #fef2f2; border: 1px solid #fca5a5; }
+.row-cash { background: #fffbeb; border: 1px dashed #f59e0b; }
+.tag-pl { background: #0f766e; color: #fff; }
+.tag-nopl { background: #b45309; color: #fff; }
+.t-balance { border-top: 2px solid #0f172a; display: flex; justify-content: space-between; align-items: center; padding: .55rem .75rem; background: #f8fafc; font-weight: 700; font-size: .9rem; }
+.t-balance .amt { font-family: ui-sans-serif, system-ui; font-size: 1.1rem; color: #0f766e; font-variant-numeric: tabular-nums; }
+.pl-box { border: 2px solid #0f766e; border-radius: .75rem; background: #f0fdfa; padding: .9rem 1rem; }
+.pl-box h3, .cash-box h3 { font-size: .85rem; font-weight: 700; margin-bottom: .5rem; }
+.pl-line { display: flex; justify-content: space-between; font-size: .82rem; padding: .2rem 0; font-variant-numeric: tabular-nums; }
+.pl-line.total { border-top: 1px solid #0f766e; margin-top: .3rem; padding-top: .45rem; font-weight: 700; }
+.cash-box { border: 2px dashed #f59e0b; border-radius: .75rem; background: #fffbeb; padding: .9rem 1rem; margin-top: .75rem; }
+.facts { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .75rem; padding: .85rem 1rem; font-size: .8rem; line-height: 1.7; margin-bottom: 1rem; }
+.facts li { margin-left: 1.1rem; list-style: disc; }
+
+/* 影響力のものさし */
+.ruler { display: grid; grid-template-columns: 1fr 1.4fr 1fr; border-radius: .75rem; overflow: hidden; font-size: .78rem; text-align: center; }
+.ruler > div { padding: .7rem .4rem; line-height: 1.5; }
+.ruler .r1 { background: #e2e8f0; }
+.ruler .r2 { background: #0f766e; color: #fff; }
+.ruler .r3 { background: #1e3a5f; color: #fff; }
+.ruler b { display: block; font-size: .85rem; }
+
+/* 表 */
+table.je { width: 100%; border-collapse: collapse; font-size: .8rem; }
+table.je th, table.je td { border: 1px solid #e2e8f0; padding: .5rem .6rem; vertical-align: top; text-align: left; }
+table.je th { background: #f1f5f9; font-size: .75rem; }
+table.je td.en { white-space: nowrap; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* 差がつく論点 */
+.point { border: 1px solid #e2e8f0; border-radius: .9rem; padding: 1rem 1.1rem; margin-bottom: 1rem; background: #fff; }
+.point-head { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .98rem; margin-bottom: .6rem; }
+.point-no { background: #1e3a5f; color: #fff; border-radius: .4rem; font-size: .75rem; padding: .1rem .45rem; }
+.rule { background: #f0fdfa; border-left: 4px solid #0f766e; padding: .6rem .8rem; font-size: .85rem; line-height: 1.75; border-radius: 0 .5rem .5rem 0; }
+.calc { font-size: .82rem; line-height: 1.8; margin-top: .6rem; }
+.calc .en { font-variant-numeric: tabular-nums; }
+.miss { background: #fef2f2; border-left: 4px solid #dc2626; padding: .6rem .8rem; font-size: .82rem; line-height: 1.75; margin-top: .6rem; border-radius: 0 .5rem .5rem 0; }
+.miss b { color: #b91c1c; }
+
+/* 引っかけ表 */
+table.traps { width: 100%; border-collapse: collapse; font-size: .8rem; }
+table.traps th, table.traps td { border: 1px solid #e2e8f0; padding: .55rem .6rem; vertical-align: top; text-align: left; line-height: 1.6; }
+table.traps th { background: #1e3a5f; color: #fff; font-size: .75rem; }
+table.traps td:first-child { font-family: ui-sans-serif, system-ui; font-weight: 600; color: #1e3a5f; }
+
+/* MC */
+.mc-card { border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1.1rem; margin-bottom: 1.1rem; background: #fafafa; }
+.mc-label { font-size: .75rem; font-weight: 700; color: #0f766e; margin-bottom: .4rem; }
+.en-stem { font-family: ui-sans-serif, system-ui, sans-serif; border-left: 3px solid #64748b; padding-left: .9rem; margin: .5rem 0 .75rem; color: #1e293b; font-size: .875rem; line-height: 1.7; }
+.choices { font-family: ui-sans-serif, system-ui; font-size: .875rem; line-height: 1.9; margin-left: .25rem; }
+details { margin-top: .5rem; }
+details summary { cursor: pointer; font-weight: 600; font-size: .85rem; color: #1d4ed8; }
+details .body { font-size: .82rem; line-height: 1.8; padding: .6rem .8rem; background: #fff; border: 1px solid #e2e8f0; border-radius: .5rem; margin-top: .4rem; }
+
+/* TBS */
+table.tbs { width: 100%; border-collapse: collapse; font-size: .82rem; }
+table.tbs th, table.tbs td { border: 1px solid #cbd5e1; padding: .45rem .6rem; }
+table.tbs th { background: #f1f5f9; text-align: left; }
+table.tbs td.num { text-align: right; font-family: ui-sans-serif, system-ui; font-variant-numeric: tabular-nums; }
+table.tbs input { width: 7.5rem; text-align: right; border: 1px solid #94a3b8; border-radius: .35rem; padding: .2rem .4rem; font-family: ui-sans-serif, system-ui; }
+table.tbs input.ok { border-color: #16a34a; background: #f0fdf4; }
+table.tbs input.ng { border-color: #dc2626; background: #fef2f2; }
+.btn { display: inline-flex; align-items: center; gap: .35rem; background: #0f766e; color: #fff; font-weight: 700; font-size: .82rem; border-radius: .5rem; padding: .5rem .9rem; }
+
+.check li { display: flex; gap: .5rem; align-items: flex-start; font-size: .85rem; line-height: 1.7; margin-bottom: .35rem; }
+.check input { margin-top: .4rem; width: 1rem; height: 1rem; accent-color: #0f766e; flex-shrink: 0; }
+nav.toc a { display: inline-block; font-size: .78rem; background: #fff; border: 1px solid #cbd5e1; border-radius: 9999px; padding: .25rem .7rem; margin: 0 .3rem .4rem 0; color: #334155; }
+nav.toc a:hover { background: #f0fdfa; border-color: #0f766e; }
+
+/* 時系列（timeline block） */
+.tl { display: flex; flex-direction: column; gap: .5rem; }
+@media (min-width: 768px) { .tl { flex-direction: row; } .tl-item { flex: 1; } }
+.tl-item { border: 1px solid #cbd5e1; border-top: 4px solid #94a3b8; border-radius: .6rem; padding: .55rem .65rem; background: #fff; font-size: .78rem; line-height: 1.55; }
+.tl-item .tl-date { display: block; font-family: ui-sans-serif, system-ui; font-weight: 700; font-size: .85rem; color: #0f172a; }
+.tl-item.key { border-top-color: #0f766e; background: #f0fdfa; }
+.tl-item.warn { border-top-color: #dc2626; background: #fef2f2; }
+.tl-item.muted { opacity: .75; }
+.tl-window { margin-top: .5rem; background: #0f766e; color: #fff; font-size: .78rem; font-weight: 700; border-radius: .5rem; padding: .4rem .7rem; text-align: center; }
+
+/* 内訳バー（splitbar block） */
+.split-wrap { margin: .6rem 0; }
+.split-title { font-size: .8rem; font-weight: 700; margin-bottom: .3rem; }
+.split { display: flex; height: 2.6rem; border-radius: .5rem; overflow: hidden; border: 1px solid #cbd5e1; }
+.split > div { display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; padding: 0 .25rem; }
+.split .s-teal { background: #0f766e; } .split .s-navy { background: #1e3a5f; } .split .s-sky { background: #0284c7; }
+.split .s-amber { background: #d97706; } .split .s-red { background: #dc2626; } .split .s-gray { background: #94a3b8; }
+.split-legend { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .76rem; margin-top: .35rem; }
+.split-legend span::before { content: ""; display: inline-block; width: .65rem; height: .65rem; border-radius: .15rem; margin-right: .3rem; vertical-align: middle; background: var(--c); }
+
+/* flow：手順・判定の流れ */
+.flow { display: flex; flex-direction: column; gap: .9rem; margin-bottom: .8rem; }
+.flow-step { position: relative; display: flex; gap: .7rem; align-items: flex-start; border: 1px solid #cbd5e1; border-left: 5px solid #1e3a5f; border-radius: .6rem; padding: .6rem .8rem; background: #fff; }
+.flow-step + .flow-step::before { content: "▼"; position: absolute; top: -1rem; left: 1.1rem; font-size: .6rem; color: #94a3b8; }
+.flow-step.key { border-left-color: #0f766e; background: #f0fdfa; }
+.flow-step.warn { border-left-color: #dc2626; background: #fef2f2; }
+.flow-no { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: #1e3a5f; color: #fff; font-size: .8rem; font-weight: 700; }
+.flow-step.key .flow-no { background: #0f766e; }
+.flow-step b { font-size: .88rem; }
+.flow-step p { font-size: .8rem; line-height: 1.65; color: #334155; margin-top: .15rem; }
+/* matrix：2軸の判定表 */
+.matrix { display: grid; gap: 3px; background: #0f172a; border: 2px solid #0f172a; border-radius: .7rem; overflow: hidden; margin-bottom: .8rem; font-size: .8rem; }
+.matrix > div { background: #fff; padding: .55rem .5rem; line-height: 1.5; }
+.matrix .mx-corner { background: #f1f5f9; font-size: .7rem; color: #475569; }
+.matrix .mx-col, .matrix .mx-row { background: #1e3a5f; color: #fff; font-weight: 700; text-align: center; }
+.matrix .mx-row { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.matrix > div { overflow-wrap: anywhere; min-width: 0; }
+.matrix .en { display: block; font-size: .68rem; font-weight: 500; opacity: .85; }
+@media (max-width: 480px) { .matrix { font-size: .72rem; } .matrix > div { padding: .45rem .3rem; } .matrix .mx-cell b { font-size: .8rem; } }
+.matrix .mx-cell { text-align: center; }
+.matrix .mx-cell.ok { background: #ecfdf5; }
+.matrix .mx-cell.mid { background: #fffbeb; }
+.matrix .mx-cell.ng { background: #fef2f2; }
+.matrix .mx-cell b { display: block; font-size: .92rem; }
+table.tbs select { border: 1px solid #94a3b8; border-radius: .35rem; padding: .25rem .3rem; font-size: .8rem; max-width: 100%; }
+table.tbs select.ok { border-color: #059669; background: #ecfdf5; }
+table.tbs select.ng { border-color: #dc2626; background: #fef2f2; }
+
+.ruler > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .ruler { font-size: .72rem; } .ruler b { font-size: .78rem; } }
+
+  </style>
+</head>
+<body>
+  <header class="header-gradient text-white">
+    <div class="max-w-4xl mx-auto px-4 py-7">
+      <p class="text-xs font-bold bg-white/20 inline-block rounded px-2 py-1 mb-3">AUD 復習シート｜AU-C 530 / MUS（PPS）</p>
+      <h1 class="text-xl md:text-2xl font-bold leading-snug">金額単位サンプリング：抽出と虚偽表示の推定</h1>
+      <p class="text-sm mt-3 leading-relaxed text-white/90">全体図で判定の軸を確認し、差がつく論点と初見問題を解いて復習します。</p>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+    <nav class="toc" aria-label="目次"><a href="#map">1 全体図</a><a href="#points">2 差がつく論点</a><a href="#traps">3 引っかけ</a><a href="#mc">4 確認問題</a><a href="#check">5 チェック</a></nav>
+
+    <section id="map" class="section-card">
+      <h2><span class="sec-no">1</span>全体図：判断の流れ</h2>
+      
+      <div class="facts"><p class="font-bold mb-1">例：売掛金母集団の過大計上を検証</p><ul><li>帳簿残高合計 $240,000、サンプル数80、サンプル間隔 $3,000</li><li>抽出項目A：帳簿 $1,500、監査値 $1,200。項目B：帳簿 $6,000、監査値 $5,400。</li></ul></div>
+      <div class="flow diagram-visual"><div class="flow-step "><span class="flow-no">1</span><div><b>間隔を決める</b><p>240,000 ÷ 80 = 3,000。最初のランダムな開始位置から一定金額間隔で抽出。</p></div></div><div class="flow-step "><span class="flow-no">2</span><div><b>間隔未満の項目A</b><p>(1,500−1,200)÷1,500 =20%。3,000×20%=600。</p></div></div><div class="flow-step "><span class="flow-no">3</span><div><b>間隔以上の項目B</b><p>確実に選ばれる項目は実額差600を使う。</p></div></div><div class="flow-step key"><span class="flow-no">4</span><div><b>評価</b><p>推定虚偽表示合計1,200。サンプリングリスクの調整を加えた上限と許容虚偽表示を比較。</p></div></div></div>
+      
+    </section>
+
+    <section id="points" class="section-card">
+      <h2><span class="sec-no">2</span>差がつく論点</h2>
+      
+      <div class="point"><div class="point-head"><span class="point-no">論点1</span>抽出単位は金額</div><div class="rule">正の帳簿金額が大きいほど選ばれやすい。間隔以上の項目は確実に選ばれます。</div><div class="calc">開始位置1,000、間隔3,000なら累計1,000・4,000・7,000に達する項目を抽出。</div><div class="miss"><b>こう間違える：</b>3件ごとに抽出する。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点2</span>サンプル数を動かす要因</div><div class="rule">許容する過誤採択リスク・許容虚偽表示が小さいほど必要なサンプル数は増えます。予想虚偽表示と母集団金額が大きいほど増えます。</div><div class="calc">教材の簡便式：信頼性係数2.4、母集団240,000、許容9,000、予想1,800なら 2.4×240,000÷7,200＝80。</div><div class="miss"><b>こう間違える：</b>予想虚偽表示が大きいのにサンプル数を減らす。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点3</span>推定と上限は別</div><div class="rule">間隔未満の項目は汚染率×間隔、間隔以上は発見差額を計上します。以下は過大計上のみの簡便例。</div><div class="calc">Aの差300をそのままではなく600と推定。</div><div class="miss"><b>こう間違える：</b>推定額1,200だけを許容額と比較し、サンプリングリスクを無視。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点4</span>ゼロ残高・負残高・未計上</div><div class="rule">正の帳簿残高ベースなのでゼロや未計上取引を直接抽出しにくい。負残高は別層等で検討します。</div><div class="calc">網羅性について期末後支払や元資料を別途テスト。</div><div class="miss"><b>こう間違える：</b>MUSだけで未計上負債を検出できると判断。</div></div>
+      
+    </section>
+
+    <section id="traps" class="section-card">
+      <h2><span class="sec-no">3</span>引っかけ一覧</h2>
+      
+      <div class="table-wrap"><table class="traps"><thead><tr><th>問題文の言葉</th><th>確認すること</th><th>よくある誤答</th></tr></thead><tbody><tr><td>sampling interval</td><td>母集団金額÷サンプル数</td><td>件数間隔</td></tr><tr><td>random start</td><td>抽出の開始位置</td><td>必ず先頭</td></tr><tr><td>tainting percentage</td><td>差額÷当該項目帳簿金額</td><td>母集団で割る</td></tr><tr><td>larger than interval</td><td>実額差</td><td>間隔倍率</td></tr><tr><td>upper misstatement limit</td><td>リスク調整後の上限</td><td>単純推定のみ</td></tr><tr><td>zero balances</td><td>別手続</td><td>MUSで十分</td></tr></tbody></table></div>
+      
+    </section>
+
+    <section id="mc" class="section-card">
+      <h2><span class="sec-no">4</span>確認問題（初見の設定）</h2>
+      
+      <div class="mc-card">
+        <p class="mc-label">問題1｜間隔</p>
+        <p class="en-stem">The population book value is $360,000 and sample size is 90. What is the sampling interval?</p>
+        <div class="choices">A. $4,000<br>B. $40<br>C. $3,240<br>D. $90</div>
+        <details><summary>和訳を見る</summary><div class="body">母集団360,000、サンプル90。間隔は？</div></details>
+        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：A</b><br>360,000÷90=4,000。Bは桁違い、Cは別計算、Dは件数。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題2｜推定</p>
+        <p class="en-stem">An item with book value $2,000 is audited at $1,600. The sampling interval is $5,000. What is the projected overstatement?</p>
+        <div class="choices">A. $400<br>B. $1,000<br>C. $5,000<br>D. $2,000</div>
+        <details><summary>和訳を見る</summary><div class="body">帳簿2,000、監査値1,600、間隔5,000。推定過大額は？</div></details>
+        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：B</b><br>400÷2,000×5,000=1,000。Aは実額のみ、Cは率なし、Dは帳簿全額。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題3｜確実抽出項目</p>
+        <p class="en-stem">An item with book value $14,000 is audited at $12,000. The interval is $7,000. What amount is included as the overstatement for this certainty item?</p>
+        <div class="choices">A. $1,000<br>B. $7,000<br>C. $2,000<br>D. $14,000</div>
+        <details><summary>和訳を見る</summary><div class="body">帳簿14,000、監査値12,000、間隔7,000の確実抽出項目。虚偽表示額は？</div></details>
+        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：C</b><br>14,000−12,000=2,000。Aは間隔×率、Bは間隔、Dは残高。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題4｜複合：結果の評価</p>
+        <p class="en-stem">Projected overstatement is $3,000, the calculated upper misstatement limit is $8,000, and tolerable misstatement is $6,000. What is the appropriate conclusion?</p>
+        <div class="choices">A. Accept because projected amount is smaller<br>B. Ignore the allowance for sampling risk<br>C. Conclude fraud occurred automatically<br>D. Consider additional procedures or adjustments because the upper limit exceeds tolerable misstatement</div>
+        <details><summary>和訳を見る</summary><div class="body">推定3,000、上限8,000、許容6,000。結論は？</div></details>
+        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：D</b><br>上限が許容額超過、追加手続等を検討。A/Bはリスクを無視、Cは不正と断定不可。</div></details>
+      </div>
+      <div class="mc-card tbs-block" data-tbs="12">
+        <p class="mc-label">問題5｜TBS形式：サンプリングの計算</p>
+        <p class="text-[13px] leading-relaxed mb-2">母集団480,000、サンプル数120。Aは帳簿2,000、監査値1,500。Bは帳簿12,000、監査値11,000。どちらも過大計上。（マイナスは「-」を付けて入力）</p>
+        <div class="table-wrap"><table class="tbs"><thead><tr><th>項目</th><th class="text-right">金額</th></tr></thead><tbody><tr><td>間隔</td><td class="num"><input inputmode="numeric" data-ans="4000" aria-label="間隔"></td></tr><tr><td>A：推定過大額</td><td class="num"><input inputmode="numeric" data-ans="1000" aria-label="A：推定過大額"></td></tr><tr><td>B：過大額</td><td class="num"><input inputmode="numeric" data-ans="1000" aria-label="B：過大額"></td></tr><tr><td>推定過大額合計</td><td class="num"><input inputmode="numeric" data-ans="2000" aria-label="推定過大額合計"></td></tr></tbody></table></div>
+        <div class="mt-3 flex flex-wrap items-center gap-3">
+          <button type="button" class="btn tbs-check"><i data-lucide="check-circle" class="w-4 h-4"></i>答え合わせ</button>
+          <span class="tbs-result text-sm font-bold"></span>
+        </div>
+        <details><summary>解説を見る</summary><div class="body">480,000÷120=4,000。A は500÷2,000×4,000=1,000。Bは実額1,000。合計2,000。リスク調整は別途。</div></details>
+      </div>
+      
+    </section>
+
+    <section id="check" class="section-card">
+      <h2><span class="sec-no">5</span>見ないで言えるかチェック</h2>
+      
+      <ul class="check"><li><input type="checkbox" id="c13-1"><label for="c13-1">金額単位と開始位置を説明できる</label></li><li><input type="checkbox" id="c13-2"><label for="c13-2">小さい項目と大きい項目で推定方法を区別できる</label></li><li><input type="checkbox" id="c13-3"><label for="c13-3">推定値と上限を区別できる</label></li><li><input type="checkbox" id="c13-4"><label for="c13-4">MUSの網羅性に対する制約を説明できる</label></li></ul>
+      <p class="text-xs text-slate-500 mt-4">オリジナル教材。第三者問題・商用テキストの転載なし。</p>
+    </section>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+    document.querySelectorAll('.tbs-block').forEach((box) => {
+      box.querySelector('.tbs-check').addEventListener('click', () => {
+        const inputs = box.querySelectorAll('table.tbs input, table.tbs select');
+        let ok = 0;
+        inputs.forEach((el) => {
+          if (el.tagName === 'SELECT') {
+            const hitSel = el.value !== '' && el.value === el.dataset.ans;
+            el.classList.toggle('ok', hitSel);
+            el.classList.toggle('ng', !hitSel);
+            if (hitSel) ok++;
+            return;
+          }
+          const v = Number(String(el.value).replace(/[,\s$＄]/g, '').replace(/[−ー–]/g, '-').replace(/^\((.*)\)$/, '-$1'));
+          const hit = el.value.trim() !== '' && v === Number(el.dataset.ans);
+          el.classList.toggle('ok', hit);
+          el.classList.toggle('ng', !hit);
+          if (hit) ok++;
+        });
+        box.querySelector('.tbs-result').textContent = `${inputs.length}問中 ${ok}問正解`;
+      });
+    });
+  </script>
+</body>
+</html>

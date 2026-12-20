@@ -3,374 +3,271 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>【図解】一定期間にわたる収益—原価進捗率で売上と利益を切り出す</title>
+  <title>【復習シート】長期工事：進捗による収益認識と損失契約</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Noto Sans JP', sans-serif; }
-    .header-gradient { background: linear-gradient(90deg, hsl(200, 70%, 38%), hsl(168, 55%, 38%)); }
-    .student-bubble { background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 2px solid #ea580c; border-radius: 1rem; padding: 1.25rem 1.5rem; margin: 1rem 0; }
-    .coach-bubble { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid #2563eb; border-radius: 1rem; padding: 1.25rem 1.5rem; margin: 1rem 0; }
-    .mc-card { border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 1.25rem; margin-bottom: 1.25rem; background: #fafafa; }
-    details summary { cursor: pointer; font-weight: 600; color: #1d4ed8; }
-    .en-stem { font-family: ui-sans-serif, system-ui, sans-serif; border-left: 3px solid #64748b; padding-left: 1rem; margin: 0.75rem 0; color: #334155; font-size: 0.875rem; line-height: 1.65; }
-    .worries-box { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 2px solid #d97706; border-radius: 1rem; padding: 1.25rem 1.5rem; margin: 1rem 0; }
-    .dlg-row { display: grid; grid-template-columns: 4.25rem 1fr; gap: 0.85rem; align-items: start; margin: 1rem 0; }
-    .avatar-frame { border-radius: 0.75rem; width: 56px; height: 56px; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
-    .role-line { font-size: 0.7rem; font-weight: 700; margin-bottom: 0.35rem; }
-    .student-bubble .role-line { color: #c2410c; }
-    .coach-bubble .role-line { color: #1d4ed8; }
-    .persona-strip { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.75rem 1rem; font-size: 0.8rem; color: #475569; margin-bottom: 1rem; line-height: 1.5; }
-    .persona-strip strong { color: #0f172a; }
-    .mistake-label { display: block; font-size: 0.75rem; font-weight: 700; color: #9a3412; margin-bottom: 0.35rem; }
-    .part-lead { font-size: 0.8rem; color: #64748b; border-left: 3px solid #94a3b8; padding-left: 0.75rem; margin-bottom: 1rem; line-height: 1.6; }
-    .section-card { background: #fff; border-radius: 1rem; box-shadow: 0 1px 3px rgba(15,23,42,.08); border: 1px solid #e2e8f0; padding: 1.5rem 2rem; }
-    .diagram-visual--flow { padding: 0.75rem 1rem; margin: 0.75rem 0; }
-    .diagram-visual--flow svg { display: block; width: 100%; max-width: 32rem; margin: 0 auto; }
-    table.calc { width: 100%; font-size: 0.875rem; border-collapse: collapse; margin-top: 0.75rem; }
-    table.calc th, table.calc td { border: 1px solid #e2e8f0; padding: 0.5rem 0.75rem; text-align: left; }
-    table.calc th { background: #f1f5f9; }
-    table.calc td.num { text-align: right; font-variant-numeric: tabular-nums; }
-    .step-pill { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 9999px; background: #1d4ed8; color: #fff; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
-    .mc-preview-box { background: rgba(255,255,255,.92); border: 2px solid #b45309; border-radius: 0.75rem; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
-    .mc-preview-box h3 { font-size: 0.95rem; font-weight: 700; color: #92400e; margin-bottom: 0.75rem; }
-    .term-en { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 600; color: #1e3a5f; }
-    .theory-block { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1rem 0; }
-    .theory-block h3 { font-size: 0.9rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.35rem; }
-    .je-line { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; padding: 0.4rem 0.65rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 0.375rem; margin: 0.35rem 0; color: #1e293b; }
-    .timeline-mini { font-size: 0.8rem; color: #475569; border-left: 3px solid #6366f1; padding-left: 0.75rem; margin: 0.75rem 0; line-height: 1.65; }
-    .badge-essential { display: inline-flex; align-items: center; justify-content: center; min-width: 1.75rem; height: 1.75rem; background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%); color: #fff; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; }
-    .glossary-card { background: #ecfdf5; border-left: 4px solid #10b981; border-radius: 0 0.75rem 0.75rem 0; padding: 1rem 1.25rem; }
-    .glossary-term { font-weight: 700; color: #065f46; margin-bottom: 0.35rem; font-size: 0.9rem; }
-    .crossmap-item { background: #f1f5f9; border-radius: 0.75rem; padding: 1rem 1.25rem; }
-    .crossmap-title { font-size: 0.85rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.35rem; }
-    .pattern-card { background: #f5f3ff; border: 2px solid #ddd6fe; border-radius: 0.75rem; padding: 1.25rem; }
-    .focus-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.5rem; padding: 0.75rem 1rem; margin-bottom: 0.75rem; }
-    .focus-title { font-size: 0.8rem; font-weight: 700; color: #1d4ed8; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.35rem; }
-    .distractor-list { list-style: disc; list-style-position: inside; font-size: 0.85rem; color: #475569; line-height: 1.7; }
-    .one-minute { background: #f8fafc; border-left: 4px solid #64748b; border-radius: 0.5rem; padding: 1rem 1.25rem; }
-    .checklist-box { background: #ecfdf5; border-radius: 0.75rem; padding: 1.25rem 1.5rem; }
+/* 復習シート型（v2）図解の共通スタイル。ops/generate_diagram_v2.py がインラインで埋め込む */
+body { font-family: 'Noto Sans JP', sans-serif; background: #f1f5f9; color: #0f172a; }
+.header-gradient { background: linear-gradient(90deg, hsl(200, 70%, 38%), hsl(168, 55%, 38%)); }
+.section-card { background: #fff; border-radius: 1rem; box-shadow: 0 1px 3px rgba(15,23,42,.08); border: 1px solid #e2e8f0; padding: 1.5rem 1.25rem; }
+@media (min-width: 768px) { .section-card { padding: 1.75rem 2rem; } }
+.section-card h2 { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.sec-no { display: inline-flex; align-items: center; justify-content: center; min-width: 1.9rem; height: 1.9rem; border-radius: .5rem; background: #0f766e; color: #fff; font-size: .85rem; font-weight: 700; }
+.lead { font-size: .875rem; color: #475569; line-height: 1.75; margin-bottom: 1rem; }
+.term-en { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 600; color: #1e3a5f; }
+.en { font-family: ui-sans-serif, system-ui, sans-serif; }
+
+/* 全体図 */
+.map-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .map-grid { grid-template-columns: 1.25fr 1fr; align-items: stretch; } }
+.taccount { border: 2px solid #0f172a; border-radius: .75rem; overflow: hidden; background: #fff; }
+.taccount-title { background: #0f172a; color: #fff; text-align: center; font-weight: 700; font-size: .9rem; padding: .5rem; }
+.taccount-body { display: grid; grid-template-columns: 1fr 1fr; }
+.t-side { padding: .5rem .6rem .75rem; }
+.t-side + .t-side { border-left: 2px solid #0f172a; }
+.t-head { font-size: .7rem; font-weight: 700; color: #64748b; text-align: center; margin-bottom: .4rem; }
+.t-row { border-radius: .5rem; padding: .45rem .5rem; margin-bottom: .4rem; font-size: .78rem; line-height: 1.45; }
+.t-row .amt { display: block; font-family: ui-sans-serif, system-ui; font-weight: 700; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.t-row .tag { display: inline-block; font-size: .65rem; font-weight: 700; border-radius: .25rem; padding: 0 .3rem; margin-top: .2rem; }
+.row-base { background: #f1f5f9; border: 1px solid #cbd5e1; }
+.row-up { background: #ecfdf5; border: 1px solid #6ee7b7; }
+.row-down { background: #fef2f2; border: 1px solid #fca5a5; }
+.row-cash { background: #fffbeb; border: 1px dashed #f59e0b; }
+.tag-pl { background: #0f766e; color: #fff; }
+.tag-nopl { background: #b45309; color: #fff; }
+.t-balance { border-top: 2px solid #0f172a; display: flex; justify-content: space-between; align-items: center; padding: .55rem .75rem; background: #f8fafc; font-weight: 700; font-size: .9rem; }
+.t-balance .amt { font-family: ui-sans-serif, system-ui; font-size: 1.1rem; color: #0f766e; font-variant-numeric: tabular-nums; }
+.pl-box { border: 2px solid #0f766e; border-radius: .75rem; background: #f0fdfa; padding: .9rem 1rem; }
+.pl-box h3, .cash-box h3 { font-size: .85rem; font-weight: 700; margin-bottom: .5rem; }
+.pl-line { display: flex; justify-content: space-between; font-size: .82rem; padding: .2rem 0; font-variant-numeric: tabular-nums; }
+.pl-line.total { border-top: 1px solid #0f766e; margin-top: .3rem; padding-top: .45rem; font-weight: 700; }
+.cash-box { border: 2px dashed #f59e0b; border-radius: .75rem; background: #fffbeb; padding: .9rem 1rem; margin-top: .75rem; }
+.facts { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .75rem; padding: .85rem 1rem; font-size: .8rem; line-height: 1.7; margin-bottom: 1rem; }
+.facts li { margin-left: 1.1rem; list-style: disc; }
+
+/* 影響力のものさし */
+.ruler { display: grid; grid-template-columns: 1fr 1.4fr 1fr; border-radius: .75rem; overflow: hidden; font-size: .78rem; text-align: center; }
+.ruler > div { padding: .7rem .4rem; line-height: 1.5; }
+.ruler .r1 { background: #e2e8f0; }
+.ruler .r2 { background: #0f766e; color: #fff; }
+.ruler .r3 { background: #1e3a5f; color: #fff; }
+.ruler b { display: block; font-size: .85rem; }
+
+/* 表 */
+table.je { width: 100%; border-collapse: collapse; font-size: .8rem; }
+table.je th, table.je td { border: 1px solid #e2e8f0; padding: .5rem .6rem; vertical-align: top; text-align: left; }
+table.je th { background: #f1f5f9; font-size: .75rem; }
+table.je td.en { white-space: nowrap; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* 差がつく論点 */
+.point { border: 1px solid #e2e8f0; border-radius: .9rem; padding: 1rem 1.1rem; margin-bottom: 1rem; background: #fff; }
+.point-head { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .98rem; margin-bottom: .6rem; }
+.point-no { background: #1e3a5f; color: #fff; border-radius: .4rem; font-size: .75rem; padding: .1rem .45rem; }
+.rule { background: #f0fdfa; border-left: 4px solid #0f766e; padding: .6rem .8rem; font-size: .85rem; line-height: 1.75; border-radius: 0 .5rem .5rem 0; }
+.calc { font-size: .82rem; line-height: 1.8; margin-top: .6rem; }
+.calc .en { font-variant-numeric: tabular-nums; }
+.miss { background: #fef2f2; border-left: 4px solid #dc2626; padding: .6rem .8rem; font-size: .82rem; line-height: 1.75; margin-top: .6rem; border-radius: 0 .5rem .5rem 0; }
+.miss b { color: #b91c1c; }
+
+/* 引っかけ表 */
+table.traps { width: 100%; border-collapse: collapse; font-size: .8rem; }
+table.traps th, table.traps td { border: 1px solid #e2e8f0; padding: .55rem .6rem; vertical-align: top; text-align: left; line-height: 1.6; }
+table.traps th { background: #1e3a5f; color: #fff; font-size: .75rem; }
+table.traps td:first-child { font-family: ui-sans-serif, system-ui; font-weight: 600; color: #1e3a5f; }
+
+/* MC */
+.mc-card { border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1.1rem; margin-bottom: 1.1rem; background: #fafafa; }
+.mc-label { font-size: .75rem; font-weight: 700; color: #0f766e; margin-bottom: .4rem; }
+.en-stem { font-family: ui-sans-serif, system-ui, sans-serif; border-left: 3px solid #64748b; padding-left: .9rem; margin: .5rem 0 .75rem; color: #1e293b; font-size: .875rem; line-height: 1.7; }
+.choices { font-family: ui-sans-serif, system-ui; font-size: .875rem; line-height: 1.9; margin-left: .25rem; }
+details { margin-top: .5rem; }
+details summary { cursor: pointer; font-weight: 600; font-size: .85rem; color: #1d4ed8; }
+details .body { font-size: .82rem; line-height: 1.8; padding: .6rem .8rem; background: #fff; border: 1px solid #e2e8f0; border-radius: .5rem; margin-top: .4rem; }
+
+/* TBS */
+table.tbs { width: 100%; border-collapse: collapse; font-size: .82rem; }
+table.tbs th, table.tbs td { border: 1px solid #cbd5e1; padding: .45rem .6rem; }
+table.tbs th { background: #f1f5f9; text-align: left; }
+table.tbs td.num { text-align: right; font-family: ui-sans-serif, system-ui; font-variant-numeric: tabular-nums; }
+table.tbs input { width: 7.5rem; text-align: right; border: 1px solid #94a3b8; border-radius: .35rem; padding: .2rem .4rem; font-family: ui-sans-serif, system-ui; }
+table.tbs input.ok { border-color: #16a34a; background: #f0fdf4; }
+table.tbs input.ng { border-color: #dc2626; background: #fef2f2; }
+.btn { display: inline-flex; align-items: center; gap: .35rem; background: #0f766e; color: #fff; font-weight: 700; font-size: .82rem; border-radius: .5rem; padding: .5rem .9rem; }
+
+.check li { display: flex; gap: .5rem; align-items: flex-start; font-size: .85rem; line-height: 1.7; margin-bottom: .35rem; }
+.check input { margin-top: .4rem; width: 1rem; height: 1rem; accent-color: #0f766e; flex-shrink: 0; }
+nav.toc a { display: inline-block; font-size: .78rem; background: #fff; border: 1px solid #cbd5e1; border-radius: 9999px; padding: .25rem .7rem; margin: 0 .3rem .4rem 0; color: #334155; }
+nav.toc a:hover { background: #f0fdfa; border-color: #0f766e; }
+
+/* 時系列（timeline block） */
+.tl { display: flex; flex-direction: column; gap: .5rem; }
+@media (min-width: 768px) { .tl { flex-direction: row; } .tl-item { flex: 1; } }
+.tl-item { border: 1px solid #cbd5e1; border-top: 4px solid #94a3b8; border-radius: .6rem; padding: .55rem .65rem; background: #fff; font-size: .78rem; line-height: 1.55; }
+.tl-item .tl-date { display: block; font-family: ui-sans-serif, system-ui; font-weight: 700; font-size: .85rem; color: #0f172a; }
+.tl-item.key { border-top-color: #0f766e; background: #f0fdfa; }
+.tl-item.warn { border-top-color: #dc2626; background: #fef2f2; }
+.tl-item.muted { opacity: .75; }
+.tl-window { margin-top: .5rem; background: #0f766e; color: #fff; font-size: .78rem; font-weight: 700; border-radius: .5rem; padding: .4rem .7rem; text-align: center; }
+
+/* 内訳バー（splitbar block） */
+.split-wrap { margin: .6rem 0; }
+.split-title { font-size: .8rem; font-weight: 700; margin-bottom: .3rem; }
+.split { display: flex; height: 2.6rem; border-radius: .5rem; overflow: hidden; border: 1px solid #cbd5e1; }
+.split > div { display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; padding: 0 .25rem; }
+.split .s-teal { background: #0f766e; } .split .s-navy { background: #1e3a5f; } .split .s-sky { background: #0284c7; }
+.split .s-amber { background: #d97706; } .split .s-red { background: #dc2626; } .split .s-gray { background: #94a3b8; }
+.split-legend { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .76rem; margin-top: .35rem; }
+.split-legend span::before { content: ""; display: inline-block; width: .65rem; height: .65rem; border-radius: .15rem; margin-right: .3rem; vertical-align: middle; background: var(--c); }
+
+/* flow：手順・判定の流れ */
+.flow { display: flex; flex-direction: column; gap: .9rem; margin-bottom: .8rem; }
+.flow-step { position: relative; display: flex; gap: .7rem; align-items: flex-start; border: 1px solid #cbd5e1; border-left: 5px solid #1e3a5f; border-radius: .6rem; padding: .6rem .8rem; background: #fff; }
+.flow-step + .flow-step::before { content: "▼"; position: absolute; top: -1rem; left: 1.1rem; font-size: .6rem; color: #94a3b8; }
+.flow-step.key { border-left-color: #0f766e; background: #f0fdfa; }
+.flow-step.warn { border-left-color: #dc2626; background: #fef2f2; }
+.flow-no { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: #1e3a5f; color: #fff; font-size: .8rem; font-weight: 700; }
+.flow-step.key .flow-no { background: #0f766e; }
+.flow-step b { font-size: .88rem; }
+.flow-step p { font-size: .8rem; line-height: 1.65; color: #334155; margin-top: .15rem; }
+/* matrix：2軸の判定表 */
+.matrix { display: grid; gap: 3px; background: #0f172a; border: 2px solid #0f172a; border-radius: .7rem; overflow: hidden; margin-bottom: .8rem; font-size: .8rem; }
+.matrix > div { background: #fff; padding: .55rem .5rem; line-height: 1.5; }
+.matrix .mx-corner { background: #f1f5f9; font-size: .7rem; color: #475569; }
+.matrix .mx-col, .matrix .mx-row { background: #1e3a5f; color: #fff; font-weight: 700; text-align: center; }
+.matrix .mx-row { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.matrix > div { overflow-wrap: anywhere; min-width: 0; }
+.matrix .en { display: block; font-size: .68rem; font-weight: 500; opacity: .85; }
+@media (max-width: 480px) { .matrix { font-size: .72rem; } .matrix > div { padding: .45rem .3rem; } .matrix .mx-cell b { font-size: .8rem; } }
+.matrix .mx-cell { text-align: center; }
+.matrix .mx-cell.ok { background: #ecfdf5; }
+.matrix .mx-cell.mid { background: #fffbeb; }
+.matrix .mx-cell.ng { background: #fef2f2; }
+.matrix .mx-cell b { display: block; font-size: .92rem; }
+table.tbs select { border: 1px solid #94a3b8; border-radius: .35rem; padding: .25rem .3rem; font-size: .8rem; max-width: 100%; }
+table.tbs select.ok { border-color: #059669; background: #ecfdf5; }
+table.tbs select.ng { border-color: #dc2626; background: #fef2f2; }
+
+.ruler > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .ruler { font-size: .72rem; } .ruler b { font-size: .78rem; } }
 
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
-  <header class="header-gradient text-white py-10 px-4">
-    <div class="max-w-3xl mx-auto">
-      <p class="text-xs font-semibold tracking-wide uppercase opacity-95 mb-3 py-2 px-3 rounded-lg bg-white/15 border border-white/20 inline-block">今回のテーマ：Revenue — <span class="font-bold normal-case">over time / cost-to-cost（ASC 606）</span></p>
-      <p class="text-sm opacity-90 mb-2 flex items-center gap-2"><i data-lucide="book-marked" class="w-5 h-5"></i> USCPA FAR / Revenue from Contracts with Customers（ASC 606）</p>
-      <h1 class="text-2xl md:text-3xl font-bold leading-snug"><strong>一定期間にわたる収益</strong>—かかった原価 ÷ 見積総原価で、その年の売上を切り出す</h1>
-      <p class="mt-3 text-sm opacity-95 max-w-2xl leading-relaxed">試験では、顧客が仕掛を支配している（または代替用途がなく支払請求権がある）とき、<span class="term-en">cost-to-cost</span> で進捗率を出し、契約価格に掛けて売上を認識します。</p>
+<body>
+  <header class="header-gradient text-white">
+    <div class="max-w-4xl mx-auto px-4 py-7">
+      <p class="text-xs font-bold bg-white/20 inline-block rounded px-2 py-1 mb-3">FAR 復習シート｜ASC 606 / ASC 605-35</p>
+      <h1 class="text-xl md:text-2xl font-bold leading-snug">長期工事：進捗による収益認識と損失契約</h1>
+      <p class="text-sm mt-3 leading-relaxed text-white/90">全体図で判定の軸を確認し、差がつく論点と初見問題を解いて復習します。</p>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 py-10 space-y-10">
-    <nav class="rounded-xl bg-white border border-slate-200 p-4 text-sm">
-      <ul class="list-disc list-inside space-y-1 text-slate-600">
-        <li><a href="#summary30" class="text-blue-700 hover:underline">① 30秒でわかるこのページ</a></li>
-        <li><a href="#glossary" class="text-blue-700 hover:underline">② 先に言葉をそろえる（3語だけ）</a></li>
-        <li><a href="#worries" class="text-blue-700 hover:underline">③ よくある悩み</a></li>
-        <li><a href="#theory" class="text-blue-700 hover:underline">④ 会計の背景と仕訳</a></li>
-        <li><a href="#reading" class="text-blue-700 hover:underline">⑤ 計算の型</a></li>
-        <li><a href="#process" class="text-blue-700 hover:underline">⑥ 対話で整理</a></li>
-        <li><a href="#crossmap" class="text-blue-700 hover:underline">⑦ 横串マップ（他の論点とのつながり）</a></li>
-        <li><a href="#patterns" class="text-blue-700 hover:underline">⑧ 出題パターンの引き出し</a></li>
-        <li><a href="#mc" class="text-blue-700 hover:underline">⑨ 理解確認MC</a></li>
-        <li><a href="#summary" class="text-blue-700 hover:underline">⑩ まとめ：1分で人に説明できる形</a></li>
-      </ul>
-    </nav>
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+    <nav class="toc" aria-label="目次"><a href="#map">1 全体図</a><a href="#points">2 差がつく論点</a><a href="#traps">3 引っかけ</a><a href="#mc">4 確認問題</a><a href="#check">5 チェック</a></nav>
 
-    <section id="summary30" class="section-card border-2 border-blue-200">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="zap" class="w-6 h-6 text-blue-600"></i> ① 30秒でわかるこのページ</h2>
-      <p class="text-sm text-slate-700 leading-relaxed mb-4">一定期間の収益認識は、この3つです。</p>
-      <div class="space-y-3">
-        <div class="flex items-start gap-4 bg-red-50 rounded-xl p-4">
-          <span class="badge-essential flex-shrink-0">1</span>
-          <p class="text-sm text-slate-700 leading-relaxed"><strong>進捗率 ＝ 発生原価 ÷ 見積総原価</strong>　Year 1 は $200,000 ÷ $500,000 ＝ 40%。</p>
-        </div>
-        <div class="flex items-start gap-4 bg-red-50 rounded-xl p-4">
-          <span class="badge-essential flex-shrink-0">2</span>
-          <p class="text-sm text-slate-700 leading-relaxed"><strong>売上 ＝ 進捗率 × 契約価格</strong>　利益 ＝ 進捗率 ×（契約価格 − 見積総原価）。</p>
-        </div>
-        <div class="flex items-start gap-4 bg-red-50 rounded-xl p-4">
-          <span class="badge-essential flex-shrink-0">3</span>
-          <p class="text-sm text-slate-700 leading-relaxed"><strong>請求は収益ではない</strong>　CIP（原価＋利益）と請求の差額が、債権か契約負債です。</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="glossary" class="section-card">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="book-open" class="w-6 h-6 text-emerald-600"></i> ② 先に言葉をそろえる（3語だけ）</h2>
-      <p class="part-lead">本文の前に、この3語だけ意味を固定します。</p>
-      <div class="grid md:grid-cols-3 gap-4">
-        <div class="glossary-card">
-          <p class="glossary-term"><span class="term-en">Over time</span>（一定期間）</p>
-          <p class="text-sm text-slate-700 leading-relaxed">完成を待たず、進捗に応じて収益を認識する。一時点（point in time）の対です。</p>
-        </div>
-        <div class="glossary-card">
-          <p class="glossary-term"><span class="term-en">Cost-to-cost</span>（原価進捗率）</p>
-          <p class="text-sm text-slate-700 leading-relaxed">当期までの発生原価 ÷ 見積総原価。この率が、契約価格のうち「もう稼いだ分」です。</p>
-        </div>
-        <div class="glossary-card">
-          <p class="glossary-term"><span class="term-en">CIP / Billings</span>（仕掛と請求）</p>
-          <p class="text-sm text-slate-700 leading-relaxed">発生原価＋認識利益が CIP。請求は別口座。差額が債権または契約負債です。</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="worries" class="section-card worries-box border-amber-300">
-      <h2 class="text-lg font-bold text-amber-950 mb-3 flex items-center gap-2"><i data-lucide="coffee" class="w-6 h-6"></i> ③ よくある悩み</h2>
-      <div class="mc-preview-box">
-        <h3><i data-lucide="file-question" class="w-4 h-4"></i> 試験でよく出る問題文の例</h3>
-        <div class="en-stem mb-3">In Year 1, Quay Construction has a <strong>$800,000</strong> contract. Estimated total cost is <strong>$500,000</strong>. Costs incurred to date are <strong>$200,000</strong>. Progress billings are <strong>$280,000</strong>. What amount of <strong>gross profit</strong> should Quay recognize in Year 1 if revenue is recognized over time using cost-to-cost?</div>
-        <ul class="text-sm space-y-1.5">
-          <li><strong>A..</strong> $80,000</li>
-          <li><strong>B..</strong> $120,000</li>
-          <li><strong>C..</strong> $200,000</li>
-          <li><strong>D..</strong> $300,000</li>
-        </ul>
-      </div>
-      <p class="text-sm text-amber-950/90 mb-4 leading-relaxed">このあと、たくまがつまずきやすい<strong>3つの考え方の誤り</strong>を対話で整理します。<strong>誤解①〜③</strong>は、試験でよく見かける間違いの番号です（選択肢 A〜D の記号とは別です）。</p>
-
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-sky-100 bg-sky-50 p-0" aria-hidden="true"><img src="avatars/takuma-dialog.png" alt="たくま" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="student-bubble mb-0">
-          <p class="role-line">たくま（受講生）</p>
-          <span class="mistake-label">誤解①　請求した金額を売上にする</span>
-          <p class="text-sm leading-relaxed">請求 $280,000 が Year 1 の収益では？</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-slate-200 bg-slate-100 p-0" aria-hidden="true"><img src="avatars/aoi-dialog.png" alt="あおい先生" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="coach-bubble mb-0">
-          <p class="role-line">あおい先生（コーチ）</p>
-          <p class="text-sm leading-relaxed">請求は現金をいつ受け取るかの話です。収益は<strong>進捗率 × 契約価格</strong>です。</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-sky-100 bg-sky-50 p-0" aria-hidden="true"><img src="avatars/takuma-dialog.png" alt="たくま" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="student-bubble mb-0">
-          <p class="role-line">たくま（受講生）</p>
-          <span class="mistake-label">誤解②　発生原価をそのまま利益にする</span>
-          <p class="text-sm leading-relaxed">使った $200,000 が利益に見えます。</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-slate-200 bg-slate-100 p-0" aria-hidden="true"><img src="avatars/aoi-dialog.png" alt="あおい先生" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="coach-bubble mb-0">
-          <p class="role-line">あおい先生（コーチ）</p>
-          <p class="text-sm leading-relaxed">$200,000 は原価です。利益は、進捗率 40% × 見積総利益 $300,000 ＝ <strong>$120,000</strong> です。</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-sky-100 bg-sky-50 p-0" aria-hidden="true"><img src="avatars/takuma-dialog.png" alt="たくま" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="student-bubble mb-0">
-          <p class="role-line">たくま（受講生）</p>
-          <span class="mistake-label">誤解③　完成するまで何も認識しない</span>
-          <p class="text-sm leading-relaxed">引き渡しまで売上ゼロ、ではないのですか？</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-slate-200 bg-slate-100 p-0" aria-hidden="true"><img src="avatars/aoi-dialog.png" alt="あおい先生" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="coach-bubble mb-0">
-          <p class="role-line">あおい先生（コーチ）</p>
-          <p class="text-sm leading-relaxed">代替用途がなく、履行済み分の支払を請求できる契約では、<strong>一定期間</strong>で認識します。完成基準は、その条件を満たさないときです。</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="theory" class="section-card border-indigo-100">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="landmark" class="w-6 h-6 text-indigo-600"></i> ④ 会計の背景と仕訳</h2>
-      <p class="part-lead">①の3つは、ここでの<strong>収益・原価・利益の仕訳</strong>に対応します。</p>
-
-      <div class="theory-block">
-        <h3><i data-lucide="help-circle" class="w-4 h-4 text-indigo-600"></i> なぜこの処理か（会計の背景）</h3>
-        <p class="text-sm text-slate-700 leading-relaxed">顧客が仕掛を支配しているなら、会社はすでに履行義務の一部を果たしています。完成まで待たず、果たした分だけ収益を認識します（ASC 606）。</p>
-        
-      </div>
-      <div class="theory-block">
-        <h3><i data-lucide="book-open" class="w-4 h-4 text-indigo-600"></i> 典型仕訳（Quay・Year 1 の収益認識）</h3>
-        <p class="text-sm text-slate-700 leading-relaxed">売上 $320,000、原価 $200,000、利益 $120,000（CIP に加算）。</p>
-        <p class="je-line">Dr. Construction in progress &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 120,000</p><p class="je-line">Dr. Construction expense &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 200,000</p><p class="je-line">&nbsp;&nbsp;&nbsp;&nbsp;Cr. Construction revenue &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 320,000</p>
-      </div>
-      <p class="timeline-mini"><strong>処理の順序：</strong> ①契約と見積総原価を確認 → ②発生原価を CIP に積む → ③進捗率で収益と利益を切り出す → ④請求・回収を別記帳</p>
-      <p class="text-sm text-slate-700 leading-relaxed mt-4">次の<strong>計算の型</strong>は、Quay の Year 1 粗利益 $120,000 を求める手順です。</p>
-    </section>
-
-    <section id="reading" class="section-card">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="calculator" class="w-6 h-6 text-indigo-600"></i> ⑤ 計算の型</h2>
-      <p class="text-sm text-slate-700 mb-4 leading-relaxed">Quay の Year 1 粗利益を、進捗率から切り出します。</p>
-      <ol class="space-y-3 text-sm text-slate-800 mb-6 leading-relaxed">
-        <li class="flex gap-2 items-start"><span class="step-pill">1</span><span><strong>Step 1</strong> 進捗率：$200,000 ÷ $500,000 ＝ <strong>40%</strong>。</span></li>
-        <li class="flex gap-2 items-start"><span class="step-pill">2</span><span><strong>Step 2</strong> 売上：40% × $800,000 ＝ $320,000。</span></li>
-        <li class="flex gap-2 items-start"><span class="step-pill">3</span><span><strong>Step 3</strong> 原価：発生額 $200,000（または 40% × $500,000）。</span></li>
-        <li class="flex gap-2 items-start"><span class="step-pill">4</span><span><strong>Step 4</strong> 粗利益：$320,000 − $200,000 ＝ <strong>$120,000</strong>（40% × 見積総利益 $300,000）。</span></li>
-      </ol>
+    <section id="map" class="section-card">
+      <h2><span class="sec-no">1</span>全体図：判断の流れ</h2>
       
-      <table class="calc">
-        <thead><tr><th>項目</th><th class="num">金額</th></tr></thead>
-        <tbody>
-          <tr><td>契約価格</td><td class="num">$800,000</td></tr>
-          <tr><td>見積総原価</td><td class="num">$500,000</td></tr>
-          <tr><td>見積総利益</td><td class="num">$300,000</td></tr>
-          <tr><td>発生原価</td><td class="num">$200,000</td></tr>
-          <tr><td>進捗率</td><td class="num">40%</td></tr>
-          <tr><td>Year 1 粗利益</td><td class="num"><strong>$120,000</strong></td></tr>
-          <tr><td>請求</td><td class="num">$280,000</td></tr>
-          <tr><td>CIP＋利益 − 請求</td><td class="num">$40,000（契約資産）</td></tr>
-        </tbody>
-      </table>
+      <div class="facts"><p class="font-bold mb-1">例：一定期間にわたり履行し、原価が進捗を表す工事契約</p><ul><li>契約価格$800,000、見積総原価$500,000。Year 1の発生原価$200,000、請求$280,000。</li></ul></div>
+      <div class="flow diagram-visual"><div class="flow-step "><span class="flow-no">1</span><div><b>進捗率</b><p>200,000÷500,000=40%</p></div></div><div class="flow-step "><span class="flow-no">2</span><div><b>累積収益</b><p>800,000×40%=320,000</p></div></div><div class="flow-step "><span class="flow-no">3</span><div><b>当期利益</b><p>320,000−200,000=120,000</p></div></div><div class="flow-step key"><span class="flow-no">4</span><div><b>契約残高</b><p>履行に対応する収益320,000−請求280,000＝40,000（契約資産。請求債権は別）</p></div></div></div>
+      
     </section>
 
-    <section id="process" class="section-card">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="message-circle" class="w-6 h-6 text-rose-500"></i> ⑥ 対話で整理</h2>
-      <div class="persona-strip">
-        <span><strong>たくま</strong>：請求と進捗を混ぜやすいです。</span>
-        <span><strong>あおい先生</strong>：収益は進捗率×契約価格。請求は残高の表示だけです。</span>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-sky-100 bg-sky-50 p-0" aria-hidden="true"><img src="avatars/takuma-dialog.png" alt="たくま" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="student-bubble mb-0">
-          <p class="role-line">たくま（受講生）</p>
-          <p class="text-sm leading-relaxed">見積総原価が $600,000 に上がったら、Year 1 の利益は？</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-slate-200 bg-slate-100 p-0" aria-hidden="true"><img src="avatars/aoi-dialog.png" alt="あおい先生" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="coach-bubble mb-0">
-          <p class="role-line">あおい先生（コーチ）</p>
-          <p class="text-sm leading-relaxed">進捗率は $200,000÷$600,000＝1/3。総利益は $200,000。Year 1 利益は約 <strong>$66,667</strong> です。見積りが変わると、進捗率も総利益も両方動きます。</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-sky-100 bg-sky-50 p-0" aria-hidden="true"><img src="avatars/takuma-dialog.png" alt="たくま" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="student-bubble mb-0">
-          <p class="role-line">たくま（受講生）</p>
-          <p class="text-sm leading-relaxed">損失が見込まれる契約は、進捗率で少しずつですか？</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-slate-200 bg-slate-100 p-0" aria-hidden="true"><img src="avatars/aoi-dialog.png" alt="あおい先生" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="coach-bubble mb-0">
-          <p class="role-line">あおい先生（コーチ）</p>
-          <p class="text-sm leading-relaxed">見積総損失は、<strong>見込んだ期に全額</strong>認識します。利益のときだけ進捗で切り出します。</p>
-        </div>
-      </div>
+    <section id="points" class="section-card">
+      <h2><span class="sec-no">2</span>差がつく論点</h2>
+      
+      <div class="point"><div class="point-head"><span class="point-no">論点1</span>一定期間の3要件はどれか1つ</div><div class="rule">顧客が便益を同時に受け取る、履行に伴い顧客が資産を支配、又は代替用途なし＋履行済み分への強制力ある支払請求権、のいずれか。</div><div class="calc">顧客土地上の建物を顧客が形成時から支配するなら一定期間で認識。</div><div class="miss"><b>こう間違える：</b>長期契約だから必ず進捗認識。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点2</span>累積から前年を引く</div><div class="rule">見積り更新後の総原価で最新の累積進捗を算定し、前年までの累積認識を引きます。</div><div class="calc">例のYear 2累積原価360,000、最新総原価600,000：60%×800,000=480,000。当年収益160,000、原価160,000、粗利ゼロ。</div><div class="miss"><b>こう間違える：</b>累積480,000をそのまま当年売上にする。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点3</span>工事損失の全額を早期認識</div><div class="rule">ASC 605-35の損失契約規定の対象なら、見積総原価が契約収益を上回る損失を明らかになった期に全額認識します。</div><div class="calc">例の翌年見積総損失60,000なら累積利益目標は−60,000。前年利益120,000を取り消し、当年損失180,000となるよう必要な損失引当を認識。</div><div class="miss"><b>こう間違える：</b>進捗率を総損失に乗じた額だけ認識。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点4</span>請求額と収益</div><div class="rule">収益は進捗により認識。無条件の支払請求権はreceivable、履行済みだが条件付きならcontract asset、顧客からの先払い等はcontract liability。</div><div class="calc">累積収益320,000、請求280,000なら差40,000。</div><div class="miss"><b>こう間違える：</b>請求280,000をその年の売上にする。</div></div>
+      
     </section>
 
-    <section id="crossmap" class="section-card border-2 border-amber-200">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="network" class="w-6 h-6 text-amber-600"></i> ⑦ 横串マップ（他の論点とのつながり）</h2>
-      <p class="part-lead">進捗率の切り出しは、一定期間のリースや長期契約と隣り合います。</p>
-      <div class="space-y-3">
-        <div class="crossmap-item">
-          <p class="crossmap-title"><i data-lucide="link" class="w-4 h-4"></i> 一時点の収益（point in time）</p>
-          <p class="text-sm text-slate-700 leading-relaxed">支配が移転するまで売上はゼロ。在庫の引渡し型です。over time の条件を満たさないときに使います。</p>
-        </div>
-        <div class="crossmap-item">
-          <p class="crossmap-title"><i data-lucide="link" class="w-4 h-4"></i> 偶発損失（ASC 450）</p>
-          <p class="text-sm text-slate-700 leading-relaxed">工事契約の見込損失は、発生可能性の見積りというより、契約全体が損失になることが見えた時点で全額です。</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="patterns" class="section-card border-2 border-violet-200">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="file-question" class="w-6 h-6 text-violet-600"></i> ⑧ 出題パターンの引き出し</h2>
-      <p class="part-lead">MC は「請求額」と「発生原価」を利益の誤答に置きます。</p>
-      <div class="grid md:grid-cols-2 gap-4">
-        <div class="pattern-card">
-          <p class="font-bold text-violet-900 mb-3">MC の出方</p>
-          <ul class="text-sm text-slate-700 space-y-2 leading-relaxed">
-          <li class="flex items-start gap-2"><i data-lucide="circle-dot" class="w-4 h-4 text-violet-600 mt-0.5 flex-shrink-0"></i><span><strong>その年の粗利益</strong>：進捗率 × 見積総利益</span></li>
-          <li class="flex items-start gap-2"><i data-lucide="circle-dot" class="w-4 h-4 text-violet-600 mt-0.5 flex-shrink-0"></i><span><strong>貸借対照表</strong>：CIP＋利益 と 請求の差額</span></li>
-          <li class="flex items-start gap-2"><i data-lucide="circle-dot" class="w-4 h-4 text-violet-600 mt-0.5 flex-shrink-0"></i><span><strong>見込損失</strong>：全額をその期に認識</span></li>
-          </ul>
-        </div>
-        <div class="pattern-card">
-          <p class="font-bold text-violet-900 mb-3">解く手順は毎回同じ4ステップ</p>
-          <ol class="text-sm text-slate-700 space-y-2 list-decimal list-inside leading-relaxed">
-            <li>発生原価 ÷ 見積総原価で進捗率を出す</li>
-            <li>進捗率 × 契約価格が売上</li>
-            <li>売上 − 発生原価が粗利益</li>
-            <li>請求は収益に使わず、残高の差額に使う</li>
-          </ol>
-        </div>
-      </div>
+    <section id="traps" class="section-card">
+      <h2><span class="sec-no">3</span>引っかけ一覧</h2>
+      
+      <div class="table-wrap"><table class="traps"><thead><tr><th>問題文の言葉</th><th>確認すること</th><th>よくある誤答</th></tr></thead><tbody><tr><td>over time</td><td>3要件のいずれか</td><td>工期だけで判定</td></tr><tr><td>cost-to-cost</td><td>進捗を忠実に表す原価</td><td>異常な浪費を無条件に含める</td></tr><tr><td>cumulative</td><td>過年収益を差し引く</td><td>累積額を当年売上</td></tr><tr><td>billings</td><td>収益とは別</td><td>請求=収益</td></tr><tr><td>total expected loss</td><td>適用範囲の工事損失は全額認識</td><td>進捗分のみ</td></tr><tr><td>right to payment</td><td>代替用途なしとの組合せ</td><td>片方で十分</td></tr></tbody></table></div>
+      
     </section>
 
     <section id="mc" class="section-card">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="clipboard-check" class="w-6 h-6 text-teal-600"></i> ⑨ 理解確認MC</h2>
-      <p class="text-sm text-slate-600 mb-6 leading-relaxed">オリジナル問題です。<strong>ASC 606</strong> の一定期間（原価進捗率）に沿って作成しています。</p>
-
+      <h2><span class="sec-no">4</span>確認問題（初見の設定）</h2>
+      
       <div class="mc-card">
-        <p class="font-bold text-slate-900 mb-2">問題 1（計算 — Year 1 粗利益）</p>
-        <div class="focus-box">
-          <p class="focus-title"><i data-lucide="target" class="w-4 h-4"></i> ここで見るポイント（読む前に）</p>
-          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
-            <li>進捗率は発生原価 ÷ 見積総原価</li>
-            <li>請求額は利益の計算に使わない</li>
-          </ul>
-        </div>
-        <div class="en-stem mb-4">Quay: contract <strong>$800,000</strong>, estimated cost <strong>$500,000</strong>, costs to date <strong>$200,000</strong>, billings <strong>$280,000</strong>. Year 1 gross profit (over time, cost-to-cost)?</div>
-        <ul class="text-sm space-y-2 mb-4">          <li>A. $80,000</li>
-          <li>B. $120,000</li>
-          <li>C. $200,000</li>
-          <li>D. $300,000</li></ul>
-        <details>
-          <summary>解説を開く</summary>
-          <div class="mt-3 text-sm text-slate-700 border-t pt-3 space-y-2 leading-relaxed"><p>40% ×（$800,000−$500,000）＝ <strong>$120,000</strong>。正解 <strong>B</strong>。</p>
-            <p class="font-bold text-slate-900 mt-3 mb-1">誤答の作られ方</p>
-            <ul class="distractor-list">
-              <li><strong>A（$80,000）</strong>＝CIP $320,000 − 請求 $280,000 を利益と取り違えた、または請求−原価</li>
-              <li><strong>C（$200,000）</strong>＝発生原価を利益にした（誤解②）</li>
-              <li><strong>D（$300,000）</strong>＝見積総利益を初年度に全部認識した</li>
-            </ul></div>
-        </details>
+        <p class="mc-label">問題1｜収益</p>
+        <p class="en-stem">The contract price is $900,000, expected total cost $600,000 and costs incurred to date $180,000. Cost-to-cost faithfully depicts over-time progress. What cumulative revenue is recognized?</p>
+        <div class="choices">A. $180,000<br>B. $270,000<br>C. $300,000<br>D. $720,000</div>
+        <details><summary>和訳を見る</summary><div class="body">契約900,000、総原価600,000、累積原価180,000。累積収益は？</div></details>
+        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：B</b><br>30%×900,000=270,000。Aは原価、Cは総利益、Dは原価と契約額の差。</div></details>
       </div>
       <div class="mc-card">
-        <p class="font-bold text-slate-900 mb-2">問題 2（概念 — 請求と収益）</p>
-        <div class="focus-box">
-          <p class="focus-title"><i data-lucide="target" class="w-4 h-4"></i> ここで見るポイント（読む前に）</p>
-          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
-            <li>進捗請求は収益の測定に使わない</li>
-          </ul>
+        <p class="mc-label">問題2｜当期収益</p>
+        <p class="en-stem">Cumulative revenue at the end of Year 2 is $720,000; Year 1 revenue was $320,000. What revenue is recognized in Year 2?</p>
+        <div class="choices">A. $400,000<br>B. $720,000<br>C. $320,000<br>D. $1,040,000</div>
+        <details><summary>和訳を見る</summary><div class="body">累積720,000、前年320,000。当年収益は？</div></details>
+        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：A</b><br>差400,000。Bは累積、Cは前年、Dは合算。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題3｜損失契約</p>
+        <p class="en-stem">For a contract subject to ASC 605-35 loss provisions, total estimated costs are now $1,060,000 versus revenue of $1,000,000. Previous cumulative profit is $25,000. What loss in the current period brings cumulative profit/loss to the required amount?</p>
+        <div class="choices">A. $60,000<br>B. $35,000<br>C. $85,000<br>D. $25,000</div>
+        <details><summary>和訳を見る</summary><div class="body">総原価1,060,000、収益1,000,000、過年度利益25,000。この期の損失は？</div></details>
+        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：C</b><br>累積損失60,000を達成するには85,000。Aは総損失のみ、Bは誤って過年度利益を引く、Dは前年戻しのみ。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題4｜契約残高</p>
+        <p class="en-stem">A contract has cumulative revenue $460,000 and unconditional billings $510,000, with no other adjustments. What net contract position exists, apart from receivables?</p>
+        <div class="choices">A. Contract asset $50,000<br>B. Revenue $510,000<br>C. Accounts payable $50,000<br>D. Contract liability $50,000</div>
+        <details><summary>和訳を見る</summary><div class="body">累積収益460,000、無条件請求510,000。債権を除く契約残高は？</div></details>
+        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：D</b><br>請求が収益を50,000超過するため契約負債。Aは方向逆、Bは請求額、Cは買掛金ではない。</div></details>
+      </div>
+      <div class="mc-card tbs-block" data-tbs="12">
+        <p class="mc-label">問題5｜TBS形式：累積収益の更新</p>
+        <p class="text-[13px] leading-relaxed mb-2">契約価格1,200,000、Year 1累積売上300,000・累積原価200,000。Year 2累積原価450,000、最新総原価900,000、累積請求570,000。一定期間認識・原価比例。（マイナスは「-」を付けて入力）</p>
+        <div class="table-wrap"><table class="tbs"><thead><tr><th>項目</th><th class="text-right">金額</th></tr></thead><tbody><tr><td>Year 2累積収益</td><td class="num"><input inputmode="numeric" data-ans="600000" aria-label="Year 2累積収益"></td></tr><tr><td>Year 2当年収益</td><td class="num"><input inputmode="numeric" data-ans="300000" aria-label="Year 2当年収益"></td></tr><tr><td>Year 2当年原価</td><td class="num"><input inputmode="numeric" data-ans="250000" aria-label="Year 2当年原価"></td></tr><tr><td>Year 2当年利益</td><td class="num"><input inputmode="numeric" data-ans="50000" aria-label="Year 2当年利益"></td></tr><tr><td>契約資産</td><td class="num"><input inputmode="numeric" data-ans="30000" aria-label="契約資産"></td></tr></tbody></table></div>
+        <div class="mt-3 flex flex-wrap items-center gap-3">
+          <button type="button" class="btn tbs-check"><i data-lucide="check-circle" class="w-4 h-4"></i>答え合わせ</button>
+          <span class="tbs-result text-sm font-bold"></span>
         </div>
-        <div class="en-stem mb-4">When revenue is recognized over time using cost-to-cost, progress billings:</div>
-        <ul class="text-sm space-y-2 mb-4">          <li>A. Equal construction revenue for the period</li>
-          <li>B. Are subtracted from costs to compute gross profit</li>
-          <li>C. Are compared with CIP (including profit) to present a contract asset or liability</li>
-          <li>D. Are recognized as revenue when cash is collected</li></ul>
-        <details>
-          <summary>解説を開く</summary>
-          <div class="mt-3 text-sm text-slate-700 border-t pt-3 space-y-2 leading-relaxed"><p>請求は CIP（原価＋利益）との差額表示に使います。正解 <strong>C</strong>。</p>
-            <p class="font-bold text-slate-900 mt-3 mb-1">誤答の作られ方</p>
-            <ul class="distractor-list">
-              <li><strong>A</strong>＝請求＝収益という誤解①</li>
-              <li><strong>B</strong>＝利益の算式に請求を入れた</li>
-              <li><strong>D</strong>＝回収基準。ASC 606 の原則ではない</li>
-            </ul></div>
-        </details>
+        <details><summary>解説を見る</summary><div class="body">450,000÷900,000=50%、累積600,000。当年300,000−250,000=50,000。契約資産30,000。</div></details>
       </div>
+      
     </section>
 
-    <section id="summary" class="section-card border-2 border-emerald-300">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="award" class="w-6 h-6 text-emerald-600"></i> ⑩ まとめ：1分で人に説明できる形</h2>
-      <p class="text-sm font-bold text-slate-700 mb-2">1分で人に説明できる形</p>
-      <div class="one-minute mb-6">
-        <p class="text-sm text-slate-700 leading-relaxed">一定期間の収益は、発生原価÷見積総原価で進捗率を出し、契約価格と見積総利益に掛ける。請求額は売上ではない。CIP（原価＋利益）と請求の差額が契約資産または契約負債。見込損失は、見えた期に全額。</p>
-      </div>
-      <div class="checklist-box">
-        <p class="font-bold text-emerald-900 mb-3 flex items-center gap-2"><i data-lucide="check-circle" class="w-5 h-5"></i> 今日のチェックリスト</p>
-        <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
-          <li class="flex items-start gap-2"><i data-lucide="square" class="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0"></i><span>進捗率＝発生原価÷見積総原価、を見ずに言える</span></li>
-          <li class="flex items-start gap-2"><i data-lucide="square" class="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0"></i><span>Quay の利益 $120,000 を10秒で再現できる</span></li>
-          <li class="flex items-start gap-2"><i data-lucide="square" class="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0"></i><span>請求を収益に使わない理由を説明できる</span></li>
-          <li class="flex items-start gap-2"><i data-lucide="square" class="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0"></i><span>見込損失は全額、利益は進捗、の違いを言える</span></li>
-        </ul>
-      </div>
+    <section id="check" class="section-card">
+      <h2><span class="sec-no">5</span>見ないで言えるかチェック</h2>
+      
+      <ul class="check"><li><input type="checkbox" id="c13-1"><label for="c13-1">一定期間認識の3要件を言える</label></li><li><input type="checkbox" id="c13-2"><label for="c13-2">累積と当期を区別できる</label></li><li><input type="checkbox" id="c13-3"><label for="c13-3">損失契約の累積損失を計算できる</label></li></ul>
+      <p class="text-xs text-slate-500 mt-4">オリジナル教材。第三者問題・商用テキストの転載なし。</p>
     </section>
 
-    <footer class="text-center text-xs text-slate-500 pb-12"><p>オリジナル教材。第三者問題・商用テキストの転載なし。</p></footer>
   </main>
-  <script>lucide.createIcons();</script>
+
+  <script>
+    lucide.createIcons();
+    document.querySelectorAll('.tbs-block').forEach((box) => {
+      box.querySelector('.tbs-check').addEventListener('click', () => {
+        const inputs = box.querySelectorAll('table.tbs input, table.tbs select');
+        let ok = 0;
+        inputs.forEach((el) => {
+          if (el.tagName === 'SELECT') {
+            const hitSel = el.value !== '' && el.value === el.dataset.ans;
+            el.classList.toggle('ok', hitSel);
+            el.classList.toggle('ng', !hitSel);
+            if (hitSel) ok++;
+            return;
+          }
+          const v = Number(String(el.value).replace(/[,\s$＄]/g, '').replace(/[−ー–]/g, '-').replace(/^\((.*)\)$/, '-$1'));
+          const hit = el.value.trim() !== '' && v === Number(el.dataset.ans);
+          el.classList.toggle('ok', hit);
+          el.classList.toggle('ng', !hit);
+          if (hit) ok++;
+        });
+        box.querySelector('.tbs-result').textContent = `${inputs.length}問中 ${ok}問正解`;
+      });
+    });
+  </script>
 </body>
 </html>

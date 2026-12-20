@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【復習シート】非継続事業：判定と税引後表示</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+/* 復習シート型（v2）図解の共通スタイル。ops/generate_diagram_v2.py がインラインで埋め込む */
+body { font-family: 'Noto Sans JP', sans-serif; background: #f1f5f9; color: #0f172a; }
+.header-gradient { background: linear-gradient(90deg, hsl(200, 70%, 38%), hsl(168, 55%, 38%)); }
+.section-card { background: #fff; border-radius: 1rem; box-shadow: 0 1px 3px rgba(15,23,42,.08); border: 1px solid #e2e8f0; padding: 1.5rem 1.25rem; }
+@media (min-width: 768px) { .section-card { padding: 1.75rem 2rem; } }
+.section-card h2 { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.sec-no { display: inline-flex; align-items: center; justify-content: center; min-width: 1.9rem; height: 1.9rem; border-radius: .5rem; background: #0f766e; color: #fff; font-size: .85rem; font-weight: 700; }
+.lead { font-size: .875rem; color: #475569; line-height: 1.75; margin-bottom: 1rem; }
+.term-en { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 600; color: #1e3a5f; }
+.en { font-family: ui-sans-serif, system-ui, sans-serif; }
+
+/* 全体図 */
+.map-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .map-grid { grid-template-columns: 1.25fr 1fr; align-items: stretch; } }
+.taccount { border: 2px solid #0f172a; border-radius: .75rem; overflow: hidden; background: #fff; }
+.taccount-title { background: #0f172a; color: #fff; text-align: center; font-weight: 700; font-size: .9rem; padding: .5rem; }
+.taccount-body { display: grid; grid-template-columns: 1fr 1fr; }
+.t-side { padding: .5rem .6rem .75rem; }
+.t-side + .t-side { border-left: 2px solid #0f172a; }
+.t-head { font-size: .7rem; font-weight: 700; color: #64748b; text-align: center; margin-bottom: .4rem; }
+.t-row { border-radius: .5rem; padding: .45rem .5rem; margin-bottom: .4rem; font-size: .78rem; line-height: 1.45; }
+.t-row .amt { display: block; font-family: ui-sans-serif, system-ui; font-weight: 700; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.t-row .tag { display: inline-block; font-size: .65rem; font-weight: 700; border-radius: .25rem; padding: 0 .3rem; margin-top: .2rem; }
+.row-base { background: #f1f5f9; border: 1px solid #cbd5e1; }
+.row-up { background: #ecfdf5; border: 1px solid #6ee7b7; }
+.row-down { background: #fef2f2; border: 1px solid #fca5a5; }
+.row-cash { background: #fffbeb; border: 1px dashed #f59e0b; }
+.tag-pl { background: #0f766e; color: #fff; }
+.tag-nopl { background: #b45309; color: #fff; }
+.t-balance { border-top: 2px solid #0f172a; display: flex; justify-content: space-between; align-items: center; padding: .55rem .75rem; background: #f8fafc; font-weight: 700; font-size: .9rem; }
+.t-balance .amt { font-family: ui-sans-serif, system-ui; font-size: 1.1rem; color: #0f766e; font-variant-numeric: tabular-nums; }
+.pl-box { border: 2px solid #0f766e; border-radius: .75rem; background: #f0fdfa; padding: .9rem 1rem; }
+.pl-box h3, .cash-box h3 { font-size: .85rem; font-weight: 700; margin-bottom: .5rem; }
+.pl-line { display: flex; justify-content: space-between; font-size: .82rem; padding: .2rem 0; font-variant-numeric: tabular-nums; }
+.pl-line.total { border-top: 1px solid #0f766e; margin-top: .3rem; padding-top: .45rem; font-weight: 700; }
+.cash-box { border: 2px dashed #f59e0b; border-radius: .75rem; background: #fffbeb; padding: .9rem 1rem; margin-top: .75rem; }
+.facts { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .75rem; padding: .85rem 1rem; font-size: .8rem; line-height: 1.7; margin-bottom: 1rem; }
+.facts li { margin-left: 1.1rem; list-style: disc; }
+
+/* 影響力のものさし */
+.ruler { display: grid; grid-template-columns: 1fr 1.4fr 1fr; border-radius: .75rem; overflow: hidden; font-size: .78rem; text-align: center; }
+.ruler > div { padding: .7rem .4rem; line-height: 1.5; }
+.ruler .r1 { background: #e2e8f0; }
+.ruler .r2 { background: #0f766e; color: #fff; }
+.ruler .r3 { background: #1e3a5f; color: #fff; }
+.ruler b { display: block; font-size: .85rem; }
+
+/* 表 */
+table.je { width: 100%; border-collapse: collapse; font-size: .8rem; }
+table.je th, table.je td { border: 1px solid #e2e8f0; padding: .5rem .6rem; vertical-align: top; text-align: left; }
+table.je th { background: #f1f5f9; font-size: .75rem; }
+table.je td.en { white-space: nowrap; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* 差がつく論点 */
+.point { border: 1px solid #e2e8f0; border-radius: .9rem; padding: 1rem 1.1rem; margin-bottom: 1rem; background: #fff; }
+.point-head { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .98rem; margin-bottom: .6rem; }
+.point-no { background: #1e3a5f; color: #fff; border-radius: .4rem; font-size: .75rem; padding: .1rem .45rem; }
+.rule { background: #f0fdfa; border-left: 4px solid #0f766e; padding: .6rem .8rem; font-size: .85rem; line-height: 1.75; border-radius: 0 .5rem .5rem 0; }
+.calc { font-size: .82rem; line-height: 1.8; margin-top: .6rem; }
+.calc .en { font-variant-numeric: tabular-nums; }
+.miss { background: #fef2f2; border-left: 4px solid #dc2626; padding: .6rem .8rem; font-size: .82rem; line-height: 1.75; margin-top: .6rem; border-radius: 0 .5rem .5rem 0; }
+.miss b { color: #b91c1c; }
+
+/* 引っかけ表 */
+table.traps { width: 100%; border-collapse: collapse; font-size: .8rem; }
+table.traps th, table.traps td { border: 1px solid #e2e8f0; padding: .55rem .6rem; vertical-align: top; text-align: left; line-height: 1.6; }
+table.traps th { background: #1e3a5f; color: #fff; font-size: .75rem; }
+table.traps td:first-child { font-family: ui-sans-serif, system-ui; font-weight: 600; color: #1e3a5f; }
+
+/* MC */
+.mc-card { border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1.1rem; margin-bottom: 1.1rem; background: #fafafa; }
+.mc-label { font-size: .75rem; font-weight: 700; color: #0f766e; margin-bottom: .4rem; }
+.en-stem { font-family: ui-sans-serif, system-ui, sans-serif; border-left: 3px solid #64748b; padding-left: .9rem; margin: .5rem 0 .75rem; color: #1e293b; font-size: .875rem; line-height: 1.7; }
+.choices { font-family: ui-sans-serif, system-ui; font-size: .875rem; line-height: 1.9; margin-left: .25rem; }
+details { margin-top: .5rem; }
+details summary { cursor: pointer; font-weight: 600; font-size: .85rem; color: #1d4ed8; }
+details .body { font-size: .82rem; line-height: 1.8; padding: .6rem .8rem; background: #fff; border: 1px solid #e2e8f0; border-radius: .5rem; margin-top: .4rem; }
+
+/* TBS */
+table.tbs { width: 100%; border-collapse: collapse; font-size: .82rem; }
+table.tbs th, table.tbs td { border: 1px solid #cbd5e1; padding: .45rem .6rem; }
+table.tbs th { background: #f1f5f9; text-align: left; }
+table.tbs td.num { text-align: right; font-family: ui-sans-serif, system-ui; font-variant-numeric: tabular-nums; }
+table.tbs input { width: 7.5rem; text-align: right; border: 1px solid #94a3b8; border-radius: .35rem; padding: .2rem .4rem; font-family: ui-sans-serif, system-ui; }
+table.tbs input.ok { border-color: #16a34a; background: #f0fdf4; }
+table.tbs input.ng { border-color: #dc2626; background: #fef2f2; }
+.btn { display: inline-flex; align-items: center; gap: .35rem; background: #0f766e; color: #fff; font-weight: 700; font-size: .82rem; border-radius: .5rem; padding: .5rem .9rem; }
+
+.check li { display: flex; gap: .5rem; align-items: flex-start; font-size: .85rem; line-height: 1.7; margin-bottom: .35rem; }
+.check input { margin-top: .4rem; width: 1rem; height: 1rem; accent-color: #0f766e; flex-shrink: 0; }
+nav.toc a { display: inline-block; font-size: .78rem; background: #fff; border: 1px solid #cbd5e1; border-radius: 9999px; padding: .25rem .7rem; margin: 0 .3rem .4rem 0; color: #334155; }
+nav.toc a:hover { background: #f0fdfa; border-color: #0f766e; }
+
+/* 時系列（timeline block） */
+.tl { display: flex; flex-direction: column; gap: .5rem; }
+@media (min-width: 768px) { .tl { flex-direction: row; } .tl-item { flex: 1; } }
+.tl-item { border: 1px solid #cbd5e1; border-top: 4px solid #94a3b8; border-radius: .6rem; padding: .55rem .65rem; background: #fff; font-size: .78rem; line-height: 1.55; }
+.tl-item .tl-date { display: block; font-family: ui-sans-serif, system-ui; font-weight: 700; font-size: .85rem; color: #0f172a; }
+.tl-item.key { border-top-color: #0f766e; background: #f0fdfa; }
+.tl-item.warn { border-top-color: #dc2626; background: #fef2f2; }
+.tl-item.muted { opacity: .75; }
+.tl-window { margin-top: .5rem; background: #0f766e; color: #fff; font-size: .78rem; font-weight: 700; border-radius: .5rem; padding: .4rem .7rem; text-align: center; }
+
+/* 内訳バー（splitbar block） */
+.split-wrap { margin: .6rem 0; }
+.split-title { font-size: .8rem; font-weight: 700; margin-bottom: .3rem; }
+.split { display: flex; height: 2.6rem; border-radius: .5rem; overflow: hidden; border: 1px solid #cbd5e1; }
+.split > div { display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; padding: 0 .25rem; }
+.split .s-teal { background: #0f766e; } .split .s-navy { background: #1e3a5f; } .split .s-sky { background: #0284c7; }
+.split .s-amber { background: #d97706; } .split .s-red { background: #dc2626; } .split .s-gray { background: #94a3b8; }
+.split-legend { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .76rem; margin-top: .35rem; }
+.split-legend span::before { content: ""; display: inline-block; width: .65rem; height: .65rem; border-radius: .15rem; margin-right: .3rem; vertical-align: middle; background: var(--c); }
+
+/* flow：手順・判定の流れ */
+.flow { display: flex; flex-direction: column; gap: .9rem; margin-bottom: .8rem; }
+.flow-step { position: relative; display: flex; gap: .7rem; align-items: flex-start; border: 1px solid #cbd5e1; border-left: 5px solid #1e3a5f; border-radius: .6rem; padding: .6rem .8rem; background: #fff; }
+.flow-step + .flow-step::before { content: "▼"; position: absolute; top: -1rem; left: 1.1rem; font-size: .6rem; color: #94a3b8; }
+.flow-step.key { border-left-color: #0f766e; background: #f0fdfa; }
+.flow-step.warn { border-left-color: #dc2626; background: #fef2f2; }
+.flow-no { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: #1e3a5f; color: #fff; font-size: .8rem; font-weight: 700; }
+.flow-step.key .flow-no { background: #0f766e; }
+.flow-step b { font-size: .88rem; }
+.flow-step p { font-size: .8rem; line-height: 1.65; color: #334155; margin-top: .15rem; }
+/* matrix：2軸の判定表 */
+.matrix { display: grid; gap: 3px; background: #0f172a; border: 2px solid #0f172a; border-radius: .7rem; overflow: hidden; margin-bottom: .8rem; font-size: .8rem; }
+.matrix > div { background: #fff; padding: .55rem .5rem; line-height: 1.5; }
+.matrix .mx-corner { background: #f1f5f9; font-size: .7rem; color: #475569; }
+.matrix .mx-col, .matrix .mx-row { background: #1e3a5f; color: #fff; font-weight: 700; text-align: center; }
+.matrix .mx-row { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.matrix > div { overflow-wrap: anywhere; min-width: 0; }
+.matrix .en { display: block; font-size: .68rem; font-weight: 500; opacity: .85; }
+@media (max-width: 480px) { .matrix { font-size: .72rem; } .matrix > div { padding: .45rem .3rem; } .matrix .mx-cell b { font-size: .8rem; } }
+.matrix .mx-cell { text-align: center; }
+.matrix .mx-cell.ok { background: #ecfdf5; }
+.matrix .mx-cell.mid { background: #fffbeb; }
+.matrix .mx-cell.ng { background: #fef2f2; }
+.matrix .mx-cell b { display: block; font-size: .92rem; }
+table.tbs select { border: 1px solid #94a3b8; border-radius: .35rem; padding: .25rem .3rem; font-size: .8rem; max-width: 100%; }
+table.tbs select.ok { border-color: #059669; background: #ecfdf5; }
+table.tbs select.ng { border-color: #dc2626; background: #fef2f2; }
+
+.ruler > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .ruler { font-size: .72rem; } .ruler b { font-size: .78rem; } }
+
+  </style>
+</head>
+<body>
+  <header class="header-gradient text-white">
+    <div class="max-w-4xl mx-auto px-4 py-7">
+      <p class="text-xs font-bold bg-white/20 inline-block rounded px-2 py-1 mb-3">FAR 復習シート｜ASC 205-20</p>
+      <h1 class="text-xl md:text-2xl font-bold leading-snug">非継続事業：判定と税引後表示</h1>
+      <p class="text-sm mt-3 leading-relaxed text-white/90">全体図で判定の軸を確認し、差がつく論点と初見問題を解いて復習します。</p>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+    <nav class="toc" aria-label="目次"><a href="#map">1 全体図</a><a href="#points">2 差がつく論点</a><a href="#traps">3 引っかけ</a><a href="#mc">4 確認問題</a><a href="#check">5 チェック</a></nav>
+
+    <section id="map" class="section-card">
+      <h2><span class="sec-no">1</span>全体図：判断の流れ</h2>
+      
+      <div class="facts"><p class="font-bold mb-1">例：主要事業を売却した企業</p><ul><li>継続事業の税引前利益 $500,000、売却事業の営業利益 $60,000、処分損 $100,000</li><li>税率25%。売却は事業・財務成績に重大な影響を与える戦略的転換。</li></ul></div>
+      <div class="flow diagram-visual"><div class="flow-step "><span class="flow-no">1</span><div><b>分類</b><p>処分済み、又は売却目的保有に分類した構成単位。戦略的転換かつ企業全体への重大な影響を確認。</p></div></div><div class="flow-step "><span class="flow-no">2</span><div><b>継続事業</b><p>500,000 × (1 − 25%) = 375,000</p></div></div><div class="flow-step "><span class="flow-no">3</span><div><b>非継続事業</b><p>(60,000 − 100,000) × (1 − 25%) = −30,000</p></div></div><div class="flow-step key"><span class="flow-no">4</span><div><b>当期純利益</b><p>375,000 − 30,000 = 345,000</p></div></div></div>
+      <div class="table-wrap"><table class="je"><thead><tr><th>Income statement</th><th>Amount</th></tr></thead><tbody><tr><td>Income from continuing operations</td><td>$375,000</td></tr><tr><td>Loss from discontinued operations, net of tax</td><td>($30,000)</td></tr><tr><td>Net income</td><td>$345,000</td></tr></tbody></table></div>
+      
+    </section>
+
+    <section id="points" class="section-card">
+      <h2><span class="sec-no">2</span>差がつく論点</h2>
+      
+      <div class="point"><div class="point-head"><span class="point-no">論点1</span>戦略的転換と重大な影響</div><div class="rule">主要な事業部門・地域・主要持分法投資の処分などを検討。単なる固定資産売却は原則該当しません。</div><div class="calc">主要事業を丸ごと売却して撤退するのは該当し得る。</div><div class="miss"><b>こう間違える：</b>機械を売却予定に分類＝非継続事業と即断。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点2</span>処分日までの営業損益も含む</div><div class="rule">営業損益、処分損益・売却目的への分類時の評価損を含め、税引後で区分表示します。</div><div class="calc">60,000−100,000＝−40,000、税効果10,000、純損失30,000。</div><div class="miss"><b>こう間違える：</b>処分損75,000だけを表示。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点3</span>翌期売却でも分類時から評価</div><div class="rule">売却目的の要件を満たした期に帳簿価額と売却費用控除後公正価値の低い方に測定し、償却を停止します。</div><div class="calc">期末まで売れなくても分類基準を満たし戦略的転換なら非継続事業として区分。</div><div class="miss"><b>こう間違える：</b>翌期に予想する営業損失を当期に先取りする。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点4</span>例外・比較表示</div><div class="rule">取得時に売却目的保有の基準を満たす事業・非営利活動も非継続事業です。比較損益計算書の過年度も同事業の損益を区分し、資産・負債を相殺しません。</div><div class="calc">売却事業の過年度利益も非継続事業区分へ組替。</div><div class="miss"><b>こう間違える：</b>過年度は継続事業のままにする。</div></div>
+      
+    </section>
+
+    <section id="traps" class="section-card">
+      <h2><span class="sec-no">3</span>引っかけ一覧</h2>
+      
+      <div class="table-wrap"><table class="traps"><thead><tr><th>問題文の言葉</th><th>確認すること</th><th>よくある誤答</th></tr></thead><tbody><tr><td>major line of business</td><td>戦略的転換と重大な影響</td><td>重要な機械を売るだけで該当</td></tr><tr><td>held for sale</td><td>分類時から測定</td><td>売却日にだけ評価</td></tr><tr><td>net of tax</td><td>税引後</td><td>税引前表示</td></tr><tr><td>component operating results</td><td>処分日までの損益も含む</td><td>売却損益のみ</td></tr><tr><td>comparative statements</td><td>過年度も再分類</td><td>当期のみ変更</td></tr><tr><td>assets and liabilities</td><td>個別表示</td><td>相殺</td></tr></tbody></table></div>
+      
+    </section>
+
+    <section id="mc" class="section-card">
+      <h2><span class="sec-no">4</span>確認問題（初見の設定）</h2>
+      
+      <div class="mc-card">
+        <p class="mc-label">問題1｜判定</p>
+        <p class="en-stem">Which disposal is most likely to qualify as a discontinued operation under ASC 205-20?</p>
+        <div class="choices">A. Sale of one delivery truck<br>B. Disposal of a major geographic operation representing a strategic shift with a major effect<br>C. Replacement of an obsolete machine<br>D. Sale of excess office furniture</div>
+        <details><summary>和訳を見る</summary><div class="body">非継続事業に該当する可能性が最も高い処分は？</div></details>
+        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：B</b><br>Bは戦略的転換かつ重大な影響。A/C/Dは単なる資産処分で条件がない。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題2｜金額</p>
+        <p class="en-stem">A qualifying discontinued component earned $45,000 before tax and incurred a disposal loss of $65,000. Tax rate is 20%. What is the net-of-tax loss?</p>
+        <div class="choices">A. $52,000<br>B. $20,000<br>C. $16,000<br>D. $13,000</div>
+        <details><summary>和訳を見る</summary><div class="body">営業利益45,000、処分損65,000、税率20%。税引後損失は？</div></details>
+        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：C</b><br>(65,000−45,000)×80%=16,000。Aは処分損だけ、Bは税引前、Dは処分損の税額。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題3｜売却目的の測定</p>
+        <p class="en-stem">A qualifying component has a long-lived asset carrying amount of $170,000, fair value $150,000, and costs to sell $7,000 when classified as held for sale. What write-down is recognized?</p>
+        <div class="choices">A. $27,000<br>B. $20,000<br>C. $7,000<br>D. $0</div>
+        <details><summary>和訳を見る</summary><div class="body">分類時、簿価170,000、時価150,000、売却費用7,000。評価損は？</div></details>
+        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：A</b><br>170,000−(150,000−7,000)=27,000。Bは売却費用なし、Cは費用のみ、Dは認識漏れ。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題4｜比較表示</p>
+        <p class="en-stem">A major business disposal qualifies as a discontinued operation in Year 2. How is Year 1 comparative income presented?</p>
+        <div class="choices">A. Do not change Year 1 presentation<br>B. Remove the component results from net income<br>C. Offset its results against disposal liabilities<br>D. Reclassify the component results to discontinued operations</div>
+        <details><summary>和訳を見る</summary><div class="body">Year 2に非継続事業となった場合、Year 1の比較損益表示は？</div></details>
+        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：D</b><br>比較期間も組替表示。Aは未組替、Bは純利益を誤変更、Cは相殺誤り。</div></details>
+      </div>
+      <div class="mc-card tbs-block" data-tbs="13">
+        <p class="mc-label">問題5｜TBS形式：税引後表示</p>
+        <p class="text-[13px] leading-relaxed mb-2">別の企業：継続事業税引前利益 $640,000、非継続事業の営業損失 $30,000、分類時評価損 $50,000、税率25%。損失は正数で入力。（マイナスは「-」を付けて入力）</p>
+        <div class="table-wrap"><table class="tbs"><thead><tr><th>項目</th><th class="text-right">金額</th></tr></thead><tbody><tr><td>継続事業税引後利益</td><td class="num"><input inputmode="numeric" data-ans="480000" aria-label="継続事業税引後利益"></td></tr><tr><td>非継続事業税引前損失</td><td class="num"><input inputmode="numeric" data-ans="80000" aria-label="非継続事業税引前損失"></td></tr><tr><td>非継続事業税額軽減</td><td class="num"><input inputmode="numeric" data-ans="20000" aria-label="非継続事業税額軽減"></td></tr><tr><td>非継続事業税引後損失</td><td class="num"><input inputmode="numeric" data-ans="60000" aria-label="非継続事業税引後損失"></td></tr><tr><td>純利益</td><td class="num"><input inputmode="numeric" data-ans="420000" aria-label="純利益"></td></tr></tbody></table></div>
+        <div class="mt-3 flex flex-wrap items-center gap-3">
+          <button type="button" class="btn tbs-check"><i data-lucide="check-circle" class="w-4 h-4"></i>答え合わせ</button>
+          <span class="tbs-result text-sm font-bold"></span>
+        </div>
+        <details><summary>解説を見る</summary><div class="body">640,000×75%=480,000。損失80,000、税効果20,000、税引後60,000、純利益420,000。</div></details>
+      </div>
+      
+    </section>
+
+    <section id="check" class="section-card">
+      <h2><span class="sec-no">5</span>見ないで言えるかチェック</h2>
+      
+      <ul class="check"><li><input type="checkbox" id="c14-1"><label for="c14-1">戦略的転換と重大な影響を説明できる</label></li><li><input type="checkbox" id="c14-2"><label for="c14-2">営業損益・処分損益をまとめられる</label></li><li><input type="checkbox" id="c14-3"><label for="c14-3">税引後表示と比較表示を説明できる</label></li></ul>
+      <p class="text-xs text-slate-500 mt-4">オリジナル教材。第三者問題・商用テキストの転載なし。</p>
+    </section>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+    document.querySelectorAll('.tbs-block').forEach((box) => {
+      box.querySelector('.tbs-check').addEventListener('click', () => {
+        const inputs = box.querySelectorAll('table.tbs input, table.tbs select');
+        let ok = 0;
+        inputs.forEach((el) => {
+          if (el.tagName === 'SELECT') {
+            const hitSel = el.value !== '' && el.value === el.dataset.ans;
+            el.classList.toggle('ok', hitSel);
+            el.classList.toggle('ng', !hitSel);
+            if (hitSel) ok++;
+            return;
+          }
+          const v = Number(String(el.value).replace(/[,\s$＄]/g, '').replace(/[−ー–]/g, '-').replace(/^\((.*)\)$/, '-$1'));
+          const hit = el.value.trim() !== '' && v === Number(el.dataset.ans);
+          el.classList.toggle('ok', hit);
+          el.classList.toggle('ng', !hit);
+          if (hit) ok++;
+        });
+        box.querySelector('.tbs-result').textContent = `${inputs.length}問中 ${ok}問正解`;
+      });
+    });
+  </script>
+</body>
+</html>
