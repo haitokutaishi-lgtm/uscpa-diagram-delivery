@@ -1,8 +1,8 @@
 {
  "_comment": "自動生成（ops/build_daily_bank.py）。手で直さない。追加の問題は daily-extra-questions.json へ。",
  "counts": {
-  "FAR": 54,
-  "AUD": 30
+  "FAR": 58,
+  "AUD": 34
  },
  "questions": [
   {
@@ -633,6 +633,90 @@
     "steps": "A：特に難しい、主観的、または複雑な判断の条件が不足します。\nB：委員会への伝達または伝達義務の条件を満たしません。\nC：重要な勘定・開示との関連がありません。\nD：委員会への伝達要件、重要な勘定との関連、特に複雑な監査判断の3つがそろっています。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-report-paragraphs/"
+   }
+  },
+  {
+   "id": "aud-review-compilation#1",
+   "subject": "AUD",
+   "slug": "aud-review-compilation",
+   "topic": "レビュー・調製・作成業務｜保証と報告",
+   "text": "Which engagement under SSARS provides limited assurance regarding a nonissuer’s financial statements?",
+   "choiceA": "Preparation",
+   "choiceB": "Compilation",
+   "choiceC": "Review",
+   "choiceD": "Bookkeeping",
+   "correctAnswer": "C",
+   "explanation": "正解：C",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "レビュー・調製・作成業務｜保証と報告",
+    "conceptBody": "【和訳】\n非公開会社の財務諸表に関するSSARSの業務で、限定的保証を提供するものは？",
+    "steps": "レビューは限定的保証。A・Bは保証なし、Dは帳簿記帳であり限定的保証を提供するレビューではない。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-review-compilation/"
+   }
+  },
+  {
+   "id": "aud-review-compilation#2",
+   "subject": "AUD",
+   "slug": "aud-review-compilation",
+   "topic": "レビュー・調製・作成業務｜独立性と調製",
+   "text": "A CPA is not independent of a nonissuer client. Management requests a compilation engagement under SSARS, and all other requirements are satisfied. What should the CPA do?",
+   "choiceA": "Decline every engagement involving the client’s financial statements",
+   "choiceB": "Perform the compilation and disclose the lack of independence in the compilation report",
+   "choiceC": "Perform the compilation but omit any disclosure of independence",
+   "choiceD": "Issue a review report disclosing the lack of independence",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "レビュー・調製・作成業務｜独立性と調製",
+    "conceptBody": "【和訳】\n独立性を欠くCPAに調製業務の依頼。他の要件は満たす。CPAはどうすべきか？",
+    "steps": "独立性欠如を報告書に記載すれば調製は可能。D：レビューは不可。C：欠如を開示。A：作成や調製まで一律不可ではない。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-review-compilation/"
+   }
+  },
+  {
+   "id": "aud-review-compilation#3",
+   "subject": "AUD",
+   "slug": "aud-review-compilation",
+   "topic": "レビュー・調製・作成業務｜複合：業務の判定と報告",
+   "text": "A nonissuer hires a CPA to prepare financial statements as a separate engagement under SSARS. Management does not request a report or assurance. The CPA can include a statement on each page that no assurance is provided. Which action is appropriate?",
+   "choiceA": "Issue a compilation report",
+   "choiceB": "Obtain limited assurance and issue a review report",
+   "choiceC": "Perform a preparation engagement with the no-assurance statement on each page and ordinarily no report",
+   "choiceD": "Decline the engagement unless the CPA is independent",
+   "correctAnswer": "C",
+   "explanation": "正解：C",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "レビュー・調製・作成業務｜複合：業務の判定と報告",
+    "conceptBody": "【和訳】\n非公開会社は独立したSSARS財務諸表作成業務を依頼し、報告書も保証も求めない。各頁に無保証の記載可。適切な対応は？",
+    "steps": "作成業務では各頁に無保証を表示し通常報告書を出さない。A：調製とは別業務。B：レビューの要求なし。D：独立性評価は不要。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-review-compilation/"
+   }
+  },
+  {
+   "id": "aud-review-compilation#4",
+   "subject": "AUD",
+   "slug": "aud-review-compilation",
+   "topic": "レビュー・調製・作成業務｜レビューの証拠不足",
+   "text": "During a review engagement under SSARS, the accountant is unable to obtain sufficient appropriate review evidence to form a conclusion, even after attempting additional procedures. What is the appropriate response?",
+   "choiceA": "Issue a disclaimer of audit opinion in a review report",
+   "choiceB": "Issue an unmodified review conclusion",
+   "choiceC": "Withdraw from the engagement",
+   "choiceD": "Issue an adverse conclusion solely because evidence is unavailable",
+   "correctAnswer": "C",
+   "explanation": "正解：C",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "レビュー・調製・作成業務｜レビューの証拠不足",
+    "conceptBody": "【和訳】\nレビュー中、追加手続でも結論の基礎となる十分かつ適切なレビュー証拠を入手できない。適切な対応は？",
+    "steps": "十分な証拠が得られなければ業務を辞退する。B：結論の基礎がない。A：監査の意見差控えとは異なる。D：証拠不足は重要な虚偽表示が判明したケースとは異なる。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-review-compilation/"
    }
   },
   {
@@ -1515,6 +1599,90 @@
     "steps": "A：新規寄付も制限あり側から差し引く。\nB：新規寄付を制限あり側へ加える。\nD：制限解除を反映しない。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/nfp-contributions-net-assets/"
+   }
+  },
+  {
+   "id": "ppe-impairment-held-for-use#1",
+   "subject": "FAR",
+   "slug": "ppe-impairment-held-for-use",
+   "topic": "固定資産の減損｜回収可能なら減損なし",
+   "text": "A held-and-used machine has a carrying amount of $96,000 and estimated undiscounted net cash flows of $105,000. Its fair value is $70,000. An impairment indicator exists. What loss should be recognized?",
+   "choiceA": "$0",
+   "choiceB": "$26,000",
+   "choiceC": "$35,000",
+   "choiceD": "$9,000",
+   "correctAnswer": "A",
+   "explanation": "正解：A",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "固定資産の減損｜回収可能なら減損なし",
+    "conceptBody": "【和訳】\n使用目的の機械の簿価96,000、割引前正味CF105,000、公正価値70,000。減損の兆候あり。損失はいくら？",
+    "steps": "96,000 ≤ 105,000で回収可能。D：CFと簿価の差。B：回収可能性を無視。C：CFと公正価値の差。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/ppe-impairment-held-for-use/"
+   }
+  },
+  {
+   "id": "ppe-impairment-held-for-use#2",
+   "subject": "FAR",
+   "slug": "ppe-impairment-held-for-use",
+   "topic": "固定資産の減損｜使用目的：減損後の償却",
+   "text": "A held-and-used asset has a carrying amount of $150,000, undiscounted cash flows of $132,000, and fair value of $90,000. Its remaining useful life is five years and residual value is $10,000. Immediately after impairment, what are the impairment loss and annual straight-line depreciation, respectively?",
+   "choiceA": "$60,000 and $18,000",
+   "choiceB": "$60,000 and $16,000",
+   "choiceC": "$18,000 and $28,000",
+   "choiceD": "$18,000 and $24,400",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "固定資産の減損｜使用目的：減損後の償却",
+    "conceptBody": "【和訳】\n使用目的の資産：簿価150,000、割引前CF132,000、公正価値90,000。残存5年・残存価額10,000。減損額と減損直後の年間定額償却額は？",
+    "steps": "回収不能→150,000 − 90,000＝60,000。年償却は (90,000 − 10,000)÷5＝16,000。C：誤った損失と旧簿価で償却。A：残存価額を無視。D：CFを簿価にしている。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/ppe-impairment-held-for-use/"
+   }
+  },
+  {
+   "id": "ppe-impairment-held-for-use#3",
+   "subject": "FAR",
+   "slug": "ppe-impairment-held-for-use",
+   "topic": "固定資産の減損｜売却目的の測定",
+   "text": "A machine qualified as held for sale at year-end. Carrying amount was $78,000, fair value was $73,000, and costs to sell were $4,000. What is the write-down?",
+   "choiceA": "$0",
+   "choiceB": "$4,000",
+   "choiceC": "$5,000",
+   "choiceD": "$9,000",
+   "correctAnswer": "D",
+   "explanation": "正解：D",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "固定資産の減損｜売却目的の測定",
+    "conceptBody": "【和訳】\n売却目的分類時、簿価78,000、公正価値73,000、売却費用4,000。評価損はいくら？",
+    "steps": "78,000 − (73,000 − 4,000)＝9,000。B：売却費用だけ。C：売却費用を無視。A：評価減が必要。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/ppe-impairment-held-for-use/"
+   }
+  },
+  {
+   "id": "ppe-impairment-held-for-use#4",
+   "subject": "FAR",
+   "slug": "ppe-impairment-held-for-use",
+   "topic": "固定資産の減損｜累積評価損の回復上限",
+   "text": "An asset with an initial carrying amount of $200,000 was classified as held for sale and written down to $162,000. At the next reporting date, its fair value less costs to sell is $210,000. What gain should be recognized?",
+   "choiceA": "$0",
+   "choiceB": "$38,000",
+   "choiceC": "$10,000",
+   "choiceD": "$48,000",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "固定資産の減損｜累積評価損の回復上限",
+    "conceptBody": "【和訳】\n分類時の簿価200,000から162,000に評価減。翌期、売却費用控除後の公正価値が210,000。認識する回復益は？",
+    "steps": "累積評価損38,000が上限。D：回復幅の全額。C：旧簿価超過分だけ。A：使用目的の規則と混同。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/ppe-impairment-held-for-use/"
    }
   },
   {
