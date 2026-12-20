@@ -1,0 +1,247 @@
+{
+  "version": 2,
+  "subject": "AUD",
+  "knowledge": {
+    "aud_text": "AUD論点まとめ.md 18-12〜18-14",
+    "asc": "AU-C 530 / MUS（PPS）",
+    "updated": "2026-12-20",
+    "sources": [
+      "AICPA Audit Sampling / AU-C 530"
+    ]
+  },
+  "post": {
+    "name": "金額単位サンプリング：抽出と虚偽表示の推定",
+    "hook_q": "サンプリング間隔より大きな残高が虚偽表示を含むとき、tainting percentageを間隔に掛けるのでしょうか？",
+    "hook_where": "全体図と差がつく論点",
+    "bullets": [
+      "判定・計算の全体図で整理",
+      "誤答の理由と処理の違いを確認",
+      "初見の英語MC4問＋TBS（選ぶと自動で答え合わせ）"
+    ]
+  },
+  "meta": {
+    "page_title": "【復習シート】金額単位サンプリング：抽出と虚偽表示の推定",
+    "badge": "AUD 復習シート｜AU-C 530 / MUS（PPS）",
+    "h1_html": "金額単位サンプリング：抽出と虚偽表示の推定",
+    "lead_html": "全体図で判定の軸を確認し、差がつく論点と初見問題を解いて復習します。"
+  },
+  "sections": [
+    {
+      "id": "map",
+      "nav": "全体図",
+      "title_html": "全体図：判断の流れ",
+      "blocks": [
+        {
+          "type": "facts",
+          "title_html": "例：売掛金母集団の過大計上を検証",
+          "items": [
+            "帳簿残高合計 $240,000、サンプル数80、サンプル間隔 $3,000",
+            "抽出項目A：帳簿 $1,500、監査値 $1,200。項目B：帳簿 $6,000、監査値 $5,400。"
+          ]
+        },
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "head": "間隔を決める",
+              "body_html": "240,000 ÷ 80 = 3,000。最初のランダムな開始位置から一定金額間隔で抽出。"
+            },
+            {
+              "head": "間隔未満の項目A",
+              "body_html": "(1,500−1,200)÷1,500 =20%。3,000×20%=600。"
+            },
+            {
+              "head": "間隔以上の項目B",
+              "body_html": "確実に選ばれる項目は実額差600を使う。"
+            },
+            {
+              "head": "評価",
+              "body_html": "推定虚偽表示合計1,200。サンプリングリスクの調整を加えた上限と許容虚偽表示を比較。",
+              "tone": "key"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "points",
+      "nav": "差がつく論点",
+      "title_html": "差がつく論点",
+      "blocks": [
+        {
+          "type": "point",
+          "no": "論点1",
+          "title_html": "抽出単位は金額",
+          "rule_html": "正の帳簿金額が大きいほど選ばれやすい。間隔以上の項目は確実に選ばれます。",
+          "calc_html": "開始位置1,000、間隔3,000なら累計1,000・4,000・7,000に達する項目を抽出。",
+          "miss_html": "3件ごとに抽出する。"
+        },
+        {
+          "type": "point",
+          "no": "論点2",
+          "title_html": "サンプル数を動かす要因",
+          "rule_html": "許容する過誤採択リスク・許容虚偽表示が小さいほど必要なサンプル数は増えます。予想虚偽表示と母集団金額が大きいほど増えます。",
+          "calc_html": "教材の簡便式：信頼性係数2.4、母集団240,000、許容9,000、予想1,800なら 2.4×240,000÷7,200＝80。",
+          "miss_html": "予想虚偽表示が大きいのにサンプル数を減らす。"
+        },
+        {
+          "type": "point",
+          "no": "論点3",
+          "title_html": "推定と上限は別",
+          "rule_html": "間隔未満の項目は汚染率×間隔、間隔以上は発見差額を計上します。以下は過大計上のみの簡便例。",
+          "calc_html": "Aの差300をそのままではなく600と推定。",
+          "miss_html": "推定額1,200だけを許容額と比較し、サンプリングリスクを無視。"
+        },
+        {
+          "type": "point",
+          "no": "論点4",
+          "title_html": "ゼロ残高・負残高・未計上",
+          "rule_html": "正の帳簿残高ベースなのでゼロや未計上取引を直接抽出しにくい。負残高は別層等で検討します。",
+          "calc_html": "網羅性について期末後支払や元資料を別途テスト。",
+          "miss_html": "MUSだけで未計上負債を検出できると判断。"
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "nav": "引っかけ",
+      "title_html": "引っかけ一覧",
+      "blocks": [
+        {
+          "type": "traps",
+          "rows": [
+            [
+              "sampling interval",
+              "母集団金額÷サンプル数",
+              "件数間隔"
+            ],
+            [
+              "random start",
+              "抽出の開始位置",
+              "必ず先頭"
+            ],
+            [
+              "tainting percentage",
+              "差額÷当該項目帳簿金額",
+              "母集団で割る"
+            ],
+            [
+              "larger than interval",
+              "実額差",
+              "間隔倍率"
+            ],
+            [
+              "upper misstatement limit",
+              "リスク調整後の上限",
+              "単純推定のみ"
+            ],
+            [
+              "zero balances",
+              "別手続",
+              "MUSで十分"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc",
+      "nav": "確認問題",
+      "title_html": "確認問題（初見の設定）",
+      "blocks": [
+        {
+          "type": "mcq",
+          "label": "問題1｜間隔",
+          "stem": "The population book value is $360,000 and sample size is 90. What is the sampling interval?",
+          "choices": [
+            "A. $4,000",
+            "B. $40",
+            "C. $3,240",
+            "D. $90"
+          ],
+          "ja_html": "母集団360,000、サンプル90。間隔は？",
+          "answer_html": "<b>正解：A</b><br>360,000÷90=4,000。Bは桁違い、Cは別計算、Dは件数。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題2｜推定",
+          "stem": "An item with book value $2,000 is audited at $1,600. The sampling interval is $5,000. What is the projected overstatement?",
+          "choices": [
+            "A. $400",
+            "B. $1,000",
+            "C. $5,000",
+            "D. $2,000"
+          ],
+          "ja_html": "帳簿2,000、監査値1,600、間隔5,000。推定過大額は？",
+          "answer_html": "<b>正解：B</b><br>400÷2,000×5,000=1,000。Aは実額のみ、Cは率なし、Dは帳簿全額。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題3｜確実抽出項目",
+          "stem": "An item with book value $14,000 is audited at $12,000. The interval is $7,000. What amount is included as the overstatement for this certainty item?",
+          "choices": [
+            "A. $1,000",
+            "B. $7,000",
+            "C. $2,000",
+            "D. $14,000"
+          ],
+          "ja_html": "帳簿14,000、監査値12,000、間隔7,000の確実抽出項目。虚偽表示額は？",
+          "answer_html": "<b>正解：C</b><br>14,000−12,000=2,000。Aは間隔×率、Bは間隔、Dは残高。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題4｜複合：結果の評価",
+          "stem": "Projected overstatement is $3,000, the calculated upper misstatement limit is $8,000, and tolerable misstatement is $6,000. What is the appropriate conclusion?",
+          "choices": [
+            "A. Accept because projected amount is smaller",
+            "B. Ignore the allowance for sampling risk",
+            "C. Conclude fraud occurred automatically",
+            "D. Consider additional procedures or adjustments because the upper limit exceeds tolerable misstatement"
+          ],
+          "ja_html": "推定3,000、上限8,000、許容6,000。結論は？",
+          "answer_html": "<b>正解：D</b><br>上限が許容額超過、追加手続等を検討。A/Bはリスクを無視、Cは不正と断定不可。"
+        },
+        {
+          "type": "tbs",
+          "label": "問題5｜TBS形式：サンプリングの計算",
+          "intro_html": "母集団480,000、サンプル数120。Aは帳簿2,000、監査値1,500。Bは帳簿12,000、監査値11,000。どちらも過大計上。",
+          "rows": [
+            {
+              "label": "間隔",
+              "ans": 4000
+            },
+            {
+              "label": "A：推定過大額",
+              "ans": 1000
+            },
+            {
+              "label": "B：過大額",
+              "ans": 1000
+            },
+            {
+              "label": "推定過大額合計",
+              "ans": 2000
+            }
+          ],
+          "explain_html": "480,000÷120=4,000。A は500÷2,000×4,000=1,000。Bは実額1,000。合計2,000。リスク調整は別途。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "nav": "チェック",
+      "title_html": "見ないで言えるかチェック",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "金額単位と開始位置を説明できる",
+            "小さい項目と大きい項目で推定方法を区別できる",
+            "推定値と上限を区別できる",
+            "MUSの網羅性に対する制約を説明できる"
+          ]
+        }
+      ]
+    }
+  ]
+}

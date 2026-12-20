@@ -1,0 +1,286 @@
+{
+  "version": 2,
+  "subject": "AUD",
+  "knowledge": {
+    "aud_text": "AUD論点まとめ.md 2-14〜2-20",
+    "asc": "AU-C 240（非公開会社の財務諸表監査）",
+    "updated": "2026-12-20",
+    "sources": [
+      "AICPA AU-C 240 Consideration of Fraud in a Financial Statement Audit"
+    ]
+  },
+  "post": {
+    "name": "不正リスク：財務報告の不正と資産の横領",
+    "hook_q": "不正リスクを管理する責任は、監査人と経営者のどちらにあるのでしょうか？",
+    "hook_where": "全体図と差がつく論点",
+    "bullets": [
+      "判定・計算の全体図で整理",
+      "誤答の理由と処理の違いを確認",
+      "初見の英語MC4問＋TBS（選ぶと自動で答え合わせ）"
+    ]
+  },
+  "meta": {
+    "page_title": "【復習シート】不正リスク：財務報告の不正と資産の横領",
+    "badge": "AUD 復習シート｜AU-C 240（非公開会社の財務諸表監査）",
+    "h1_html": "不正リスク：財務報告の不正と資産の横領",
+    "lead_html": "全体図で判定の軸を確認し、差がつく論点と初見問題を解いて復習します。"
+  },
+  "sections": [
+    {
+      "id": "map",
+      "nav": "全体図",
+      "title_html": "全体図：判断の流れ",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "不正の型",
+            "典型例",
+            "監査上の着眼点"
+          ],
+          "rows": [
+            [
+              "不正な財務報告",
+              "架空売上、費用の意図的繰延",
+              "認識時期、仕訳、見積り偏向"
+            ],
+            [
+              "資産の横領",
+              "現金窃盗、架空の支払先",
+              "職務分掌、実在性、照合"
+            ]
+          ]
+        },
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "head": "リスク要因",
+              "body_html": "動機・プレッシャー、機会、姿勢・正当化を評価。"
+            },
+            {
+              "head": "識別・評価",
+              "body_html": "経営者等への質問、チーム内協議、分析的手続等。"
+            },
+            {
+              "head": "リスク対応",
+              "body_html": "不正リスクを踏まえた対応、経営者による統制無効化への手続、必要なコミュニケーション。",
+              "tone": "key"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "points",
+      "nav": "差がつく論点",
+      "title_html": "差がつく論点",
+      "blocks": [
+        {
+          "type": "point",
+          "no": "論点1",
+          "title_html": "不正と誤謬",
+          "rule_html": "意図的な虚偽表示が不正、意図的でない虚偽表示が誤謬です。監査人は重要な虚偽表示がないという合理的保証を得る責任があります。",
+          "calc_html": "売上目標達成のため存在しない販売を記録→不正な財務報告。",
+          "miss_html": "金額が小さいと不正ではない、と分類する。"
+        },
+        {
+          "type": "point",
+          "no": "論点2",
+          "title_html": "経営者による統制無効化",
+          "rule_html": "統制が有効でも経営者によるoverrideリスクへの対応は必要。仕訳及びその他調整のテスト、見積り偏向の検討、重要な異常取引の事業上の合理性の検討を行います。",
+          "calc_html": "経営者のみ承認可能な決算修正仕訳を抽出し根拠を確認。",
+          "miss_html": "内部統制が有効だからoverride対応を省略。"
+        },
+        {
+          "type": "point",
+          "no": "論点3",
+          "title_html": "収益認識の不正リスク",
+          "rule_html": "収益認識に不正リスクがあるとの推定を置いて検討します。事情により推定が当てはまらないと結論づける場合は根拠を文書化。",
+          "calc_html": "売上インセンティブと期末の異常売上があるのでカットオフ等を検討。",
+          "miss_html": "全ての収益アサーションが必ず不正リスクと決めつける。"
+        },
+        {
+          "type": "point",
+          "no": "論点4",
+          "title_html": "経営者責任と監査人対応",
+          "rule_html": "防止・発見の主たる責任は経営者とガバナンス責任者。監査人は職業的懐疑心を維持し、不正・疑いを適切な経営者へ、経営者関与などはガバナンス責任者へ伝達します。",
+          "calc_html": "経営幹部の架空仕訳を知ったら関与した経営者だけに報告して終えない。",
+          "miss_html": "監査人がすべての不正を発見する責任を負うと思う。"
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "nav": "引っかけ",
+      "title_html": "引っかけ一覧",
+      "blocks": [
+        {
+          "type": "traps",
+          "rows": [
+            [
+              "intentional",
+              "不正",
+              "単なる誤謬"
+            ],
+            [
+              "incentive or pressure",
+              "動機・プレッシャー",
+              "機会"
+            ],
+            [
+              "opportunity",
+              "職務分掌不足等",
+              "動機"
+            ],
+            [
+              "management override",
+              "有効な統制でも対応",
+              "省略"
+            ],
+            [
+              "presumed fraud risk in revenue recognition",
+              "収益認識のリスク推定",
+              "常に全アサーション"
+            ],
+            [
+              "professional skepticism",
+              "過去の誠実性だけに頼らない",
+              "無条件で信用"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc",
+      "nav": "確認問題",
+      "title_html": "確認問題（初見の設定）",
+      "blocks": [
+        {
+          "type": "mcq",
+          "label": "問題1｜分類",
+          "stem": "Which example best represents fraudulent financial reporting rather than misappropriation of assets?",
+          "choices": [
+            "A. A clerk steals petty cash",
+            "B. An employee uses a company card for personal purchases",
+            "C. Management records fictitious revenue to meet a profit target",
+            "D. A cashier takes customer receipts"
+          ],
+          "ja_html": "資産横領ではなく不正な財務報告の例は？",
+          "answer_html": "<b>正解：C</b><br>架空売上は意図的財務報告操作。A/B/Dは資産の横領。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題2｜不正リスク要因",
+          "stem": "A bonus plan strongly rewards achieving a sales target. Which fraud risk factor is most directly illustrated?",
+          "choices": [
+            "A. Incentive or pressure",
+            "B. Opportunity",
+            "C. Rationalization",
+            "D. Sampling risk"
+          ],
+          "ja_html": "売上目標を強く報奨する賞与制度。どの要因？",
+          "answer_html": "<b>正解：A</b><br>動機・プレッシャー。Bは仕組み上の機会、Cは正当化、Dは監査サンプリング概念。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題3｜override",
+          "stem": "Which procedure addresses management override risk even when controls appear effective?",
+          "choices": [
+            "A. Omit journal entry testing",
+            "B. Test selected journal entries and other adjustments",
+            "C. Rely solely on management representations",
+            "D. Reduce skepticism because controls are strong"
+          ],
+          "ja_html": "統制が有効でもoverrideに対応する手続は？",
+          "answer_html": "<b>正解：B</b><br>仕訳等をテスト。Aは省略、Cは証拠不足、Dは懐疑心を下げる。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題4｜収益・文書化",
+          "stem": "An auditor concludes that the presumed fraud risk related to revenue recognition is not applicable in a particular engagement. What is required?",
+          "choices": [
+            "A. No further consideration or documentation",
+            "B. Automatically qualify the audit opinion",
+            "C. Discontinue the audit in all circumstances",
+            "D. Document the reasons for the conclusion"
+          ],
+          "ja_html": "収益認識の不正リスク推定が該当しないと判断。必要な対応は？",
+          "answer_html": "<b>正解：D</b><br>理由を文書化。Aは記録漏れ、B/Cは自動的な意見修正・辞退不要。"
+        },
+        {
+          "type": "tbs",
+          "label": "問題5｜TBS形式：分類と対応",
+          "intro_html": "次の事例に最も直接対応する選択肢を選択。",
+          "rows": [
+            {
+              "label": "① 経営者が利益を良く見せるため架空売上を計上。",
+              "ans": "不正な財務報告",
+              "options": [
+                "不正な財務報告",
+                "資産横領",
+                "誤謬"
+              ]
+            },
+            {
+              "label": "② 担当者が会社の現金を盗んだ。",
+              "ans": "資産横領",
+              "options": [
+                "不正な財務報告",
+                "資産横領",
+                "誤謬"
+              ]
+            },
+            {
+              "label": "③ 担当者が意図せず金額を誤入力。",
+              "ans": "誤謬",
+              "options": [
+                "不正な財務報告",
+                "資産横領",
+                "誤謬"
+              ]
+            },
+            {
+              "label": "④ 記帳と資産保管が同一担当でチェック不在。",
+              "ans": "機会",
+              "options": [
+                "動機",
+                "機会",
+                "正当化"
+              ]
+            },
+            {
+              "label": "⑤ 経営者の統制無効化に対応する。",
+              "ans": "仕訳テスト等",
+              "options": [
+                "仕訳テスト等",
+                "懐疑心不要",
+                "全手続省略"
+              ]
+            }
+          ],
+          "explain_html": "①意図的な報告操作、②資産窃取、③非意図的、④統制不足で機会、⑤overrideへ仕訳等をテスト。",
+          "select": true,
+          "value_head": "判断"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "nav": "チェック",
+      "title_html": "見ないで言えるかチェック",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "不正2分類と誤謬を区別できる",
+            "不正リスク要因3要素を言える",
+            "override対応の3手続を言える",
+            "収益認識リスク推定の扱いを説明できる"
+          ]
+        }
+      ]
+    }
+  ]
+}

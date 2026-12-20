@@ -1,0 +1,282 @@
+{
+  "version": 2,
+  "subject": "AUD",
+  "knowledge": {
+    "aud_text": "AUD論点まとめ.md 11-10〜11-14",
+    "asc": "AU-C 560 / ASC 855",
+    "updated": "2026-12-20",
+    "sources": [
+      "https://us.aicpa.org/content/dam/aicpa/research/standards/auditattest/downloadabledocuments/au-c-00560.pdf"
+    ]
+  },
+  "post": {
+    "name": "後発事象：監査手続と報告書の日付",
+    "hook_q": "監査報告書の日付後、発行前に重要な事実を知った場合、報告書をそのまま発行してよいですか？",
+    "hook_where": "全体図と差がつく論点",
+    "bullets": [
+      "判定・計算の全体図で整理",
+      "誤答の理由と処理の違いを確認",
+      "初見の英語MC4問＋TBS（選ぶと自動で答え合わせ）"
+    ]
+  },
+  "meta": {
+    "page_title": "【復習シート】後発事象：監査手続と報告書の日付",
+    "badge": "AUD 復習シート｜AU-C 560 / ASC 855",
+    "h1_html": "後発事象：監査手続と報告書の日付",
+    "lead_html": "全体図で判定の軸を確認し、差がつく論点と初見問題を解いて復習します。"
+  },
+  "sections": [
+    {
+      "id": "map",
+      "nav": "全体図",
+      "title_html": "全体図：判断の流れ",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "head": "12/31：財務諸表日",
+              "body_html": "期末の状況を裏付けるものは修正。期末後に発生した状況は重要なら注記。"
+            },
+            {
+              "head": "2/10：監査報告書日",
+              "body_html": "この日まで後発事象の監査手続を実施し、必要な修正・開示が反映されているか確認。"
+            },
+            {
+              "head": "2/25：報告書発行日",
+              "body_html": "報告書日以降に通常の追加手続義務はない。ただし、新たな事実を知った場合は必要な対応を検討。"
+            },
+            {
+              "head": "発行後",
+              "body_html": "知った事実が当初の報告書に影響し得るなら、経営者等と協議し、修正や利用防止措置を検討。",
+              "tone": "key"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "事象",
+            "財務諸表処理"
+          ],
+          "rows": [
+            [
+              "期末前の財政悪化が原因の期末後の破産",
+              "期末売掛金の評価を修正"
+            ],
+            [
+              "期末後の災害で資産焼失",
+              "期末残高は修正せず重要なら注記"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "points",
+      "nav": "差がつく論点",
+      "title_html": "差がつく論点",
+      "blocks": [
+        {
+          "type": "point",
+          "no": "論点1",
+          "title_html": "後発事象の種類",
+          "rule_html": "期末時点の状況について追加証拠を与える事象はrecognized。後から新たに生じた状況はnonrecognized。",
+          "calc_html": "期末時点で係争していた訴訟の和解額は見積りの判断材料。",
+          "miss_html": "支払日が翌期なので期末の負債を修正しない。"
+        },
+        {
+          "type": "point",
+          "no": "論点2",
+          "title_html": "報告書日までの手続",
+          "rule_html": "経営者への質問、議事録・最新の中間財務諸表の閲覧、後発事象識別手続の理解、確認書等。必要に応じ弁護士への質問。",
+          "calc_html": "決算後の大きな取引や偶発債務について質問。",
+          "miss_html": "後発事象は経営者責任だから監査人は確認不要とする。"
+        },
+        {
+          "type": "point",
+          "no": "論点3",
+          "title_html": "二重日付（dual dating）",
+          "rule_html": "報告書日後に判明した事項を財務諸表で修正した場合、条件に応じ当該修正に限定した追加日付、又は報告書全体を新日付にすることが可能。後者では後発事象手続も新日付まで延長します。",
+          "calc_html": "2/10報告書日、注記X修正2/18：追加日付を注記Xに限定する選択肢。",
+          "miss_html": "単一の新日付にしても責任範囲は旧日付までと考える。"
+        },
+        {
+          "type": "point",
+          "no": "論点4",
+          "title_html": "発行後に判明した事実",
+          "rule_html": "監査人に常時探索義務はないが、知っていれば報告書を変更したと考えられる事実は協議し、財務諸表修正の必要性と経営者の対応を評価します。",
+          "calc_html": "必要な修正を拒まれた場合、既存報告書への依拠を防ぐ対応を検討。",
+          "miss_html": "発行済みだから一切対応不要。"
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "nav": "引っかけ",
+      "title_html": "引っかけ一覧",
+      "blocks": [
+        {
+          "type": "traps",
+          "rows": [
+            [
+              "conditions existed at year-end",
+              "修正",
+              "注記のみ"
+            ],
+            [
+              "arose after year-end",
+              "重要なら注記",
+              "期末残高修正"
+            ],
+            [
+              "subsequent events procedures",
+              "報告書日まで",
+              "発行日まで常に実施"
+            ],
+            [
+              "dual date",
+              "当該修正に責任を限定",
+              "全手続延長"
+            ],
+            [
+              "later report date",
+              "新日付まで手続延長",
+              "旧日付まで"
+            ],
+            [
+              "subsequently discovered facts",
+              "影響を評価",
+              "探索義務なし=無視"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc",
+      "nav": "確認問題",
+      "title_html": "確認問題（初見の設定）",
+      "blocks": [
+        {
+          "type": "mcq",
+          "label": "問題1｜期末状況",
+          "stem": "A customer was in severe financial distress at year-end and went bankrupt before the auditor report date. What is the likely appropriate treatment of the related receivable?",
+          "choices": [
+            "A. Adjust the year-end allowance if necessary",
+            "B. Only disclose regardless of collectibility",
+            "C. Recognize sales again",
+            "D. Do nothing because bankruptcy occurred after year-end"
+          ],
+          "ja_html": "期末時点で財政悪化、監査報告書日前に破産。売掛金は？",
+          "answer_html": "<b>正解：A</b><br>既存状況の追加証拠、必要なら引当修正。B/Dは時点誤認、Cは無関係。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題2｜期末後に発生",
+          "stem": "A fire after year-end destroys a material factory that was undamaged at year-end. What is generally appropriate?",
+          "choices": [
+            "A. Write down the factory at year-end",
+            "B. Disclose the material nonrecognized subsequent event",
+            "C. Recognize a year-end liability equal to replacement cost",
+            "D. Backdate the financial statements to the fire date"
+          ],
+          "ja_html": "期末後に初めて発生した火災。期末は損傷なし。処理は？",
+          "answer_html": "<b>正解：B</b><br>新規状況なので重要なら開示。A/Cは遡及認識、Dは日付変更不適切。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題3｜二重日付",
+          "stem": "A material event becomes known after the original report date but before release. Management revises a note. Which approach may limit the auditor’s additional dating responsibility to that revision?",
+          "choices": [
+            "A. Use the new date alone",
+            "B. Use the release date for all sections",
+            "C. Dual-date the report for the revision",
+            "D. Use the original date without addressing the revision"
+          ],
+          "ja_html": "報告書日後・発行前、重要事象を知り注記改訂。責任を改訂部分に限定する方法は？",
+          "answer_html": "<b>正解：C</b><br>二重日付。A/Bは責任の延長、Dは改訂を反映しない。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題4｜発行後",
+          "stem": "After release, an auditor learns a fact that may have affected the report had it been known at the report date. What should the auditor do first?",
+          "choices": [
+            "A. Ignore it because the report was released",
+            "B. Automatically disclaim the prior opinion",
+            "C. Send a revised report without management involvement",
+            "D. Discuss the matter with management and determine whether revision is needed"
+          ],
+          "ja_html": "発行後に当初報告に影響し得る事実を知った。まず？",
+          "answer_html": "<b>正解：D</b><br>経営者等と協議して修正必要性を判断。Aは無視、Bは自動判断、Cは経営者との協議を省く。"
+        },
+        {
+          "type": "tbs",
+          "label": "問題5｜TBS形式：状況別の対応",
+          "intro_html": "重要性がある場合を前提に、適切な処理・対応を選択。",
+          "rows": [
+            {
+              "label": "① 期末の訴訟に関する和解額が報告書日前に確定。",
+              "ans": "修正",
+              "options": [
+                "修正",
+                "重要なら注記",
+                "通常対応不要",
+                "経営者と協議し対応を評価"
+              ]
+            },
+            {
+              "label": "② 期末後に初めて起きた自然災害。",
+              "ans": "重要なら注記",
+              "options": [
+                "修正",
+                "重要なら注記",
+                "通常対応不要",
+                "経営者と協議し対応を評価"
+              ]
+            },
+            {
+              "label": "③ 発行後に報告書を変え得る事実を知った。",
+              "ans": "経営者と協議し対応を評価",
+              "options": [
+                "修正",
+                "重要なら注記",
+                "通常対応不要",
+                "経営者と協議し対応を評価"
+              ]
+            },
+            {
+              "label": "④ 報告書日以降、新たな事実を知っておらず通常の追加監査手続。",
+              "ans": "通常対応不要",
+              "options": [
+                "修正",
+                "重要なら注記",
+                "通常対応不要",
+                "経営者と協議し対応を評価"
+              ]
+            }
+          ],
+          "explain_html": "①既存状況の追加証拠→修正。②新規状況→注記。③新事実→協議・対応を評価。④通常の追加探索義務なし。",
+          "select": true,
+          "value_head": "判断"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "nav": "チェック",
+      "title_html": "見ないで言えるかチェック",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "報告書日・発行日を区別",
+            "後発事象2種を判定",
+            "二重日付の責任範囲を説明",
+            "発行後の対応を説明"
+          ]
+        }
+      ]
+    }
+  ]
+}

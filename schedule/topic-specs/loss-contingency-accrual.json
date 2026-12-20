@@ -1,0 +1,263 @@
+{
+  "version": 2,
+  "subject": "FAR",
+  "knowledge": {
+    "far_text": "FAR1-3_全範囲サンプル.md 4-8〜4-9",
+    "asc": "ASC 450-20",
+    "updated": "2026-12-20",
+    "sources": [
+      "https://storage.fasb.org/2023%20FRIC%20Materials.pdf"
+    ]
+  },
+  "post": {
+    "name": "偶発損失：認識・開示・レンジの測定",
+    "hook_q": "訴訟損失が$40,000〜$80,000でどの金額も同程度にあり得る場合、いくら計上しますか？",
+    "hook_where": "全体図と差がつく論点",
+    "bullets": [
+      "判定・計算の全体図で整理",
+      "誤答の理由と処理の違いを確認",
+      "初見の英語MC4問＋TBS（入力すると自動で答え合わせ）"
+    ]
+  },
+  "meta": {
+    "page_title": "【復習シート】偶発損失：認識・開示・レンジの測定",
+    "badge": "FAR 復習シート｜ASC 450-20",
+    "h1_html": "偶発損失：認識・開示・レンジの測定",
+    "lead_html": "全体図で判定の軸を確認し、差がつく論点と初見問題を解いて復習します。"
+  },
+  "sections": [
+    {
+      "id": "map",
+      "nav": "全体図",
+      "title_html": "全体図：判断の流れ",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "head": "過去の事象",
+              "body_html": "期末に負債発生または資産毀損の可能性が高いか確認"
+            },
+            {
+              "head": "Probable ＋ reasonably estimable",
+              "body_html": "認識：最善の見積額。範囲で最善がなければ下限を認識。"
+            },
+            {
+              "head": "Reasonably possible ／ probableだが見積不能",
+              "body_html": "原則として注記（性質、見積損失額又は範囲、見積不能ならその旨）。"
+            },
+            {
+              "head": "Remote",
+              "body_html": "一般的に認識・開示不要。保証など例外あり。",
+              "tone": "key"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "例：期末訴訟の見積",
+            "認識",
+            "追加開示"
+          ],
+          "rows": [
+            [
+              "probable 40,000〜80,000、最善なし",
+              "$40,000",
+              "追加損失の合理的可能性があれば最大$40,000等"
+            ],
+            [
+              "probable、最善60,000",
+              "$60,000",
+              "追加損失の可能性等"
+            ],
+            [
+              "reasonably possible",
+              "なし",
+              "性質・見積額等"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "points",
+      "nav": "差がつく論点",
+      "title_html": "差がつく論点",
+      "blocks": [
+        {
+          "type": "point",
+          "no": "論点1",
+          "title_html": "二つの条件",
+          "rule_html": "期末時点の損失発生がprobableかつ金額を合理的に見積可能なら計上します。",
+          "calc_html": "期末時点の訴訟を翌期の判決が裏付けるなら、発行前に得た情報を認識判定に含める。",
+          "miss_html": "判決前は必ずゼロ。"
+        },
+        {
+          "type": "point",
+          "no": "論点2",
+          "title_html": "範囲の測定",
+          "rule_html": "最善見積があればその金額、なければ範囲の最小値を計上します。",
+          "calc_html": "40,000〜80,000で最善なし＝40,000。仕訳：Dr Loss / Cr Liability 40,000。",
+          "miss_html": "平均60,000を選ぶ。"
+        },
+        {
+          "type": "point",
+          "no": "論点3",
+          "title_html": "追加損失の開示",
+          "rule_html": "認識した損失を超える追加損失が合理的に可能なら、追加の見積額・範囲又は見積不能を注記。",
+          "calc_html": "認識40,000、最大80,000なら追加損失最大40,000の可能性を説明。",
+          "miss_html": "計上したため開示は常に不要と判断。"
+        },
+        {
+          "type": "point",
+          "no": "論点4",
+          "title_html": "偶発利得・特殊な保証",
+          "rule_html": "偶発利得は未実現のうちに認識しない。保証取引等は別基準の認識・開示要件も確認します。",
+          "calc_html": "訴訟で勝訴が予想されても未実現の利得を前倒し計上しない。",
+          "miss_html": "損失と同じprobable基準で利得計上。"
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "nav": "引っかけ",
+      "title_html": "引っかけ一覧",
+      "blocks": [
+        {
+          "type": "traps",
+          "rows": [
+            [
+              "probable",
+              "合理的に見積可能か",
+              "probableだけで計上"
+            ],
+            [
+              "reasonably estimable",
+              "金額条件",
+              "見積不能でも仮額計上"
+            ],
+            [
+              "no amount better estimate",
+              "下限",
+              "中央値"
+            ],
+            [
+              "reasonably possible",
+              "注記",
+              "計上"
+            ],
+            [
+              "remote",
+              "通常不要・例外",
+              "常に開示"
+            ],
+            [
+              "gain contingency",
+              "未実現利得の先取り不可",
+              "probableで利益"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc",
+      "nav": "確認問題",
+      "title_html": "確認問題（初見の設定）",
+      "blocks": [
+        {
+          "type": "mcq",
+          "label": "問題1｜範囲",
+          "stem": "A probable litigation loss is reasonably estimated at $75,000 to $125,000, with no amount a better estimate. What liability is accrued?",
+          "choices": [
+            "A. $0",
+            "B. $75,000",
+            "C. $100,000",
+            "D. $125,000"
+          ],
+          "ja_html": "probable、範囲75,000〜125,000、最善なし。計上額は？",
+          "answer_html": "<b>正解：B</b><br>下限75,000。Aは未認識、Cは中央値、Dは上限。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題2｜最善見積",
+          "stem": "A probable loss ranges from $90,000 to $140,000, and $120,000 is the best estimate. What is accrued?",
+          "choices": [
+            "A. $90,000",
+            "B. $115,000",
+            "C. $120,000",
+            "D. $140,000"
+          ],
+          "ja_html": "範囲90,000〜140,000、最善120,000。計上額は？",
+          "answer_html": "<b>正解：C</b><br>最善120,000。Aは下限、Bは中央値、Dは上限。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題3｜開示",
+          "stem": "A material loss is reasonably possible but not probable. It can be estimated. What should the entity generally do?",
+          "choices": [
+            "A. Accrue and disclose",
+            "B. Accrue without disclosure",
+            "C. Neither accrue nor disclose",
+            "D. Disclose the contingency without accrual"
+          ],
+          "ja_html": "重要な損失がreasonably possibleで見積可能。処理は？",
+          "answer_html": "<b>正解：D</b><br>注記のみ。A/Bは認識条件不足、Cは必要な開示を省略。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題4｜複合",
+          "stem": "A material probable and estimable loss is $60,000, with an additional loss of up to $25,000 reasonably possible. What treatment is appropriate?",
+          "choices": [
+            "A. Accrue $60,000 and disclose the additional exposure",
+            "B. Accrue $85,000 without disclosure",
+            "C. Disclose $85,000 without accrual",
+            "D. Accrue $25,000"
+          ],
+          "ja_html": "probable見積60,000、追加最大25,000がreasonably possible。処理は？",
+          "answer_html": "<b>正解：A</b><br>60,000認識・追加可能性開示。Bは追加を先取り、Cは認識漏れ、Dは額違い。"
+        },
+        {
+          "type": "tbs",
+          "label": "問題5｜TBS形式：複数の訴訟",
+          "intro_html": "いずれも期末事象。A：probable、範囲50,000〜90,000、最善なし。B：probable、最善35,000。C：reasonably possible、25,000。一般的なASC450のみ。",
+          "rows": [
+            {
+              "label": "Aの計上額",
+              "ans": 50000
+            },
+            {
+              "label": "Bの計上額",
+              "ans": 35000
+            },
+            {
+              "label": "Cの計上額",
+              "ans": 0
+            },
+            {
+              "label": "負債合計",
+              "ans": 85000
+            }
+          ],
+          "explain_html": "Aは下限50,000、Bは35,000、Cは注記のみ、合計85,000。Aの追加損失可能性も確認。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "nav": "チェック",
+      "title_html": "見ないで言えるかチェック",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "probableとreasonably estimableを区別",
+            "範囲で計上する額を判定",
+            "追加損失の開示を説明"
+          ]
+        }
+      ]
+    }
+  ]
+}

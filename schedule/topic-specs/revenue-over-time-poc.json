@@ -1,180 +1,249 @@
 {
+  "version": 2,
+  "subject": "FAR",
+  "knowledge": {
+    "far_text": "FAR追加録画_20261003 収益認識・既存revenue-over-time-poc spec",
+    "asc": "ASC 606 / ASC 605-35",
+    "updated": "2026-12-20",
+    "sources": [
+      "ASC 606-10-25-27 / 606-10-55-20〜21；損失契約 ASC 605-35-25-45〜49"
+    ]
+  },
+  "post": {
+    "name": "長期工事：進捗による収益認識と損失契約",
+    "hook_q": "2年目の累積売上が$600,000、前年の売上が$250,000なら、2年目の売上はいくらですか？",
+    "hook_where": "全体図と差がつく論点",
+    "bullets": [
+      "判定・計算の全体図で整理",
+      "誤答の理由と処理の違いを確認",
+      "初見の英語MC4問＋TBS（入力すると自動で答え合わせ）"
+    ]
+  },
   "meta": {
-    "page_title": "【図解】一定期間にわたる収益—原価進捗率で売上と利益を切り出す",
-    "theme_line_html": "Revenue — <span class=\"font-bold normal-case\">over time / cost-to-cost（ASC 606）</span>",
-    "subject_line": "USCPA FAR / Revenue from Contracts with Customers（ASC 606）",
-    "h1_html": "<strong>一定期間にわたる収益</strong>—かかった原価 ÷ 見積総原価で、その年の売上を切り出す",
-    "lead_html": "試験では、顧客が仕掛を支配している（または代替用途がなく支払請求権がある）とき、<span class=\"term-en\">cost-to-cost</span> で進捗率を出し、契約価格に掛けて売上を認識します。"
+    "page_title": "【復習シート】長期工事：進捗による収益認識と損失契約",
+    "badge": "FAR 復習シート｜ASC 606 / ASC 605-35",
+    "h1_html": "長期工事：進捗による収益認識と損失契約",
+    "lead_html": "全体図で判定の軸を確認し、差がつく論点と初見問題を解いて復習します。"
   },
-  "glossary": [
+  "sections": [
     {
-      "term_html": "<span class=\"term-en\">Over time</span>（一定期間）",
-      "body_html": "完成を待たず、進捗に応じて収益を認識する。一時点（point in time）の対です。"
-    },
-    {
-      "term_html": "<span class=\"term-en\">Cost-to-cost</span>（原価進捗率）",
-      "body_html": "当期までの発生原価 ÷ 見積総原価。この率が、契約価格のうち「もう稼いだ分」です。"
-    },
-    {
-      "term_html": "<span class=\"term-en\">CIP / Billings</span>（仕掛と請求）",
-      "body_html": "発生原価＋認識利益が CIP。請求は別口座。差額が債権または契約負債です。"
-    }
-  ],
-  "mc_preview": {
-    "stem_html": "In Year 1, Quay Construction has a <strong>$800,000</strong> contract. Estimated total cost is <strong>$500,000</strong>. Costs incurred to date are <strong>$200,000</strong>. Progress billings are <strong>$280,000</strong>. What amount of <strong>gross profit</strong> should Quay recognize in Year 1 if revenue is recognized over time using cost-to-cost?",
-    "choices": ["A. $80,000", "B. $120,000", "C. $200,000", "D. $300,000"]
-  },
-  "misconceptions": [
-    {
-      "label": "誤解①　請求した金額を売上にする",
-      "student_html": "請求 $280,000 が Year 1 の収益では？",
-      "coach_html": "請求は現金をいつ受け取るかの話です。収益は<strong>進捗率 × 契約価格</strong>です。"
-    },
-    {
-      "label": "誤解②　発生原価をそのまま利益にする",
-      "student_html": "使った $200,000 が利益に見えます。",
-      "coach_html": "$200,000 は原価です。利益は、進捗率 40% × 見積総利益 $300,000 ＝ <strong>$120,000</strong> です。"
-    },
-    {
-      "label": "誤解③　完成するまで何も認識しない",
-      "student_html": "引き渡しまで売上ゼロ、ではないのですか？",
-      "coach_html": "代替用途がなく、履行済み分の支払を請求できる契約では、<strong>一定期間</strong>で認識します。完成基準は、その条件を満たさないときです。"
-    }
-  ],
-  "three_lead_html": "一定期間の収益認識は、この3つです。",
-  "three": [
-    {
-      "title": "進捗率 ＝ 発生原価 ÷ 見積総原価",
-      "body_html": "Year 1 は $200,000 ÷ $500,000 ＝ 40%。"
-    },
-    {
-      "title": "売上 ＝ 進捗率 × 契約価格",
-      "body_html": "利益 ＝ 進捗率 ×（契約価格 − 見積総原価）。"
-    },
-    {
-      "title": "請求は収益ではない",
-      "body_html": "CIP（原価＋利益）と請求の差額が、債権か契約負債です。"
-    }
-  ],
-  "theory": {
-    "lead_html": "①の3つは、ここでの<strong>収益・原価・利益の仕訳</strong>に対応します。",
-    "timeline_html": "①契約と見積総原価を確認 → ②発生原価を CIP に積む → ③進捗率で収益と利益を切り出す → ④請求・回収を別記帳",
-    "bridge_to_calc_html": "次の<strong>計算の型</strong>は、Quay の Year 1 粗利益 $120,000 を求める手順です。",
-    "blocks": [
-      {
-        "icon": "help-circle",
-        "heading": "なぜこの処理か（会計の背景）",
-        "body_html": "顧客が仕掛を支配しているなら、会社はすでに履行義務の一部を果たしています。完成まで待たず、果たした分だけ収益を認識します（ASC 606）。",
-        "je_lines": []
-      },
-      {
-        "icon": "book-open",
-        "heading": "典型仕訳（Quay・Year 1 の収益認識）",
-        "body_html": "売上 $320,000、原価 $200,000、利益 $120,000（CIP に加算）。",
-        "je_lines": [
-          "Dr. Construction in progress &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 120,000",
-          "Dr. Construction expense &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 200,000",
-          "&nbsp;&nbsp;&nbsp;&nbsp;Cr. Construction revenue &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 320,000"
-        ]
-      }
-    ]
-  },
-  "calc": {
-    "intro_html": "Quay の Year 1 粗利益を、進捗率から切り出します。",
-    "steps": [
-      "<strong>Step 1</strong> 進捗率：$200,000 ÷ $500,000 ＝ <strong>40%</strong>。",
-      "<strong>Step 2</strong> 売上：40% × $800,000 ＝ $320,000。",
-      "<strong>Step 3</strong> 原価：発生額 $200,000（または 40% × $500,000）。",
-      "<strong>Step 4</strong> 粗利益：$320,000 − $200,000 ＝ <strong>$120,000</strong>（40% × 見積総利益 $300,000）。"
-    ],
-    "extra_html": "\n      <table class=\"calc\">\n        <thead><tr><th>項目</th><th class=\"num\">金額</th></tr></thead>\n        <tbody>\n          <tr><td>契約価格</td><td class=\"num\">$800,000</td></tr>\n          <tr><td>見積総原価</td><td class=\"num\">$500,000</td></tr>\n          <tr><td>見積総利益</td><td class=\"num\">$300,000</td></tr>\n          <tr><td>発生原価</td><td class=\"num\">$200,000</td></tr>\n          <tr><td>進捗率</td><td class=\"num\">40%</td></tr>\n          <tr><td>Year 1 粗利益</td><td class=\"num\"><strong>$120,000</strong></td></tr>\n          <tr><td>請求</td><td class=\"num\">$280,000</td></tr>\n          <tr><td>CIP＋利益 − 請求</td><td class=\"num\">$40,000（契約資産）</td></tr>\n        </tbody>\n      </table>"
-  },
-  "process_persona_strip": {
-    "takuma": "請求と進捗を混ぜやすいです。",
-    "aoi": "収益は進捗率×契約価格。請求は残高の表示だけです。"
-  },
-  "process_dialogues": [
-    {
-      "student_html": "見積総原価が $600,000 に上がったら、Year 1 の利益は？",
-      "coach_html": "進捗率は $200,000÷$600,000＝1/3。総利益は $200,000。Year 1 利益は約 <strong>$66,667</strong> です。見積りが変わると、進捗率も総利益も両方動きます。"
-    },
-    {
-      "student_html": "損失が見込まれる契約は、進捗率で少しずつですか？",
-      "coach_html": "見積総損失は、<strong>見込んだ期に全額</strong>認識します。利益のときだけ進捗で切り出します。"
-    }
-  ],
-  "crossmap": {
-    "lead_html": "進捗率の切り出しは、一定期間のリースや長期契約と隣り合います。",
-    "items": [
-      {
-        "title_html": "一時点の収益（point in time）",
-        "body_html": "支配が移転するまで売上はゼロ。在庫の引渡し型です。over time の条件を満たさないときに使います。"
-      },
-      {
-        "title_html": "偶発損失（ASC 450）",
-        "body_html": "工事契約の見込損失は、発生可能性の見積りというより、契約全体が損失になることが見えた時点で全額です。"
-      }
-    ]
-  },
-  "patterns": {
-    "lead_html": "MC は「請求額」と「発生原価」を利益の誤答に置きます。",
-    "mc_patterns": [
-      "<strong>その年の粗利益</strong>：進捗率 × 見積総利益",
-      "<strong>貸借対照表</strong>：CIP＋利益 と 請求の差額",
-      "<strong>見込損失</strong>：全額をその期に認識"
-    ],
-    "solve": {
-      "title_html": "解く手順は毎回同じ4ステップ",
-      "steps": [
-        "発生原価 ÷ 見積総原価で進捗率を出す",
-        "進捗率 × 契約価格が売上",
-        "売上 − 発生原価が粗利益",
-        "請求は収益に使わず、残高の差額に使う"
-      ]
-    }
-  },
-  "mc_intro_html": "オリジナル問題です。<strong>ASC 606</strong> の一定期間（原価進捗率）に沿って作成しています。",
-  "mc": [
-    {
-      "title": "問題 1（計算 — Year 1 粗利益）",
-      "focus": [
-        "進捗率は発生原価 ÷ 見積総原価",
-        "請求額は利益の計算に使わない"
-      ],
-      "stem_html": "Quay: contract <strong>$800,000</strong>, estimated cost <strong>$500,000</strong>, costs to date <strong>$200,000</strong>, billings <strong>$280,000</strong>. Year 1 gross profit (over time, cost-to-cost)?",
-      "choices": ["A. $80,000", "B. $120,000", "C. $200,000", "D. $300,000"],
-      "explain_html": "<p>40% ×（$800,000−$500,000）＝ <strong>$120,000</strong>。正解 <strong>B</strong>。</p>",
-      "distractors_html": [
-        "<strong>A（$80,000）</strong>＝CIP $320,000 − 請求 $280,000 を利益と取り違えた、または請求−原価",
-        "<strong>C（$200,000）</strong>＝発生原価を利益にした（誤解②）",
-        "<strong>D（$300,000）</strong>＝見積総利益を初年度に全部認識した"
+      "id": "map",
+      "nav": "全体図",
+      "title_html": "全体図：判断の流れ",
+      "blocks": [
+        {
+          "type": "facts",
+          "title_html": "例：一定期間にわたり履行し、原価が進捗を表す工事契約",
+          "items": [
+            "契約価格$800,000、見積総原価$500,000。Year 1の発生原価$200,000、請求$280,000。"
+          ]
+        },
+        {
+          "type": "flow",
+          "steps": [
+            {
+              "head": "進捗率",
+              "body_html": "200,000÷500,000=40%"
+            },
+            {
+              "head": "累積収益",
+              "body_html": "800,000×40%=320,000"
+            },
+            {
+              "head": "当期利益",
+              "body_html": "320,000−200,000=120,000"
+            },
+            {
+              "head": "契約残高",
+              "body_html": "履行に対応する収益320,000−請求280,000＝40,000（契約資産。請求債権は別）",
+              "tone": "key"
+            }
+          ]
+        }
       ]
     },
     {
-      "title": "問題 2（概念 — 請求と収益）",
-      "focus": [
-        "進捗請求は収益の測定に使わない"
-      ],
-      "stem_html": "When revenue is recognized over time using cost-to-cost, progress billings:",
-      "choices": [
-        "A. Equal construction revenue for the period",
-        "B. Are subtracted from costs to compute gross profit",
-        "C. Are compared with CIP (including profit) to present a contract asset or liability",
-        "D. Are recognized as revenue when cash is collected"
-      ],
-      "explain_html": "<p>請求は CIP（原価＋利益）との差額表示に使います。正解 <strong>C</strong>。</p>",
-      "distractors_html": [
-        "<strong>A</strong>＝請求＝収益という誤解①",
-        "<strong>B</strong>＝利益の算式に請求を入れた",
-        "<strong>D</strong>＝回収基準。ASC 606 の原則ではない"
+      "id": "points",
+      "nav": "差がつく論点",
+      "title_html": "差がつく論点",
+      "blocks": [
+        {
+          "type": "point",
+          "no": "論点1",
+          "title_html": "一定期間の3要件はどれか1つ",
+          "rule_html": "顧客が便益を同時に受け取る、履行に伴い顧客が資産を支配、又は代替用途なし＋履行済み分への強制力ある支払請求権、のいずれか。",
+          "calc_html": "顧客土地上の建物を顧客が形成時から支配するなら一定期間で認識。",
+          "miss_html": "長期契約だから必ず進捗認識。"
+        },
+        {
+          "type": "point",
+          "no": "論点2",
+          "title_html": "累積から前年を引く",
+          "rule_html": "見積り更新後の総原価で最新の累積進捗を算定し、前年までの累積認識を引きます。",
+          "calc_html": "例のYear 2累積原価360,000、最新総原価600,000：60%×800,000=480,000。当年収益160,000、原価160,000、粗利ゼロ。",
+          "miss_html": "累積480,000をそのまま当年売上にする。"
+        },
+        {
+          "type": "point",
+          "no": "論点3",
+          "title_html": "工事損失の全額を早期認識",
+          "rule_html": "ASC 605-35の損失契約規定の対象なら、見積総原価が契約収益を上回る損失を明らかになった期に全額認識します。",
+          "calc_html": "例の翌年見積総損失60,000なら累積利益目標は−60,000。前年利益120,000を取り消し、当年損失180,000となるよう必要な損失引当を認識。",
+          "miss_html": "進捗率を総損失に乗じた額だけ認識。"
+        },
+        {
+          "type": "point",
+          "no": "論点4",
+          "title_html": "請求額と収益",
+          "rule_html": "収益は進捗により認識。無条件の支払請求権はreceivable、履行済みだが条件付きならcontract asset、顧客からの先払い等はcontract liability。",
+          "calc_html": "累積収益320,000、請求280,000なら差40,000。",
+          "miss_html": "請求280,000をその年の売上にする。"
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "nav": "引っかけ",
+      "title_html": "引っかけ一覧",
+      "blocks": [
+        {
+          "type": "traps",
+          "rows": [
+            [
+              "over time",
+              "3要件のいずれか",
+              "工期だけで判定"
+            ],
+            [
+              "cost-to-cost",
+              "進捗を忠実に表す原価",
+              "異常な浪費を無条件に含める"
+            ],
+            [
+              "cumulative",
+              "過年収益を差し引く",
+              "累積額を当年売上"
+            ],
+            [
+              "billings",
+              "収益とは別",
+              "請求=収益"
+            ],
+            [
+              "total expected loss",
+              "適用範囲の工事損失は全額認識",
+              "進捗分のみ"
+            ],
+            [
+              "right to payment",
+              "代替用途なしとの組合せ",
+              "片方で十分"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc",
+      "nav": "確認問題",
+      "title_html": "確認問題（初見の設定）",
+      "blocks": [
+        {
+          "type": "mcq",
+          "label": "問題1｜収益",
+          "stem": "The contract price is $900,000, expected total cost $600,000 and costs incurred to date $180,000. Cost-to-cost faithfully depicts over-time progress. What cumulative revenue is recognized?",
+          "choices": [
+            "A. $180,000",
+            "B. $270,000",
+            "C. $300,000",
+            "D. $720,000"
+          ],
+          "ja_html": "契約900,000、総原価600,000、累積原価180,000。累積収益は？",
+          "answer_html": "<b>正解：B</b><br>30%×900,000=270,000。Aは原価、Cは総利益、Dは原価と契約額の差。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題2｜当期収益",
+          "stem": "Cumulative revenue at the end of Year 2 is $720,000; Year 1 revenue was $320,000. What revenue is recognized in Year 2?",
+          "choices": [
+            "A. $400,000",
+            "B. $720,000",
+            "C. $320,000",
+            "D. $1,040,000"
+          ],
+          "ja_html": "累積720,000、前年320,000。当年収益は？",
+          "answer_html": "<b>正解：A</b><br>差400,000。Bは累積、Cは前年、Dは合算。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題3｜損失契約",
+          "stem": "For a contract subject to ASC 605-35 loss provisions, total estimated costs are now $1,060,000 versus revenue of $1,000,000. Previous cumulative profit is $25,000. What loss in the current period brings cumulative profit/loss to the required amount?",
+          "choices": [
+            "A. $60,000",
+            "B. $35,000",
+            "C. $85,000",
+            "D. $25,000"
+          ],
+          "ja_html": "総原価1,060,000、収益1,000,000、過年度利益25,000。この期の損失は？",
+          "answer_html": "<b>正解：C</b><br>累積損失60,000を達成するには85,000。Aは総損失のみ、Bは誤って過年度利益を引く、Dは前年戻しのみ。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題4｜契約残高",
+          "stem": "A contract has cumulative revenue $460,000 and unconditional billings $510,000, with no other adjustments. What net contract position exists, apart from receivables?",
+          "choices": [
+            "A. Contract asset $50,000",
+            "B. Revenue $510,000",
+            "C. Accounts payable $50,000",
+            "D. Contract liability $50,000"
+          ],
+          "ja_html": "累積収益460,000、無条件請求510,000。債権を除く契約残高は？",
+          "answer_html": "<b>正解：D</b><br>請求が収益を50,000超過するため契約負債。Aは方向逆、Bは請求額、Cは買掛金ではない。"
+        },
+        {
+          "type": "tbs",
+          "label": "問題5｜TBS形式：累積収益の更新",
+          "intro_html": "契約価格1,200,000、Year 1累積売上300,000・累積原価200,000。Year 2累積原価450,000、最新総原価900,000、累積請求570,000。一定期間認識・原価比例。",
+          "rows": [
+            {
+              "label": "Year 2累積収益",
+              "ans": 600000
+            },
+            {
+              "label": "Year 2当年収益",
+              "ans": 300000
+            },
+            {
+              "label": "Year 2当年原価",
+              "ans": 250000
+            },
+            {
+              "label": "Year 2当年利益",
+              "ans": 50000
+            },
+            {
+              "label": "契約資産",
+              "ans": 30000
+            }
+          ],
+          "explain_html": "450,000÷900,000=50%、累積600,000。当年300,000−250,000=50,000。契約資産30,000。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "nav": "チェック",
+      "title_html": "見ないで言えるかチェック",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "一定期間認識の3要件を言える",
+            "累積と当期を区別できる",
+            "損失契約の累積損失を計算できる"
+          ]
+        }
       ]
     }
-  ],
-  "one_minute_html": "一定期間の収益は、発生原価÷見積総原価で進捗率を出し、契約価格と見積総利益に掛ける。請求額は売上ではない。CIP（原価＋利益）と請求の差額が契約資産または契約負債。見込損失は、見えた期に全額。",
-  "checklist": [
-    "進捗率＝発生原価÷見積総原価、を見ずに言える",
-    "Quay の利益 $120,000 を10秒で再現できる",
-    "請求を収益に使わない理由を説明できる",
-    "見込損失は全額、利益は進捗、の違いを言える"
   ]
 }
