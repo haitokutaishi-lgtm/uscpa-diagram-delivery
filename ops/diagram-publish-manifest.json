@@ -178,5 +178,9 @@
   {
     "slug": "government-funds-basis",
     "source": "publish-html/government-funds-basis.html"
+  },
+  {
+    "slug": "aud-review-compilation",
+    "source": "publish-html/aud-review-compilation.html"
   }
 ]
