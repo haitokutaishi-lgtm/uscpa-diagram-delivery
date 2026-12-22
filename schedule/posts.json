@@ -641,5 +641,59 @@
     "queue_id": "ppe-impairment-held-for-use-v2",
     "subject": "FAR",
     "_auto": true
+  },
+  "2026-12-25": {
+    "title": "【AUD図解】金額単位サンプリング（PPS）—サンプル間隔と虚偽表示の推定",
+    "description": "",
+    "url": "https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-pps-sampling/",
+    "slug": "aud-pps-sampling",
+    "queue_id": "aud-pps-sampling-v2",
+    "subject": "AUD",
+    "_auto": true
+  },
+  "2026-12-26": {
+    "title": "【図解】非継続事業—判定と表示",
+    "description": "",
+    "url": "https://haitokutaishi-lgtm.github.io/diagram-site/topics/discontinued-operations/",
+    "slug": "discontinued-operations",
+    "queue_id": "discontinued-operations-v2",
+    "subject": "FAR",
+    "_auto": true
+  },
+  "2026-12-29": {
+    "title": "【AUD図解】後発事象と監査手続—報告書の日付と二重日付",
+    "description": "",
+    "url": "https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-subsequent-events/",
+    "slug": "aud-subsequent-events",
+    "queue_id": "aud-subsequent-events-v2",
+    "subject": "AUD",
+    "_auto": true
+  },
+  "2026-12-30": {
+    "title": "【図解】長期工事—進捗度による収益と損失契約",
+    "description": "",
+    "url": "https://haitokutaishi-lgtm.github.io/diagram-site/topics/revenue-over-time-poc/",
+    "slug": "revenue-over-time-poc",
+    "queue_id": "revenue-over-time-poc-v2",
+    "subject": "FAR",
+    "_auto": true
+  },
+  "2027-01-01": {
+    "title": "【AUD図解】不正リスク—不正な財務報告と資産の横領、不正リスク要因",
+    "description": "",
+    "url": "https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-fraud-risk/",
+    "slug": "aud-fraud-risk",
+    "queue_id": "aud-fraud-risk-v2",
+    "subject": "AUD",
+    "_auto": true
+  },
+  "2027-01-02": {
+    "title": "【図解】偶発損失—probable・reasonably possible・remote",
+    "description": "",
+    "url": "https://haitokutaishi-lgtm.github.io/diagram-site/topics/loss-contingency-accrual/",
+    "slug": "loss-contingency-accrual",
+    "queue_id": "loss-contingency-accrual-v2",
+    "subject": "FAR",
+    "_auto": true
   }
 }
