@@ -84,7 +84,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "一括購入の按分｜資産の取得（概念）",
     "conceptBody": "【和訳】\nある会社が、事業の定義を満たさない資産のグループを取得した。正しいものはどれか。",
-    "steps": "資産の取得では、時価の比率で取得原価を配り、のれんは計上しません（論点5）。\nA・D：企業結合（事業の取得）の処理です\nC：売主の帳簿価額は使いません",
+    "steps": "資産の取得では、時価の比率で取得原価を配り、のれんは計上しません（論点5）。\nB・D：企業結合（事業の取得）の処理です\nC：売主の帳簿価額は使いません",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/asset-group-relative-sales-value/"
    }
@@ -126,7 +126,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "売掛金の確認（積極・消極、未回答、ラッピング）｜消極的確認と適用基準",
     "conceptBody": "【和訳】\nリスクは低く、関連する統制は有効に運用されています。母集団は少額・同質の項目が多数で、差異の見込みは極めて低く、依頼を無視する事情も把握していません。正しい記述はどれですか？",
-    "steps": "SAS 150適用前のAU-B 505は4条件をすべて満たす場合に単独使用を検討できます。\nA：PCAOBで他の実証手続と組み合わせることは可能です。\nC：PCAOBでは消極的確認だけでは足りません。\nD：PCAOBでも単独で使えるとしています。",
+    "steps": "SAS 150適用前のAU-C 505は4条件をすべて満たす場合に単独使用を検討できます。\nA：PCAOBで他の実証手続と組み合わせることは可能です。\nC：PCAOBでは消極的確認だけでは足りません。\nD：PCAOBでも単独で使えるとしています。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-ar-confirmation/"
    }
@@ -168,7 +168,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "アサーションと手続の向き｜発生のテストの出発点",
     "conceptBody": "【和訳】\n監査人は、記録された売上取引が実際に発生したことの証拠を得たい。どの母集団からサンプルを選ぶべきか。",
-    "steps": "「記録された取引が本当か」＝発生 → 帳簿から出発して証憑を確かめる（論点1）\nA・C・D：証憑から出発するのは網羅性のテスト",
+    "steps": "「記録された取引が本当か」＝発生 → 帳簿から出発して証憑を確かめる（論点1）\nB・C・D：証憑から出発するのは網羅性のテスト",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-assertions-direction/"
    }
@@ -378,7 +378,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "不正リスク：財務報告の不正と資産の横領｜分類",
     "conceptBody": "【和訳】\n資産横領ではなく不正な財務報告の例は？",
-    "steps": "架空売上は意図的財務報告操作。A/B/Dは資産の横領。",
+    "steps": "架空売上は意図的財務報告操作。A/C/Dは資産の横領。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-fraud-risk/"
    }
@@ -399,7 +399,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "不正リスク：財務報告の不正と資産の横領｜不正リスク要因",
     "conceptBody": "【和訳】\n売上目標を強く報奨する賞与制度。どの要因？",
-    "steps": "動機・プレッシャー。Bは仕組み上の機会、Cは正当化、Dは監査サンプリング概念。",
+    "steps": "動機・プレッシャー。Aは仕組み上の機会、Dは正当化、Bは監査サンプリング概念。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-fraud-risk/"
    }
@@ -420,7 +420,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "不正リスク：財務報告の不正と資産の横領｜override",
     "conceptBody": "【和訳】\n統制が有効でもoverrideに対応する手続は？",
-    "steps": "仕訳等をテスト。Aは省略、Cは証拠不足、Dは懐疑心を下げる。",
+    "steps": "仕訳等をテスト。Dは省略、Bは証拠不足、Aは懐疑心を下げる。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-fraud-risk/"
    }
@@ -441,7 +441,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "不正リスク：財務報告の不正と資産の横領｜収益・文書化",
     "conceptBody": "【和訳】\n収益認識の不正リスク推定が該当しないと判断。必要な対応は？",
-    "steps": "理由を文書化。Aは記録漏れ、B/Cは自動的な意見修正・辞退不要。",
+    "steps": "理由を文書化。Dは記録漏れ、A/Cは自動的な意見修正・辞退不要。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-fraud-risk/"
    }
@@ -651,7 +651,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "監査意見の種類｜継続企業の重要な疑義（複合）",
     "conceptBody": "【和訳】\n監査人は、Ferro社が合理的な期間、継続企業として存続できるかについて重要な疑義があると結論づけた。状況と経営者の計画についての開示は適切である。また Ferro社は当期に棚卸資産の評価方法を変更しており、変更は適切に処理・開示されている。適切な報告はどれか。",
-    "steps": "重要な疑義があっても開示が適切なら意見は修正せず、継続企業の区分を追加する。会計方針の変更も適切に処理・開示されていれば虚偽表示ではない（論点3）\nA・C：疑義そのものや適切な方針変更は修正の理由にならない\nA：不確実性は範囲の制限ではない",
+    "steps": "重要な疑義があっても開示が適切なら意見は修正せず、継続企業の区分を追加する。会計方針の変更も適切に処理・開示されていれば虚偽表示ではない（論点3）\nA：不確実性は範囲の制限ではない\nB・C：疑義そのものや適切な方針変更は修正の理由にならない",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-opinion-types/"
    }
@@ -672,7 +672,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "金額単位サンプリング：抽出と虚偽表示の推定｜間隔",
     "conceptBody": "【和訳】\n母集団360,000、サンプル90。間隔は？",
-    "steps": "360,000÷90=4,000。Bは桁違い、Cは別計算、Dは件数。",
+    "steps": "360,000÷90=4,000。Bは桁違い、Dは別計算、Cは件数。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-pps-sampling/"
    }
@@ -693,7 +693,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "金額単位サンプリング：抽出と虚偽表示の推定｜推定",
     "conceptBody": "【和訳】\n帳簿2,000、監査値1,600、間隔5,000。推定過大額は？",
-    "steps": "400÷2,000×5,000=1,000。Aは実額のみ、Cは率なし、Dは帳簿全額。",
+    "steps": "400÷2,000×5,000=1,000。Cは実額のみ、Dは率なし、Aは帳簿全額。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-pps-sampling/"
    }
@@ -714,7 +714,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "金額単位サンプリング：抽出と虚偽表示の推定｜確実抽出項目",
     "conceptBody": "【和訳】\n帳簿14,000、監査値12,000、間隔7,000の確実抽出項目。虚偽表示額は？",
-    "steps": "14,000−12,000=2,000。Aは間隔×率、Bは間隔、Dは残高。",
+    "steps": "14,000−12,000=2,000。Dは間隔×率、Aは間隔、Bは残高。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-pps-sampling/"
    }
@@ -777,7 +777,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "監査報告書の追加区分｜継続企業と意見（複合）",
     "conceptBody": "【和訳】\n非発行体で継続企業の前提は適切です。経営者の計画を評価後も重大な疑義が残り、会社の開示は適切です。他に意見修正理由はありません。どの報告が適切ですか。",
-    "steps": "AU-D 570により、無修正意見に継続企業の専用区分を加えます。\nB：重大な疑義が残るので専用区分が必要です。\nC：疑義が残ること自体は限定付適正意見の理由になりません。\nD：継続企業の前提も開示も適切です。",
+    "steps": "AU-C 570により、無修正意見に継続企業の専用区分を加えます。\nB：重大な疑義が残るので専用区分が必要です。\nC：疑義が残ること自体は限定付適正意見の理由になりません。\nD：継続企業の前提も開示も適切です。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-report-paragraphs/"
    }
@@ -987,7 +987,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "後発事象：監査手続と報告書の日付｜期末状況",
     "conceptBody": "【和訳】\n期末時点で財政悪化、監査報告書日前に破産。売掛金は？",
-    "steps": "既存状況の追加証拠、必要なら引当修正。B/Dは時点誤認、Cは無関係。",
+    "steps": "既存状況の追加証拠、必要なら引当修正。C/Dは時点誤認、Bは無関係。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-subsequent-events/"
    }
@@ -1008,7 +1008,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "後発事象：監査手続と報告書の日付｜期末後に発生",
     "conceptBody": "【和訳】\n期末後に初めて発生した火災。期末は損傷なし。処理は？",
-    "steps": "新規状況なので重要なら開示。A/Cは遡及認識、Dは日付変更不適切。",
+    "steps": "新規状況なので重要なら開示。C/Dは遡及認識、Bは日付変更不適切。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-subsequent-events/"
    }
@@ -1029,7 +1029,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "後発事象：監査手続と報告書の日付｜二重日付",
     "conceptBody": "【和訳】\n報告書日後・発行前、重要事象を知り注記改訂。責任を改訂部分に限定する方法は？",
-    "steps": "二重日付。A/Bは責任の延長、Dは改訂を反映しない。",
+    "steps": "二重日付。A/Dは責任の延長、Bは改訂を反映しない。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-subsequent-events/"
    }
@@ -1050,7 +1050,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "後発事象：監査手続と報告書の日付｜発行後",
     "conceptBody": "【和訳】\n発行後に当初報告に影響し得る事実を知った。まず？",
-    "steps": "経営者等と協議して修正必要性を判断。Aは無視、Bは自動判断、Cは経営者との協議を省く。",
+    "steps": "経営者等と協議して修正必要性を判断。Bは無視、Dは自動判断、Cは経営者との協議を省く。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-subsequent-events/"
    }
@@ -1260,7 +1260,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "キャッシュ・フロー計算書（間接法）｜区分（概念）",
     "conceptBody": "【和訳】\nU.S. GAAP で、財務活動に区分するキャッシュ・フローはどれか。",
-    "steps": "支払配当は財務（区分の表）\nA・D：支払利息・受取配当は営業\nA：売却可能証券の購入は投資",
+    "steps": "支払配当は財務（区分の表）\nA：売却可能証券の購入は投資\nC・D：支払利息・受取配当は営業",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/cash-flow-indirect/"
    }
@@ -1365,7 +1365,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "税効果（一時差異とDTA・DTL）｜DTA になる差異（概念）",
     "conceptBody": "【和訳】\n財務諸表と税務の次の差異のうち、繰延税金資産が生じるものはどれか。",
-    "steps": "税務が先に課税するので、将来は会計で収益にしても課税されない＝将来減算一時差異 → DTA（早見表）\nA・D：税務が後で課税（損金が先）→ DTL\nB：永久差異で、DTA・DTL は生じない",
+    "steps": "税務が先に課税するので、将来は会計で収益にしても課税されない＝将来減算一時差異 → DTA（早見表）\nB：永久差異で、DTA・DTL は生じない\nC・D：税務が後で課税（損金が先）→ DTL",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/deferred-taxes-temporary-differences/"
    }
@@ -1449,7 +1449,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "非継続事業：判定と税引後表示｜判定",
     "conceptBody": "【和訳】\n非継続事業に該当する可能性が最も高い処分は？",
-    "steps": "Bは戦略的転換かつ重大な影響。A/C/Dは単なる資産処分で条件がない。",
+    "steps": "Cは戦略的転換かつ重大な影響。A/B/Dは単なる資産処分で条件がない。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/discontinued-operations/"
    }
@@ -1470,7 +1470,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "非継続事業：判定と税引後表示｜金額",
     "conceptBody": "【和訳】\n営業利益45,000、処分損65,000、税率20%。税引後損失は？",
-    "steps": "(65,000−45,000)×80%=16,000。Aは処分損だけ、Bは税引前、Dは処分損の税額。",
+    "steps": "(65,000−45,000)×80%=16,000。Bは処分損だけ、Dは税引前、Aは処分損の税額。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/discontinued-operations/"
    }
@@ -1491,7 +1491,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "非継続事業：判定と税引後表示｜売却目的の測定",
     "conceptBody": "【和訳】\n分類時、簿価170,000、時価150,000、売却費用7,000。評価損は？",
-    "steps": "170,000−(150,000−7,000)=27,000。Bは売却費用なし、Cは費用のみ、Dは認識漏れ。",
+    "steps": "170,000−(150,000−7,000)=27,000。Dは売却費用なし、Cは費用のみ、Aは認識漏れ。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/discontinued-operations/"
    }
@@ -1512,7 +1512,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "非継続事業：判定と税引後表示｜比較表示",
     "conceptBody": "【和訳】\nYear 2に非継続事業となった場合、Year 1の比較損益表示は？",
-    "steps": "比較期間も組替表示。Aは未組替、Bは純利益を誤変更、Cは相殺誤り。",
+    "steps": "比較期間も組替表示。Aは未組替、Cは純利益を誤変更、Bは相殺誤り。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/discontinued-operations/"
    }
@@ -1890,7 +1890,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "偶発損失：認識・開示・レンジの測定｜範囲",
     "conceptBody": "【和訳】\nprobable、範囲75,000〜125,000、最善なし。計上額は？",
-    "steps": "下限75,000。Aは未認識、Cは中央値、Dは上限。",
+    "steps": "下限75,000。Bは未認識、Aは中央値、Dは上限。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/loss-contingency-accrual/"
    }
@@ -1911,7 +1911,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "偶発損失：認識・開示・レンジの測定｜最善見積",
     "conceptBody": "【和訳】\n範囲90,000〜140,000、最善120,000。計上額は？",
-    "steps": "最善120,000。Aは下限、Bは中央値、Dは上限。",
+    "steps": "最善120,000。Aは下限、Dは中央値、Cは上限。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/loss-contingency-accrual/"
    }
@@ -1932,7 +1932,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "偶発損失：認識・開示・レンジの測定｜開示",
     "conceptBody": "【和訳】\n重要な損失がreasonably possibleで見積可能。処理は？",
-    "steps": "注記のみ。A/Bは認識条件不足、Cは必要な開示を省略。",
+    "steps": "注記のみ。A/Cは認識条件不足、Dは必要な開示を省略。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/loss-contingency-accrual/"
    }
@@ -1953,7 +1953,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "偶発損失：認識・開示・レンジの測定｜複合",
     "conceptBody": "【和訳】\nprobable見積60,000、追加最大25,000がreasonably possible。処理は？",
-    "steps": "60,000認識・追加可能性開示。Bは追加を先取り、Cは認識漏れ、Dは額違い。",
+    "steps": "60,000認識・追加可能性開示。Cは追加を先取り、Aは認識漏れ、Bは額違い。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/loss-contingency-accrual/"
    }
@@ -2142,7 +2142,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "短期債務の借換え｜先に現金で返済したケース",
     "conceptBody": "【和訳】\nHalden社には Year 2 の2月10日が期限の手形債務 $300,000 があった。2月10日、手元の現金で返済した。2月20日、現金を補てんするため10年債 $300,000 を発行した。Year 1 の財務諸表は3月15日に発行された。Year 1 の12月31日の B/S で、この手形はどう表示すべきか。",
-    "steps": "流動資産（現金）で先に返済しているので、後から長期の社債を発行しても借換えにはなりません（論点2）。\nA：B/S日時点では負債として存在します\nB：分ける根拠がありません\nD：後の社債発行だけを見ている",
+    "steps": "流動資産（現金）で先に返済しているので、後から長期の社債を発行しても借換えにはなりません（論点2）。\nA：C/S日時点では負債として存在します\nB：分ける根拠がありません\nD：後の社債発行だけを見ている",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/refinancing-current-liabilities/"
    }
@@ -2184,7 +2184,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "短期債務の借換え｜能力を示さない契約（概念）",
     "conceptBody": "【和訳】\nある会社は短期債務を長期で借り換えるつもりでいる。財務諸表の発行前に結んだ次の借換契約のうち、借換えの能力を示さないものはどれか。",
-    "steps": "貸手が自由に解約できる契約では、長期で借りられる保証がありません。\nA・C・B は、いずれも能力を示す契約の条件です。",
+    "steps": "貸手が自由に解約できる契約では、長期で借りられる保証がありません。\nA・B・C は、いずれも能力を示す契約の条件です。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/refinancing-current-liabilities/"
    }
@@ -2289,7 +2289,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "長期工事：進捗による収益認識と損失契約｜収益",
     "conceptBody": "【和訳】\n契約900,000、総原価600,000、累積原価180,000。累積収益は？",
-    "steps": "30%×900,000=270,000。Aは原価、Cは総利益、Dは原価と契約額の差。",
+    "steps": "30%×900,000=270,000。Cは原価、Dは総利益、Bは原価と契約額の差。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/revenue-over-time-poc/"
    }
@@ -2310,7 +2310,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "長期工事：進捗による収益認識と損失契約｜当期収益",
     "conceptBody": "【和訳】\n累積720,000、前年320,000。当年収益は？",
-    "steps": "差400,000。Bは累積、Cは前年、Dは合算。",
+    "steps": "差400,000。Dは累積、Cは前年、Aは合算。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/revenue-over-time-poc/"
    }
@@ -2331,7 +2331,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "長期工事：進捗による収益認識と損失契約｜損失契約",
     "conceptBody": "【和訳】\n総原価1,060,000、収益1,000,000、過年度利益25,000。この期の損失は？",
-    "steps": "累積損失60,000を達成するには85,000。Aは総損失のみ、Bは誤って過年度利益を引く、Dは前年戻しのみ。",
+    "steps": "累積損失60,000を達成するには85,000。Aは総損失のみ、Dは誤って過年度利益を引く、Bは前年戻しのみ。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/revenue-over-time-poc/"
    }
@@ -2352,7 +2352,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "長期工事：進捗による収益認識と損失契約｜契約残高",
     "conceptBody": "【和訳】\n累積収益460,000、無条件請求510,000。債権を除く契約残高は？",
-    "steps": "請求が収益を50,000超過するため契約負債。Aは方向逆、Bは請求額、Cは買掛金ではない。",
+    "steps": "請求が収益を50,000超過するため契約負債。Dは方向逆、Aは請求額、Bは買掛金ではない。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/revenue-over-time-poc/"
    }
@@ -2436,7 +2436,7 @@
     "questionType": "図解の確認問題",
     "conceptTitle": "製品保証｜サービス型の判定（概念）",
     "conceptBody": "【和訳】\n次の保証のうち、別個の履行義務として処理すべきものはどれか。",
-    "steps": "別に買うかどうか選べる保証はサービス型で、別個の履行義務になります。\nA・C・B はいずれも製品が仕様どおり動くことを保証するもので、アシュアランス型（販売時に費用と負債を見積もる）です。",
+    "steps": "別に買うかどうか選べる保証はサービス型で、別個の履行義務になります。\nA・B・D はいずれも製品が仕様どおり動くことを保証するもので、アシュアランス型（販売時に費用と負債を見積もる）です。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/warranty-liability/"
    }

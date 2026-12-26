@@ -34,7 +34,22 @@ def choice_text(c: str) -> str:
     return re.sub(r"^[A-D][.)]\s*", "", plain(c))
 
 
-LETTER = re.compile(r"(?<![A-Za-z])([A-D])(?=[：:（()）．.、　 ]|$)", re.M)
+# 選択肢の記号としての A〜D。「A：」「Bは」「A/C」「A・D」を拾い、「AU-C 570」「A社」「DTA」は拾わない。
+LETTER = re.compile(r"(?<![A-Za-z\-‐–])([A-D])(?=[：:（()）．.、。\u3000 はがをもの・/／]|$)", re.M)
+# 記号らしいのに LETTER が拾えない書き方（付け替え漏れ）を見つけるための広い条件
+LETTER_ANY = re.compile(r"(?<![A-Za-z\-‐–])[A-D](?![A-Za-z0-9\-‐–社])")
+LETTER_RUN = re.compile(r"(?<![A-Za-z\-‐–])[A-D]([・/／])[A-D](?:\1[A-D])*(?![A-Za-z0-9])")
+
+
+def remap_letters(text: str, mapping: dict, qid: str) -> str:
+    """解説文の選択肢の記号を付け替える。判断できない書き方があれば止める（誤った解説を配信しない）。"""
+    known = {m.start() for m in LETTER.finditer(text)}
+    for m in LETTER_ANY.finditer(text):
+        if m.start() not in known:
+            raise SystemExit(f"{qid}: 選択肢の記号か判断できない書き方があります：{text[max(0, m.start() - 10):m.end() + 10]!r}")
+    text = LETTER.sub(lambda m: mapping[m.group(1)], text)
+    # 「D/A」のように並びが崩れたら記号順に直す
+    return LETTER_RUN.sub(lambda m: m.group(1).join(sorted(re.findall(r"[A-D]", m.group(0)))), text)
 
 
 def shuffle_choices(q: dict) -> dict:
@@ -48,12 +63,12 @@ def shuffle_choices(q: dict) -> dict:
     for l in old:
         q["choice" + l] = texts[l]
     q["correctAnswer"] = mapping[q["correctAnswer"]]
-    sub = lambda t: LETTER.sub(lambda m: mapping[m.group(1)], t)
+    sub = lambda t: remap_letters(t, mapping, q["id"])
     q["explanation"] = sub(q["explanation"])
     lines = sub(q["richData"]["steps"]).split("\n")
     # 誤答の説明行（X：…）を記号順に並べ直す
-    head = [l for l in lines if not re.match(r"^[A-D]：", l)]
-    wrong = sorted([l for l in lines if re.match(r"^[A-D]：", l)])
+    head = [l for l in lines if not re.match(r"^[A-D](?:[・/／][A-D])*：", l)]
+    wrong = sorted([l for l in lines if re.match(r"^[A-D](?:[・/／][A-D])*：", l)])
     q["richData"]["steps"] = "\n".join(head + wrong)
     return q
 
