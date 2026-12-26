@@ -1,0 +1,61 @@
+# 解き方解説を、専用チャンネルへ月・木に1本ずつ投稿する（図解の配信とは別の仕組み）
+# 開始するには tokikata/schedule.json の enabled を true にする。止めるには false にする。
+# GitHub の定期実行は数時間遅れることがあるため、早朝に起動して 9:00 まで待つ。予備を2回入れてあり、同じ日に2回は投稿しない。
+#
+# シークレット: DISCORD_WEBHOOK_URL_TOKIKATA … 専用チャンネルのウェブフックURL
+
+name: 解き方解説 配信
+
+on:
+  schedule:
+    - cron: "17 4 * * 1,4"
+      timezone: Asia/Tokyo
+    - cron: "17 7 * * 1,4"
+      timezone: Asia/Tokyo
+    - cron: "47 9 * * 1,4"
+      timezone: Asia/Tokyo
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check＝接続の確認だけ / preview＝次の文面を表示 / post＝次の1本を投稿"
+        required: true
+        default: check
+        type: choice
+        options: [check, preview, post]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tokikata-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      # 予備の実行が古い状態を読まないよう、必ず最新の main を取る
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - run: python3 -m pip install -q requests
+      - name: Run
+        env:
+          DISCORD_WEBHOOK_URL_TOKIKATA: ${{ secrets.DISCORD_WEBHOOK_URL_TOKIKATA }}
+          MODE: ${{ inputs.mode || 'post' }}
+        run: python3 ops/tokikata_post.py --mode "$MODE"
+      - name: Save state
+        run: |
+          if [ ! -f tokikata/state.json ]; then exit 0; fi
+          git add tokikata/state.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(tokikata): update post state"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::投稿済みの記録を保存できませんでした。次回、同じ内容が投稿されるおそれがあります。"
+          exit 1
