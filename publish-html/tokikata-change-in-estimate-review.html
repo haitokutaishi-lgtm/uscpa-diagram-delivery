@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>復習版｜見積りの変更：変更後の減価償却費</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説　復習版</p><h1>見積りの変更：変更後の減価償却費</h1><p>数字も条件も新しい3問です。解説版の手順だけを使って解きます。</p></div></header>
+<main><div class="wrap">
+<section><h2>先に、4つの手順を思い出してください</h2><p>何も見ずに、手順を順番に言ってみます。言えたら開いて確かめてください。</p><details><summary>手順を確かめる</summary><div id="card" style="border:0"><ol><li><span class="n">1</span><div><b>過去を直さない変更かを確認する</b><p>耐用年数・残存価額・償却方法の変更は、変更した年からだけ直す</p></div></li><li><span class="n">2</span><div><b>変更した日の簿価を、元の見積りで出す</b><p>過ぎた年数を数える。期中の購入なら月数も</p></div></li><li><span class="n">3</span><div><b>新しい残存価額を引く</b><p>これから償却する金額になる</p></div></li><li><span class="n">4</span><div><b>新しい残りの年数で割る</b><p>「残り」か「最初から」かを確認する</p></div></li></ol></div></details></section><section><h2>問題1</h2><div class="stem">On January 1, Year 1, Keller purchased a building improvement for $500,000. It used straight-line depreciation with a 12-year life and a residual value of $20,000. On January 1, Year 5, Keller estimated that the total useful life would be nine years from the purchase date and that the residual value would be $15,000. What amounts should Keller report for Year 5?</div><details><summary>和訳を見る</summary><div>Keller社は1年目の1月1日に、建物の改良に$500,000を支払いました。定額法、耐用年数12年、残存価額$20,000で償却しています。5年目の1月1日に、耐用年数は購入日から合計9年、残存価額は$15,000と見積もり直しました。5年目に計上する金額はいくらですか。</div></details><div data-quiz="r1"></div><details><summary>解説を見る</summary><div>1. 見積りの変更<br>2. 年 40,000 × 4年 → 簿価 340,000<br>3. 340,000 − 15,000 ＝ 325,000<br>4. 合計9年 − 4年 ＝ 残り5年。325,000 ÷ 5 ＝ 65,000。期末 275,000<br><br>「合計9年」と書かれているので、過ぎた4年を引いてから割ります。</div></details></section><section><h2>問題2</h2><div class="stem">On January 1, Year 1, Keller purchased equipment for $90,000. It used the double-declining-balance method with a 10-year life and no residual value. On January 1, Year 3, Keller changed to the straight-line method. The total useful life and residual value did not change. What amounts should Keller report for Year 3?</div><details><summary>和訳を見る</summary><div>Keller社は1年目の1月1日に、設備を$90,000で購入しました。二倍定率法、耐用年数10年、残存価額なしで償却しています。3年目の1月1日に定額法に変えました。合計の耐用年数と残存価額は変わっていません。3年目に計上する金額はいくらですか。</div></details><div data-quiz="r2"></div><details><summary>解説を見る</summary><div>1. 償却方法の変更 → 過去は直さない<br>2. 90,000 × 20% ＝ 18,000、72,000 × 20% ＝ 14,400 → 簿価 57,600<br>3. 残存価額なし<br>4. 57,600 ÷ 8 ＝ 7,200。期末 50,400</div></details></section><section><h2>問題3</h2><div class="stem">On January 1, Year 1, Keller purchased a patent for $80,000 and amortized it over 10 years using the straight-line method. On January 1, Year 4, Keller paid $14,000 in legal fees to successfully defend the patent. On that date, it also reduced the remaining useful life to five years. What amounts should Keller report for Year 4?</div><details><summary>和訳を見る</summary><div>Keller社は1年目の1月1日に、特許権を$80,000で購入し、定額法で10年で償却しています。4年目の1月1日に、特許権を守る訴訟に勝ち、弁護士費用$14,000を支払いました。同じ日に、残りの耐用年数を5年に縮めました。4年目に計上する金額はいくらですか。</div></details><div data-quiz="r3"></div><details><summary>解説を見る</summary><div>1. 耐用年数の変更 → 見積りの変更<br>2. 80,000 − 24,000 ＝ 56,000。弁護士費用を足して 70,000<br>3. 残存価額なし<br>4. 70,000 ÷ 5 ＝ 14,000。期末 56,000<br><br>負けた場合は、弁護士費用を費用にし、特許権の価値が残っているかも確認します。</div></details></section><section><h2>間違えた問題があったら</h2><p>どの手順でずれたかを1つに決めて、その手順だけ解説版で読み直してください。読み直したら、同じ問題を何も見ずにもう一度解きます。</p><p class="top"><a href="../tokikata-change-in-estimate/">解説版を開く</a></p></section>
+</div></main>
+<script>
+const Q={"r1": {"l": ["Depreciation expense", "Carrying amount, year-end"], "a": [65000, 275000], "w": [[[40000, "変更前の見積りのまま償却しています。"], [64000, "変更前の残存価額を使っています。"], [68000, "残存価額を引いていません。"], [97000, "取得原価から計算し直しています。"]], [[300000, "変更前の見積りのまま償却しています。"], [340000, "期首の簿価です。"], [276000, "変更前の残存価額を使っています。"]]], "tol": 0.001}, "r2": {"l": ["Depreciation expense", "Carrying amount, year-end"], "a": [7200, 50400], "w": [[[11520, "二倍定率法のまま計算しています。"], [9000, "最初から定額法だったとして計算しています。過去は直しません。"], [5760, "10年で割っています。残りは8年です。"]], [[46080, "二倍定率法のまま計算しています。"], [63000, "最初から定額法だったとして計算しています。"], [57600, "期首の簿価です。"], [51840, "10年で割っています。"]]], "tol": 0.001}, "r3": {"l": ["Amortization expense", "Carrying amount, year-end"], "a": [14000, 56000], "w": [[[11200, "勝訴した弁護士費用 $14,000 を簿価に足していません。"], [10000, "変更前の残り7年で割っています。"], [25200, "弁護士費用を費用にしています。勝訴したときは資産に入れます。"], [8000, "変更前の見積りのまま償却しています。"]], [[44800, "弁護士費用を簿価に足していません。"], [60000, "変更前の残り7年で割っています。"], [70000, "期首の簿価です。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

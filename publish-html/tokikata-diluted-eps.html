@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解き方解説｜希薄化EPS：入れる証券と入れない証券</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説</p><h1>希薄化EPS：入れる証券と入れない証券</h1><p>1問を最後まで解いて、条件が変わっても使える手順を身につけます。</p></div></header>
+<main><div class="wrap">
+<section id="q"><h2>まず、自分で解いてみてください</h2><div class="stem" id="stem">Penrose Co. reported net income of $500,000 for Year 1. It had 100,000 common shares outstanding all year and paid <mark data-m="m1">dividends of $50,000 on nonconvertible preferred stock</mark>. The following were outstanding all year:<br><br>Options to buy 20,000 common shares at <mark data-m="m2">$30 per share; the average market price was $40</mark><br><mark data-m="m3">Convertible bonds with annual interest expense of $60,000</mark>, convertible into 20,000 common shares<br><br>The tax rate is 25%. What amounts should Penrose report per share? Round to the nearest cent.</div><details><summary>和訳を見る</summary><div>Penrose社の1年目の純利益は$500,000です。普通株式は年間を通じて100,000株で、転換権のない優先株式に$50,000の配当を支払いました。次の証券が年間を通じて残っていました。普通株式20,000株を1株$30で買えるオプション（平均市場価格は$40）。年間の利息費用が$60,000の転換社債（普通株式20,000株に転換可能）。税率は25%です。1株当たりの金額はいくらですか。セント未満は四捨五入します。</div></details><div data-quiz="main"></div><button class="ghost" id="skip">解けないので解説を見る</button></section><div id="sol" hidden><section><h2>この問題で問われていること</h2><p>希薄化EPSは、<strong>株に変わる可能性があるものが全部株になったら、1株当たり利益がどこまで下がるか</strong>を示します。</p><p>証券ごとに、増える利益と増える株数を出します。1株当たりで比べると、入れるかどうかを判断できます。</p><div class="tw"><table class="cmp"><tr><th class="t">証券</th><th>増える利益</th><th>増える株数</th><th>1株当たり</th></tr><tr><td class="t">もとの普通株</td><td>450,000</td><td>100,000</td><td class="d">4.50</td></tr><tr><td class="t">オプション</td><td>0</td><td>5,000</td><td class="d">0.00</td></tr><tr><td class="t">転換社債</td><td>45,000</td><td>20,000</td><td class="d">2.25</td></tr><tr class="sum"><td class="t">合計</td><td>495,000</td><td>125,000</td><td class="d">3.96</td></tr></table></div><p>1株当たりの金額が今のEPSより小さい証券を加えると、EPSは下がります。大きい証券を加えると、逆に上がります。上がるものは希薄化とは言えないので、入れません。</p></section><section><h2>4つの手順で解く</h2><div class="step"><h3><span class="n">1</span>基本EPSを出す</h3><p class="see">問題文：<mark class="m1 en">dividends of $50,000 on nonconvertible preferred stock</mark></p><div class="calc">（500,000 − 50,000）÷ 100,000 ＝ 4.50</div><p>分子は普通株主の取り分です。株数は、期中に増減があれば月数で加重平均します。</p></div><div class="step"><h3><span class="n">2</span>証券ごとに、増える利益と株数を出す</h3><p class="see">問題文：<mark class="m2 en">$30 per share; the average market price was $40</mark></p><div class="calc">オプション：20,000 −（20,000 × 30 ÷ 40）＝ 5,000株<br>転換社債：60,000 ×（1 − 25%）＝ 45,000、20,000株</div><p>オプションは、行使で受け取る $600,000 を使って、市場から平均価格で15,000株を買い戻すと考えます。増えるのは残りの5,000株です。転換社債は、転換すれば払わなくなる利息を税引後で足します。</p><div class="miss"><b>間違えやすい点：</b>買い戻す株数は、行使価格ではなく<strong>平均市場価格</strong>で割って出します。</div></div><div class="step"><h3><span class="n">3</span>1株当たりが小さい順に加える</h3><p class="see">問題文：<mark class="m3 en">Convertible bonds with annual interest expense of $60,000</mark></p><div class="calc">オプション後：450,000 ÷ 105,000 ＝ 4.29<br>転換社債後：495,000 ÷ 125,000 ＝ 3.96</div><p>オプションは増える利益が0なので、最初に加えます。次に1株当たり2.25の転換社債を加えます。</p></div><div class="step"><h3><span class="n">4</span>EPSが上がるものは入れない</h3><div class="calc">2.25 ＜ 4.29 なので、転換社債も入れる → 3.96</div><p>加える直前のEPSと比べます。証券の1株当たりのほうが大きくなったところで止めます。</p></div><p><strong>答え：基本EPS $4.50、希薄化後EPS $3.96</strong></p></section><section id="card"><h2>解法フォーマット：希薄化EPS</h2><ol><li><span class="n">1</span><div><b>基本EPSを出す</b><p>（純利益 − 優先配当）÷ 加重平均株数</p></div></li><li><span class="n">2</span><div><b>証券ごとに、増える利益と株数を出す</b><p>オプション：株数 − 株数 × 行使価格 ÷ 平均市場価格。転換社債：税引後の利息。転換優先株：優先配当</p></div></li><li><span class="n">3</span><div><b>1株当たりが小さい順に加える</b><p>オプションは利益が増えないので最初</p></div></li><li><span class="n">4</span><div><b>EPSが上がるものは入れない</b><p>加える直前のEPSと比べる</p></div></li></ol></section><section><h2>条件を変えて、同じ手順で解く</h2><p>数字の与え方は変わりますが、使う手順は同じ4つです。</p><div class="var"><h3>変化1：条件を満たさない証券が混ざる</h3><div class="stem">Penrose reported net income of $360,000 and had 100,000 common shares outstanding all year. It also had convertible preferred stock outstanding all year, with annual dividends of $60,000, convertible into 10,000 common shares. Options to buy 10,000 common shares at $25 were outstanding all year, and the average market price was $20. What amounts should Penrose report per share?</div><details><summary>和訳を見る</summary><div>Penrose社の純利益は$360,000、普通株式は年間を通じて100,000株です。転換優先株式が年間を通じて残っており、年間配当は$60,000、普通株式10,000株に転換できます。また、普通株式10,000株を1株$25で買えるオプションが年間を通じて残っており、平均市場価格は$20でした。1株当たりの金額はいくらですか。</div></details><div data-quiz="v1"></div><details><summary>解説を見る</summary><div>1. （360,000 − 60,000）÷ 100,000 ＝ 3.00<br>2. オプションは 25 ＞ 20 なので対象外。転換優先株は 60,000 ÷ 10,000株 ＝ 6.00<br>3. 加える候補は転換優先株だけ<br>4. 6.00 ＞ 3.00 なので入れない。希薄化後EPSも 3.00<br><br>計算を始める前に、入れる条件を満たしているかを確認します。この問題では、どちらの証券も入りません。</div></details></div><div class="var"><h3>変化2：優先株になり、期中に発行された</h3><div class="stem">Penrose reported net income of $420,000 and had 100,000 common shares outstanding all year. On July 1, it issued convertible preferred stock that is convertible into 20,000 common shares. Preferred dividends for the six months were $20,000. What amounts should Penrose report per share for the year ended December 31?</div><details><summary>和訳を見る</summary><div>Penrose社の純利益は$420,000、普通株式は年間を通じて100,000株です。7月1日に、普通株式20,000株に転換できる優先株式を発行しました。6か月分の優先配当は$20,000です。12月31日に終わる年度の1株当たりの金額はいくらですか。</div></details><div data-quiz="v2"></div><details><summary>解説を見る</summary><div>1. （420,000 − 20,000）÷ 100,000 ＝ 4.00<br>2. 増える利益 20,000。株数は 20,000 × 6/12 ＝ 10,000<br>3. 候補は1つだけ。1株当たり 2.00<br>4. 2.00 ＜ 4.00 なので入れる。420,000 ÷ 110,000 ＝ 3.82<br><br>期中に発行した証券は、発行日から期末までの分だけ株数に入れます。優先配当には税金の調整をしません。</div></details></div><div class="var"><h3>変化3：加える順番で結果が変わる</h3><div class="stem">Penrose reported net income available to common shareholders of $600,000 and had 200,000 common shares outstanding all year. The following were outstanding all year: options to buy 40,000 shares at $15, with an average market price of $20; Bond A, with after-tax interest of $75,000, convertible into 30,000 shares; and Bond B, with after-tax interest of $290,000, convertible into 100,000 shares. What amounts should Penrose report per share?</div><details><summary>和訳を見る</summary><div>Penrose社の普通株主に帰属する純利益は$600,000、普通株式は年間を通じて200,000株です。次の証券が年間を通じて残っていました。40,000株を$15で買えるオプション（平均市場価格$20）。社債A（税引後利息$75,000、30,000株に転換可能）。社債B（税引後利息$290,000、100,000株に転換可能）。1株当たりの金額はいくらですか。</div></details><div data-quiz="v3"></div><details><summary>解説を見る</summary><div>1. 600,000 ÷ 200,000 ＝ 3.00<br>2. オプション 40,000 − 30,000 ＝ 10,000株。Aは 2.50、Bは 2.90<br>3. オプション後 600,000 ÷ 210,000 ＝ 2.86。A後 675,000 ÷ 240,000 ＝ 2.81<br>4. Bの2.90は、直前の2.81より大きいので入れない<br><br>社債Bは基本EPSの3.00より小さいので、一見すると入れてよさそうです。比べる相手は基本EPSではなく、加える直前のEPSです。</div></details></div></section><section><h2>最後に、何も見ずに説明してみてください</h2><p>1. 転換社債で、利息を税引後で足すのはなぜですか。</p><p>2. 行使価格が市場価格より高いオプションを入れないのはなぜですか。</p><p>3. 1株当たりが小さい順に加えるのはなぜですか。</p><details><summary>答えの例を見る</summary><div>1. 利息がなくなると税金も増えるので、純利益が増えるのは税引後の金額だけだからです。<br>2. 市場で買うほうが安いので、行使されないと考えるからです。計算に入れるとEPSが上がってしまいます。<br>3. いちばん低いEPSを見つけるためです。順番を守れば、上がり始めたところで止められます。</div></details></section></div>
+</div></main>
+<script>
+const Q={"main": {"l": ["Basic EPS", "Diluted EPS"], "a": [4.5, 3.96], "w": [[[5.0, "優先配当 $50,000 を引いていません。普通株主の取り分だけで計算します。"]], [[3.6, "転換社債の利息を利益に戻していません。転換したら利息は払わなくなります。"], [4.08, "利息を税引前の $60,000 で戻しています。税引後の $45,000 を足します。"], [3.54, "オプションの20,000株を全部足しています。行使で受け取る現金で買い戻せる株数を引きます。"], [4.29, "オプションだけを入れています。転換社債もEPSを下げるので入れます。"], [4.13, "転換社債だけを入れています。オプションもEPSを下げるので入れます。"], [4.36, "優先配当 $50,000 を引いていません。"], [4.5, "基本EPSのままです。オプションも転換社債もEPSを下げます。"]]], "tol": 0.004}, "v1": {"l": ["Basic EPS", "Diluted EPS"], "a": [3.0, 3.0], "w": [[[3.6, "優先配当 $60,000 を引いていません。基本EPSでは、転換できる優先株の配当も引きます。"]], [[3.27, "転換優先株を入れています。1株当たり $6.00 で基本EPSより大きいので、加えるとEPSが上がります。"], [2.73, "転換優先株の株数だけを足しています。転換したら配当もなくなります。"], [3.6, "優先配当を引いていません。"], [3.08, "オプションを入れています。行使価格が市場価格より高いので、誰も行使しません。"]]], "tol": 0.004}, "v2": {"l": ["Basic EPS", "Diluted EPS"], "a": [4.0, 3.82], "w": [[[4.2, "優先配当 $20,000 を引いていません。"]], [[3.5, "20,000株を1年分で足しています。7月1日の発行なので、半年分の10,000株です。"], [3.64, "優先配当を利益に戻していません。転換したら配当は払わなくなります。"], [3.33, "優先配当を戻さず、株数も1年分で足しています。"], [4.0, "基本EPSのままです。転換優先株は1株当たり2.00なので、EPSを下げます。"]]], "tol": 0.004}, "v3": {"l": ["Basic EPS", "Diluted EPS"], "a": [3.0, 2.81], "w": [[], [[2.84, "社債Bまで入れています。直前のEPS 2.81 に対して社債Bは1株当たり2.90なので、加えるとEPSが上がります。"], [2.86, "オプションだけで止まっています。社債Aは2.50なので、まだ下がります。"], [2.93, "社債Aだけを入れています。オプションもEPSを下げるので入れます。"]]], "tol": 0.004}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

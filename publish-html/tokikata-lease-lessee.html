@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解き方解説｜リース（借手）：負債の残高と費用</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.86rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.int{background:#f59e0b}
+.labs{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<!--title:リース（借手）：負債の残高と費用-->
+
+<header><div class="wrap">
+<p>FAR 解き方解説</p>
+<h1>リース（借手）：負債の残高と費用</h1>
+<p>1問を最後まで解いて、条件が変わっても使える手順を身につけます。</p>
+</div></header>
+<main><div class="wrap">
+
+<section id="q">
+<h2>まず、自分で解いてみてください</h2>
+<div class="stem" id="stem">On December 31, Year 1, Orin Co. leased equipment for three years. The lease requires <mark data-m="m2">annual payments of $36,300</mark>, due each December 31, with the <mark data-m="m1">first payment made on December 31, Year 1</mark>, the commencement date. The rate implicit in the lease, known to Orin, is <mark data-m="m3">10%</mark>. The equipment has a useful life of four years. Title does not transfer, and there is no purchase option. Orin properly classified the lease as a <mark data-m="m4">finance lease</mark>.<br><br>
+Present value factors at 10% for three periods:<br>
+Ordinary annuity: 2.48685<br>
+Annuity due: 2.73554<br><br>
+What amounts should Orin report for Year 2? Round to the nearest dollar.</div>
+<details><summary>和訳を見る</summary><div>Orin社は1年目の12月31日に、設備を3年間リースしました。リース料は年$36,300で、毎年12月31日に支払います。1回目は、開始日である1年目の12月31日に支払いました。貸手の計算利子率は10%で、Orin社はこれを知っています。設備の耐用年数は4年です。所有権は移転せず、購入オプションもありません。このリースはファイナンス・リースに分類されています。<br><br>10%・3回の現在価値係数は、期末払い（ordinary annuity）が2.48685、期首払い（annuity due）が2.73554です。<br><br>2年目に報告する金額（期末のリース負債、利息費用、リースに関する費用の合計）はいくらですか。1ドル未満は四捨五入します。</div></details>
+<div data-quiz="main"></div>
+<button class="ghost" id="skip">解けないので解説を見る</button>
+</section>
+
+<div id="sol" hidden>
+<section>
+<h2>この問題で問われていること</h2>
+<p>リース負債は、<strong>借入金と同じ</strong>動きをします。お金を借りている時間がたつと利息がつき、支払うと減ります。</p>
+<p>開始日に払った1回目は、借りてからまだ1日もたっていません。そのため利息はつかず、$36,300 の全額がそのまま残高を減らします。</p>
+<div class="fig"><span class="cap">残高の動き</span>
+<div class="bars">
+<div class="bar"><span class="v">99,300</span><i style="height:160px"></i></div>
+<div class="bar"><span class="v">63,000</span><i style="height:101px"></i></div>
+<div class="bar"><span class="v">69,300</span><i class="int" style="height:11px"></i><i style="height:101px"></i></div>
+<div class="bar"><span class="v">33,000</span><i style="height:53px"></i></div>
+</div>
+<div class="labs">
+<span><b>開始日</b>全3回の<br>現在価値</span>
+<span><b>1回目の後</b>36,300<br>減る</span>
+<span><b>1年たつ</b>利息 6,300<br>増える</span>
+<span><b>2回目の後</b>36,300<br>減る</span>
+</div></div>
+<p class="legend"><span class="k"><span class="sw" style="background:#64748b"></span>元本</span><span class="k"><span class="sw" style="background:#f59e0b"></span>1年分の利息（63,000 × 10%）</span></p>
+<p>2回目に払った $36,300 は、まず利息 $6,300 の支払いに使われます。元本が減るのは、残りの $30,000 だけです。</p>
+
+<h3>残高が正しいかは、残りの支払いから確かめられる</h3>
+<p>Year 2 末に残っている支払いは、1年後の $36,300 が1回だけです。これを10%で1年分割り引くと、36,300 ÷ 1.10 ＝ <strong>$33,000</strong> になり、残高と一致します。リース負債は、いつの時点でも「まだ払っていない支払いの現在価値」です。</p>
+</section>
+
+<section>
+<h2>4つの手順で解く</h2>
+<div class="step"><h3><span class="n">1</span>1回目をいつ払うかを確認する</h3>
+<p class="see">問題文：<mark class="m1 en">first payment made on December 31, Year 1</mark></p>
+<div class="calc">開始日に払う ＝ 期首払い（annuity due）</div>
+<p>「毎年12月31日払い」だけを読むと、期末払いに見えます。支払日ではなく、<strong>開始日と1回目の間に1年あるか</strong>で決めます。この問題は開始日も12月31日なので、期首払いです。</p></div>
+
+<div class="step"><h3><span class="n">2</span>開始日の使用権資産と負債を出す</h3>
+<p class="see">問題文：<mark class="m2 en">annual payments of $36,300</mark></p>
+<div class="calc">全3回の現在価値 ＝ 36,300 × 2.73554 ＝ 99,300<br>使用権資産 ＝ 99,300<br>リース負債 ＝ 99,300 − 36,300 ＝ 63,000</div>
+<p>負債に残るのは、まだ払っていない2回分です。使用権資産には、開始日に払った分も含めます。</p>
+<p class="note">初期直接費用やリース・インセンティブがあれば、使用権資産だけを調整します。この問題にはありません。</p>
+<div class="miss"><b>間違えやすい点：</b>使用権資産まで $63,000 にすると、手順4の償却費が $21,000 になり、費用が少なくなります。</div></div>
+
+<div class="step"><h3><span class="n">3</span>利息を先に計算し、残りを元本に当てる</h3>
+<p class="see">問題文：<mark class="m3 en">10%</mark></p>
+<div class="calc">利息 ＝ 63,000 × 10% ＝ 6,300<br>元本 ＝ 36,300 − 6,300 ＝ 30,000<br>期末の負債 ＝ 63,000 − 30,000 ＝ 33,000</div>
+<div class="scroll"><table class="cmp">
+<tr><th>支払日</th><th>支払</th><th>利息</th><th>元本</th><th>残高</th></tr>
+<tr><td>Y1 12/31</td><td>36,300</td><td>0</td><td>36,300</td><td>63,000</td></tr>
+<tr><td>Y2 12/31</td><td>36,300</td><td>6,300</td><td>30,000</td><td class="d">33,000</td></tr>
+<tr><td>Y3 12/31</td><td>36,300</td><td>3,300</td><td>33,000</td><td>0</td></tr>
+</table></div>
+<p>表を最後まで作って残高が0になれば、計算は合っています。</p>
+<div class="miss"><b>間違えやすい点：</b>1行目に 99,300 × 10% ＝ 9,930 の利息を入れると、残高が $72,930 になり、2行目以降も全部ずれます。</div></div>
+
+<div class="step"><h3><span class="n">4</span>分類に合わせて費用を出す</h3>
+<p class="see">問題文：<mark class="m4 en">finance lease</mark></p>
+<div class="calc">償却費 ＝ 99,300 ÷ 3年 ＝ 33,100<br>費用の合計 ＝ 6,300 ＋ 33,100 ＝ 39,400</div>
+<p>ファイナンス・リースの費用は、利息と使用権資産の償却費の2つです。3年たつと設備を返すので、耐用年数の4年ではなく、使える期間の3年で償却します。</p>
+<table class="je"><tr><td>Dr. Interest expense</td><td>6,300</td><td></td></tr><tr><td>Dr. Lease liability</td><td>30,000</td><td></td></tr><tr><td class="cr">Cr. Cash</td><td></td><td>36,300</td></tr></table>
+<p class="note">Year 2 の支払い</p>
+<table class="je"><tr><td>Dr. Amortization expense</td><td>33,100</td><td></td></tr><tr><td class="cr">Cr. Right-of-use asset</td><td></td><td>33,100</td></tr></table>
+<p class="note">Year 2 の償却</p>
+<p><strong>答え：期末のリース負債 $33,000、利息費用 $6,300、費用の合計 $39,400</strong></p></div>
+</section>
+
+<section id="card">
+<h2>解法フォーマット：リース（借手）の負債と費用</h2>
+<ol>
+<li><span class="n">1</span><div><b>1回目をいつ払うかを確認する</b><p>開始日に払うなら annuity due、1年後なら ordinary annuity</p></div></li>
+<li><span class="n">2</span><div><b>開始日の使用権資産と負債を出す</b><p>負債は、まだ払っていない分の現在価値。使用権資産は、負債 ＋ 開始日までに払った分</p></div></li>
+<li><span class="n">3</span><div><b>利息を先に、残りを元本に</b><p>利息 ＝ 直前の支払い後の残高 × 利率。開始日の支払いは利息0</p></div></li>
+<li><span class="n">4</span><div><b>分類に合わせて費用を出す</b><p>ファイナンスは 利息 ＋ 償却費。オペレーティングは 支払総額 ÷ 期間 の1本</p></div></li>
+</ol>
+</section>
+
+<section>
+<h2>条件を変えて、同じ手順で解く</h2>
+<p>金額以外で1問目と変わるのは、手順1か手順4のどちらかです。</p>
+
+<div class="var"><h3>変化1：1回目の支払日が変わる</h3>
+<div class="stem">On January 1, Year 1, Orin leased equipment for three years under a finance lease. Annual payments of $79,860 are due each December 31, beginning December 31, Year 1. The discount rate is 10%. Title does not transfer, and there is no purchase option. The equipment has a useful life of four years. Use the factors given in the original problem. What amounts should Orin report for Year 1?</div>
+<details><summary>和訳を見る</summary><div>Orin社は1年目の1月1日に、設備を3年間、ファイナンス・リースで借りました。リース料は年$79,860で、1年目の12月31日から毎年12月31日に支払います。割引率は10%です。所有権は移転せず、購入オプションもありません。設備の耐用年数は4年です。係数は最初の問題のものを使います。1年目に報告する金額はいくらですか。</div></details>
+<div data-quiz="v1"></div>
+<details><summary>解説を見る</summary><div>1. 開始日から1回目まで1年あるので、期末払い<br>2. 79,860 × 2.48685 ＝ 198,600。開始日には何も払っていないので、負債も使用権資産も 198,600<br>3. 利息 ＝ 198,600 × 10% ＝ 19,860。元本 ＝ 79,860 − 19,860 ＝ 60,000。残高 ＝ 138,600<br>4. 償却費 ＝ 198,600 ÷ 3年 ＝ 66,200。費用の合計 ＝ 19,860 ＋ 66,200 ＝ 86,060<br><br>今回は1回目の支払いから利息が含まれます。最初の問題と同じ「12月31日払い」でも、開始日が違うと答えが変わります。</div></details></div>
+
+<div class="var"><h3>変化2：オペレーティング・リースになる</h3>
+<div class="stem">Assume the same facts as in the original problem, except that the equipment has a useful life of eight years and Orin properly classified the lease as an operating lease. What amounts should Orin report for Year 2? Enter 0 for any item that is not reported separately.</div>
+<details><summary>和訳を見る</summary><div>最初の問題と同じ条件で、設備の耐用年数だけが8年になり、オペレーティング・リースに分類されたとします。2年目に報告する金額はいくらですか。別々に報告しない項目には0を入れてください。</div></details>
+<div data-quiz="v2"></div>
+<details><summary>解説を見る</summary><div>1. 期首払い（最初の問題と同じ）<br>2. 負債 63,000、使用権資産 99,300（同じ）<br>3. 期末の負債 33,000（同じ）<br>4. リース費用 ＝ 36,300 × 3回 ÷ 3年 ＝ 36,300。利息費用は別に出さないので 0<br><br>変わるのは手順4だけです。支払いの義務は分類に関係なく同じなので、負債の残高も同じになります。<br><br>使用権資産は、リース費用から利息相当額を引いた 36,300 − 6,300 ＝ 30,000 だけ減ります。</div></details></div>
+
+<div class="var"><h3>変化3：所有権が移転する</h3>
+<div class="stem">On December 31, Year 1, Orin leased equipment for three years. Annual payments of $72,600 are due each December 31, beginning on the commencement date, December 31, Year 1. The discount rate is 10%. Title transfers to Orin at the end of the lease. The equipment has a useful life of six years and no residual value. Use the factors given in the original problem. What amounts should Orin report for Year 2?</div>
+<details><summary>和訳を見る</summary><div>Orin社は1年目の12月31日に、設備を3年間リースしました。リース料は年$72,600で、開始日である1年目の12月31日から毎年12月31日に支払います。割引率は10%です。リース終了時に、所有権がOrin社に移転します。設備の耐用年数は6年で、残存価額はありません。係数は最初の問題のものを使います。2年目に報告する金額はいくらですか。</div></details>
+<div data-quiz="v3"></div>
+<details><summary>解説を見る</summary><div>1. 開始日に1回目を払うので、期首払い<br>2. 72,600 × 2.73554 ＝ 198,600 が使用権資産。負債 ＝ 198,600 − 72,600 ＝ 126,000<br>3. 利息 ＝ 126,000 × 10% ＝ 12,600。元本 ＝ 60,000。残高 ＝ 66,000<br>4. 償却費 ＝ 198,600 ÷ 6年 ＝ 33,100。費用の合計 ＝ 12,600 ＋ 33,100 ＝ 45,700<br><br>所有権が移転するので、ファイナンス・リースです。リースが終わった後も自社で使い続けるため、耐用年数の6年で償却します。購入オプションの行使が合理的に確実な場合も同じです。</div></details></div>
+</section>
+
+<section>
+<h2>最後に、何も見ずに説明してみてください</h2>
+<p>1. 開始日に払う1回目に、利息が含まれないのはなぜですか。</p>
+<p>2. ファイナンスとオペレーティングで、負債の残高が同じになるのはなぜですか。</p>
+<p>3. 所有権が移転するリースで、リース期間ではなく耐用年数で償却するのはなぜですか。</p>
+<details><summary>答えの例を見る</summary><div>1. 利息は時間がたった分だけつくもので、開始日にはまだ時間がたっていないからです。<br>2. どちらも、まだ払っていない支払いの現在価値で負債を測るからです。違うのは費用の出し方です。<br>3. リースが終わった後も自分の資産として使い続けるからです。</div></details>
+</section>
+</div>
+</div></main>
+<script>
+const Q={
+main:{a:[33000,6300,39400],w:[
+ {63000:'2回目を支払う前の残高です。または、支払いを期末払いとして計算しています。',69300:'利息を足したところで止まっています。2回目の支払い $36,300 を引きます。',26700:'支払額の全額を元本から引いています。支払いのうち $6,300 は利息です。',36630:'開始日の支払いを引く前の $99,300 で利息を計算しています。利息は支払い後の残高にかかります。',72930:'開始日の支払いに利息を含めています。開始日はまだ時間がたっていないので、利息は0です。',43923:'開始日の支払いにも利息を含めています。そのズレが2回目まで続いています。',23070:'期末払いの係数 2.48685 を使っています。1回目を開始日に払うので、使うのは 2.73554 です。',0:'3回目の支払いがまだ残っています。'},
+ {9930:'開始日の支払いを引く前の $99,300 に利率を掛けています。$36,300 は開始日に返しているので、残高は $63,000 です。',7293:'開始日の支払いにも利息を含めたため、残高が大きくなっています。',3300:'Year 3 の利息です。Year 2 の利息は、Year 2 の期首残高で計算します。',3630:'支払額に利率を掛けています。利息は残高にかかります。',5397:'期末払いの係数 2.48685 を使っています。',9027:'期末払いの係数 2.48685 を使い、開始日の支払いも引いていません。',0:'開始日からYear 2末までに1年たっているので、利息がつきます。'},
+ {33100:'使用権資産の償却費だけです。利息費用も足します。',6300:'利息費用だけです。使用権資産の償却費も足します。',36300:'支払額と同じ金額です。オペレーティング・リースなら正解ですが、これはファイナンス・リースです。',43030:'利息を $9,930 で計算しています。残高は開始日の支払いを引いた $63,000 です。',40393:'利息を $7,293 で計算しています。開始日の支払いに利息は含まれません。',31125:'耐用年数の4年で償却しています。所有権が移らず、購入オプションもないので、リース期間の3年で償却します。',27300:'リース負債の $63,000 を償却しています。使用権資産には、開始日に払った $36,300 も含めます。',69400:'元本の返済 $30,000 まで費用に入れています。元本の返済は費用ではありません。'}]},
+v1:{a:[138600,19860,86060],w:[
+ {198600:'期末の支払いをまだ引いていません。',118740:'支払額の全額を元本から引いています。支払いのうち $19,860 は利息です。',218460:'利息を足したところで止まっています。または、期首払いの係数を使っています。',72600:'Year 2 末の残高です。'},
+ {0:'最初の支払いまでに1年たっているので、利息がつきます。',13860:'支払い後の残高で計算しています。Year 1 の利息は、開始時の $198,600 にかかります。',7986:'支払額に利率を掛けています。利息は残高にかかります。'},
+ {66200:'使用権資産の償却費だけです。利息費用も足します。',19860:'利息費用だけです。使用権資産の償却費も足します。',79860:'支払額と同じ金額です。ファイナンス・リースの費用は、利息と償却費の合計です。',80060:'利息を $13,860 で計算しています。Year 1 の利息は、開始時の残高にかかります。',72820:'期首払いの係数を使い、利息も入れていません。'}]},
+v2:{a:[33000,0,36300],w:[
+ {63000:'2回目を支払う前の残高です。',69300:'利息を足したところで止まっています。または、使用権資産の残高です。',26700:'支払額の全額を引いています。オペレーティングでも、負債の計算では利息相当額を分けます。'},
+ {6300:'負債の計算には使いますが、損益計算書に利息費用としては出しません。リース費用1本にまとめます。'},
+ {39400:'ファイナンス・リースの費用です。オペレーティングは、支払総額を期間で割った定額になります。',33100:'使用権資産を定額で償却した金額です。オペレーティングでは、支払総額を期間で割ります。',42600:'リース費用 $36,300 の中に、利息相当額はすでに含まれています。'}]},
+v3:{a:[66000,12600,45700],w:[
+ {126000:'2回目を支払う前の残高です。',138600:'利息を足したところで止まっています。2回目の支払いを引きます。',53400:'支払額の全額を元本から引いています。支払いのうち $12,600 は利息です。',87846:'開始日の支払いにも利息を含めています。'},
+ {19860:'開始日の支払いを引く前の $198,600 に利率を掛けています。',14586:'開始日の支払いにも利息を含めたため、残高が大きくなっています。',7260:'支払額に利率を掛けています。利息は残高にかかります。',6600:'Year 3 の利息です。'},
+ {78800:'リース期間の3年で償却しています。所有権が移るので、耐用年数の6年で償却します。',33100:'使用権資産の償却費だけです。利息費用も足します。',12600:'利息費用だけです。使用権資産の償却費も足します。',33600:'リース負債の $126,000 を償却しています。使用権資産には、開始日に払った $72,600 も含めます。',72600:'支払額と同じ金額です。ファイナンス・リースの費用は、利息と償却費の合計です。'}]}
+};
+const L=['Lease liability, year-end','Interest expense','Total lease expense'];
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){
+ sol.hidden=false;skip.hidden=true;
+ document.querySelectorAll('#stem mark').forEach(m=>{m.className=m.dataset.m});
+}
+document.querySelectorAll('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k];
+ box.innerHTML='<table class="ans">'+L.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="numeric" aria-label="'+l+'の金額"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const t=el.value.normalize('NFKC').replace(/[,$\s()\-−]/g,'');
+   el.className='';
+   if(t===''||isNaN(t)){blank++;return}
+   const v=Number(t);
+   if(v===q.a[i]){ok++;el.className='ok';return}
+   el.className='ng';
+   out+='<div><b>'+L[i]+'</b>：'+(q.w[i][v]||(k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。'))+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。計上しない項目には 0 を入れてください。</div>';
+  if(ok===3)out='<div class="good">3つとも正解です。'+(k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

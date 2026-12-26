@@ -38,6 +38,8 @@ def load_specs() -> dict[str, dict]:
 def build_index(specs: dict[str, dict]) -> str:
     rows = []
     for row in json.loads(MANIFEST.read_text(encoding="utf-8")):
+        if row["slug"].startswith("tokikata-"):  # 解き方解説は図解の索引に入れない
+            continue
         slug = row["slug"]
         spec = specs.get(slug, {})
         ver = "v2" if spec.get("version") == 2 else ("v1(spec)" if spec else "v1")

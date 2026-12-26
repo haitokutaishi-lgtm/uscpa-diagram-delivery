@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>復習版｜製品保証と偶発負債：計上する金額</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説　復習版</p><h1>製品保証と偶発負債：計上する金額</h1><p>数字も条件も新しい3問です。解説版の手順だけを使って解きます。</p></div></header>
+<main><div class="wrap">
+<section><h2>先に、4つの手順を思い出してください</h2><p>何も見ずに、手順を順番に言ってみます。言えたら開いて確かめてください。</p><details><summary>手順を確かめる</summary><div id="card" style="border:0"><ol><li><span class="n">1</span><div><b>可能性を3段階で判断する</b><p>probableで見積もれれば計上。reasonably possibleは注記。利益は計上しない</p></div></li><li><span class="n">2</span><div><b>計上する金額を決める</b><p>最も可能性の高い金額。なければ範囲の最小額</p></div></li><li><span class="n">3</span><div><b>費用は、売上の年に全額を計上する</b><p>支払額ではなく見積額</p></div></li><li><span class="n">4</span><div><b>負債を、期首 ＋ 費用 − 支払いで出す</b><p>支払いは負債を減らすだけ</p></div></li></ol></div></details></section><section><h2>問題1</h2><div class="stem">On January 1, Nolan's warranty liability was $15,000. During the year, sales were $800,000, warranty costs were estimated at 3% of sales, and Nolan paid $19,000 of warranty costs. Nolan is also a defendant in a lawsuit. A loss is probable, with a range of $25,000 to $60,000, and $45,000 is the best estimate. What amounts should Nolan report for the year?</div><details><summary>和訳を見る</summary><div>Nolan社の1月1日の保証負債は$15,000です。当期の売上は$800,000で、保証費用は売上の3%と見積もり、$19,000を支払いました。また、訴訟の被告になっています。損失の可能性は高く、範囲は$25,000から$60,000、最善の見積りは$45,000です。当期に計上する金額はいくらですか。</div></details><div data-quiz="r1"></div><details><summary>解説を見る</summary><div>1. 訴訟は probable → 計上<br>2. 最善の見積り 45,000<br>3. 800,000 × 3% ＝ 24,000<br>4. 15,000 ＋ 24,000 − 19,000 ＝ 20,000</div></details></section><section><h2>問題2</h2><div class="stem">Nolan began selling products with a two-year assurance warranty in Year 1. Warranty costs are estimated at 2% of sales in the year of sale and 4% of sales in the following year. Sales were $300,000 in Year 1 and $500,000 in Year 2. Nolan paid warranty costs of $7,000 in Year 1 and $21,000 in Year 2. What amounts should Nolan report for Year 2?</div><details><summary>和訳を見る</summary><div>Nolan社は1年目に、2年間の品質保証をつけた製品の販売を始めました。保証費用は、販売した年に売上の2%、翌年に売上の4%と見積もっています。売上は1年目が$300,000、2年目が$500,000です。支払った保証費用は、1年目が$7,000、2年目が$21,000でした。2年目に計上する金額はいくらですか。</div></details><div data-quiz="r2"></div><details><summary>解説を見る</summary><div>1. 一定の割合で必ず発生する → 計上<br>2. 率は 2% ＋ 4% ＝ 6%<br>3. 500,000 × 6% ＝ 30,000<br>4. 1年目末 18,000 − 7,000 ＝ 11,000。11,000 ＋ 30,000 − 21,000 ＝ 20,000</div></details></section><section><h2>問題3</h2><div class="stem">In November, Year 1, a customer was injured by a Nolan product and sued. At December 31, Nolan estimated a probable loss of $50,000. In February, Year 2, before the financial statements were issued, the case was settled for $70,000. In January, Year 2, a fire destroyed inventory costing $40,000, which was not insured. What losses should Nolan recognize in its Year 1 financial statements?</div><details><summary>和訳を見る</summary><div>1年目の11月に、Nolan社の製品で顧客がけがをして訴訟になりました。12月31日の時点で、可能性の高い損失を$50,000と見積もっていました。財務諸表を発行する前の2年目2月に、$70,000で和解しました。また、2年目1月に火災で原価$40,000の在庫が失われ、保険はかけていませんでした。1年目の財務諸表に計上する損失はいくらですか。</div></details><div data-quiz="r3"></div><details><summary>解説を見る</summary><div>1. 訴訟は probable。火災は、期末にはまだ起きていない<br>2. 和解した 70,000 を使う<br>3. 事故が起きた1年目の損失<br>4. 訴訟の負債 70,000。火災は 0<br><br>原因が期末までに起きていたかどうかで、計上か注記かが分かれます。</div></details></section><section><h2>間違えた問題があったら</h2><p>どの手順でずれたかを1つに決めて、その手順だけ解説版で読み直してください。読み直したら、同じ問題を何も見ずにもう一度解きます。</p><p class="top"><a href="../tokikata-warranty-contingency/">解説版を開く</a></p></section>
+</div></main>
+<script>
+const Q={"r1": {"l": ["Warranty expense", "Warranty liability, year-end", "Loss accrued for the lawsuit"], "a": [24000, 20000, 45000], "w": [[[19000, "支払った金額を費用にしています。"], [9000, "期首の負債を引いています。費用は、当期の売上の3%の全額です。"], [5000, "支払った金額を引いています。"]], [[5000, "期首残高 $15,000 を足していません。"], [24000, "当期の費用の金額です。"], [39000, "支払った $19,000 を引いていません。"]], [[25000, "範囲の最小額です。最善の見積りがあるので、それを使います。"], [42500, "範囲の真ん中です。最善の見積りを使います。"], [60000, "範囲の最大額です。最善の見積りを使います。"]]], "tol": 0.001}, "r2": {"l": ["Warranty expense", "Warranty liability, year-end"], "a": [30000, 20000], "w": [[[10000, "販売した年の2%だけを費用にしています。翌年の4%も、売った年に計上します。"], [22000, "実際に修理が発生する年に合わせて計算しています。売った年に全額を計上します。"], [21000, "支払った金額を費用にしています。"]], [[9000, "2年目の費用と支払いだけで計算しています。1年目から残っている $11,000 を足します。"], [41000, "2年目の支払いを引いていません。"], [48000, "2年分の支払いを引いていません。"], [27000, "1年目の支払い $7,000 を引いていません。"]]], "tol": 0.001}, "r3": {"l": ["Loss from the lawsuit", "Loss from the fire"], "a": [70000, 0], "w": [[[50000, "期末の見積りのままです。発行前に金額が確定したので、確定した金額に直します。"], [0, "事故は1年目に起きています。1年目の損失です。"], [60000, "見積額と和解額の間を取っています。確定した金額を使います。"], [20000, "差額だけです。1年目に計上する損失は全額です。"]], [[40000, "火災は2年目に起きています。1年目には計上せず、重要なら注記します。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

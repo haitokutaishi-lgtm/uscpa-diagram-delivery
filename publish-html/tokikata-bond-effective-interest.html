@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解き方解説｜社債：発行価額と実効金利法</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説</p><h1>社債：発行価額と実効金利法</h1><p>1問を最後まで解いて、条件が変わっても使える手順を身につけます。</p></div></header>
+<main><div class="wrap">
+<section id="q"><h2>まず、自分で解いてみてください</h2><div class="stem" id="stem">On January 1, Year 1, Halden Co. issued <mark data-m="m1">$100,000 of 8%, three-year bonds</mark> that <mark data-m="m2">pay interest semiannually</mark> on June 30 and December 31. The <mark data-m="m3">market rate of interest was 10%</mark>.<br><br>Present value factors:<br>5%, 6 periods: single sum 0.74622; ordinary annuity 5.07569<br>10%, 3 periods: single sum 0.75131; ordinary annuity 2.48685<br><br>What are the issue price, the interest expense for the first six months, and the carrying amount after the June 30 payment? Round to the nearest dollar.</div><details><summary>和訳を見る</summary><div>Halden社は1年目の1月1日に、額面$100,000、表面金利8%、期間3年の社債を発行しました。利息は6月30日と12月31日の年2回払いで、市場金利は10%です。現在価値係数は、5%・6期間が、一時金0.74622、年金5.07569。10%・3期間が、一時金0.75131、年金2.48685です。発行価額、最初の6か月の利息費用、6月30日の利払い後の簿価はいくらですか。1ドル未満は四捨五入します。</div></details><div data-quiz="main"></div><button class="ghost" id="skip">解けないので解説を見る</button></section><div id="sol" hidden><section><h2>この問題で問われていること</h2><p>この社債を買う人は、年10%の利回りを求めています。ところが社債が払う利息は年8%だけです。足りない分を埋めるために、発行価額が額面より安くなります。</p><p>会社が実際に借りたのは、額面の $100,000 ではなく <strong>$94,925</strong> です。利息費用は、この金額に市場金利を掛けて決まります。</p><div class="tw"><table class="cmp"><tr><th class="t">最初の6か月</th><th class="t">計算</th><th>金額</th></tr><tr><td class="t">かかった利息</td><td class="t">94,925 × 5%</td><td class="d">4,746</td></tr><tr><td class="t">現金で払った利息</td><td class="t">100,000 × 4%</td><td class="d">4,000</td></tr><tr class="sum"><td class="t">まだ払っていない分</td><td class="t">簿価に足す</td><td class="d">746</td></tr></table></div><p>かかった利息のうち、$746 はまだ払っていません。その分だけ借金が増えるので、簿価は $95,671 になります。これを6回くり返すと、満期にちょうど額面の $100,000 になります。</p></section><section><h2>4つの手順で解く</h2><div class="step"><h3><span class="n">1</span>金利と期間を、利払いの回数に合わせる</h3><p class="see">問題文：<mark class="m2 en">pay interest semiannually</mark></p><div class="calc">市場金利 10% ÷ 2 ＝ 5%<br>表面金利 8% ÷ 2 ＝ 4%<br>期間 3年 × 2 ＝ 6期間</div><p>半年払いなら、2つの金利を半分に、期間を2倍にします。3つともそろえて直します。</p><div class="miss"><b>間違えやすい点：</b>係数表には、年1回払いの係数も並んでいます。先に「5%・6期間」と書いてから係数を選びます。</div></div><div class="step"><h3><span class="n">2</span>元本と利息の現在価値を足す</h3><p class="see">問題文：<mark class="m3 en">market rate of interest was 10%</mark></p><div class="calc">元本 100,000 × 0.74622 ＝ 74,622<br>利息 4,000 × 5.07569 ＝ 20,303<br>発行価額 ＝ 94,925</div><p>割り引くときに使うのは市場金利だけです。表面金利は、受け取る利息の金額を決めるためにだけ使います。</p></div><div class="step"><h3><span class="n">3</span>利息費用は、簿価 × 市場金利</h3><p class="see">問題文：<mark class="m1 en">$100,000 of 8%, three-year bonds</mark></p><div class="calc">利息費用 ＝ 94,925 × 5% ＝ 4,746<br>現金 ＝ 100,000 × 4% ＝ 4,000</div><p>費用は「簿価 × 市場金利」、現金は「額面 × 表面金利」です。この2つの組み合わせを入れ替えないようにします。</p></div><div class="step"><h3><span class="n">4</span>差額だけ、簿価を額面に近づける</h3><div class="calc">4,746 − 4,000 ＝ 746<br>94,925 ＋ 746 ＝ 95,671</div><p>割引発行なら簿価は増え、割増発行なら減ります。どちらも額面に近づくので、向きを覚える必要はありません。</p><table class="je"><tr><td>Dr. Interest expense</td><td>4,746</td><td></td></tr><tr><td class="cr">Cr. Discount on bonds payable</td><td></td><td>746</td></tr><tr><td class="cr">Cr. Cash</td><td></td><td>4,000</td></tr></table></div><p><strong>答え：発行価額 $94,925、利息費用 $4,746、利払い後の簿価 $95,671</strong></p></section><section id="card"><h2>解法フォーマット：社債の実効金利法</h2><ol><li><span class="n">1</span><div><b>金利と期間を、利払いの回数に合わせる</b><p>半年払いなら、金利は半分、期間は2倍</p></div></li><li><span class="n">2</span><div><b>元本と利息の現在価値を足す</b><p>割り引くのは市場金利。利息の金額は 額面 × 表面金利</p></div></li><li><span class="n">3</span><div><b>利息費用 ＝ 簿価 × 市場金利</b><p>現金 ＝ 額面 × 表面金利</p></div></li><li><span class="n">4</span><div><b>差額だけ、簿価を額面に近づける</b><p>割引発行は増える、割増発行は減る</p></div></li></ol></section><section><h2>条件を変えて、同じ手順で解く</h2><p>数字の与え方は変わりますが、使う手順は同じ4つです。</p><div class="var"><h3>変化1：割増発行になる</h3><div class="stem">On January 1, Halden issued $200,000 of 6%, four-year bonds that pay interest annually on December 31. The market rate was 5%. Present value factors at 5% for four periods are 0.82270 (single sum) and 3.54595 (ordinary annuity). What are the issue price, the interest expense for the first year, and the carrying amount after the first payment?</div><details><summary>和訳を見る</summary><div>Halden社は1月1日に、額面$200,000、表面金利6%、期間4年、年1回12月31日払いの社債を発行しました。市場金利は5%です。5%・4期間の係数は、一時金0.82270、年金3.54595です。発行価額、1年目の利息費用、1回目の利払い後の簿価はいくらですか。</div></details><div data-quiz="v1"></div><details><summary>解説を見る</summary><div>1. 年1回払いなので、5%・4期間のまま<br>2. 200,000 × 0.82270 ＋ 12,000 × 3.54595 ＝ 207,091<br>3. 207,091 × 5% ＝ 10,355。現金は 12,000<br>4. 差額 1,645 だけ簿価を減らす → 205,446<br><br>現金のほうが利息費用より多いので、払いすぎた分が元本の返済になります。</div></details></div><div class="var"><h3>変化2：満期前に償還する</h3><div class="stem">Halden has $500,000 face value of 7% bonds outstanding, with interest payable annually on December 31. The bonds were issued to yield 8%. On January 1, Year 3, the carrying amount was $485,000. On December 31, Year 3, immediately after paying interest, Halden retired all of the bonds at 99. What are the interest expense for Year 3, the carrying amount at retirement, and the loss on retirement?</div><details><summary>和訳を見る</summary><div>Halden社には、額面$500,000、表面金利7%、年1回12月31日払いの社債があります。実効金利は8%で、3年目の1月1日の簿価は$485,000でした。3年目の12月31日、利払いの直後に、すべての社債を99（額面の99%）で償還しました。3年目の利息費用、償還時の簿価、償還損はいくらですか。</div></details><div data-quiz="v2"></div><details><summary>解説を見る</summary><div>1. 年1回払いなので、そのまま<br>2. 発行時の計算は不要（簿価が与えられている）<br>3. 485,000 × 8% ＝ 38,800。現金は 35,000<br>4. 簿価 485,000 ＋ 3,800 ＝ 488,800。償還に払う額 495,000 との差 6,200 が損失<br><br>償還の問題でも、最初にすることは償還日までの償却です。</div></details></div><div class="var"><h3>変化3：決算日と利払日がずれる</h3><div class="stem">On October 1, Year 1, Halden issued $400,000 face value of 9% bonds for $380,000, to yield 10%. Interest is payable semiannually on April 1 and October 1. Halden has a December 31 year-end. What are the interest expense for Year 1, the accrued interest payable at December 31, and the carrying amount of the bonds at December 31?</div><details><summary>和訳を見る</summary><div>Halden社は1年目の10月1日に、額面$400,000、表面金利9%の社債を$380,000で発行しました。実効金利は10%です。利息は4月1日と10月1日の年2回払いで、決算日は12月31日です。1年目の利息費用、12月31日の未払利息、12月31日の社債の簿価はいくらですか。</div></details><div data-quiz="v3"></div><details><summary>解説を見る</summary><div>1. 半年で実効5%、表面4.5%。今回は半年のうちの3か月分<br>2. 発行価額は 380,000 と与えられている<br>3. 380,000 × 5% × 3/6 ＝ 9,500。未払利息 400,000 × 4.5% × 3/6 ＝ 9,000<br>4. 差額 500 を足して 380,500<br><br>決算日が利払日の途中でも、使う式は同じです。最後に月数を掛けるだけです。</div></details></div></section><section><h2>最後に、何も見ずに説明してみてください</h2><p>1. 利息費用を、額面ではなく簿価で計算するのはなぜですか。</p><p>2. 市場金利のほうが高いと、額面より安くなるのはなぜですか。</p><p>3. 割引発行で、簿価が増えていくのはなぜですか。</p><details><summary>答えの例を見る</summary><div>1. 会社が実際に借りている金額は、額面ではなく簿価だからです。<br>2. 社債が払う利息だけでは市場の利回りに足りないので、買う人は安くなければ買わないからです。<br>3. かかった利息の一部をまだ払っておらず、その分だけ借金が増えるからです。</div></details></section></div>
+</div></main>
+<script>
+const Q={"main": {"l": ["Issue price", "Interest expense, first period", "Carrying amount after first payment"], "a": [94925, 4746, 95671], "w": [[[95026, "年1回払いとして計算しています。半年払いなので、5%・6期間の係数を使います。"], [115228, "半年の利払いを $8,000 にしています。半年分は $4,000 です。"], [100000, "額面で発行したことになっています。市場金利のほうが高いので、額面より安くなります。"], [74622, "元本の現在価値だけです。利息の現在価値も足します。"]], [[9493, "1年分の利率を掛けています。半年分は5%です。"], [5000, "額面に市場金利を掛けています。掛けるのは簿価です。"], [4000, "支払った現金です。利息費用は、簿価に市場金利を掛けます。"], [3797, "簿価に表面金利を掛けています。使うのは市場金利です。"]], [[94179, "差額を引いています。割引発行では、簿価は額面に向かって増えます。"], [94925, "発行時の簿価です。払い足りない利息の分だけ増えます。"], [99671, "利息費用の全額を足しています。現金で払った $4,000 を引いた残りだけを足します。"]]], "tol": 1}, "v1": {"l": ["Issue price", "Interest expense, first period", "Carrying amount after first payment"], "a": [207091, 10355, 205446], "w": [[[200000, "額面で発行したことになっています。または、毎年の利息を市場金利の5%で計算しています。利息の金額は、額面 × 表面金利の6%です。"]], [[12000, "支払った現金です。"], [10000, "額面に市場金利を掛けています。掛けるのは簿価です。"], [12425, "簿価に表面金利を掛けています。"]], [[208737, "差額を足しています。割増発行では、簿価は額面に向かって減ります。"], [207091, "発行時の簿価です。"]]], "tol": 1}, "v2": {"l": ["Interest expense, Year 3", "Carrying amount at retirement", "Loss on retirement"], "a": [38800, 488800, 6200], "w": [[[40000, "額面に実効金利を掛けています。"], [35000, "支払った現金です。"], [33950, "簿価に表面金利を掛けています。"]], [[485000, "期首の簿価です。当期の償却を先に加えます。"], [481200, "差額を引いています。割引発行なので、簿価は増えます。"]], [[10000, "期首の簿価と比べています。償還日までの償却を加えてから比べます。"], [5000, "額面と比べています。比べるのは簿価です。"], [13800, "簿価の動きが逆です。割引発行なので、簿価は増えます。"]]], "tol": 0.5}, "v3": {"l": ["Interest expense, Year 1", "Accrued interest payable", "Carrying amount, December 31"], "a": [9500, 9000, 380500], "w": [[[19000, "6か月分です。10月1日から12月31日までは3か月です。"], [38000, "1年分です。3か月分に直します。"], [10000, "額面に実効金利を掛けています。掛けるのは簿価です。"]], [[18000, "6か月分です。3か月分に直します。"], [36000, "1年分です。"], [9500, "利息費用と同じ金額になっています。未払利息は、額面 × 表面金利で計算します。"], [0, "利払日前でも、3か月分の利息は発生しています。"]], [[381000, "6か月分の償却を足しています。"], [379500, "差額を引いています。割引発行なので増えます。"], [380000, "3か月分の償却を加えていません。"], [389500, "利息費用の全額を足しています。未払利息の分は別の負債です。"]]], "tol": 0.5}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

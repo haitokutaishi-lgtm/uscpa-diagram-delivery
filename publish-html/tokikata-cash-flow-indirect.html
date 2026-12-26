@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解き方解説｜間接法CF：営業CFの計算</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説</p><h1>間接法CF：営業CFの計算</h1><p>1問を最後まで解いて、条件が変わっても使える手順を身につけます。</p></div></header>
+<main><div class="wrap">
+<section id="q"><h2>まず、自分で解いてみてください</h2><div class="stem" id="stem">Tarn Co. reported <mark data-m="m1">net income of $90,000</mark> for Year 1. The following information is available:<br><br>Depreciation expense: $25,000<br>Equipment with a cost of $60,000 and accumulated depreciation of $42,000 was <mark data-m="m2">sold for $30,000 cash</mark><br><mark data-m="m3">Accounts receivable increased by $14,000</mark><br>Inventory decreased by $6,000<br>Accounts payable increased by $9,000<br><br>There were no other investing activities. Tarn uses the indirect method. What amounts should Tarn report in its Year 1 statement of cash flows?</div><details><summary>和訳を見る</summary><div>Tarn社の1年目の純利益は$90,000です。減価償却費は$25,000でした。取得原価$60,000、減価償却累計額$42,000の設備を、現金$30,000で売却しました。売掛金は$14,000増加、棚卸資産は$6,000減少、買掛金は$9,000増加しました。ほかに投資活動はありません。間接法を使う場合、1年目のキャッシュ・フロー計算書の営業CFと投資CFはいくらですか。</div></details><div data-quiz="main"></div><button class="ghost" id="skip">解けないので解説を見る</button></section><div id="sol" hidden><section><h2>この問題で問われていること</h2><p>純利益は、現金が動いた時期とは関係なく計算されています。営業CFでは、純利益を<strong>営業活動で実際に動いた現金</strong>に直します。直すものは3種類です。</p><div class="tw"><table class="cmp"><tr><th class="t">直すもの</th><th class="t">この問題では</th><th>調整</th></tr><tr><td class="t">現金が出ていない費用</td><td class="t">減価償却費</td><td>+25,000</td></tr><tr><td class="t">営業活動ではない損益</td><td class="t">設備の売却益</td><td>−12,000</td></tr><tr><td class="t">売上や仕入と現金の時期のずれ</td><td class="t">売掛金・棚卸資産・買掛金</td><td>+1,000</td></tr></table></div><h3>売却益を引かないと、同じ現金を2回数える</h3><p>設備を売って受け取った $30,000 は、簿価 $18,000 と売却益 $12,000 に分けられます。</p><div class="fig"><span class="cap">設備の売却で受け取った現金</span><div class="bars" style="grid-template-columns:repeat(2,1fr)"><div class="bar"><span class="v">30,000</span><i class="hi" style="height:60px"></i><i class="" style="height:90px"></i></div><div class="bar"><span class="v">12,000</span><i class="hi" style="height:60px"></i></div></div><div class="labs" style="grid-template-columns:repeat(2,1fr)"><span><b>投資CF</b>受け取った<br>現金の全額</span><span><b>純利益の中</b>売却益として<br>入っている</span></div></div><p class="legend"><span class="k"><span class="sw" style="background:#64748b"></span>簿価 18,000</span><span class="k"><span class="sw" style="background:#f59e0b"></span>売却益 12,000</span></p><p>投資CFに $30,000 を入れた時点で、売却益の分の現金はもう数えています。純利益に残っている $12,000 は、営業CFで引いて消します。</p></section><section><h2>4つの手順で解く</h2><div class="step"><h3><span class="n">1</span>現金の出ない費用を足し戻す</h3><p class="see">問題文：<mark class="m1 en">net income of $90,000</mark></p><div class="calc">90,000 ＋ 25,000 ＝ 115,000</div><p>減価償却費は純利益を減らしていますが、当期に現金は出ていません。引かれた分を足して戻します。</p></div><div class="step"><h3><span class="n">2</span>投資・財務活動の損益を取り消す</h3><p class="see">問題文：<mark class="m2 en">sold for $30,000 cash</mark></p><div class="calc">売却益 ＝ 30,000 −（60,000 − 42,000）＝ 12,000<br>115,000 − 12,000 ＝ 103,000</div><p>問題文に売却益が書かれていないときは、売却代金と簿価から自分で出します。益は純利益を増やしているので引き、損なら足します。</p><div class="miss"><b>間違えやすい点：</b>減価償却費に続けて売却益まで足すと、$128,000 になります。</div></div><div class="step"><h3><span class="n">3</span>運転資本の増減を調整する</h3><p class="see">問題文：<mark class="m3 en">Accounts receivable increased by $14,000</mark></p><div class="calc">103,000 − 14,000 ＋ 6,000 ＋ 9,000 ＝ 104,000</div><p>売掛金が増えたのは、売上に入れたのにまだ回収していない分が増えたからです。現金は純利益より少ないので引きます。資産の増加は引き、負債の増加は足します。減少はその逆です。符号に迷ったら、「この増減で、手元の現金は純利益より多いか少ないか」を考えます。</p><div class="miss"><b>間違えやすい点：</b>売掛金の増加を足すと、$132,000 になります。</div></div><div class="step"><h3><span class="n">4</span>売却代金の全額を投資CFに入れる</h3><div class="calc">投資CF ＝ 30,000</div><p>投資CFには、益や簿価ではなく、実際に受け取った現金を入れます。</p></div><p><strong>答え：営業CF $104,000、投資CF $30,000</strong></p></section><section id="card"><h2>解法フォーマット：間接法の営業CF</h2><ol><li><span class="n">1</span><div><b>現金の出ない費用を足し戻す</b><p>減価償却費、無形資産の償却、社債の割引償却など</p></div></li><li><span class="n">2</span><div><b>投資・財務活動の損益を取り消す</b><p>売却益は引く、売却損は足す</p></div></li><li><span class="n">3</span><div><b>運転資本の増減を調整する</b><p>資産の増加は引く、負債の増加は足す。減少は逆</p></div></li><li><span class="n">4</span><div><b>売却代金の全額を投資CFに入れる</b><p>売却代金 ＝ 簿価 ＋ 売却益（− 売却損）</p></div></li></ol></section><section><h2>条件を変えて、同じ手順で解く</h2><p>数字の与え方は変わりますが、使う手順は同じ4つです。</p><div class="var"><h3>変化1：売却損になり、売却代金が書かれていない</h3><div class="stem">Tarn reported net income of $70,000. Depreciation expense was $20,000. Equipment with a cost of $50,000 and accumulated depreciation of $32,000 was sold for cash at a loss of $5,000. Accounts receivable decreased by $8,000, and accrued liabilities decreased by $3,000. There were no other investing activities. What amounts should Tarn report?</div><details><summary>和訳を見る</summary><div>Tarn社の純利益は$70,000、減価償却費は$20,000です。取得原価$50,000、減価償却累計額$32,000の設備を現金で売却し、$5,000の売却損が出ました。売掛金は$8,000減少、未払費用は$3,000減少しました。ほかに投資活動はありません。営業CFと投資CFはいくらですか。</div></details><div data-quiz="v1"></div><details><summary>解説を見る</summary><div>1. 70,000 ＋ 20,000 ＝ 90,000<br>2. 売却損 5,000 を足す → 95,000<br>3. ＋8,000 − 3,000 → 100,000<br>4. 売却代金 ＝ 簿価 18,000 − 損 5,000 ＝ 13,000<br><br>売却代金が書かれていないときは、簿価と損益から逆算します。</div></details></div><div class="var"><h3>変化2：社債と税効果の項目が加わる</h3><div class="stem">Tarn reported net income of $120,000. Depreciation expense was $30,000. Interest expense included $2,000 of amortization of bond discount. The deferred tax liability increased by $5,000, and accounts receivable increased by $10,000. Tarn purchased equipment for $45,000 cash. What amounts should Tarn report?</div><details><summary>和訳を見る</summary><div>Tarn社の純利益は$120,000、減価償却費は$30,000です。利息費用には、社債の割引の償却$2,000が含まれています。繰延税金負債は$5,000増加、売掛金は$10,000増加しました。設備を現金$45,000で購入しました。営業CFと、投資活動で使った現金はいくらですか。</div></details><div data-quiz="v2"></div><details><summary>解説を見る</summary><div>1. 120,000 ＋ 30,000 ＋ 2,000 ＝ 152,000<br>2. 投資・財務活動の損益はなし<br>3. 152,000 ＋ 5,000 − 10,000 ＝ 147,000<br>4. 設備の購入 45,000 は投資CFの支出<br><br>割引の償却は、利息費用を増やしますが現金は出ません。減価償却費と同じ扱いです。</div></details></div><div class="var"><h3>変化3：売った設備の原価を勘定残高から逆算する</h3><div class="stem">Tarn reported net income of $95,000 and depreciation expense of $28,000. Inventory increased by $12,000, and accounts payable decreased by $5,000. The equipment account had a beginning balance of $200,000 and an ending balance of $230,000. Tarn purchased equipment for $80,000 cash and sold equipment with accumulated depreciation of $35,000 at a gain of $6,000. What amounts should Tarn report?</div><details><summary>和訳を見る</summary><div>Tarn社の純利益は$95,000、減価償却費は$28,000です。棚卸資産は$12,000増加、買掛金は$5,000減少しました。設備勘定（取得原価）の期首残高は$200,000、期末残高は$230,000です。当期に設備を現金$80,000で購入し、減価償却累計額$35,000の設備を売却して$6,000の売却益が出ました。営業CFと、投資活動で使った現金（純額）はいくらですか。</div></details><div data-quiz="v3"></div><details><summary>解説を見る</summary><div>1. 95,000 ＋ 28,000 ＝ 123,000<br>2. 売却益 6,000 を引く → 117,000<br>3. −12,000 − 5,000 → 100,000<br>4. 売った設備の取得原価 ＝ 200,000 ＋ 80,000 − 230,000 ＝ 50,000。簿価 ＝ 15,000。売却代金 ＝ 15,000 ＋ 6,000 ＝ 21,000。投資CF ＝ 80,000 − 21,000 ＝ 59,000 の支出<br><br>売った設備の取得原価は、設備勘定の期首・期末と購入額から逆算できます。</div></details></div></section><section><h2>最後に、何も見ずに説明してみてください</h2><p>1. 売却益を、営業CFで引くのはなぜですか。</p><p>2. 売掛金の増加を引くのはなぜですか。</p><p>3. 減価償却費を足すと、会社の現金が増えるのですか。</p><details><summary>答えの例を見る</summary><div>1. 売却で受け取った現金は、全額を投資CFに入れているからです。引かないと、売却益の分を二重に数えます。<br>2. 売上として純利益に入っているのに、まだ現金を受け取っていない分が増えたからです。<br>3. 増えません。純利益を計算するときに引いた、現金の出ない費用を元に戻しているだけです。</div></details></section></div>
+</div></main>
+<script>
+const Q={"main": {"l": ["Cash provided by operating activities", "Cash provided by investing activities"], "a": [104000, 30000], "w": [[[128000, "売却益 $12,000 を足しています。売却益は純利益に入っているので、引いて取り消します。"], [116000, "売却益 $12,000 を取り消していません。このままだと投資CFの売却代金と二重になります。"], [132000, "売掛金の増加を足しています。まだ回収していない売上の分なので、引きます。"], [92000, "棚卸資産の減少を引いています。資産が減ったときは足します。"], [86000, "買掛金の増加を引いています。まだ払っていない分なので、足します。"], [79000, "減価償却費を足し戻していません。"], [54000, "減価償却費を引いています。現金の出ない費用なので、足し戻します。"], [134000, "売却代金 $30,000 が営業CFにも入っています。売却代金は投資CFだけに入れます。"]], [[12000, "売却益だけを入れています。投資CFに入れるのは、受け取った現金の全額です。"], [18000, "設備の簿価を入れています。投資CFに入れるのは、受け取った現金の全額です。"], [42000, "減価償却累計額、または売却代金と売却益の合計になっています。受け取った現金は $30,000 です。"], [60000, "設備の取得原価です。売却で受け取った現金を入れます。"]]], "tol": 0.001}, "v1": {"l": ["Cash provided by operating activities", "Cash provided by investing activities"], "a": [100000, 13000], "w": [[[90000, "売却損を引いています。損は純利益を減らしているので、足して取り消します。"], [95000, "売却損を取り消していません。"], [84000, "売掛金の減少を引いています。回収が進んだ分なので、足します。"], [106000, "未払費用の減少を足しています。支払いが進んだ分なので、引きます。"]], [[23000, "簿価に売却損を足しています。損が出たので、売却代金は簿価より少なくなります。"], [18000, "設備の簿価です。売却代金は、簿価から売却損を引いた金額です。"], [5000, "売却損の金額です。受け取った現金を入れます。"]]], "tol": 0.001}, "v2": {"l": ["Cash provided by operating activities", "Cash used in investing activities"], "a": [147000, 45000], "w": [[[143000, "割引の償却を引いています。利息費用のうち現金を払っていない分なので、足します。"], [145000, "割引の償却 $2,000 を調整していません。"], [137000, "繰延税金負債の増加を引いています。まだ払っていない税金なので、足します。"], [142000, "繰延税金負債の増加 $5,000 を調整していません。"], [102000, "設備の購入額まで営業CFで引いています。設備の購入は投資CFです。"], [167000, "売掛金の増加を足しています。"]], []], "tol": 0.001}, "v3": {"l": ["Cash provided by operating activities", "Net cash used in investing activities"], "a": [100000, 59000], "w": [[[112000, "売却益を足しています。引いて取り消します。"], [106000, "売却益を取り消していません。"], [124000, "棚卸資産の増加を足しています。"], [110000, "買掛金の減少を足しています。支払いが進んだ分なので、引きます。"]], [[80000, "設備の購入だけです。売却代金 $21,000 を差し引きます。"], [101000, "売却代金を足しています。受け取った現金なので、支出から引きます。"], [74000, "売却代金ではなく売却益を引いています。"], [65000, "売却した設備の簿価を引いています。売却代金は、簿価に売却益を足した金額です。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

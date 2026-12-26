@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解き方解説｜非営利組織：純資産の区分</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説</p><h1>非営利組織：純資産の区分</h1><p>1問を最後まで解いて、条件が変わっても使える手順を身につけます。</p></div></header>
+<main><div class="wrap">
+<section id="q"><h2>まず、自分で解いてみてください</h2><div class="stem" id="stem">Haven Shelter is a nongovernmental not-for-profit organization. During the year, it had the following:<br><br><mark data-m="m2">Unrestricted contributions: $200,000</mark><br><mark data-m="m1">Contributions restricted by donors to a job-training program: $80,000</mark><br><mark data-m="m1">Contributions that donors required to be held permanently as an endowment: $100,000</mark><br><mark data-m="m4">Total expenses: $230,000</mark>, <mark data-m="m3">including $50,000 spent on the job-training program from the restricted contributions</mark><br><br>What are the changes in net assets for the year?</div><details><summary>和訳を見る</summary><div>Haven Shelterは、政府以外の非営利組織です。当期に次の取引がありました。使途の制限がない寄付$200,000。寄付者が職業訓練プログラムに使途を限定した寄付$80,000。寄付者が永久に基金として維持することを求めた寄付$100,000。費用の合計$230,000（制限つきの寄付から職業訓練プログラムに使った$50,000を含む）。当期の純資産の増減はいくらですか。</div></details><div data-quiz="main"></div><button class="ghost" id="skip">解けないので解説を見る</button></section><div id="sol" hidden><section><h2>この問題で問われていること</h2><p>非営利組織では、寄付者が使い道や時期を決めたお金を、自由に使えるお金と分けて示します。区分は<strong>寄付者の制限があるか、ないか</strong>の2つだけです。</p><div class="tw"><table class="cmp"><tr><th class="t"></th><th>制限なし</th><th>制限あり</th></tr><tr><td class="t">制限のない寄付</td><td>+200,000</td><td></td></tr><tr><td class="t">職業訓練への寄付</td><td></td><td>+80,000</td></tr><tr><td class="t">基金への寄付</td><td></td><td>+100,000</td></tr><tr><td class="t">制限の解除</td><td>+50,000</td><td>−50,000</td></tr><tr><td class="t">費用</td><td>−230,000</td><td></td></tr><tr class="sum"><td class="t">増減</td><td>+20,000</td><td>+130,000</td></tr></table></div><p>寄付者の指定どおりに使うと、制限がなくなります。その分を「制限あり」から「制限なし」に移し、同時に費用を「制限なし」から引きます。</p></section><section><h2>4つの手順で解く</h2><div class="step"><h3><span class="n">1</span>寄付者の制限と条件を確認する</h3><p class="see">問題文：<mark class="m1 en">restricted by donors to a job-training program / held permanently as an endowment</mark></p><div class="calc">使途の制限、永久の維持 → どちらも「制限あり」</div><p>制限できるのは寄付者だけです。理事会が使い道を決めたお金は「制限なし」のままです。条件つきの寄付は、条件を満たすまで収益にしません。</p></div><div class="step"><h3><span class="n">2</span>寄付を、受けた年に2つの区分へ入れる</h3><p class="see">問題文：<mark class="m2 en">Unrestricted contributions: $200,000</mark></p><div class="calc">制限なし ＝ 200,000<br>制限あり ＝ 80,000 ＋ 100,000 ＝ 180,000</div><p>制限があっても、収益にする時期は遅らせません。受けた年に「制限あり」の収益にします。</p></div><div class="step"><h3><span class="n">3</span>使った分を、制限ありから制限なしに移す</h3><p class="see">問題文：<mark class="m3 en">including $50,000 spent on the job-training program from the restricted contributions</mark></p><div class="calc">制限あり −50,000、制限なし ＋50,000</div><p>移すだけなので、純資産の合計は変わりません。</p><div class="miss"><b>間違えやすい点：</b>この振替を忘れると、制限なしの増減が −$30,000 になります。</div></div><div class="step"><h3><span class="n">4</span>費用は、すべて制限なしから引く</h3><p class="see">問題文：<mark class="m4 en">Total expenses: $230,000</mark></p><div class="calc">制限なし ＝ 200,000 ＋ 50,000 − 230,000 ＝ 20,000<br>制限あり ＝ 180,000 − 50,000 ＝ 130,000</div><p>制限つきの寄付で払った費用も、制限なしから引きます。手順3で移してあるので、つじつまが合います。</p></div><p><strong>答え：制限なし ＋$20,000、制限あり ＋$130,000</strong></p></section><section id="card"><h2>解法フォーマット：非営利の純資産</h2><ol><li><span class="n">1</span><div><b>寄付者の制限と条件を確認する</b><p>理事会の指定は制限なし。条件つきの寄付は、条件を満たすまで収益にしない</p></div></li><li><span class="n">2</span><div><b>寄付を、受けた年に2つの区分へ入れる</b><p>使途・時期・永久の維持は、すべて制限あり</p></div></li><li><span class="n">3</span><div><b>使った分を、制限ありから制限なしに移す</b><p>合計は変わらない</p></div></li><li><span class="n">4</span><div><b>費用は、すべて制限なしから引く</b><p>制限つきの寄付で払った費用も同じ</p></div></li></ol></section><section><h2>条件を変えて、同じ手順で解く</h2><p>数字の与え方は変わりますが、使う手順は同じ4つです。</p><div class="var"><h3>変化1：約束と条件つきの寄付がある</h3><div class="stem">During the year, Haven received unrestricted cash contributions of $150,000. A donor promised to give $40,000 next year, with no restriction on how it may be used and no conditions. Another donor promised $60,000 only if Haven raises a matching amount next year; no matching funds had been raised. Expenses were $120,000. What are the changes in net assets? Ignore discounting.</div><details><summary>和訳を見る</summary><div>Havenは当期に、制限のない現金の寄付$150,000を受けました。ある寄付者は、来年$40,000を寄付すると約束しました。使途の制限も条件もありません。別の寄付者は、Havenが来年に同額を集めた場合に限り$60,000を寄付すると約束しましたが、まだ集まっていません。費用は$120,000です。純資産の増減はいくらですか。割引計算は無視します。</div></details><div data-quiz="v1"></div><details><summary>解説を見る</summary><div>1. 来年の寄付は時期の制限。同額の条件つきは、まだ収益にしない<br>2. 制限なし 150,000、制限あり 40,000<br>3. 解除なし<br>4. 150,000 − 120,000 ＝ 30,000<br><br>「制限」はどう使うか、「条件」はもらえるかどうかの話です。</div></details></div><div class="var"><h3>変化2：理事会の指定と、寄付されたサービスがある</h3><div class="stem">During the year, Haven received unrestricted cash contributions of $180,000, and its board set aside $50,000 of this amount for building repairs. An accountant donated services worth $15,000 that Haven would otherwise have purchased. Volunteers without special skills donated time worth $9,000 to serve meals. Expenses, before considering donated services, were $140,000. What amounts should Haven report?</div><details><summary>和訳を見る</summary><div>Havenは当期に、制限のない現金の寄付$180,000を受け、理事会はそのうち$50,000を建物の修繕のために取り分けました。会計士が、$15,000相当のサービスを無償で提供しました。提供がなければ購入していたサービスです。専門技能のないボランティアは、食事の提供で$9,000相当の時間を提供しました。寄付されたサービスを考える前の費用は$140,000です。計上する金額はいくらですか。</div></details><div data-quiz="v2"></div><details><summary>解説を見る</summary><div>1. 理事会の指定は制限なし<br>2. 180,000 ＋ 15,000 ＝ 195,000。すべて制限なし<br>3. 解除なし<br>4. 費用も 15,000 増えて 155,000。195,000 − 155,000 ＝ 40,000<br><br>寄付されたサービスは、収益と費用に同じ金額が入るので、純資産は変わりません。</div></details></div><div class="var"><h3>変化3：基金の投資収益がある</h3><div class="stem">Haven has a $500,000 endowment that donors required to be held permanently. During the year, the endowment earned $25,000 of investment income, which donors restricted to scholarships. Haven spent $20,000 of the income on scholarships. Unrestricted contributions were $90,000, and total expenses, including the scholarships, were $100,000. What are the changes in net assets?</div><details><summary>和訳を見る</summary><div>Havenには、寄付者が永久に維持することを求めた基金$500,000があります。当期の基金の投資収益は$25,000で、寄付者は使い道を奨学金に限定しています。このうち$20,000を奨学金に使いました。制限のない寄付は$90,000、奨学金を含む費用の合計は$100,000です。純資産の増減はいくらですか。</div></details><div data-quiz="v3"></div><details><summary>解説を見る</summary><div>1. 投資収益の使い道が限定 → 制限あり<br>2. 制限なし 90,000、制限あり 25,000<br>3. 20,000 を移す<br>4. 90,000 ＋ 20,000 − 100,000 ＝ 10,000。制限あり 5,000</div></details></div></section><section><h2>最後に、何も見ずに説明してみてください</h2><p>1. 制限つきの寄付を、使う前に収益にするのはなぜですか。</p><p>2. 費用を、すべて制限なしから引くのはなぜですか。</p><p>3. 理事会が取り分けたお金が、制限なしのままなのはなぜですか。</p><details><summary>答えの例を見る</summary><div>1. 寄付を受けた時点で、組織のものになっているからです。使い道の制限は、区分で示します。<br>2. 使った時点で制限が解除され、制限なしに移っているからです。<br>3. 理事会は自分で決定を変えられるからです。制限は、寄付者が決めたものだけです。</div></details></section></div>
+</div></main>
+<script>
+const Q={"main": {"l": ["Change in net assets without donor restrictions", "Change in net assets with donor restrictions"], "a": [20000, 130000], "w": [[[-30000, "制限が解除された $50,000 を移していません。"], [70000, "職業訓練に使った $50,000 を費用から除いています。費用は、すべて制限なしの純資産から引きます。"], [50000, "職業訓練への寄付 $80,000 の全額を制限なしに入れています。移すのは、使った $50,000 だけです。"], [150000, "純資産全体の増減です。"]], [[180000, "使った $50,000 を引いていません。"], [30000, "永久に維持する寄付 $100,000 を入れていません。これも「寄付者の制限あり」です。"], [100000, "使途限定の寄付のうち、まだ使っていない $30,000 を入れていません。"], [80000, "永久に維持する寄付を入れず、使った分も引いていません。"]]], "tol": 0.001}, "v1": {"l": ["Change in net assets without donor restrictions", "Change in net assets with donor restrictions"], "a": [30000, 40000], "w": [[[70000, "来年受け取る $40,000 を制限なしに入れています。来年まで使えないので、時期の制限があります。"], [90000, "条件つきの約束 $60,000 を入れています。"], [130000, "2つの約束を両方、制限なしに入れています。"]], [[100000, "条件つきの約束 $60,000 を入れています。条件を満たすまで収益にしません。"], [0, "条件のない約束は、受け取っていなくても、約束した年の収益です。"], [60000, "条件つきの約束を入れて、条件のない約束を入れていません。"]]], "tol": 0.001}, "v2": {"l": ["Total contribution revenue", "Change in net assets without donor restrictions", "Change in net assets with donor restrictions"], "a": [195000, 40000, 0], "w": [[[180000, "会計士のサービス $15,000 を入れていません。専門技能が必要で、なければ購入していたので、収益にします。"], [204000, "専門技能のいらないボランティアの $9,000 を入れています。"], [189000, "ボランティアの $9,000 を入れ、会計士のサービスを入れていません。"]], [[-10000, "理事会が取り分けた $50,000 を除いています。理事会の指定は、寄付者の制限ではありません。"], [55000, "会計士のサービスを収益だけに入れています。同じ金額の費用も出ます。"], [25000, "会計士のサービスを費用だけに入れています。"]], [[50000, "理事会が取り分けたお金は「制限なし」のままです。"]]], "tol": 0.001}, "v3": {"l": ["Change in net assets without donor restrictions", "Change in net assets with donor restrictions"], "a": [10000, 5000], "w": [[[-10000, "使った $20,000 を制限なしに移していません。"], [15000, "投資収益の全額を制限なしに入れています。移すのは、使った $20,000 だけです。"], [30000, "奨学金を費用から除いています。費用は、すべて制限なしから引きます。"]], [[25000, "使った $20,000 を引いていません。"], [0, "まだ使っていない $5,000 は、制限ありに残ります。"], [505000, "前からある基金まで入れています。聞かれているのは当期の増減です。"], [-20000, "投資収益 $25,000 を制限ありに入れていません。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

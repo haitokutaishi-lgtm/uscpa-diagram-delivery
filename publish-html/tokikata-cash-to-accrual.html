@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解き方解説｜現金主義から発生主義への変換</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説</p><h1>現金主義から発生主義への変換</h1><p>1問を最後まで解いて、条件が変わっても使える手順を身につけます。</p></div></header>
+<main><div class="wrap">
+<section id="q"><h2>まず、自分で解いてみてください</h2><div class="stem" id="stem">Ellery Co. keeps its records on the cash basis. During Year 1, it <mark data-m="m1">collected $320,000 from customers</mark> and <mark data-m="m1">paid $190,000 to suppliers of merchandise</mark>. Balances were as follows:<br><br><mark data-m="m2">Accounts receivable: beginning $40,000; ending $55,000</mark><br><mark data-m="m2">Unearned revenue: beginning $12,000; ending $8,000</mark><br><mark data-m="m3">Accounts payable (merchandise): beginning $25,000; ending $31,000</mark><br><mark data-m="m3">Inventory: beginning $30,000; ending $22,000</mark><br><br>What are Ellery's Year 1 amounts on the accrual basis?</div><details><summary>和訳を見る</summary><div>Ellery社は現金主義で帳簿をつけています。1年目に、顧客から$320,000を回収し、商品の仕入先に$190,000を支払いました。残高は次のとおりです。売掛金は期首$40,000、期末$55,000。前受収益は期首$12,000、期末$8,000。買掛金（商品）は期首$25,000、期末$31,000。棚卸資産は期首$30,000、期末$22,000。発生主義での1年目の売上と売上原価はいくらですか。</div></details><div data-quiz="main"></div><button class="ghost" id="skip">解けないので解説を見る</button></section><div id="sol" hidden><section><h2>この問題で問われていること</h2><p>現金が動いた時期と、売上や費用になる時期の差は、<strong>関係する勘定の残高</strong>に残っています。期首と期末の残高がわかれば、発生主義の金額を逆算できます。</p><p>符号を暗記する必要はありません。勘定を書いて、空いているところを埋めます。</p><div class="tw"><table class="cmp"><tr><th class="t">売掛金</th><th>金額</th></tr><tr><td class="t">期首残高</td><td>40,000</td></tr><tr><td class="t">＋ 掛けの売上</td><td>？</td></tr><tr><td class="t">− 現金の回収など</td><td>320,000</td></tr><tr class="sum"><td class="t">＝ 期末残高</td><td>55,000</td></tr></table></div><p>？ ＝ 55,000 ＋ 320,000 − 40,000 ＝ <strong>335,000</strong> です。これに、前受収益から売上に変わった $4,000 を足すと、発生主義の売上 $339,000 になります。</p><p class='note'>回収した $320,000 には前受けの入金が混ざっているかもしれませんが、混ざっていても合計は同じです。</p></section><section><h2>4つの手順で解く</h2><div class="step"><h3><span class="n">1</span>求めるのが、発生主義の金額か現金の金額かを確認する</h3><p class="see">問題文：<mark class="m1 en">collected $320,000 / paid $190,000</mark></p><div class="calc">現金がわかっている → 発生主義の金額を求める</div><p>逆に、売上から現金を求める問題もあります。どの欄が空いているかを最初に決めます。</p></div><div class="step"><h3><span class="n">2</span>関係する勘定を選ぶ</h3><p class="see">問題文：<mark class="m2 en">Accounts receivable / Unearned revenue</mark></p><div class="calc">売上：売掛金、前受収益<br>売上原価：買掛金、棚卸資産</div><p>売上原価は、買掛金から仕入を出し、棚卸資産から売上原価を出す2段階になります。</p></div><div class="step"><h3><span class="n">3</span>勘定ごとに、期首・期末・現金を入れて空欄を出す</h3><p class="see">問題文：<mark class="m3 en">Accounts payable / Inventory</mark></p><div class="calc">売掛金：40,000 ＋ 売上 − 320,000 ＝ 55,000 → 335,000<br>前受収益：12,000 − 売上 ＝ 8,000 → 4,000<br>買掛金：25,000 ＋ 仕入 − 190,000 ＝ 31,000 → 196,000<br>棚卸資産：30,000 ＋ 196,000 − 売上原価 ＝ 22,000 → 204,000</div><p>資産も負債も「期首 ＋ 増えた分 − 減った分 ＝ 期末」の形は同じです。何で増えて何で減るかだけを考えます。</p><div class="miss"><b>間違えやすい点：</b>前受収益は、現金を受け取ると増え、売上になると減ります。売掛金とは逆です。</div></div><div class="step"><h3><span class="n">4</span>出した金額を集計する</h3><div class="calc">売上 ＝ 335,000 ＋ 4,000 ＝ 339,000<br>売上原価 ＝ 204,000</div><p>向きを確かめます。売掛金が増え、前受収益が減ったので、売上は回収額より多くなるはずです。339,000 ＞ 320,000 なので合っています。</p></div><p><strong>答え：売上 $339,000、売上原価 $204,000</strong></p></section><section id="card"><h2>解法フォーマット：現金主義から発生主義へ</h2><ol><li><span class="n">1</span><div><b>求めるのが、発生主義の金額か現金の金額かを確認する</b><p>どの欄が空いているかを決める</p></div></li><li><span class="n">2</span><div><b>関係する勘定を選ぶ</b><p>売上：売掛金・前受収益。売上原価：買掛金・棚卸資産。経費：未払費用・前払費用</p></div></li><li><span class="n">3</span><div><b>期首 ＋ 増加 − 減少 ＝ 期末 で、空欄を出す</b><p>売上原価は、買掛金 → 棚卸資産の2段階</p></div></li><li><span class="n">4</span><div><b>集計して、向きを確かめる</b><p>現金より多くなるはずか、少なくなるはずか</p></div></li></ol></section><section><h2>条件を変えて、同じ手順で解く</h2><p>数字の与え方は変わりますが、使う手順は同じ4つです。</p><div class="var"><h3>変化1：貸倒れがあり、経費も聞かれる</h3><div class="stem">Ellery collected $250,000 from customers during the year. Accounts receivable were $60,000 at the beginning of the year and $52,000 at the end, and accounts of $5,000 were written off during the year. Ellery also paid $90,000 for operating expenses. Accrued operating expenses increased from $7,000 to $10,000, and prepaid operating expenses increased from $4,000 to $6,000. All sales were on credit. What are the accrual-basis amounts?</div><details><summary>和訳を見る</summary><div>Ellery社は当期に、顧客から$250,000を回収しました。売掛金は期首$60,000、期末$52,000で、当期に$5,000を貸倒れとして直接減らしました。また、営業費用として$90,000を支払いました。未払費用は$7,000から$10,000に、前払費用は$4,000から$6,000に増えました。売上はすべて掛けです。発生主義の売上と営業費用（貸倒費用を除く）はいくらですか。</div></details><div data-quiz="v1"></div><details><summary>解説を見る</summary><div>1. 現金から発生主義へ<br>2. 売上：売掛金。営業費用：未払費用、前払費用<br>3. 売掛金：60,000 ＋ 売上 − 250,000 − 5,000 ＝ 52,000 → 247,000<br>4. 営業費用 ＝ 90,000 ＋ 3,000 − 2,000 ＝ 91,000<br><br>売掛金を減らすのは、現金の回収だけではありません。貸倒れも減らす側に入れます。</div></details></div><div class="var"><h3>変化2：先に現金が動く取引だけになる</h3><div class="stem">Ellery sells one-year magazine subscriptions, and customers pay in advance. During the year, it received $180,000 from subscribers. Unearned subscription revenue was $45,000 at the beginning of the year and $63,000 at the end. Ellery also paid $24,000 for insurance. Prepaid insurance was $9,000 at the beginning of the year and $14,000 at the end. What are the accrual-basis amounts?</div><details><summary>和訳を見る</summary><div>Ellery社は、1年契約の雑誌の定期購読を販売しており、顧客は前払いします。当期に購読者から$180,000を受け取りました。前受購読料は期首$45,000、期末$63,000です。また、保険料として$24,000を支払いました。前払保険料は期首$9,000、期末$14,000です。発生主義の購読料収益と保険費用はいくらですか。</div></details><div data-quiz="v2"></div><details><summary>解説を見る</summary><div>1. 現金から発生主義へ<br>2. 収益：前受収益。費用：前払保険料<br>3. 前受収益：45,000 ＋ 180,000 − 収益 ＝ 63,000 → 162,000<br>4. 前払保険料：9,000 ＋ 24,000 − 費用 ＝ 14,000 → 19,000<br><br>どちらも先に現金が動く取引です。残高が増えたら、当期の収益や費用は現金より少なくなります。</div></details></div><div class="var"><h3>変化3：発生主義から現金へ逆に変換する</h3><div class="stem">Ellery's accrual-basis income statement showed sales of $500,000 and cost of goods sold of $300,000. Accounts receivable increased from $70,000 to $85,000, inventory increased from $40,000 to $50,000, and accounts payable to suppliers decreased from $35,000 to $28,000. What amounts of cash did Ellery collect from customers and pay to suppliers?</div><details><summary>和訳を見る</summary><div>Ellery社の発生主義の損益計算書では、売上は$500,000、売上原価は$300,000でした。売掛金は$70,000から$85,000に、棚卸資産は$40,000から$50,000に増え、仕入先への買掛金は$35,000から$28,000に減りました。顧客から回収した現金と、仕入先に支払った現金はいくらですか。</div></details><div data-quiz="v3"></div><details><summary>解説を見る</summary><div>1. 発生主義から現金へ（空欄は現金）<br>2. 回収：売掛金。支払い：棚卸資産、買掛金<br>3. 売掛金：70,000 ＋ 500,000 − 回収 ＝ 85,000 → 485,000。棚卸資産：40,000 ＋ 仕入 − 300,000 ＝ 50,000 → 310,000<br>4. 買掛金：35,000 ＋ 310,000 − 支払い ＝ 28,000 → 317,000<br><br>勘定の形は同じです。空欄の場所が変わるので、棚卸資産を先に、買掛金を後に解きます。</div></details></div></section><section><h2>最後に、何も見ずに説明してみてください</h2><p>1. 売掛金が増えると、売上が回収額より多くなるのはなぜですか。</p><p>2. 前受収益が増えると、収益が受取額より少なくなるのはなぜですか。</p><p>3. 売上原価を2段階で求めるのはなぜですか。</p><details><summary>答えの例を見る</summary><div>1. 売上にしたのに、まだ回収していない分が増えたからです。<br>2. 受け取ったのに、まだ提供していない分が増えたからです。<br>3. 支払額からわかるのは仕入の金額だけで、そのうち売れた分は棚卸資産の増減を見ないとわからないからです。</div></details></section></div>
+</div></main>
+<script>
+const Q={"main": {"l": ["Accrual-basis revenue", "Accrual-basis cost of goods sold"], "a": [339000, 204000], "w": [[[309000, "売掛金の増減を逆に調整しています。まだ回収していない売上が増えたので、足します。"], [331000, "前受収益の増減を逆に調整しています。前に受け取った分が当期の売上になったので、足します。"], [335000, "前受収益を調整していません。"], [324000, "売掛金を調整していません。"], [301000, "売掛金と前受収益の両方を逆に調整しています。"], [320000, "回収した現金のままです。"]], [[196000, "当期の仕入です。棚卸資産の減少 $8,000 も売上原価になります。"], [188000, "棚卸資産の増減を逆に調整しています。在庫が減ったのは、仕入れた以上に売れたからです。"], [192000, "買掛金の増減を逆に調整しています。まだ払っていない仕入が増えたので、足します。"], [176000, "買掛金と棚卸資産の両方を逆に調整しています。"], [198000, "買掛金を調整していません。"], [190000, "支払った現金のままです。"]]], "tol": 0.001}, "v1": {"l": ["Accrual-basis revenue", "Accrual-basis operating expenses"], "a": [247000, 91000], "w": [[[242000, "貸倒れの $5,000 を入れていません。回収していなくても、売掛金は減っています。"], [237000, "貸倒れを引いています。売掛金を減らした分なので、売上の計算では足します。"], [263000, "売掛金の減少を足しています。"], [258000, "売掛金の減少を足し、貸倒れを入れていません。"]], [[95000, "前払費用の増加を足しています。来期の分を先に払っただけなので、引きます。"], [85000, "未払費用の増加を引いています。まだ払っていない当期の費用なので、足します。"], [89000, "未払費用と前払費用の両方を逆に調整しています。"], [93000, "前払費用を調整していません。"], [88000, "未払費用を調整していません。"]]], "tol": 0.001}, "v2": {"l": ["Accrual-basis revenue", "Accrual-basis insurance expense"], "a": [162000, 19000], "w": [[[198000, "前受収益の増加を足しています。まだ提供していない分が増えたので、引きます。"], [180000, "受け取った現金のままです。"], [117000, "期末残高の $63,000 を全部引いています。期首残高は当期の収益になるので足します。"]], [[29000, "前払費用の増加を足しています。来期の分なので、引きます。"], [24000, "支払った現金のままです。"], [10000, "期末残高を全部引いています。期首残高は当期の費用になるので足します。"]]], "tol": 0.001}, "v3": {"l": ["Cash collected from customers", "Cash paid to suppliers"], "a": [485000, 317000], "w": [[[515000, "売掛金の増加を足しています。回収していない分が増えたので、現金は売上より少なくなります。"], [500000, "売上のままです。"]], [[303000, "買掛金の減少を引いています。買掛金を減らすために、仕入より多く払っています。"], [297000, "棚卸資産の増加を引いています。売った分より多く仕入れています。"], [310000, "当期の仕入です。買掛金の減少 $7,000 も支払っています。"], [283000, "棚卸資産と買掛金の両方を逆に調整しています。"], [307000, "棚卸資産を調整していません。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

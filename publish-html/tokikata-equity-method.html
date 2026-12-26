@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解き方解説｜持分法：投資利益と投資の残高</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説</p><h1>持分法：投資利益と投資の残高</h1><p>1問を最後まで解いて、条件が変わっても使える手順を身につけます。</p></div></header>
+<main><div class="wrap">
+<section id="q"><h2>まず、自分で解いてみてください</h2><div class="stem" id="stem">On January 1, Year 1, Marsh Co. purchased <mark data-m="m1">30% of the common stock of Ives Co.</mark> for $400,000, giving it significant influence. The carrying amount of Ives's net assets was $1,000,000. <mark data-m="m2">Ives's equipment was undervalued by $200,000 and had a remaining life of 10 years</mark>. Any remaining excess was attributable to goodwill.<br><br>In Year 1, <mark data-m="m3">Ives reported net income of $150,000</mark> and <mark data-m="m4">paid dividends of $50,000</mark>.<br><br>What amounts should Marsh report for Year 1 under the equity method?</div><details><summary>和訳を見る</summary><div>Marsh社は1年目の1月1日に、Ives社の普通株式の30%を$400,000で取得し、重要な影響力を持ちました。Ives社の純資産の簿価は$1,000,000です。Ives社の設備は$200,000過小評価されていて、残りの耐用年数は10年でした。残りの差額はのれんです。1年目のIves社の純利益は$150,000、支払配当は$50,000でした。持分法で計上する1年目の金額はいくらですか。</div></details><div data-quiz="main"></div><button class="ghost" id="skip">解けないので解説を見る</button></section><div id="sol" hidden><section><h2>この問題で問われていること</h2><p>重要な影響力を持つ投資では、相手の会社の純資産が増えたら、その持分だけ自分の投資も増えたと考えます。</p><div class="tw"><table class="cmp"><tr><th class="t">Ivesで起きたこと</th><th>Ivesの純資産</th><th>Marshの投資（30%）</th></tr><tr><td class="t">純利益</td><td>+150,000</td><td class="d">+45,000</td></tr><tr><td class="t">配当の支払い</td><td>−50,000</td><td class="d">−15,000</td></tr><tr><td class="t">設備の評価差額の償却</td><td>帳簿に出ない</td><td class="d">−6,000</td></tr></table></div><p>配当は利益ではありません。Ivesの純資産が現金になって出てきただけなので、投資の残高を減らします。利益は、Ivesが稼いだ年にもう計上しています。</p><p>もう1つ、簿価より高く買った部分の処理が必要です。Marshは設備の30%分について $60,000 多く払っています。この分は、設備を使う10年で費用にします。</p></section><section><h2>4つの手順で解く</h2><div class="step"><h3><span class="n">1</span>重要な影響力があるかを確認する</h3><p class="see">問題文：<mark class="m1 en">30% of the common stock of Ives Co.</mark></p><div class="calc">30%で重要な影響力あり → 持分法</div><p>目安は20%以上50%以下です。割合だけでなく、取締役を出しているかなどの実態で判断します。影響力がなければ、公正価値で評価します。</p></div><div class="step"><h3><span class="n">2</span>多く払った金額を、原因ごとに分ける</h3><p class="see">問題文：<mark class="m2 en">Ives's equipment was undervalued by $200,000 and had a remaining life of 10 years</mark></p><div class="calc">400,000 − 1,000,000 × 30% ＝ 100,000<br>設備 200,000 × 30% ＝ 60,000 → 年 6,000<br>のれん 40,000 → 償却なし</div><p>償却するのは、耐用年数のある資産の分だけです。棚卸資産の分は、売れた年に全額を費用にします。土地とのれんは償却しません。</p></div><div class="step"><h3><span class="n">3</span>純利益の持分から、償却を引く</h3><p class="see">問題文：<mark class="m3 en">Ives reported net income of $150,000</mark></p><div class="calc">150,000 × 30% − 6,000 ＝ 39,000</div><p>これが投資利益です。同じ金額だけ、投資の残高も増えます。</p><table class="je"><tr><td>Dr. Investment in Ives</td><td>39,000</td><td></td></tr><tr><td class="cr">Cr. Equity in earnings</td><td></td><td>39,000</td></tr></table></div><div class="step"><h3><span class="n">4</span>配当の持分を、投資から引く</h3><p class="see">問題文：<mark class="m4 en">paid dividends of $50,000</mark></p><div class="calc">50,000 × 30% ＝ 15,000<br>400,000 ＋ 39,000 − 15,000 ＝ 424,000</div><p>受け取った現金の分だけ、投資が減ります。</p><table class="je"><tr><td>Dr. Cash</td><td>15,000</td><td></td></tr><tr><td class="cr">Cr. Investment in Ives</td><td></td><td>15,000</td></tr></table><div class="miss"><b>間違えやすい点：</b>配当 $15,000 を受取配当金にすると、同じ利益を2回計上することになります。</div></div><p><strong>答え：投資利益 $39,000、投資の残高 $424,000</strong></p></section><section id="card"><h2>解法フォーマット：持分法</h2><ol><li><span class="n">1</span><div><b>重要な影響力があるかを確認する</b><p>あれば持分法、なければ公正価値で評価</p></div></li><li><span class="n">2</span><div><b>多く払った金額を、原因ごとに分ける</b><p>差額 × 持株比率。設備は耐用年数、棚卸資産は売れた年、土地とのれんは償却しない</p></div></li><li><span class="n">3</span><div><b>純利益の持分から、償却を引く</b><p>これが投資利益。投資の残高も同じだけ増える</p></div></li><li><span class="n">4</span><div><b>配当の持分を、投資から引く</b><p>配当は利益にしない</p></div></li></ol></section><section><h2>条件を変えて、同じ手順で解く</h2><p>数字の与え方は変わりますが、使う手順は同じ4つです。</p><div class="var"><h3>変化1：期中に取得する</h3><div class="stem">On July 1, Year 1, Marsh purchased 25% of Ives for $200,000, which equaled 25% of the carrying amount and fair value of Ives's net assets, and obtained significant influence. Ives earned net income of $120,000 evenly during Year 1 and paid dividends of $20,000 at the end of each quarter. What amounts should Marsh report for Year 1?</div><details><summary>和訳を見る</summary><div>Marsh社は1年目の7月1日に、Ives社の株式の25%を$200,000で取得し、重要な影響力を持ちました。この金額は、Ives社の純資産の簿価と公正価値の25%と同じです。Ives社の1年目の純利益は$120,000で均等に発生し、配当は四半期末ごとに$20,000を支払いました。1年目に計上する金額はいくらですか。</div></details><div data-quiz="v1"></div><details><summary>解説を見る</summary><div>1. 25%で重要な影響力あり → 持分法<br>2. 差額なし<br>3. 120,000 × 6/12 × 25% ＝ 15,000<br>4. 取得後の配当は2回分。40,000 × 25% ＝ 10,000。200,000 ＋ 15,000 − 10,000 ＝ 205,000<br><br>利益も配当も、株を持っていた期間の分だけを使います。</div></details></div><div class="var"><h3>変化2：相手から買った商品が在庫に残っている</h3><div class="stem">Marsh owns 40% of Ives and has significant influence. On January 1, the investment balance was $500,000, which equaled 40% of Ives's net assets. During the year, Ives earned net income of $100,000 and paid dividends of $30,000. Ives's net income included $20,000 of profit on merchandise sold to Marsh that Marsh still held at year-end. What amounts should Marsh report for the year?</div><details><summary>和訳を見る</summary><div>Marsh社はIves社の株式を40%保有し、重要な影響力があります。1月1日の投資の残高は$500,000で、Ives社の純資産の40%と同じでした。当期のIves社の純利益は$100,000、支払配当は$30,000です。Ives社の純利益には、Marsh社に販売した商品の利益$20,000が含まれていて、この商品は期末にまだMarsh社の在庫に残っています。当期に計上する金額はいくらですか。</div></details><div data-quiz="v2"></div><details><summary>解説を見る</summary><div>1. 40%で重要な影響力あり → 持分法<br>2. 差額なし<br>3. （100,000 − 20,000）× 40% ＝ 32,000<br>4. 500,000 ＋ 32,000 − 12,000 ＝ 520,000<br><br>まだグループの外に売れていない商品の利益は、売れるまで利益に入れません。考え方は連結と同じです。</div></details></div><div class="var"><h3>変化3：重要な影響力がない</h3><div class="stem">On January 1, Marsh purchased 10% of the common stock of Ives, a public company, for $90,000. Marsh does not have significant influence. During the year, Ives earned net income of $200,000 and paid dividends of $40,000. At December 31, the fair value of Marsh's investment was $97,000. What amounts should Marsh report for the year?</div><details><summary>和訳を見る</summary><div>Marsh社は1月1日に、公開会社であるIves社の普通株式の10%を$90,000で取得しました。重要な影響力はありません。当期のIves社の純利益は$200,000、支払配当は$40,000です。12月31日のMarsh社の投資の公正価値は$97,000でした。当期に計上する金額はいくらですか。</div></details><div data-quiz="v3"></div><details><summary>解説を見る</summary><div>1. 10%で影響力なし → 公正価値で評価<br>2. 差額の分析は不要<br>3. 利益は、配当 4,000 と評価益 7,000 の合計 11,000<br>4. 投資は期末の公正価値 97,000。配当は投資を減らさない<br><br>手順1の答えで、その後の計算が全部変わります。</div></details></div></section><section><h2>最後に、何も見ずに説明してみてください</h2><p>1. 受け取った配当を利益にしないのはなぜですか。</p><p>2. 設備の評価差額の償却を、自分の利益から引くのはなぜですか。</p><p>3. のれんを償却しないのはなぜですか。</p><details><summary>答えの例を見る</summary><div>1. 相手が稼いだ年に、持分をもう利益にしているからです。配当は、その分が現金で返ってきただけです。<br>2. 設備の値上がり分を多く払って買ったのに、相手の帳簿の償却費には含まれていないからです。<br>3. 持分法ののれんは投資に含めたまま持ち続け、投資全体に価値の下落があるかで判断するからです。</div></details></section></div>
+</div></main>
+<script>
+const Q={"main": {"l": ["Equity in earnings of investee", "Investment in investee, year-end"], "a": [39000, 424000], "w": [[[45000, "設備の評価差額の償却 $6,000 を引いていません。"], [15000, "受け取った配当を利益にしています。持分法では、純利益の持分を利益にします。"], [25000, "設備の評価差額の償却を、100%引いています。引くのは30%分です。"], [30000, "配当を利益から引いています。配当で減るのは投資の残高です。"], [24000, "配当を利益から引いています。配当で減るのは投資の残高です。"], [35000, "のれんの分まで償却しています。持分法ののれんは償却しません。"]], [[430000, "設備の評価差額の償却 $6,000 を引いていません。"], [439000, "受け取った配当 $15,000 を引いていません。"], [400000, "取得原価のままです。持分法では、利益と配当で残高が動きます。"], [454000, "配当を足しています。配当を受け取ると、投資は減ります。"], [389000, "Ivesの配当を全額引いています。引くのは30%分です。"]]], "tol": 0.001}, "v1": {"l": ["Equity in earnings of investee", "Investment in investee, year-end"], "a": [15000, 205000], "w": [[[30000, "1年分の利益で計算しています。取得した7月1日からの6か月分です。"], [10000, "受け取った配当を利益にしています。"], [5000, "配当を利益から引いています。"]], [[220000, "利益だけを1年分で計算しています。"], [210000, "利益も配当も1年分で計算しています。"], [215000, "受け取った配当を引いていません。"], [195000, "配当を4回分引いています。取得後の2回分です。"]]], "tol": 0.001}, "v2": {"l": ["Equity in earnings of investee", "Investment in investee, year-end"], "a": [32000, 520000], "w": [[[40000, "まだ外部に売れていない商品の利益を引いていません。"], [20000, "未実現利益を100%引いています。引くのは40%分です。"], [12000, "受け取った配当を利益にしています。"]], [[528000, "まだ外部に売れていない商品の利益を引いていません。"], [532000, "受け取った配当を引いていません。"], [508000, "未実現利益を100%引いています。"]]], "tol": 0.001}, "v3": {"l": ["Total income from the investment", "Investment in investee, year-end"], "a": [11000, 97000], "w": [[[20000, "持分法で計算しています。影響力がないので、配当と公正価値の変動を利益にします。"], [4000, "公正価値の上昇 $7,000 を入れていません。株式の評価差額は純利益に入ります。"], [7000, "受取配当 $4,000 を入れていません。"]], [[106000, "持分法で計算しています。"], [90000, "取得原価のままです。公正価値で評価します。"], [93000, "公正価値から配当を引いています。期末の公正価値をそのまま使います。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

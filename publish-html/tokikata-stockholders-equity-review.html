@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>復習版｜純資産の増減：どの勘定が動くか</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説　復習版</p><h1>純資産の増減：どの勘定が動くか</h1><p>数字も条件も新しい3問です。解説版の手順だけを使って解きます。</p></div></header>
+<main><div class="wrap">
+<section><h2>先に、4つの手順を思い出してください</h2><p>何も見ずに、手順を順番に言ってみます。言えたら開いて確かめてください。</p><details><summary>手順を確かめる</summary><div id="card" style="border:0"><ol><li><span class="n">1</span><div><b>当期に記録する取引かを確認する</b><p>配当は宣言日。期末後の宣言は入れない</p></div></li><li><span class="n">2</span><div><b>取引ごとに仕訳を書く</b><p>自己株式の差額はAPIC、AFS債券の評価差額はAOCI</p></div></li><li><span class="n">3</span><div><b>勘定ごとに集計する</b><p>自己株式は取得原価で減らし、純資産から引く</p></div></li><li><span class="n">4</span><div><b>合計を、別の方法で確かめる</b><p>期末残高の合計と、期首 ＋ 増減 が一致するか</p></div></li></ol></div></details></section><section><h2>問題1</h2><div class="stem">On January 1, Lowell had common stock of $200,000 (200,000 shares, $1 par), additional paid-in capital of $600,000, and retained earnings of $400,000. During the year, Lowell issued 10,000 new shares at $9 per share, purchased 4,000 of its own shares at $10 per share, and then declared a cash dividend of $0.25 per outstanding share. Net income was $150,000. Lowell uses the cost method. What are the year-end balances?</div><details><summary>和訳を見る</summary><div>Lowell社の期首残高は、普通株式$200,000（額面$1、200,000株）、払込剰余金$600,000、利益剰余金$400,000です。当期に新株10,000株を1株$9で発行し、自己株式4,000株を1株$10で取得した後、発行済社外株式1株につき$0.25の現金配当を宣言しました。純利益は$150,000です。原価法を使っています。期末の残高はいくらですか。</div></details><div data-quiz="r1"></div><details><summary>解説を見る</summary><div>1. 配当は当期に宣言<br>2. 発行：普通株式 10,000、APIC 80,000。配当：206,000株 × 0.25 ＝ 51,500<br>3. RE 400,000 ＋ 150,000 − 51,500 ＝ 498,500。APIC 680,000。自己株式 40,000<br>4. 210,000 ＋ 680,000 ＋ 498,500 − 40,000 ＝ 1,348,500。増減 1,200,000 ＋ 90,000 − 40,000 − 51,500 ＋ 150,000 と一致</div></details></section><section><h2>問題2</h2><div class="stem">On January 1, Lowell had common stock and additional paid-in capital totaling $500,000, retained earnings of $220,000, and accumulated other comprehensive income of $2,000. During the year, Lowell earned net income of $100,000 before considering the following: it declared and distributed a property dividend of land with a carrying amount of $30,000 and a fair value of $45,000. It also had an unrealized gain of $8,000, net of tax, on available-for-sale debt securities. Ignore taxes on the land. What are the year-end balances?</div><details><summary>和訳を見る</summary><div>Lowell社の期首残高は、普通株式と払込剰余金の合計$500,000、利益剰余金$220,000、その他の包括利益累計額（AOCI）$2,000です。当期の純利益は、次の取引を考える前で$100,000でした。簿価$30,000、公正価値$45,000の土地を、現物配当として宣言・分配しました。また、売却可能債券の未実現利益（税引後）が$8,000ありました。土地にかかる税金は無視します。期末の残高はいくらですか。</div></details><div data-quiz="r2"></div><details><summary>解説を見る</summary><div>1. 当期に宣言・分配<br>2. 土地を公正価値に直して益 15,000。配当 45,000 をREから引く。AFSの利益 8,000 はAOCI<br>3. RE 220,000 ＋ 100,000 ＋ 15,000 − 45,000 ＝ 290,000。AOCI 10,000<br>4. 500,000 ＋ 290,000 ＋ 10,000 ＝ 800,000。増減 722,000 ＋ 100,000 − 30,000 ＋ 8,000 と一致<br><br>会社から出ていったのは簿価 $30,000 の土地なので、純資産の合計は $30,000 だけ減ります。</div></details></section><section><h2>問題3</h2><div class="stem">On January 1, Year 2, Lowell had 20,000 common shares outstanding ($1 par), additional paid-in capital of $180,000, and retained earnings of $350,000. During Year 2, Lowell discovered that Year 1 depreciation had been understated by $20,000; the tax rate is 25%. Lowell declared a cash dividend of $30,000. It then declared and issued a 5% stock dividend when the market price was $15 per share. Year 2 net income was $80,000. What are the December 31, Year 2 balances?</div><details><summary>和訳を見る</summary><div>2年目の1月1日に、Lowell社の普通株式は20,000株（額面$1）、払込剰余金は$180,000、利益剰余金は$350,000でした。2年目に、1年目の減価償却費が$20,000少なかったことが見つかりました。税率は25%です。現金配当$30,000を宣言し、その後、5%の株式配当を宣言・発行しました。そのときの市場価格は1株$15です。2年目の純利益は$80,000です。2年目の12月31日の残高はいくらですか。</div></details><div data-quiz="r3"></div><details><summary>解説を見る</summary><div>1. 過年度の誤謬は、期首のREを直す。配当はどちらも当期<br>2. 誤謬 20,000 ×（1 − 25%）＝ 15,000。株式配当 1,000株 × 15 ＝ 15,000（普通株式 1,000、APIC 14,000）<br>3. RE 350,000 − 15,000 ＋ 80,000 − 30,000 − 15,000 ＝ 370,000。APIC 194,000。普通株式 21,000<br>4. 21,000 ＋ 194,000 ＋ 370,000 ＝ 585,000。増減 550,000 − 15,000 ＋ 80,000 − 30,000 と一致</div></details></section><section><h2>間違えた問題があったら</h2><p>どの手順でずれたかを1つに決めて、その手順だけ解説版で読み直してください。読み直したら、同じ問題を何も見ずにもう一度解きます。</p><p class="top"><a href="../tokikata-stockholders-equity/">解説版を開く</a></p></section>
+</div></main>
+<script>
+const Q={"r1": {"l": ["Retained earnings", "Additional paid-in capital", "Treasury stock (cost)", "Total stockholders' equity"], "a": [498500, 680000, 40000, 1348500], "w": [[[497500, "自己株式にも配当を計算しています。配当の対象は、社外にある206,000株です。"], [500000, "期首の200,000株で配当を計算しています。"], [550000, "配当を引いていません。"], [458500, "自己株式の取得額をREから引いています。"]], [[690000, "発行で受け取った全額をAPICに入れています。額面の $10,000 は普通株式です。"], [600000, "新株の発行を反映していません。"]], [[4000, "額面で記録しています。原価法では、取得に払った金額を使います。"]], [[1428500, "自己株式を足しています。"], [1388500, "自己株式を引いていません。"], [1400000, "配当を引いていません。"], [1347500, "自己株式にも配当を計算しています。"]]], "tol": 0.001}, "r2": {"l": ["Retained earnings", "Accumulated other comprehensive income", "Total stockholders' equity"], "a": [290000, 10000, 800000], "w": [[[275000, "土地の評価益 $15,000 を純利益に入れていません。"], [305000, "評価益を入れたうえで、配当を簿価で引いています。配当は公正価値の $45,000 です。"], [298000, "売却可能債券の未実現利益を入れています。行き先はAOCIです。"], [335000, "配当を引いていません。"]], [[8000, "当期の増加分だけです。期首残高 $2,000 を足します。"], [2000, "当期の未実現利益を足していません。"]], [[785000, "土地の評価益 $15,000 を入れていません。"], [792000, "売却可能債券の未実現利益を入れていません。"], [830000, "配当を反映していません。"], [815000, "配当を簿価で引いています。"]]], "tol": 0.001}, "r3": {"l": ["Retained earnings", "Additional paid-in capital", "Total stockholders' equity"], "a": [370000, 194000, 585000], "w": [[[365000, "誤謬の訂正を税引前で引いています。税引後の $15,000 です。"], [385000, "誤謬の訂正か、株式配当のどちらかを引いていません。"], [384000, "株式配当を額面で振り替えています。5%は小規模なので、市場価格を使います。"], [400000, "$30,000 分の調整が抜けています。現金配当、または誤謬の訂正と株式配当の両方を確認してください。"]], [[195000, "株式配当の全額をAPICに入れています。額面の $1,000 は普通株式です。"], [180000, "株式配当の額面を超える分を足していません。"]], [[570000, "株式配当の分だけ合計を減らしています。"], [600000, "誤謬の訂正を反映していません。"], [580000, "誤謬の訂正を税引前で引いています。"], [615000, "現金配当を引いていません。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>復習版｜連結：のれんとNCI</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説　復習版</p><h1>連結：のれんとNCI</h1><p>数字も条件も新しい3問です。解説版の手順だけを使って解きます。</p></div></header>
+<main><div class="wrap">
+<section><h2>先に、4つの手順を思い出してください</h2><p>何も見ずに、手順を順番に言ってみます。言えたら開いて確かめてください。</p><details><summary>手順を確かめる</summary><div id="card" style="border:0"><ol><li><span class="n">1</span><div><b>会社全体の価値から、のれんを出す</b><p>取得対価 ＋ NCIの公正価値 − 純資産の公正価値</p></div></li><li><span class="n">2</span><div><b>子会社の利益を、評価差額の償却で直す</b><p>設備は耐用年数、棚卸資産は売れた年。土地とのれんは償却しない</p></div></li><li><span class="n">3</span><div><b>直した利益を、持株比率で分ける</b><p>親会社に帰属する利益と、NCIに帰属する利益</p></div></li><li><span class="n">4</span><div><b>NCIを、期首 ＋ 利益 − 配当で動かす</b><p>配当はNCIの取り分だけを引く</p></div></li></ol></div></details></section><section><h2>問題1</h2><div class="stem">On January 1, Parr acquired 70% of Sloan for $350,000. The fair value of the noncontrolling interest was $150,000. Sloan's net assets had a carrying amount of $420,000, which equaled fair value except for a patent that was undervalued by $40,000 and had a remaining life of five years. For the year, Sloan earned net income of $58,000 and paid dividends of $10,000. Parr's net income, excluding any income from Sloan, was $120,000. What amounts should be reported for the year?</div><details><summary>和訳を見る</summary><div>Parr社は1月1日に、Sloan社の株式の70%を$350,000で取得しました。非支配持分の公正価値は$150,000です。Sloan社の純資産の簿価は$420,000で、特許権が$40,000過小評価されている（残り5年）ほかは、公正価値と一致していました。当期のSloan社の純利益は$58,000、支払配当は$10,000です。Parr社の純利益は、Sloan社からの利益を除いて$120,000です。当期に計上する金額はいくらですか。</div></details><div data-quiz="r1"></div><details><summary>解説を見る</summary><div>1. 350,000 ＋ 150,000 −（420,000 ＋ 40,000）＝ 40,000<br>2. 40,000 ÷ 5 ＝ 8,000。58,000 − 8,000 ＝ 50,000<br>3. 親会社 120,000 ＋ 35,000 ＝ 155,000。NCI 15,000<br>4. 150,000 ＋ 15,000 − 3,000 ＝ 162,000</div></details></section><section><h2>問題2</h2><div class="stem">On January 1, Parr acquired 60% of Sloan for $360,000. The fair value of the noncontrolling interest was $240,000. Sloan's net assets had a carrying amount of $500,000. Inventory was undervalued by $30,000, all of which was sold during the year, and a building was undervalued by $40,000 and had a remaining life of 20 years. For the year, Sloan earned net income of $92,000 and paid no dividends. Parr's net income, excluding any income from Sloan, was $180,000. What amounts should be reported for the year?</div><details><summary>和訳を見る</summary><div>Parr社は1月1日に、Sloan社の株式の60%を$360,000で取得しました。非支配持分の公正価値は$240,000、Sloan社の純資産の簿価は$500,000です。棚卸資産が$30,000過小評価されていて、当期にすべて販売されました。建物も$40,000過小評価されていて、残りの耐用年数は20年です。当期のSloan社の純利益は$92,000、配当はありません。Parr社の純利益は、Sloan社からの利益を除いて$180,000です。当期に計上する金額はいくらですか。</div></details><div data-quiz="r2"></div><details><summary>解説を見る</summary><div>1. 600,000 − 570,000 ＝ 30,000<br>2. 棚卸資産 30,000、建物 40,000 ÷ 20 ＝ 2,000。92,000 − 32,000 ＝ 60,000<br>3. 親会社 180,000 ＋ 36,000 ＝ 216,000。NCI 24,000<br>4. 240,000 ＋ 24,000 ＝ 264,000<br><br>翌年は棚卸資産の分がなくなり、建物の $2,000 だけが残ります。</div></details></section><section><h2>問題3</h2><div class="stem">Parr owns 75% of Sloan. On January 1, Year 2, the noncontrolling interest was $90,000. In Year 2, Sloan reported net income of $60,000 and paid dividends of $24,000. The Year 2 depreciation of acquisition-date fair value adjustments was $4,000. What amounts should be reported in the Year 2 consolidated financial statements?</div><details><summary>和訳を見る</summary><div>Parr社はSloan社の株式の75%を保有しています。2年目の1月1日の非支配持分は$90,000でした。2年目のSloan社の純利益は$60,000、支払配当は$24,000です。取得日の評価差額の2年目の償却は$4,000です。2年目の連結財務諸表に計上する金額はいくらですか。</div></details><div data-quiz="r3"></div><details><summary>解説を見る</summary><div>1. のれんは取得日に計算済み<br>2. 60,000 − 4,000 ＝ 56,000<br>3. 56,000 × 25% ＝ 14,000<br>4. 90,000 ＋ 14,000 − 6,000 ＝ 98,000</div></details></section><section><h2>間違えた問題があったら</h2><p>どの手順でずれたかを1つに決めて、その手順だけ解説版で読み直してください。読み直したら、同じ問題を何も見ずにもう一度解きます。</p><p class="top"><a href="../tokikata-goodwill-nci/">解説版を開く</a></p></section>
+</div></main>
+<script>
+const Q={"r1": {"l": ["Goodwill", "Noncontrolling interest, year-end", "Net income attributable to Parr"], "a": [40000, 162000, 155000], "w": [[[80000, "特許権の評価差額を反映していません。"], [28000, "親会社の70%分だけで計算しています。"]], [[164400, "特許権の評価差額の償却を引いていません。"], [165000, "NCIに払った配当 $3,000 を引いていません。"], [150000, "取得日の金額のままです。"], [155000, "Sloanの配当を全額引いています。"]], [[160600, "特許権の評価差額の償却を引いていません。"], [170000, "Sloanの利益を100%入れています。"], [148000, "Sloanからの配当を引いています。"], [162000, "Sloanからの配当を加えています。"]]], "tol": 0.001}, "r2": {"l": ["Goodwill", "Noncontrolling interest, year-end", "Net income attributable to Parr"], "a": [30000, 264000, 216000], "w": [[[100000, "2つの評価差額を反映していません。"], [18000, "親会社の60%分だけで計算しています。"]], [[276800, "2つの評価差額を利益から引いていません。"], [276000, "棚卸資産の $30,000 を引いていません。売れた年に全額を引きます。"], [264800, "建物の償却 $2,000 を引いていません。"], [240000, "取得日の金額のままです。"]], [[235200, "2つの評価差額を利益から引いていません。"], [234000, "棚卸資産の $30,000 を引いていません。"], [217200, "建物の償却 $2,000 を引いていません。"], [240000, "Sloanの利益を100%入れています。"]]], "tol": 0.001}, "r3": {"l": ["Net income attributable to the noncontrolling interest", "Noncontrolling interest, year-end", "Dividend income from Sloan"], "a": [14000, 98000, 0], "w": [[[15000, "評価差額の償却を引いていません。"], [11000, "償却の全額をNCIの利益から引いています。NCIの負担は25%分です。"], [42000, "親会社の取り分です。"]], [[99000, "評価差額の償却を引いていません。"], [104000, "NCIに払った配当 $6,000 を引いていません。"], [80000, "配当を全額引いています。"], [84000, "利益を足さずに、配当だけを引いています。"]], [[18000, "会社間の配当は、連結では消えます。"], [24000, "会社間の配当は、連結では消えます。"], [6000, "NCIに払った配当です。NCIを減らすだけで、利益にはなりません。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

@@ -44,7 +44,7 @@ if [[ -d "$AV_DIR" ]]; then
       mkdir -p "$dest_dir"
       cp -f "${av_files[@]}" "$dest_dir/"
       echo "synced avatars/ -> topics/$slug/avatars/"
-    done < <(jq -c '.[]' "$MANIFEST")
+    done < <(jq -c '.[] | select(.slug | startswith("tokikata-") | not)' "$MANIFEST")
   fi
 fi
 

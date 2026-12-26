@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解き方解説｜誤謬の訂正：2年間の純利益への影響</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説</p><h1>誤謬の訂正：2年間の純利益への影響</h1><p>1問を最後まで解いて、条件が変わっても使える手順を身につけます。</p></div></header>
+<main><div class="wrap">
+<section id="q"><h2>まず、自分で解いてみてください</h2><div class="stem" id="stem">Rowan Co. reported net income of $100,000 for Year 1 and $120,000 for Year 2. At the end of Year 2, the following errors were found:<br><br><mark data-m="m1">Ending inventory for Year 1 was overstated by $8,000</mark><br><mark data-m="m2">Wages of $5,000 earned in December, Year 1 were not accrued</mark>; they were recorded as expense when paid in Year 2<br><mark data-m="m3">Equipment purchased on January 1, Year 1 for $30,000 was charged to expense</mark>; it has a five-year life and no residual value, and Rowan uses straight-line depreciation<br><br>Ignore income taxes. What are the correct amounts?</div><details><summary>和訳を見る</summary><div>Rowan社の純利益は、1年目が$100,000、2年目が$120,000と報告されていました。2年目の期末に、次の誤りが見つかりました。1年目の期末在庫が$8,000過大。1年目12月分の給料$5,000が未計上で、2年目に支払ったときに費用にした。1年目の1月1日に$30,000で購入した設備を費用にしていた（耐用年数5年、残存価額なし、定額法）。税金は無視します。正しい金額はいくらですか。</div></details><div data-quiz="main"></div><button class="ghost" id="skip">解けないので解説を見る</button></section><div id="sol" hidden><section><h2>この問題で問われていること</h2><p>誤りには、<strong>翌年に自動的に戻るもの</strong>と、戻らないものがあります。</p><div class="tw"><table class="cmp"><tr><th class="t">誤り</th><th>1年目利益</th><th>2年目利益</th><th>2年目末RE</th></tr><tr><td class="t">期末在庫の過大</td><td>−8,000</td><td>+8,000</td><td>0</td></tr><tr><td class="t">給料の未計上</td><td>−5,000</td><td>+5,000</td><td>0</td></tr><tr><td class="t">設備を費用にした</td><td>+24,000</td><td>−6,000</td><td>+18,000</td></tr><tr class="sum"><td class="t">合計の訂正</td><td>+11,000</td><td>+7,000</td><td>+18,000</td></tr></table></div><p>1年目の期末在庫は、2年目の期首在庫です。1年目の利益が多すぎた分、2年目の利益は少なすぎます。2年を合計すると正しくなります。</p><p>設備の誤りは翌年に戻りません。償却が終わるまで影響が残ります。</p></section><section><h2>4つの手順で解く</h2><div class="step"><h3><span class="n">1</span>誤りごとに、1年目の利益への影響を出す</h3><p class="see">問題文：<mark class="m1 en">Ending inventory for Year 1 was overstated by $8,000</mark></p><div class="calc">在庫 −8,000、給料 −5,000<br>設備 ＋30,000 − 6,000 ＝ ＋24,000</div><p>在庫は「期末在庫が多い → 売上原価が少ない → 利益が多い」と1つずつたどります。設備は、費用を取り消して償却費を入れます。</p><div class="miss"><b>間違えやすい点：</b>期末在庫の過大を利益に足すと、訂正の向きが逆になります。</div></div><div class="step"><h3><span class="n">2</span>翌年に戻る誤りかを決める</h3><p class="see">問題文：<mark class="m2 en">Wages of $5,000 earned in December, Year 1 were not accrued</mark></p><div class="calc">在庫 ＋8,000、給料 ＋5,000（逆の向き）</div><p>在庫、未払費用、前受収益のように、残高が翌年の計算に入る誤りは、翌年に逆の影響を出します。</p></div><div class="step"><h3><span class="n">3</span>戻らない誤りは、毎年の影響を続ける</h3><p class="see">問題文：<mark class="m3 en">Equipment purchased on January 1, Year 1 for $30,000 was charged to expense</mark></p><div class="calc">2年目も償却費 −6,000<br>1年目 ＝ 111,000、2年目 ＝ 127,000</div><p>固定資産の誤りは、耐用年数の間、毎年の償却費に影響します。</p></div><div class="step"><h3><span class="n">4</span>2年分を足して、REへの影響を出す</h3><div class="calc">＋11,000 ＋ 7,000 ＝ ＋18,000<br>検算：設備の簿価 30,000 − 12,000 ＝ 18,000</div><p>REへの影響は、期末のBSで間違っている金額と一致します。在庫と給料は2年目末のBSでは正しいので、残るのは設備だけです。</p></div><p><strong>答え：1年目 $111,000、2年目 $127,000、2年目末のREは $18,000 過小</strong></p></section><section id="card"><h2>解法フォーマット：誤謬の訂正</h2><ol><li><span class="n">1</span><div><b>誤りごとに、1年目の利益への影響を出す</b><p>期末在庫が過大なら、利益も過大</p></div></li><li><span class="n">2</span><div><b>翌年に戻る誤りかを決める</b><p>在庫・未払費用・前払費用・前受収益は、翌年に逆の影響が出る</p></div></li><li><span class="n">3</span><div><b>戻らない誤りは、毎年の影響を続ける</b><p>固定資産の誤りは、償却が終わるまで残る</p></div></li><li><span class="n">4</span><div><b>2年分を足して、REへの影響を出す</b><p>期末のBSで間違っている金額と一致する</p></div></li></ol></section><section><h2>条件を変えて、同じ手順で解く</h2><p>数字の与え方は変わりますが、使う手順は同じ4つです。</p><div class="var"><h3>変化1：3年かけて戻る誤りになる</h3><div class="stem">On January 1, Year 1, Rowan paid $18,000 for a three-year insurance policy and charged the entire amount to expense. Rowan reported net income of $60,000 for Year 1 and $70,000 for Year 2. The error was found at the end of Year 2. Ignore income taxes. What are the correct amounts?</div><details><summary>和訳を見る</summary><div>Rowan社は1年目の1月1日に、3年分の保険料$18,000を支払い、全額を費用にしました。報告した純利益は、1年目が$60,000、2年目が$70,000です。誤りは2年目の期末に見つかりました。税金は無視します。正しい金額はいくらですか。</div></details><div data-quiz="v1"></div><details><summary>解説を見る</summary><div>1. 18,000 を取り消して 6,000 を入れる → ＋12,000<br>2. 1年で全部は戻らない。3年かけて戻る<br>3. 2年目 −6,000 → 64,000<br>4. ＋12,000 − 6,000 ＝ ＋6,000。前払保険料の残り1年分と一致</div></details></div><div class="var"><h3>変化2：税金があり、期首のREを直す</h3><div class="stem">In Year 2, before issuing its financial statements, Rowan found that Year 1 depreciation expense had been understated by $16,000. Year 2 depreciation was recorded correctly. Retained earnings were reported as $300,000 at the beginning of Year 2, and Year 2 net income was $90,000. The tax rate is 25%, and no dividends were declared. What amounts should Rowan report in the Year 2 statement of retained earnings?</div><details><summary>和訳を見る</summary><div>Rowan社は2年目の財務諸表を発行する前に、1年目の減価償却費が$16,000少なかったことを見つけました。2年目の償却費は正しく記録されています。2年目期首の利益剰余金は$300,000と報告されていて、2年目の純利益は$90,000です。税率は25%、配当はありません。2年目の利益剰余金計算書に計上する金額はいくらですか。</div></details><div data-quiz="v2"></div><details><summary>解説を見る</summary><div>1. 1年目の利益が 16,000 × 75% ＝ 12,000 過大<br>2. 翌年に自動では戻らない<br>3. 2年目の償却費は正しいので、純利益は 90,000 のまま<br>4. 300,000 − 12,000 ＝ 288,000。期末 378,000<br><br>前年の誤りは、当期の純利益ではなく、期首のREで直します。</div></details></div><div class="var"><h3>変化3：在庫の誤りが2年続く</h3><div class="stem">Rowan reported net income of $80,000 for Year 1 and $85,000 for Year 2. Ending inventory was understated by $10,000 for Year 1 and overstated by $6,000 for Year 2. Ignore income taxes. What are the correct amounts?</div><details><summary>和訳を見る</summary><div>Rowan社の純利益は、1年目が$80,000、2年目が$85,000と報告されていました。期末在庫は、1年目が$10,000過小、2年目が$6,000過大でした。税金は無視します。正しい金額はいくらですか。</div></details><div data-quiz="v3"></div><details><summary>解説を見る</summary><div>1. 1年目の期末在庫が過小 → 利益も過小 → ＋10,000<br>2. 1年目の誤りは、2年目に −10,000<br>3. 2年目の期末在庫の過大 −6,000 → 85,000 − 16,000 ＝ 69,000<br>4. ＋10,000 − 16,000 ＝ −6,000。2年目末の在庫の誤りと一致</div></details></div></section><section><h2>最後に、何も見ずに説明してみてください</h2><p>1. 1年目の期末在庫の誤りが、2年目に逆の影響を出すのはなぜですか。</p><p>2. 設備を費用にした誤りが、翌年に戻らないのはなぜですか。</p><p>3. 前年の誤りを、当期の純利益で直さないのはなぜですか。</p><details><summary>答えの例を見る</summary><div>1. 1年目の期末在庫が、2年目の期首在庫として売上原価に入るからです。<br>2. 設備は何年も使うので、耐用年数の間、償却費が抜け続けるからです。<br>3. 当期の成績ではないからです。期首のREを直し、比較で示す前年の財務諸表も直します。</div></details></section></div>
+</div></main>
+<script>
+const Q={"main": {"l": ["Correct net income, Year 1", "Correct net income, Year 2", "Understatement of retained earnings, end of Year 2"], "a": [111000, 127000, 18000], "w": [[[127000, "期末在庫の過大を、利益に足しています。期末在庫が多いと売上原価が少なくなるので、利益は過大です。"], [121000, "未計上の給料を足しています。費用が足りなかったので、引きます。"], [117000, "設備の1年目の償却費 $6,000 を引いていません。"], [87000, "設備を費用にした誤りを直していません。"], [81000, "設備の償却費だけを引いています。費用にした $30,000 を足し戻します。"]], [[111000, "在庫の誤りを、2年目も同じ向きに直しています。2年目は逆の向きになります。"], [117000, "給料の誤りを、2年目も同じ向きに直しています。2年目に払って費用が多くなっているので、足します。"], [133000, "設備の2年目の償却費 $6,000 を引いていません。"], [114000, "在庫と給料の誤りが、2年目に逆の影響を出すことを入れていません。"], [120000, "2年目の訂正をしていません。"]], [[11000, "1年目の影響だけです。2年目の影響も足します。"], [7000, "2年目の影響だけです。1年目の影響も足します。"], [24000, "2年目の償却費を引いていません。"], [30000, "償却費を引いていません。2年分の $12,000 を引きます。"]]], "tol": 0.001}, "v1": {"l": ["Correct net income, Year 1", "Correct net income, Year 2", "Understatement of retained earnings, end of Year 2"], "a": [72000, 64000, 6000], "w": [[[78000, "1年目の保険料 $6,000 を引いていません。"], [48000, "向きが逆です。費用を多く計上したので、利益に足します。"], [66000, "1年分だけ足しています。足し戻すのは、2年目以降の2年分です。"], [54000, "1年分を引いています。"]], [[70000, "2年目の保険料 $6,000 を入れていません。"], [76000, "2年目の保険料を足しています。2年目の費用なので、引きます。"], [58000, "2年分を引いています。2年目の費用は1年分です。"]], [[12000, "1年目の影響だけです。2年目の影響も足します。"], [18000, "支払額の全額です。残っているのは、3年目の1年分です。"], [0, "3年目の分がまだ残っています。"]]], "tol": 0.001}, "v2": {"l": ["Restated beginning retained earnings", "Net income, Year 2", "Ending retained earnings"], "a": [288000, 90000, 378000], "w": [[[284000, "税引前で訂正しています。税金も減るので、影響は75%分です。"], [312000, "向きが逆です。費用が少なかったので、REを減らします。"], [300000, "期首のREを直していません。"]], [[78000, "前年の誤りを、当期の純利益に入れています。期首のREを直します。"], [74000, "前年の誤りを、税引前で当期の純利益に入れています。"]], [[390000, "期首のREを直していません。"], [374000, "税引前で訂正しています。"], [366000, "期首のREと当期の純利益の両方で引いています。"]]], "tol": 0.001}, "v3": {"l": ["Correct net income, Year 1", "Correct net income, Year 2", "Overstatement of retained earnings, end of Year 2"], "a": [90000, 69000, 6000], "w": [[[70000, "向きが逆です。期末在庫が過小なら、利益も過小なので足します。"]], [[79000, "1年目の誤りが2年目に逆の影響を出すことを入れていません。"], [75000, "2年目の期末在庫の過大を直していません。"], [81000, "2年目の期末在庫の過大を足しています。"], [89000, "1年目の誤りを、2年目も同じ向きに直しています。"], [101000, "両方の向きが逆です。"]], [[16000, "2年目の影響だけです。1年目の ＋10,000 と合わせます。"], [0, "2年目の期末在庫の誤りは、まだ戻っていません。"], [4000, "2つの在庫の誤りの差です。1年目の誤りは、2年目末にはもう戻っています。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

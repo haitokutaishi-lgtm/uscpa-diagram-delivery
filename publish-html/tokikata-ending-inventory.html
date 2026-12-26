@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解き方解説｜棚卸資産：期末在庫に入れるもの</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説</p><h1>棚卸資産：期末在庫に入れるもの</h1><p>1問を最後まで解いて、条件が変わっても使える手順を身につけます。</p></div></header>
+<main><div class="wrap">
+<section id="q"><h2>まず、自分で解いてみてください</h2><div class="stem" id="stem">Weller Co.'s physical count on December 31 showed inventory of $250,000 at cost. Accounts payable were $90,000 before any adjustments. The following items were found:<br><br><mark data-m="m1">Goods costing $18,000 purchased FOB shipping point</mark> were in transit. They were not counted, and the purchase was not recorded.<br>Goods costing $12,000 were <mark data-m="m2">sold for $20,000, FOB destination</mark>, and were in transit. They were not counted.<br>Goods costing $15,000 were out on consignment at a dealer. They were not counted.<br><mark data-m="m3">Goods costing $9,000 held on consignment for another company</mark> were included in the count.<br><br>What are the correct balances at December 31?</div><details><summary>和訳を見る</summary><div>Weller社の12月31日の実地棚卸では、在庫は原価で$250,000でした。調整前の買掛金は$90,000です。次の項目が見つかりました。FOB shipping pointで仕入れた原価$18,000の商品が輸送中で、棚卸に含まれず、仕入も未記録。原価$12,000の商品をFOB destinationで$20,000で販売し、輸送中で棚卸に含まれない。原価$15,000の商品を販売店に委託し、棚卸に含まれない。他社から預かっている委託商品$9,000が棚卸に含まれている。12月31日の正しい残高はいくらですか。</div></details><div data-quiz="main"></div><button class="ghost" id="skip">解けないので解説を見る</button></section><div id="sol" hidden><section><h2>この問題で問われていること</h2><p>在庫に入れるかどうかは、<strong>どこにあるか</strong>ではなく、<strong>期末に誰のものか</strong>で決まります。倉庫にあっても他社のものなら除き、倉庫になくても自社のものなら入れます。</p><div class="tw"><table class="cmp"><tr><th class="t">項目</th><th class="t">期末の持ち主</th><th class="t">数えたか</th><th>調整</th></tr><tr><td class="t">仕入：FOB shipping point</td><td class="t">Weller</td><td class="t">いいえ</td><td>+18,000</td></tr><tr><td class="t">販売：FOB destination</td><td class="t">Weller</td><td class="t">いいえ</td><td>+12,000</td></tr><tr><td class="t">委託した商品</td><td class="t">Weller</td><td class="t">いいえ</td><td>+15,000</td></tr><tr><td class="t">預かった商品</td><td class="t">他社</td><td class="t">はい</td><td>−9,000</td></tr></table></div><p>「誰のものか」と「数えたか」が食い違っている項目だけを直します。両方が合っていれば、調整は要りません。</p></section><section><h2>4つの手順で解く</h2><div class="step"><h3><span class="n">1</span>項目ごとに、期末の持ち主を決める</h3><p class="see">問題文：<mark class="m1 en">Goods costing $18,000 purchased FOB shipping point</mark></p><div class="calc">shipping point：出荷した時点で買い手のもの<br>destination：届いた時点で買い手のもの</div><p>FOBの後ろの言葉が、持ち主が変わる場所です。委託では、売れるまで預けた側のものです。</p></div><div class="step"><h3><span class="n">2</span>数えた金額に入っているかを確認する</h3><p class="see">問題文：<mark class="m3 en">Goods costing $9,000 held on consignment for another company</mark></p><div class="calc">自社のもので未計上 → 足す<br>他社のもので計上済み → 引く</div><p>問題文の「counted / not counted」を必ず確認します。正しく数えられている項目を、もう一度足さないようにします。</p></div><div class="step"><h3><span class="n">3</span>原価で足し引きする</h3><p class="see">問題文：<mark class="m2 en">sold for $20,000, FOB destination</mark></p><div class="calc">250,000 ＋ 18,000 ＋ 12,000 ＋ 15,000 − 9,000 ＝ 286,000</div><p>在庫は原価で載せます。売価しか書かれていないときは、利益率を使って原価に直します。</p><div class="miss"><b>間違えやすい点：</b>販売した商品を売価で足すと、$294,000 になります。</div></div><div class="step"><h3><span class="n">4</span>仕入の項目は、買掛金も直す</h3><div class="calc">90,000 ＋ 18,000 ＝ 108,000</div><p>未記録の仕入は、在庫と買掛金の両方に足します。委託や販売の項目は、買掛金には関係ありません。</p><table class="je"><tr><td>Dr. Inventory</td><td>18,000</td><td></td></tr><tr><td class="cr">Cr. Accounts payable</td><td></td><td>18,000</td></tr></table></div><p><strong>答え：期末在庫 $286,000、買掛金 $108,000</strong></p></section><section id="card"><h2>解法フォーマット：期末在庫の範囲</h2><ol><li><span class="n">1</span><div><b>項目ごとに、期末の持ち主を決める</b><p>shipping pointは出荷時、destinationは到着時。委託品は預けた側</p></div></li><li><span class="n">2</span><div><b>数えた金額に入っているかを確認する</b><p>持ち主と食い違う項目だけを直す</p></div></li><li><span class="n">3</span><div><b>原価で足し引きする</b><p>売価しかなければ、利益率で原価に直す</p></div></li><li><span class="n">4</span><div><b>仕入の項目は、買掛金も直す</b><p>記録済みか未記録かを確認する</p></div></li></ol></section><section><h2>条件を変えて、同じ手順で解く</h2><p>数字の与え方は変わりますが、使う手順は同じ4つです。</p><div class="var"><h3>変化1：自分のものではない商品が入っている</h3><div class="stem">Weller's inventory was recorded at $180,000, and accounts payable were $60,000. Inventory and accounts payable both included goods costing $14,000 purchased FOB destination that were still in transit at December 31. Inventory also included goods costing $8,000 that had been sold FOB shipping point and picked up by the carrier on December 31. What are the correct balances?</div><details><summary>和訳を見る</summary><div>Weller社の在庫は$180,000、買掛金は$60,000と記録されています。どちらにも、FOB destinationで仕入れて12月31日に輸送中だった原価$14,000の商品が含まれています。在庫には、FOB shipping pointで販売し、12月31日に運送会社に引き渡した原価$8,000の商品も含まれています。正しい残高はいくらですか。</div></details><div data-quiz="v1"></div><details><summary>解説を見る</summary><div>1. 仕入（destination）は売り手のもの。販売（shipping point）は買い手のもの<br>2. どちらも在庫に入っている → 除く<br>3. 180,000 − 14,000 − 8,000 ＝ 158,000<br>4. 買掛金も 14,000 減らす → 46,000</div></details></div><div class="var"><h3>変化2：委託品の一部が売れ、運賃もかかる</h3><div class="stem">Weller's physical count on December 31 was $100,000, and accounts payable were $30,000. The count excluded goods that Weller had shipped to a dealer on consignment. The goods cost $40,000, and freight of $2,000 to ship them to the dealer was unpaid and unrecorded. By December 31, the dealer had sold 25% of the goods. What are the correct balances?</div><details><summary>和訳を見る</summary><div>Weller社の12月31日の実地棚卸は$100,000、買掛金は$30,000です。棚卸には、販売店に委託した商品が含まれていません。委託した商品の原価は$40,000で、販売店までの運賃$2,000は未払いで記録もしていません。12月31日までに、販売店はこの商品の25%を販売しました。正しい残高はいくらですか。</div></details><div data-quiz="v2"></div><details><summary>解説を見る</summary><div>1. 委託品はWellerのもの<br>2. 数えていない → 足す<br>3. （40,000 ＋ 2,000）× 75% ＝ 31,500。合計 131,500<br>4. 未払いの運賃 2,000 を足す → 32,000</div></details></div><div class="var"><h3>変化3：値下がりした商品がある</h3><div class="stem">Weller's physical count on December 31 showed inventory of $120,000 at FIFO cost. The count included damaged goods that cost $10,000 and can be sold for $7,000 after paying selling costs of $1,000. Goods costing $5,000 purchased FOB shipping point were in transit; they were not counted, and the purchase was not recorded. Accounts payable were $45,000. What are the correct balances?</div><details><summary>和訳を見る</summary><div>Weller社の12月31日の実地棚卸は、FIFOの原価で$120,000です。この中には、原価$10,000の傷んだ商品が含まれています。この商品は、販売費用$1,000をかければ$7,000で売れます。FOB shipping pointで仕入れた原価$5,000の商品が輸送中で、棚卸に含まれず、仕入も未記録です。買掛金は$45,000です。正しい残高はいくらですか。</div></details><div data-quiz="v3"></div><details><summary>解説を見る</summary><div>1. 輸送中の仕入も、傷んだ商品もWellerのもの<br>2. 輸送中の仕入だけ数えていない<br>3. 120,000 ＋ 5,000 − 4,000 ＝ 121,000。傷んだ商品は 7,000 − 1,000 ＝ 6,000 まで下げる<br>4. 買掛金 50,000<br><br>持ち主を決めた後に、原価より低い金額でしか売れない商品がないかも確認します。</div></details></div></section><section><h2>最後に、何も見ずに説明してみてください</h2><p>1. 倉庫にない商品を、在庫に入れることがあるのはなぜですか。</p><p>2. 輸送中の販売品を、売価ではなく原価で足すのはなぜですか。</p><p>3. 委託した商品が、自社の在庫に残るのはなぜですか。</p><details><summary>答えの例を見る</summary><div>1. 場所ではなく、期末に誰のものかで決めるからです。輸送中や委託中でも、自社のものなら入れます。<br>2. まだ売れたことになっていない商品だからです。在庫は原価で載せます。<br>3. 販売店は預かっているだけで、売れるまで商品の支配は移っていないからです。</div></details></section></div>
+</div></main>
+<script>
+const Q={"main": {"l": ["Ending inventory", "Accounts payable"], "a": [286000, 108000], "w": [[[268000, "FOB shipping pointで仕入れた商品を入れていません。出荷された時点で、Wellerのものです。"], [294000, "輸送中の販売品を、売価の $20,000 で足しています。在庫は原価で計算します。"], [274000, "FOB destinationで販売した商品を入れていません。届くまでは、まだWellerのものです。"], [271000, "委託した商品を入れていません。預けただけなので、Wellerのものです。"], [295000, "預かっている商品 $9,000 を引いていません。"], [304000, "預かっている商品を足しています。他社のものなので、引きます。"]], [[90000, "未記録の仕入 $18,000 を足していません。在庫と買掛金を一緒に直します。"], [117000, "預かっている商品まで買掛金に入れています。仕入れたものではありません。"], [99000, "預かっている商品を買掛金に入れています。足すのは、未記録の仕入です。"]]], "tol": 0.001}, "v1": {"l": ["Ending inventory", "Accounts payable"], "a": [158000, 46000], "w": [[[180000, "2つの項目を除いていません。どちらも、期末の時点でWellerのものではありません。"], [172000, "FOB destinationの仕入 $14,000 を除いていません。届くまでは売り手のものです。"], [166000, "FOB shipping pointで販売した $8,000 を除いていません。出荷した時点で買い手のものです。"], [194000, "仕入 $14,000 を足しています。まだWellerのものではありません。"]], [[60000, "まだ自分のものではない仕入 $14,000 を除いていません。"], [74000, "買掛金に足しています。除きます。"], [38000, "販売した商品まで買掛金から引いています。"]]], "tol": 0.001}, "v2": {"l": ["Ending inventory", "Accounts payable"], "a": [131500, 32000], "w": [[[130000, "販売店までの運賃を原価に入れていません。商品を売れる場所に運ぶ費用なので、在庫に含めます。"], [142000, "売れた25%を除いていません。"], [132000, "運賃の全額を在庫に残しています。売れた25%の分は除きます。"], [100000, "委託した商品を入れていません。"]], [[30000, "未払いの運賃を足していません。"], [72000, "委託した商品の原価まで買掛金に入れています。"]]], "tol": 0.001}, "v3": {"l": ["Ending inventory", "Accounts payable"], "a": [121000, 50000], "w": [[[125000, "傷んだ商品を原価のまま載せています。売って残る $6,000 まで下げます。"], [122000, "販売費用 $1,000 を引いていません。"], [116000, "輸送中の仕入 $5,000 を足していません。"], [115000, "傷んだ商品を全部除いています。売れる見込みの $6,000 は残します。"]], [[45000, "未記録の仕入 $5,000 を足していません。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

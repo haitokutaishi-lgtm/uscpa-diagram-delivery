@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解き方解説｜収益認識：取引価格の配分</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説</p><h1>収益認識：取引価格の配分</h1><p>1問を最後まで解いて、条件が変わっても使える手順を身につけます。</p></div></header>
+<main><div class="wrap">
+<section id="q"><h2>まず、自分で解いてみてください</h2><div class="stem" id="stem">On July 1, Year 1, Fenn Co. sold a <mark data-m="m1">machine and a two-year maintenance contract</mark> to a customer for a <mark data-m="m2">total price of $120,000, received in cash</mark>. The machine was delivered that day, and <mark data-m="m4">the maintenance period began on July 1</mark>. The two items are distinct.<br><br><mark data-m="m3">Stand-alone selling prices: machine $100,000; two-year maintenance $50,000</mark><br><br>What amounts should Fenn report for the year ended December 31, Year 1?</div><details><summary>和訳を見る</summary><div>Fenn社は1年目の7月1日に、機械と2年間の保守契約を、合計$120,000で顧客に販売し、現金を受け取りました。機械は同日に引き渡し、保守期間も7月1日に始まりました。2つは別個のものです。独立販売価格は、機械が$100,000、2年間の保守が$50,000です。12月31日に終わる1年目に計上する金額はいくらですか。</div></details><div data-quiz="main"></div><button class="ghost" id="skip">解けないので解説を見る</button></section><div id="sol" hidden><section><h2>この問題で問われていること</h2><p>まとめて安く売ったとき、値引きがどちらの商品の分なのかはわかりません。そこで、別々に売ったときの値段の割合で、受け取る金額を分けます。</p><div class="tw"><table class="cmp"><tr><th class="t"></th><th>独立販売価格</th><th>割合</th><th>配分した金額</th></tr><tr><td class="t">機械</td><td>100,000</td><td>2/3</td><td class="d">80,000</td></tr><tr><td class="t">保守2年</td><td>50,000</td><td>1/3</td><td class="d">40,000</td></tr><tr class="sum"><td class="t">合計</td><td>150,000</td><td></td><td class="d">120,000</td></tr></table></div><p>分けた後は、それぞれのタイミングで収益にします。機械は渡した日に $80,000 の全額。保守は2年かけて提供するので、1年目は6か月分の $10,000 です。</p></section><section><h2>4つの手順で解く</h2><div class="step"><h3><span class="n">1</span>別個の履行義務を数える</h3><p class="see">問題文：<mark class="m1 en">machine and a two-year maintenance contract</mark></p><div class="calc">機械、保守 → 2つ</div><p>それだけで使えて、契約の中でほかと一体になっていなければ、別個のものです。一体として仕上げるものなら1つにまとめます。</p></div><div class="step"><h3><span class="n">2</span>取引価格を決める</h3><p class="see">問題文：<mark class="m2 en">total price of $120,000, received in cash</mark></p><div class="calc">120,000</div><p>ボーナスや返品など、変わる可能性がある金額があれば、ここで見積もります。大きな取り消しが起きない可能性が高い分だけを入れます。</p></div><div class="step"><h3><span class="n">3</span>独立販売価格の割合で配分する</h3><p class="see">問題文：<mark class="m3 en">Stand-alone selling prices: machine $100,000; two-year maintenance $50,000</mark></p><div class="calc">機械 120,000 × 100/150 ＝ 80,000<br>保守 120,000 × 50/150 ＝ 40,000</div><p>値引きは、原則としてすべての履行義務に割合で配分します。</p><div class="miss"><b>間違えやすい点：</b>機械を先に $100,000 と決めて残りを保守にすると、値引きが全部、保守に寄ってしまいます。</div></div><div class="step"><h3><span class="n">4</span>履行義務ごとに、提供した分だけ収益にする</h3><p class="see">問題文：<mark class="m4 en">the maintenance period began on July 1</mark></p><div class="calc">収益 ＝ 80,000 ＋ 40,000 × 6/24 ＝ 90,000<br>契約負債 ＝ 40,000 × 18/24 ＝ 30,000</div><p>受け取ったのにまだ提供していない分が、契約負債です。収益と契約負債を足すと、受け取った $120,000 に戻ります。</p></div><p><strong>答え：収益 $90,000、契約負債 $30,000</strong></p></section><section id="card"><h2>解法フォーマット：取引価格の配分</h2><ol><li><span class="n">1</span><div><b>別個の履行義務を数える</b><p>一体として仕上げるものは1つにまとめる</p></div></li><li><span class="n">2</span><div><b>取引価格を決める</b><p>変動する分は、大きな取り消しが起きない可能性が高い範囲で入れる</p></div></li><li><span class="n">3</span><div><b>独立販売価格の割合で配分する</b><p>値引きは割合で全体に配分する</p></div></li><li><span class="n">4</span><div><b>履行義務ごとに、提供した分だけ収益にする</b><p>受け取ったのに未提供の分は契約負債</p></div></li></ol></section><section><h2>条件を変えて、同じ手順で解く</h2><p>数字の与え方は変わりますが、使う手順は同じ4つです。</p><div class="var"><h3>変化1：ボーナスがある</h3><div class="stem">On October 1, Year 1, Fenn agreed to deliver a product and provide 12 months of support for a fixed price of $90,000 plus a $10,000 bonus if a performance target is met. Fenn uses the most likely amount method and estimates a 90% chance of receiving the bonus. It is probable that including the bonus will not result in a significant revenue reversal. The stand-alone selling prices are $75,000 for the product and $50,000 for the support. The bonus relates to both items. The product was delivered on October 1, when support began. What amounts should Fenn determine?</div><details><summary>和訳を見る</summary><div>Fenn社は1年目の10月1日に、製品の引き渡しと12か月のサポートを、固定価格$90,000と、性能目標を達成した場合のボーナス$10,000で契約しました。最も可能性の高い金額で見積もる方法を使い、ボーナスを受け取る可能性は90%です。ボーナスを含めても、収益の大きな取り消しが起きない可能性が高いと判断しています。独立販売価格は、製品$75,000、サポート$50,000です。ボーナスは両方に関係します。製品は10月1日に引き渡し、サポートも同日に始まりました。計算する金額はいくらですか。</div></details><div data-quiz="v1"></div><details><summary>解説を見る</summary><div>1. 製品、サポート → 2つ<br>2. 90,000 ＋ 10,000 ＝ 100,000<br>3. 製品 100,000 × 75/125 ＝ 60,000。サポート 40,000<br>4. 60,000 ＋ 40,000 × 3/12 ＝ 70,000</div></details></div><div class="var"><h3>変化2：2つに見えて1つの履行義務</h3><div class="stem">In Year 1, Fenn agreed to provide and install customized equipment for $200,000. Fenn must significantly modify and integrate the equipment during installation, so the equipment and installation are not distinct. Control transfers over time, and progress is measured by costs incurred. Stand-alone prices for similar items are $150,000 for equipment and $90,000 for installation. By December 31, 40% of total expected costs had been incurred, and Fenn had received $110,000. What amounts should Fenn report?</div><details><summary>和訳を見る</summary><div>Fenn社は1年目に、特注設備の提供と据付を$200,000で契約しました。据付の間に設備を大きく作り変えて組み込む必要があるため、設備と据付は別個のものではありません。支配は一定の期間にわたって移転し、進捗度は発生原価で測ります。似た品目の独立販売価格は、設備$150,000、据付$90,000です。12月31日までに総見積原価の40%が発生し、$110,000を受け取りました。計上する金額はいくらですか。</div></details><div data-quiz="v2"></div><details><summary>解説を見る</summary><div>1. 一体なので1つ<br>2. 200,000<br>3. 1つなので配分しない<br>4. 200,000 × 40% ＝ 80,000。110,000 − 80,000 ＝ 30,000<br><br>独立販売価格が書かれていても、履行義務が1つなら使いません。</div></details></div><div class="var"><h3>変化3：返品できる販売</h3><div class="stem">On December 1, Fenn sold 1,000 units of a product for cash at $50 per unit. The cost was $30 per unit. Customers may return the units within 60 days for a full refund, and Fenn expects 4% of the units to be returned. No units had been returned by December 31, and returned units can be resold at full price. What amounts should Fenn report?</div><details><summary>和訳を見る</summary><div>Fenn社は12月1日に、製品1,000個を1個$50で現金販売しました。原価は1個$30です。顧客は60日以内なら返品して全額の返金を受けられ、4%が返品されると見込んでいます。12月31日までに返品はなく、返品された製品は通常の価格で再び販売できます。計上する金額はいくらですか。</div></details><div data-quiz="v3"></div><details><summary>解説を見る</summary><div>1. 製品の販売で1つ<br>2. 返品の見込みを除く。50,000 × 96% ＝ 48,000<br>3. 1つなので配分しない<br>4. 収益 48,000、返金負債 2,000、売上原価 30,000 − 1,200 ＝ 28,800<br><br>戻ってくる見込みの製品 $1,200 は、返品資産として載せます。</div></details></div></section><section><h2>最後に、何も見ずに説明してみてください</h2><p>1. 値引きを、1つの商品だけに寄せないのはなぜですか。</p><p>2. 現金を全額受け取っても、全額を収益にしないのはなぜですか。</p><p>3. 一体の設備と据付を、1つにまとめるのはなぜですか。</p><details><summary>答えの例を見る</summary><div>1. まとめて買うことへの値引きで、どの商品の分かを示す証拠がないからです。証拠があれば、その商品だけに配分します。<br>2. 収益は、受け取った金額ではなく、提供した分で決まるからです。<br>3. 顧客が買っているのは、組み上がって動く設備という1つの成果だからです。</div></details></section></div>
+</div></main>
+<script>
+const Q={"main": {"l": ["Revenue recognized in Year 1", "Contract liability, December 31, Year 1"], "a": [90000, 30000], "w": [[[120000, "受け取った金額の全額を収益にしています。保守はまだ6か月分しか提供していません。"], [80000, "機械の分だけです。保守の6か月分 $10,000 も収益にします。"], [100000, "保守を1年分、収益にしています。7月1日からの6か月分です。"], [112500, "独立販売価格のまま計算しています。値引き後の $120,000 を配分します。"], [105000, "機械を独立販売価格の $100,000 にして、残りを保守にしています。値引きは両方に配分します。"]], [[0, "保守の残り18か月分は、まだ提供していません。"], [20000, "保守を1年分、収益にしています。"], [40000, "保守の6か月分を収益にしていません。"], [37500, "独立販売価格のまま計算しています。"], [15000, "機械を独立販売価格の $100,000 にして計算しています。"]]], "tol": 0.001}, "v1": {"l": ["Transaction price", "Revenue recognized in Year 1"], "a": [100000, 70000], "w": [[[90000, "ボーナスを入れていません。大きな取り消しが起きない可能性が高いので、入れます。"], [99000, "期待値で計算しています。この問題では、最も可能性の高い金額を使います。"]], [[63000, "ボーナスを取引価格に入れていません。"], [60000, "製品の分だけです。サポートの3か月分も収益にします。"], [100000, "サポートの全額を収益にしています。3か月分だけです。"], [87500, "独立販売価格のまま計算しています。"], [69300, "ボーナスを期待値の $9,000 で計算しています。"]]], "tol": 0.001}, "v2": {"l": ["Revenue recognized in Year 1", "Contract liability, December 31, Year 1"], "a": [80000, 30000], "w": [[[125000, "設備を別個の履行義務として配分しています。設備と据付は1つの履行義務です。"], [150000, "設備の独立販売価格を収益にしています。"], [110000, "受け取った金額です。収益は進捗度で決まります。"], [200000, "契約の全額を収益にしています。"]], [[0, "受取額のほうが収益より多いので、契約負債が出ます。"], [90000, "契約の残りの金額です。契約負債は、受け取った金額と収益の差です。"], [120000, "まだ収益にしていない金額の全部です。受け取った分だけが契約負債になります。"]]], "tol": 0.001}, "v3": {"l": ["Revenue", "Refund liability", "Cost of goods sold"], "a": [48000, 2000, 28800], "w": [[[50000, "返品の見込み4%を引いていません。"], [48800, "返品の見込みを原価で引いています。収益からは売価で引きます。"]], [[0, "返金する見込みの分は、返品がまだなくても負債にします。"], [1200, "原価で計算しています。返金するのは売価の金額です。"], [800, "利益の金額です。返金するのは売価の全額です。"]], [[30000, "戻ってくる見込みの40個の原価を引いていません。"], [28000, "返金する金額を原価から引いています。引くのは、戻ってくる製品の原価です。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

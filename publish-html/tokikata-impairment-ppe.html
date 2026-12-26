@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解き方解説｜固定資産の減損：損失とその後の償却</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説</p><h1>固定資産の減損：損失とその後の償却</h1><p>1問を最後まで解いて、条件が変わっても使える手順を身につけます。</p></div></header>
+<main><div class="wrap">
+<section id="q"><h2>まず、自分で解いてみてください</h2><div class="stem" id="stem">At December 31, Year 1, Marlow Co. tested equipment for impairment. Marlow <mark data-m="m1">plans to continue using the equipment</mark>. The following amounts are available:<br><br>Cost: $500,000<br>Accumulated depreciation: $180,000<br><mark data-m="m2">Undiscounted future cash flows: $290,000</mark><br><mark data-m="m3">Fair value: $240,000</mark><br>Estimated costs to sell: $10,000<br><mark data-m="m4">Remaining useful life: five years, no residual value</mark><br><br>Marlow uses straight-line depreciation. What amounts should Marlow recognize?</div><details><summary>和訳を見る</summary><div>Marlow社は1年目の12月31日に、設備の減損テストをしました。この設備は今後も使い続ける予定です。取得原価$500,000、減価償却累計額$180,000、割引前の将来キャッシュ・フロー$290,000、公正価値$240,000、売却費用の見積額$10,000、残りの耐用年数5年、残存価額なしです。定額法を使っています。1年目の減損損失と、2年目の減価償却費はいくらですか。</div></details><div data-quiz="main"></div><button class="ghost" id="skip">解けないので解説を見る</button></section><div id="sol" hidden><section><h2>この問題で問われていること</h2><p>減損では、<strong>判定に使う金額と、損失の計算に使う金額が違います</strong>。</p><div class="fig"><span class="cap">簿価と2つの金額を比べる</span><div class="bars" style="grid-template-columns:repeat(3,1fr)"><div class="bar"><span class="v">320,000</span><i class="" style="height:150px"></i></div><div class="bar"><span class="v">290,000</span><i class="lo" style="height:136px"></i></div><div class="bar"><span class="v">240,000</span><i class="hi" style="height:112px"></i></div></div><div class="labs" style="grid-template-columns:repeat(3,1fr)"><span><b>簿価</b>500,000<br>− 180,000</span><span><b>割引前CF</b>判定に使う<br>簿価より小さい</span><span><b>公正価値</b>損失の計算<br>差は 80,000</span></div></div><p>割引前CFは、使い続けて回収できる金額の合計です。これが簿価に届かなければ、簿価の全部は回収できません。そこで初めて減損と判断し、公正価値まで下げます。</p><p>判定に割引前の大きい金額を使うので、公正価値が簿価を下回っていても、減損にならないことがあります。</p></section><section><h2>4つの手順で解く</h2><div class="step"><h3><span class="n">1</span>使い続ける資産か、売却目的の資産かを決める</h3><p class="see">問題文：<mark class="m1 en">plans to continue using the equipment</mark></p><div class="calc">使い続ける（held for use）</div><p>どちらかで、この先に使う金額が全部変わります。売却目的なら、判定の手順はなく、「公正価値 − 売却費用」と直接比べます。</p></div><div class="step"><h3><span class="n">2</span>簿価と割引前CFを比べて、減損かを判定する</h3><p class="see">問題文：<mark class="m2 en">Undiscounted future cash flows: $290,000</mark></p><div class="calc">簿価 320,000 ＞ 割引前CF 290,000 → 減損</div><p>割引前CFのほうが大きければ、ここで終わりです。公正価値がいくら低くても、損失は0です。</p><div class="miss"><b>間違えやすい点：</b>この手順を飛ばして公正価値と比べると、損失が不要な問題でも計上してしまいます。</div></div><div class="step"><h3><span class="n">3</span>簿価 − 公正価値を、損失にする</h3><p class="see">問題文：<mark class="m3 en">Fair value: $240,000</mark></p><div class="calc">320,000 − 240,000 ＝ 80,000</div><p>割引前CFの役目は判定で終わっています。損失は公正価値との差です。売却費用は、使い続ける資産では使いません。</p><table class="je"><tr><td>Dr. Impairment loss</td><td>80,000</td><td></td></tr><tr><td class="cr">Cr. Accumulated depreciation</td><td></td><td>80,000</td></tr></table><p class="note">貸方に設備の勘定を直接使う方法もあります</p></div><div class="step"><h3><span class="n">4</span>新しい簿価で、残りの年数を償却する</h3><p class="see">問題文：<mark class="m4 en">Remaining useful life: five years, no residual value</mark></p><div class="calc">240,000 ÷ 5年 ＝ 48,000</div><p>減損後の公正価値が、新しい取得原価になります。使い続ける資産では、後で価値が戻っても、損失を戻し入れることはできません。</p></div><p><strong>答え：減損損失 $80,000、2年目の減価償却費 $48,000</strong></p></section><section id="card"><h2>解法フォーマット：固定資産の減損</h2><ol><li><span class="n">1</span><div><b>使い続けるか、売却目的かを決める</b><p>売却目的なら、簿価と「公正価値 − 売却費用」を直接比べる</p></div></li><li><span class="n">2</span><div><b>簿価と割引前CFを比べる</b><p>割引前CFのほうが大きければ、損失は0で終わり</p></div></li><li><span class="n">3</span><div><b>簿価 − 公正価値を、損失にする</b><p>割引前CFも売却費用も使わない</p></div></li><li><span class="n">4</span><div><b>新しい簿価で、残りの年数を償却する</b><p>使い続ける資産は戻し入れなし。売却目的は償却を止める</p></div></li></ol></section><section><h2>条件を変えて、同じ手順で解く</h2><p>数字の与え方は変わりますが、使う手順は同じ4つです。</p><div class="var"><h3>変化1：割引前CFが簿価を少し上回る</h3><div class="stem">At December 31, Year 1, Marlow tested a machine that it plans to continue using. The carrying amount was $400,000, undiscounted future cash flows were $405,000, and fair value was $330,000. The remaining useful life is eight years with no residual value. What amounts should Marlow recognize?</div><details><summary>和訳を見る</summary><div>Marlow社は1年目の12月31日に、使い続ける予定の機械を減損テストしました。簿価は$400,000、割引前の将来キャッシュ・フローは$405,000、公正価値は$330,000です。残りの耐用年数は8年、残存価額はありません。1年目の減損損失と、2年目の減価償却費はいくらですか。</div></details><div data-quiz="v1"></div><details><summary>解説を見る</summary><div>1. 使い続ける<br>2. 簿価 400,000 ＜ 割引前CF 405,000 → 減損ではない<br>3. 損失は 0<br>4. 400,000 ÷ 8年 ＝ 50,000<br><br>公正価値が簿価を $70,000 下回っていても、割引前CFの判定で減損にならなければ、損失は出ません。</div></details></div><div class="var"><h3>変化2：売却目的に変わる</h3><div class="stem">On July 1, Year 1, Marlow committed to a plan to sell a building, and all held-for-sale criteria were met. On that date, after depreciation had been recorded through June 30, the carrying amount was $360,000. Undiscounted future cash flows were $380,000, fair value was $340,000, and estimated costs to sell were $15,000. Depreciation had been $60,000 per year. What amounts should Marlow recognize for July 1 through December 31, Year 1? The fair value and costs to sell did not change during that period.</div><details><summary>和訳を見る</summary><div>Marlow社は1年目の7月1日に建物の売却を決定し、売却目的保有の要件をすべて満たしました。6月30日までの減価償却を記録した後の簿価は$360,000です。割引前の将来キャッシュ・フローは$380,000、公正価値は$340,000、売却費用の見積額は$15,000です。減価償却費は年$60,000でした。1年目の7月1日から12月31日までに認識する損失と減価償却費はいくらですか。この間、公正価値と売却費用は変わっていません。</div></details><div data-quiz="v2"></div><details><summary>解説を見る</summary><div>1. 売却目的<br>2. 割引前CFの判定はしない<br>3. 360,000 −（340,000 − 15,000）＝ 35,000<br>4. 売却目的に分類した後は償却しない → 0<br><br>割引前CFは $380,000 で簿価より大きいですが、売却目的では使わない数字です。</div></details></div><div class="var"><h3>変化3：翌年に価値が戻る</h3><div class="stem">Marlow recognized an impairment loss on equipment at December 31, Year 1, reducing its carrying amount to $210,000. The equipment is held for use and has a remaining useful life of six years with no residual value. At December 31, Year 2, the fair value of the equipment had recovered to $230,000. What amounts should Marlow recognize for Year 2?</div><details><summary>和訳を見る</summary><div>Marlow社は1年目の12月31日に設備の減損損失を認識し、簿価を$210,000に下げました。この設備は使い続ける予定で、残りの耐用年数は6年、残存価額はありません。2年目の12月31日に、公正価値が$230,000まで回復しました。2年目に認識する戻入益と減価償却費はいくらですか。</div></details><div data-quiz="v3"></div><details><summary>解説を見る</summary><div>1. 使い続ける<br>2. 価値が回復しただけなので、減損の判定にはかからない<br>3. 損失も戻入もなし<br>4. 210,000 ÷ 6年 ＝ 35,000<br><br>売却目的の資産なら、以前に認識した損失の累計までは戻し入れます。使い続ける資産との違いです。</div></details></div></section><section><h2>最後に、何も見ずに説明してみてください</h2><p>1. 判定に、割引前のキャッシュ・フローを使うのはなぜですか。</p><p>2. 使い続ける資産で、売却費用を引かないのはなぜですか。</p><p>3. 売却目的の資産を償却しないのはなぜですか。</p><details><summary>答えの例を見る</summary><div>1. 使い続けて簿価を回収できるかを見るためです。割引前の合計でも届かなければ、回収できないと判断します。<br>2. 売らないので、売却費用がかからないからです。<br>3. 使って価値を減らすのではなく、売って回収する資産になったからです。</div></details></section></div>
+</div></main>
+<script>
+const Q={"main": {"l": ["Impairment loss, Year 1", "Depreciation expense, Year 2"], "a": [80000, 48000], "w": [[[30000, "割引前CFとの差を損失にしています。割引前CFは、減損しているかどうかの判定にだけ使います。"], [90000, "売却費用を引いています。使い続ける資産では、売却費用は使いません。"], [0, "割引前CF $290,000 は簿価 $320,000 より小さいので、減損しています。"], [260000, "取得原価と比べています。比べるのは、減価償却累計額を引いた簿価です。"], [210000, "取得原価と比べています。比べるのは、減価償却累計額を引いた簿価です。"]], [[64000, "減損前の簿価で償却しています。減損後の $240,000 が新しい簿価です。"], [46000, "売却費用を引いた金額で償却しています。"], [58000, "割引前CFを新しい簿価にしています。新しい簿価は公正価値です。"], [0, "使い続ける資産なので、償却を続けます。"]]], "tol": 0.001}, "v1": {"l": ["Impairment loss, Year 1", "Depreciation expense, Year 2"], "a": [0, 50000], "w": [[[70000, "判定を飛ばして、公正価値と比べています。割引前CF $405,000 が簿価を上回るので、減損していません。"], [5000, "割引前CFとの差です。割引前CFのほうが大きいので、損失はありません。"]], [[41250, "公正価値で償却しています。減損していないので、簿価は $400,000 のままです。"], [50625, "割引前CFで償却しています。"]]], "tol": 0.001}, "v2": {"l": ["Loss on classification as held for sale", "Depreciation expense, July–December"], "a": [35000, 0], "w": [[[20000, "売却費用を引いていません。売却目的では、公正価値から売却費用を引いた $325,000 と比べます。"], [0, "割引前CFで判定しています。売却目的の資産では、この判定を使いません。"], [5000, "売却費用の扱いが逆です。公正価値から引いてから比べます。"]], [[30000, "償却を続けています。売却目的に分類したら、償却を止めます。"], [60000, "1年分の償却です。売却目的に分類したら、償却を止めます。"]]], "tol": 0.001}, "v3": {"l": ["Gain on recovery of impairment", "Depreciation expense, Year 2"], "a": [0, 35000], "w": [[[55000, "公正価値まで戻し入れています。使い続ける資産では、戻し入れはできません。"], [20000, "減損後の簿価との差を戻し入れています。使い続ける資産では、戻し入れはできません。"]], [[38333, "回復後の公正価値で償却しています。"], [46000, "回復後の公正価値と、残り5年で償却しています。"]]], "tol": 1}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

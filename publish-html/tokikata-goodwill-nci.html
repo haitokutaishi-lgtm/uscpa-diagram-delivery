@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解き方解説｜連結：のれんとNCI</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説</p><h1>連結：のれんとNCI</h1><p>1問を最後まで解いて、条件が変わっても使える手順を身につけます。</p></div></header>
+<main><div class="wrap">
+<section id="q"><h2>まず、自分で解いてみてください</h2><div class="stem" id="stem">On January 1, Year 1, Parr Co. acquired <mark data-m="m1">80% of Sloan Co. for $480,000</mark>. On that date, the <mark data-m="m1">fair value of the noncontrolling interest was $120,000</mark>. Sloan's net assets had a carrying amount of $500,000. The carrying amounts equaled fair values, except for <mark data-m="m2">equipment that was undervalued by $50,000 and had a remaining life of 10 years</mark>.<br><br>For Year 1, <mark data-m="m3">Sloan reported net income of $70,000</mark> and <mark data-m="m4">paid dividends of $20,000</mark>. Parr's net income, excluding any income from Sloan, was $200,000. There were no intercompany transactions other than the dividends.<br><br>What amounts should be reported in the Year 1 consolidated financial statements?</div><details><summary>和訳を見る</summary><div>Parr社は1年目の1月1日に、Sloan社の株式の80%を$480,000で取得しました。同日の非支配持分の公正価値は$120,000です。Sloan社の純資産の簿価は$500,000で、設備が$50,000過小評価されているほかは、簿価と公正価値が一致していました。設備の残りの耐用年数は10年です。1年目のSloan社の純利益は$70,000、支払配当は$20,000でした。Parr社の純利益は、Sloan社からの利益を除いて$200,000です。配当以外に会社間の取引はありません。1年目の連結財務諸表に計上する金額はいくらですか。</div></details><div data-quiz="main"></div><button class="ghost" id="skip">解けないので解説を見る</button></section><div id="sol" hidden><section><h2>この問題で問われていること</h2><p>株を80%しか持っていなくても、連結ではSloanの資産と負債を100%載せます。その代わり、残り20%の株主の分を<strong>NCI</strong>として純資産に載せます。</p><div class="fig"><span class="cap">取得日のSloan全体の価値</span><div class="bars" style="grid-template-columns:repeat(2,1fr)"><div class="bar"><span class="v">600,000</span><i class="" style="height:120px"></i><i class="hi" style="height:30px"></i></div><div class="bar"><span class="v">600,000</span><i class="lo" style="height:125px"></i><i class="" style="height:12px"></i><i class="hi" style="height:12px"></i></div></div><div class="labs" style="grid-template-columns:repeat(2,1fr)"><span><b>誰の分か</b>Parr 480,000<br>NCI 120,000</span><span><b>何の価値か</b>簿価 500,000<br>設備 50,000<br>のれん 50,000</span></div></div><p>左の合計から、右の「公正価値に直した純資産」$550,000 を引いた残りが、のれんです。</p><p>取得後は、Sloanの利益を親会社とNCIで分けます。ただし、設備を $50,000 高く載せ直したので、その分の償却費 $5,000 を先に引いてから分けます。</p></section><section><h2>4つの手順で解く</h2><div class="step"><h3><span class="n">1</span>会社全体の価値から、のれんを出す</h3><p class="see">問題文：<mark class="m1 en">80% of Sloan Co. for $480,000 / fair value of the noncontrolling interest was $120,000</mark></p><div class="calc">全体の価値 ＝ 480,000 ＋ 120,000 ＝ 600,000<br>純資産の公正価値 ＝ 500,000 ＋ 50,000 ＝ 550,000<br>のれん ＝ 50,000</div><p>親会社が払った金額に、NCIの公正価値を足して、会社全体の価値にします。</p><div class="miss"><b>間違えやすい点：</b>払った $480,000 を純資産の80%と比べると、のれんが $40,000 になります。</div></div><div class="step"><h3><span class="n">2</span>子会社の利益を、評価差額の償却で直す</h3><p class="see">問題文：<mark class="m2 en">equipment that was undervalued by $50,000 and had a remaining life of 10 years</mark></p><div class="calc">50,000 ÷ 10年 ＝ 5,000<br>70,000 − 5,000 ＝ 65,000</div><p>Sloanの帳簿の償却費は、低い簿価で計算したものです。連結では公正価値で償却します。のれんは償却しません。</p></div><div class="step"><h3><span class="n">3</span>直した利益を、持株比率で分ける</h3><p class="see">問題文：<mark class="m3 en">Sloan reported net income of $70,000</mark></p><div class="calc">親会社 ＝ 200,000 ＋ 65,000 × 80% ＝ 252,000<br>NCI ＝ 65,000 × 20% ＝ 13,000</div><p>償却を引いてから分けるので、償却の負担も80%と20%に分かれます。</p></div><div class="step"><h3><span class="n">4</span>NCIを、期首 ＋ 利益 − 配当で動かす</h3><p class="see">問題文：<mark class="m4 en">paid dividends of $20,000</mark></p><div class="calc">120,000 ＋ 13,000 − 20,000 × 20% ＝ 129,000</div><p>NCIの株主が受け取った配当の分だけ、NCIが減ります。親会社に払われた $16,000 は、会社間の取引なので消えます。</p></div><p><strong>答え：のれん $50,000、NCI $129,000、Parrに帰属する純利益 $252,000</strong></p></section><section id="card"><h2>解法フォーマット：のれんとNCI</h2><ol><li><span class="n">1</span><div><b>会社全体の価値から、のれんを出す</b><p>取得対価 ＋ NCIの公正価値 − 純資産の公正価値</p></div></li><li><span class="n">2</span><div><b>子会社の利益を、評価差額の償却で直す</b><p>設備は耐用年数、棚卸資産は売れた年。土地とのれんは償却しない</p></div></li><li><span class="n">3</span><div><b>直した利益を、持株比率で分ける</b><p>親会社に帰属する利益と、NCIに帰属する利益</p></div></li><li><span class="n">4</span><div><b>NCIを、期首 ＋ 利益 − 配当で動かす</b><p>配当はNCIの取り分だけを引く</p></div></li></ol></section><section><h2>条件を変えて、同じ手順で解く</h2><p>数字の与え方は変わりますが、使う手順は同じ4つです。</p><div class="var"><h3>変化1：期中に取得する</h3><div class="stem">On July 1, Year 1, Parr acquired 75% of Sloan for $300,000. On that date, the fair value of the noncontrolling interest was $100,000, and the fair value of Sloan's net assets, which equaled their carrying amount, was $360,000. Sloan's net income for all of Year 1 was $80,000, earned evenly, and it paid no dividends. Parr's net income, excluding any income from Sloan, was $150,000. What amounts should be reported for Year 1?</div><details><summary>和訳を見る</summary><div>Parr社は1年目の7月1日に、Sloan社の株式の75%を$300,000で取得しました。同日の非支配持分の公正価値は$100,000、Sloan社の純資産の公正価値は$360,000で、簿価と一致していました。Sloan社の1年目1年間の純利益は$80,000で、毎月均等に発生しました。配当はありません。Parr社の純利益は、Sloan社からの利益を除いて$150,000です。1年目に計上する金額はいくらですか。</div></details><div data-quiz="v1"></div><details><summary>解説を見る</summary><div>1. 300,000 ＋ 100,000 − 360,000 ＝ 40,000<br>2. 評価差額なし。取得後の利益 80,000 × 6/12 ＝ 40,000<br>3. 親会社 150,000 ＋ 30,000 ＝ 180,000。NCI 10,000<br>4. 100,000 ＋ 10,000 ＝ 110,000<br><br>連結に入れるのは、支配した日からの利益だけです。</div></details></div><div class="var"><h3>変化2：子会社が赤字で、評価差額は土地</h3><div class="stem">On January 1, Parr acquired 80% of Sloan for $400,000. The fair value of the noncontrolling interest was $100,000. Sloan's net assets had a carrying amount of $430,000, which equaled fair value except for land that was undervalued by $30,000. Sloan still owned the land at year-end. For the year, Sloan had a net loss of $20,000 and paid no dividends. Parr's net income, excluding any income or loss from Sloan, was $90,000. What amounts should be reported for the year?</div><details><summary>和訳を見る</summary><div>Parr社は1月1日に、Sloan社の株式の80%を$400,000で取得しました。非支配持分の公正価値は$100,000です。Sloan社の純資産の簿価は$430,000で、土地が$30,000過小評価されているほかは、公正価値と一致していました。Sloan社は期末もこの土地を保有しています。当期のSloan社は$20,000の純損失で、配当はありません。Parr社の純利益は、Sloan社からの損益を除いて$90,000です。当期に計上する金額はいくらですか。</div></details><div data-quiz="v2"></div><details><summary>解説を見る</summary><div>1. 400,000 ＋ 100,000 −（430,000 ＋ 30,000）＝ 40,000<br>2. 土地は償却しない。損失は 20,000 のまま<br>3. 親会社 90,000 − 16,000 ＝ 74,000。NCI −4,000<br>4. 100,000 − 4,000 ＝ 96,000<br><br>損失のときも、持株比率で分けるのは同じです。</div></details></div><div class="var"><h3>変化3：2年目の期末を求める</h3><div class="stem">On January 1, Year 1, Parr acquired 90% of Sloan for $540,000. The fair value of the noncontrolling interest was $60,000. Sloan's net assets had a carrying amount of $520,000, which equaled fair value except for a building that was undervalued by $40,000 and had a remaining life of 20 years. Sloan's net income was $42,000 in Year 1 and $52,000 in Year 2. Its dividends were $10,000 in Year 1 and $20,000 in Year 2. Goodwill was not impaired. Parr's Year 2 net income, excluding any income from Sloan, was $300,000. What amounts should be reported for Year 2?</div><details><summary>和訳を見る</summary><div>Parr社は1年目の1月1日に、Sloan社の株式の90%を$540,000で取得しました。非支配持分の公正価値は$60,000です。Sloan社の純資産の簿価は$520,000で、建物が$40,000過小評価されている（残り20年）ほかは、公正価値と一致していました。Sloan社の純利益は1年目$42,000、2年目$52,000、配当は1年目$10,000、2年目$20,000です。のれんの減損はありません。Parr社の2年目の純利益は、Sloan社からの利益を除いて$300,000です。2年目に計上する金額はいくらですか。</div></details><div data-quiz="v3"></div><details><summary>解説を見る</summary><div>1. 540,000 ＋ 60,000 −（520,000 ＋ 40,000）＝ 40,000。のれんは償却しないので2年目も同じ<br>2. 毎年 40,000 ÷ 20 ＝ 2,000。1年目 40,000、2年目 50,000<br>3. 親会社 300,000 ＋ 50,000 × 90% ＝ 345,000<br>4. NCI 60,000 ＋ 4,000 − 1,000 ＋ 5,000 − 2,000 ＝ 66,000<br><br>NCIは残高なので、取得日から毎年の動きを積み上げます。純利益は2年目の分だけです。</div></details></div></section><section><h2>最後に、何も見ずに説明してみてください</h2><p>1. 80%しか持っていないのに、資産を100%載せるのはなぜですか。</p><p>2. 子会社の利益から、評価差額の償却を引くのはなぜですか。</p><p>3. NCIの計算で、配当の20%だけを引くのはなぜですか。</p><details><summary>答えの例を見る</summary><div>1. 親会社が子会社の資産の全部を支配しているからです。残りの株主の分は、NCIとして純資産に載せます。<br>2. 連結では資産を公正価値で載せ直したのに、子会社の帳簿の償却費は元の簿価で計算されているからです。<br>3. NCIの株主に払われたのは、配当の20%だけだからです。</div></details></section></div>
+</div></main>
+<script>
+const Q={"main": {"l": ["Goodwill", "Noncontrolling interest, year-end", "Net income attributable to Parr"], "a": [50000, 129000, 252000], "w": [[[100000, "設備の評価差額 $50,000 を反映していません。のれんは、公正価値に直した純資産と比べます。"], [40000, "親会社の80%分だけで計算しています。US GAAPでは、NCIの分も含めた全体で計算します。"], [150000, "設備の評価差額を引く向きが逆です。過小評価なので、純資産に足します。"]], [[120000, "取得日の金額のままです。1年目の利益と配当の分を動かします。"], [130000, "設備の評価差額の償却 $5,000 を引いていません。"], [133000, "NCIに払った配当 $4,000 を引いていません。"], [110000, "純資産の公正価値に20%を掛けています。NCIにも、のれんの分が含まれます。"], [113000, "Sloanの配当を全額引いています。NCIの取り分の20%だけを引きます。"]], [[256000, "設備の評価差額の償却 $5,000 を引いていません。"], [265000, "Sloanの利益を100%入れています。親会社の取り分は80%です。"], [268000, "Sloanからの配当を利益に加えています。会社間の配当は連結で消えます。"], [236000, "Sloanからの配当を引いています。親会社の純利益には最初から入っていません。"], [200000, "Sloanの利益の80%を加えていません。"]]], "tol": 0.001}, "v1": {"l": ["Goodwill", "Noncontrolling interest, year-end", "Net income attributable to Parr"], "a": [40000, 110000, 180000], "w": [[[30000, "親会社の75%分だけで計算しています。NCIの分も含めた全体で計算します。"]], [[120000, "1年分の利益で計算しています。取得した7月1日からの6か月分だけです。"], [100000, "取得後の利益のNCI分を足していません。"], [90000, "純資産の公正価値に25%を掛けています。NCIにも、のれんの分が含まれます。"]], [[210000, "1年分の利益で計算しています。"], [190000, "取得後の利益を100%入れています。"], [150000, "Sloanの利益を加えていません。"]]], "tol": 0.001}, "v2": {"l": ["Goodwill", "Noncontrolling interest, year-end", "Net income attributable to Parr"], "a": [40000, 96000, 74000], "w": [[[70000, "土地の評価差額 $30,000 を反映していません。"], [32000, "親会社の80%分だけで計算しています。NCIの分も含めた全体で計算します。"]], [[104000, "損失を足しています。NCIも損失を負担するので、減ります。"], [80000, "損失の全額をNCIから引いています。NCIの負担は20%分です。"], [100000, "取得日の金額のままです。損失の20%を引きます。"], [90000, "土地の評価差額まで損失に入れています。土地は償却しません。"]], [[106000, "損失を足しています。"], [70000, "損失を100%引いています。親会社の負担は80%分です。"], [90000, "Sloanの損失を入れていません。"], [50000, "土地の評価差額まで損失に入れています。土地は償却しません。"]]], "tol": 0.001}, "v3": {"l": ["Goodwill", "Noncontrolling interest, year-end", "Net income attributable to Parr"], "a": [40000, 66000, 345000], "w": [[[80000, "建物の評価差額 $40,000 を反映していません。"], [36000, "親会社の90%分だけで計算しています。NCIの分も含めた全体で計算します。"]], [[63000, "2年目の動きだけを入れています。1年目の利益と配当の分も入れます。"], [66400, "建物の評価差額の償却を、2年とも引いていません。"], [69000, "NCIに払った配当を、2年とも引いていません。"], [60000, "取得日の金額のままです。"]], [[346800, "建物の評価差額の償却 $2,000 を引いていません。"], [350000, "Sloanの利益を100%入れています。"], [327000, "Sloanからの配当を引いています。親会社の純利益には最初から入っていません。"], [363000, "Sloanからの配当を利益に加えています。会社間の配当は連結で消えます。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

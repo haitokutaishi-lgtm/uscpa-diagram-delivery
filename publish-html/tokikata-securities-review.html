@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>復習版｜有価証券：評価差額の行き先</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説　復習版</p><h1>有価証券：評価差額の行き先</h1><p>数字も条件も新しい3問です。解説版の手順だけを使って解きます。</p></div></header>
+<main><div class="wrap">
+<section><h2>先に、4つの手順を思い出してください</h2><p>何も見ずに、手順を順番に言ってみます。言えたら開いて確かめてください。</p><details><summary>手順を確かめる</summary><div id="card" style="border:0"><ol><li><span class="n">1</span><div><b>債券か、株式かを確認する</b><p>影響力のない株式は、公正価値で評価して差額は純利益</p></div></li><li><span class="n">2</span><div><b>持っている目的で分類する</b><p>売買目的、売却可能、満期保有目的</p></div></li><li><span class="n">3</span><div><b>載せる金額と、差額の行き先を決める</b><p>売買目的は純利益、売却可能はOCI、満期保有目的は記録しない</p></div></li><li><span class="n">4</span><div><b>売却と信用損失がないかを確認する</b><p>売却したらAOCIを純利益へ。信用損失も純利益へ</p></div></li></ol></div></details></section><section><h2>問題1</h2><div class="stem">At December 31, Dalton held the following investments, all purchased during the year. Trading debt securities: cost $60,000, fair value $57,000. Common stock of public companies, without significant influence: cost $40,000, fair value $46,000. Available-for-sale debt securities: cost $90,000, fair value $94,000. Held-to-maturity debt securities, purchased at face value: cost $70,000, fair value $66,000. There were no credit losses. Ignore income taxes. What amounts should Dalton report?</div><details><summary>和訳を見る</summary><div>12月31日に、Dalton社は当期に購入した次の投資を持っていました。売買目的債券（原価$60,000、公正価値$57,000）。公開会社の普通株式で重要な影響力なし（原価$40,000、公正価値$46,000）。売却可能債券（原価$90,000、公正価値$94,000）。額面で購入した満期保有目的債券（原価$70,000、公正価値$66,000）。信用損失はありません。税金は無視します。計上する金額はいくらですか。</div></details><div data-quiz="r1"></div><details><summary>解説を見る</summary><div>1. 株式は普通株式だけ。残りは債券<br>2. 売買目的、売却可能、満期保有目的<br>3. 純利益 −3,000 ＋ 6,000 ＝ 3,000。OCI 4,000。残高 57,000 ＋ 46,000 ＋ 94,000 ＋ 70,000<br>4. 売却も信用損失もなし</div></details></section><section><h2>問題2</h2><div class="stem">In Year 1, Dalton purchased available-for-sale debt securities at face value of $100,000. At December 31, Year 1, their fair value was $93,000, and the decline was not related to credit. In Year 2, Dalton sold all of the securities for $95,000. Ignore income taxes and interest. What amounts should Dalton report for Year 2?</div><details><summary>和訳を見る</summary><div>Dalton社は1年目に、売却可能債券を額面$100,000で購入しました。1年目の12月31日の公正価値は$93,000で、値下がりは信用リスクによるものではありませんでした。2年目に、すべてを$95,000で売却しました。税金と利息は無視します。2年目に計上する金額はいくらですか。</div></details><div data-quiz="r2"></div><details><summary>解説を見る</summary><div>1. 債券<br>2. 売却可能<br>3. 前年末に −7,000 をAOCIに計上済み<br>4. 95,000 − 100,000 ＝ −5,000 を純利益へ。AOCIの −7,000 が消えるので、AOCIは 7,000 増える<br><br>2年目の包括利益は −5,000 ＋ 7,000 ＝ ＋2,000。2年目の値上がりと一致します。</div></details></section><section><h2>問題3</h2><div class="stem">At December 31, Dalton held an available-for-sale debt security with an amortized cost of $220,000 and a fair value of $205,000. The present value of the cash flows Dalton expects to collect was $214,000. Dalton intends to sell the security early next year. No allowance had been recorded. Ignore income taxes. What amounts should Dalton report?</div><details><summary>和訳を見る</summary><div>12月31日に、Dalton社は償却原価$220,000、公正価値$205,000の売却可能債券を持っていました。回収できると見込むキャッシュ・フローの現在価値は$214,000です。Dalton社は、この債券を翌年の初めに売却する意図があります。これまで引当金は計上していません。税金は無視します。計上する金額はいくらですか。</div></details><div data-quiz="r3"></div><details><summary>解説を見る</summary><div>1. 債券<br>2. 売却可能<br>3. 公正価値 205,000 で載せる<br>4. 売却する意図がある → 220,000 − 205,000 ＝ 15,000 の全額が純利益<br><br>回復を待たずに売るので、値下がりはもう戻らないと考えます。</div></details></section><section><h2>間違えた問題があったら</h2><p>どの手順でずれたかを1つに決めて、その手順だけ解説版で読み直してください。読み直したら、同じ問題を何も見ずにもう一度解きます。</p><p class="top"><a href="../tokikata-securities/">解説版を開く</a></p></section>
+</div></main>
+<script>
+const Q={"r1": {"l": ["Net unrealized gain in net income", "Unrealized gain in other comprehensive income", "Total carrying amount of investments"], "a": [3000, 4000, 267000], "w": [[[7000, "売却可能債券の値上がりも純利益に入れています。"], [-3000, "株式の値上がり $6,000 を入れていません。株式の差額も純利益です。"], [-1000, "満期保有目的の値下がりも入れています。"], [6000, "売買目的債券の値下がりを入れていません。"]], [[10000, "株式の値上がりもOCIに入れています。株式の行き先は純利益です。"], [0, "満期保有目的の値下がりを入れて相殺しています。値動きは記録しません。"]], [[263000, "満期保有目的を公正価値で載せています。"], [260000, "すべて取得原価で載せています。"], [261000, "株式を取得原価で載せています。"]]], "tol": 0.001}, "r2": {"l": ["Realized loss in net income", "Increase in AOCI from Year 1 year-end"], "a": [5000, 7000], "w": [[[-2000, "前年末の公正価値と比べて、利益にしています。取得原価と比べます。"], [2000, "前年末の公正価値と比べています。取得原価と比べます。"], [7000, "AOCIから移す分だけです。2年目に $2,000 回復しています。"]], [[5000, "純利益に入れる金額です。AOCIから消えるのは、1年目の $7,000 です。"], [2000, "2年目の値上がりの分です。"], [0, "売却したので、ためていた差額をAOCIから消します。"]]], "tol": 0.001}, "r3": {"l": ["Loss in net income", "Loss in other comprehensive income", "Carrying amount"], "a": [15000, 0, 205000], "w": [[[6000, "信用リスクの分だけを入れています。売却する意図があるので、値下がりの全額を純利益に入れます。"], [0, "売却する意図があるので、値下がりの全額を純利益に入れます。"], [9000, "信用リスク以外の分だけです。"]], [[9000, "売却する意図がないときの処理です。"], [15000, "売却する意図があるので、行き先は純利益です。"]], [[214000, "回収見込額で載せています。公正価値で載せます。"], [220000, "償却原価のままです。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

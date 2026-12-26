@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>復習版｜持分法：投資利益と投資の残高</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説　復習版</p><h1>持分法：投資利益と投資の残高</h1><p>数字も条件も新しい3問です。解説版の手順だけを使って解きます。</p></div></header>
+<main><div class="wrap">
+<section><h2>先に、4つの手順を思い出してください</h2><p>何も見ずに、手順を順番に言ってみます。言えたら開いて確かめてください。</p><details><summary>手順を確かめる</summary><div id="card" style="border:0"><ol><li><span class="n">1</span><div><b>重要な影響力があるかを確認する</b><p>あれば持分法、なければ公正価値で評価</p></div></li><li><span class="n">2</span><div><b>多く払った金額を、原因ごとに分ける</b><p>差額 × 持株比率。設備は耐用年数、棚卸資産は売れた年、土地とのれんは償却しない</p></div></li><li><span class="n">3</span><div><b>純利益の持分から、償却を引く</b><p>これが投資利益。投資の残高も同じだけ増える</p></div></li><li><span class="n">4</span><div><b>配当の持分を、投資から引く</b><p>配当は利益にしない</p></div></li></ol></div></details></section><section><h2>問題1</h2><div class="stem">On January 1, Marsh purchased 20% of Ives for $250,000 and obtained significant influence. The carrying amount of Ives's net assets was $900,000. A patent was undervalued by $100,000 and had a remaining life of five years; any remaining excess was goodwill. For the year, Ives earned net income of $140,000 and paid dividends of $60,000. What amounts should Marsh report for the year?</div><details><summary>和訳を見る</summary><div>Marsh社は1月1日に、Ives社の株式の20%を$250,000で取得し、重要な影響力を持ちました。Ives社の純資産の簿価は$900,000です。特許権が$100,000過小評価されていて（残り5年）、残りの差額はのれんです。当期のIves社の純利益は$140,000、支払配当は$60,000です。当期に計上する金額はいくらですか。</div></details><div data-quiz="r1"></div><details><summary>解説を見る</summary><div>1. 20%で重要な影響力あり → 持分法<br>2. 特許権 100,000 × 20% ＝ 20,000 → 年 4,000。のれん 50,000 は償却しない<br>3. 140,000 × 20% − 4,000 ＝ 24,000<br>4. 250,000 ＋ 24,000 − 12,000 ＝ 262,000</div></details></section><section><h2>問題2</h2><div class="stem">On January 1, Marsh purchased 35% of Ives for $600,000 and obtained significant influence. At that date, Ives's inventory was undervalued by $40,000, and its land was undervalued by $100,000. Ives sold all of that inventory during the year and still owned the land at year-end. Any other excess was goodwill. For the year, Ives earned net income of $200,000 and paid dividends of $80,000. What amounts should Marsh report for the year?</div><details><summary>和訳を見る</summary><div>Marsh社は1月1日に、Ives社の株式の35%を$600,000で取得し、重要な影響力を持ちました。同日、Ives社の棚卸資産は$40,000、土地は$100,000過小評価されていました。棚卸資産は当期にすべて販売され、土地は期末も保有しています。ほかの差額はのれんです。当期のIves社の純利益は$200,000、支払配当は$80,000です。当期に計上する金額はいくらですか。</div></details><div data-quiz="r2"></div><details><summary>解説を見る</summary><div>1. 35%で重要な影響力あり → 持分法<br>2. 棚卸資産 40,000 × 35% ＝ 14,000 は当期に全額。土地とのれんは0<br>3. 70,000 − 14,000 ＝ 56,000<br>4. 600,000 ＋ 56,000 − 28,000 ＝ 628,000</div></details></section><section><h2>問題3</h2><div class="stem">Marsh owns 25% of Ives and uses the equity method. On January 1, the investment balance was $48,000. During the year, Ives reported a net loss of $240,000 and paid no dividends. Marsh has made no loans to Ives and has not guaranteed its debts or committed to provide further support. What amounts should Marsh report for the year?</div><details><summary>和訳を見る</summary><div>Marsh社はIves社の株式の25%を保有し、持分法を使っています。1月1日の投資の残高は$48,000です。当期のIves社は$240,000の純損失で、配当はありません。Marsh社はIves社への貸付も債務保証もしておらず、追加の支援も約束していません。当期に計上する金額はいくらですか。</div></details><div data-quiz="r3"></div><details><summary>解説を見る</summary><div>1. 25%で持分法<br>2. 評価差額はなし<br>3. 240,000 × 25% ＝ 60,000。投資の残高 48,000 までしか計上しない<br>4. 48,000 − 48,000 ＝ 0<br><br>計上しなかった $12,000 は記録しておき、その後の利益の持分がこれを超えてから、利益の計上を再開します。</div></details></section><section><h2>間違えた問題があったら</h2><p>どの手順でずれたかを1つに決めて、その手順だけ解説版で読み直してください。読み直したら、同じ問題を何も見ずにもう一度解きます。</p><p class="top"><a href="../tokikata-equity-method/">解説版を開く</a></p></section>
+</div></main>
+<script>
+const Q={"r1": {"l": ["Equity in earnings of investee", "Investment in investee, year-end"], "a": [24000, 262000], "w": [[[28000, "特許権の評価差額の償却を引いていません。"], [12000, "受け取った配当の扱いを確認してください。配当は利益に関係なく、投資の残高を減らします。"], [8000, "特許権の償却を100%引いています。"], [14000, "のれんまで償却しています。"]], [[266000, "特許権の評価差額の償却を引いていません。"], [274000, "受け取った配当を引いていません。"], [250000, "取得原価のままです。"], [214000, "Ivesの配当を全額引いています。"]]], "tol": 0.001}, "r2": {"l": ["Equity in earnings of investee", "Investment in investee, year-end"], "a": [56000, 628000], "w": [[[70000, "棚卸資産の評価差額 $14,000 を引いていません。売れた年に全額を引きます。"], [28000, "受け取った配当の扱いを確認してください。配当は利益に関係なく、投資の残高を減らします。"], [30000, "棚卸資産の評価差額を100%引いています。"], [21000, "土地の評価差額まで引いています。土地は償却しません。"]], [[642000, "棚卸資産の評価差額を引いていません。"], [656000, "受け取った配当を引いていません。"], [593000, "土地の評価差額まで引いています。"], [576000, "Ivesの配当を全額引いています。"]]], "tol": 0.001}, "r3": {"l": ["Equity-method loss", "Investment in investee, year-end"], "a": [48000, 0], "w": [[[60000, "損失の持分の全額を計上しています。投資の残高が0になったところで止めます。"], [240000, "Ivesの損失の全額です。"], [0, "投資の残高が0になるまでは、損失を計上します。"]], [[-12000, "投資の残高をマイナスにしています。追加の支援の約束がなければ、0で止めます。"], [48000, "損失の持分を引いていません。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

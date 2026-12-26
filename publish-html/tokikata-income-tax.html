@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解き方解説｜税効果：税金費用の合計</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説</p><h1>税効果：税金費用の合計</h1><p>1問を最後まで解いて、条件が変わっても使える手順を身につけます。</p></div></header>
+<main><div class="wrap">
+<section id="q"><h2>まず、自分で解いてみてください</h2><div class="stem" id="stem">In Year 1, its first year of operations, Vale Co. reported pretax financial income of $200,000. This amount included <mark data-m="m1">$10,000 of tax-exempt municipal bond interest</mark>. For equipment, <mark data-m="m2">tax depreciation exceeded book depreciation by $40,000</mark>. The <mark data-m="m3">enacted tax rate is 25% for all years</mark>. Vale made no tax payments during the year.<br><br>What amounts should Vale report for Year 1?</div><details><summary>和訳を見る</summary><div>Vale社は1年目（設立初年度）に、税引前会計利益$200,000を計上しました。この中には、非課税の地方債の受取利息$10,000が含まれています。設備について、税務上の減価償却費は会計上の減価償却費を$40,000上回りました。制定済みの税率は、すべての年で25%です。期中に税金の支払いはありません。1年目の未払税金（当期分）、期末の繰延税金負債、税金費用の合計はいくらですか。</div></details><div data-quiz="main"></div><button class="ghost" id="skip">解けないので解説を見る</button></section><div id="sol" hidden><section><h2>この問題で問われていること</h2><p>会計の利益と、税金を計算する課税所得は、別のルールで計算します。ずれには2種類あります。</p><p><strong>永久差異</strong>は、将来も戻らないずれです。非課税の利息は、今年も来年以降も課税されません。<strong>一時差異</strong>は、時期がずれているだけです。今年の償却を多くした分、将来の償却が少なくなり、将来の課税所得が増えます。</p><div class="fig"><span class="cap">税引前利益 $200,000 の行き先</span><div class="bars" style="grid-template-columns:repeat(4,1fr)"><div class="bar"><span class="v">200,000</span><i class="lo" style="height:8px"></i><i class="hi" style="height:30px"></i><i class="" style="height:112px"></i></div><div class="bar"><span class="v">150,000</span><i class="" style="height:112px"></i></div><div class="bar"><span class="v">40,000</span><i class="hi" style="height:30px"></i></div><div class="bar"><span class="v">10,000</span><i class="lo" style="height:8px"></i></div></div><div class="labs" style="grid-template-columns:repeat(4,1fr)"><span><b>税引前利益</b>3つに分かれる</span><span><b>今年課税</b>× 25%<br>＝ 37,500</span><span><b>将来課税</b>× 25%<br>＝ 10,000</span><span><b>課税されない</b>税金は<br>0</span></div></div><p class="legend"><span class="k"><span class="sw" style="background:#64748b"></span>課税所得</span><span class="k"><span class="sw" style="background:#f59e0b"></span>一時差異</span><span class="k"><span class="sw" style="background:#cbd5e1"></span>永久差異</span></p><p>税金費用は、今年稼いだ利益にかかる税金の全部です。今年払う分 $37,500 と、将来払う分 $10,000 を合わせた <strong>$47,500</strong> になります。</p></section><section><h2>4つの手順で解く</h2><div class="step"><h3><span class="n">1</span>永久差異を除く</h3><p class="see">問題文：<mark class="m1 en">$10,000 of tax-exempt municipal bond interest</mark></p><div class="calc">200,000 − 10,000 ＝ 190,000</div><p>非課税の収益は引き、罰金のように税務上費用にならないものは足します。ここには税効果を計上しません。</p></div><div class="step"><h3><span class="n">2</span>一時差異の向きを決めて、課税所得を出す</h3><p class="see">問題文：<mark class="m2 en">tax depreciation exceeded book depreciation by $40,000</mark></p><div class="calc">課税所得 ＝ 190,000 − 40,000 ＝ 150,000<br>将来の課税所得が増える → DTL</div><p>今年の課税所得が会計より小さくなるずれは、将来その分だけ課税所得が増えるので負債（DTL）です。逆に、今年の課税所得が大きくなるずれは資産（DTA）です。</p><div class="miss"><b>間違えやすい点：</b>費用か収益かで覚えると、向きが逆になります。毎回「将来の課税所得は増えるか減るか」で決めます。</div></div><div class="step"><h3><span class="n">3</span>期末のずれの累計に、解消する年の税率を掛ける</h3><p class="see">問題文：<mark class="m3 en">enacted tax rate is 25% for all years</mark></p><div class="calc">期末のDTL ＝ 40,000 × 25% ＝ 10,000</div><p>掛けるのは、ずれが解消する年に適用される制定済みの税率です。初年度なので、当期のずれがそのまま累計になります。</p></div><div class="step"><h3><span class="n">4</span>当期税金に、DTL・DTAの当期の増減を加減する</h3><div class="calc">当期税金 ＝ 150,000 × 25% ＝ 37,500<br>税金費用 ＝ 37,500 ＋（10,000 − 0）＝ 47,500</div><p>DTLの増加は足し、DTAの増加は引きます。2年目以降は、期末残高から期首残高を引いた増減だけを使います。</p><table class="je"><tr><td>Dr. Income tax expense</td><td>47,500</td><td></td></tr><tr><td class="cr">Cr. Income tax payable</td><td></td><td>37,500</td></tr><tr><td class="cr">Cr. Deferred tax liability</td><td></td><td>10,000</td></tr></table><p>検算：税率がずっと同じなら、税金費用は（税引前利益 ± 永久差異）× 税率と一致します。190,000 × 25% ＝ 47,500 です。</p></div><p><strong>答え：未払税金 $37,500、期末のDTL $10,000、税金費用の合計 $47,500</strong></p></section><section id="card"><h2>解法フォーマット：税金費用の合計</h2><ol><li><span class="n">1</span><div><b>永久差異を除く</b><p>非課税の収益は引く、損金にならない費用は足す。税効果はなし</p></div></li><li><span class="n">2</span><div><b>一時差異の向きを決めて、課税所得を出す</b><p>将来の課税所得が増えるならDTL、減るならDTA</p></div></li><li><span class="n">3</span><div><b>期末のずれの累計 × 解消する年の税率</b><p>使うのは制定済み（enacted）の税率</p></div></li><li><span class="n">4</span><div><b>当期税金に、期末 − 期首の増減を加減する</b><p>DTLの増加は足す、DTAの増加は引く</p></div></li></ol></section><section><h2>条件を変えて、同じ手順で解く</h2><p>数字の与え方は変わりますが、使う手順は同じ4つです。</p><div class="var"><h3>変化1：将来の税率が変わる</h3><div class="stem">In its first year of operations, Vale reported pretax financial income of $300,000, after deducting $8,000 of nondeductible fines. Tax depreciation exceeded book depreciation by $60,000. The difference will reverse in Years 2 and 3. The enacted tax rates are 25% for Year 1 and 30% for all later years. What amounts should Vale report for Year 1?</div><details><summary>和訳を見る</summary><div>Vale社は設立初年度に、税引前会計利益$300,000を計上しました。これは、税務上費用にならない罰金$8,000を引いた後の金額です。税務上の減価償却費は会計上を$60,000上回り、このずれは2年目と3年目に解消します。制定済みの税率は、1年目が25%、それ以降が30%です。1年目に計上する金額はいくらですか。</div></details><div data-quiz="v1"></div><details><summary>解説を見る</summary><div>1. 300,000 ＋ 8,000 ＝ 308,000<br>2. 308,000 − 60,000 ＝ 248,000（課税所得）。将来の課税所得が増えるのでDTL<br>3. 60,000 × 30% ＝ 18,000<br>4. 248,000 × 25% ＋ 18,000 ＝ 80,000<br><br>税率が変わるときは、税引前利益に1つの税率を掛ける検算は使えません。</div></details></div><div class="var"><h3>変化2：期首残高がある</h3><div class="stem">At the beginning of Year 2, Vale had a deferred tax liability of $15,000, all from cumulative excess tax depreciation of $60,000. In Year 2, pretax financial income was $180,000, and tax depreciation exceeded book depreciation by $20,000. There were no permanent differences. The enacted tax rate is 25% for all years. What amounts should Vale report for Year 2?</div><details><summary>和訳を見る</summary><div>2年目の期首に、Vale社には繰延税金負債$15,000がありました。すべて、税務上の減価償却費が会計上を累計$60,000上回ったことによるものです。2年目の税引前会計利益は$180,000で、税務上の減価償却費は会計上を$20,000上回りました。永久差異はありません。制定済みの税率はすべての年で25%です。2年目に計上する金額はいくらですか（未払税金は当期分）。</div></details><div data-quiz="v2"></div><details><summary>解説を見る</summary><div>1. 永久差異なし。180,000<br>2. 180,000 − 20,000 ＝ 160,000。DTL<br>3. 期末の累計 60,000 ＋ 20,000 ＝ 80,000。80,000 × 25% ＝ 20,000<br>4. 160,000 × 25% ＝ 40,000。40,000 ＋（20,000 − 15,000）＝ 45,000<br><br>BSのDTLは期末残高、税金費用に入れるのは増減です。この2つを分けて考えます。</div></details></div><div class="var"><h3>変化3：DTAになり、一部が実現しない</h3><div class="stem">In its first year of operations, Vale reported pretax financial income of $250,000. Vale accrued warranty expense of $50,000 and paid warranty costs of $10,000. Warranty costs are deductible for tax purposes when paid. The enacted tax rate is 25% for all years. Vale concluded that it is more likely than not that 30% of the deferred tax asset will not be realized. What amounts should Vale report for Year 1?</div><details><summary>和訳を見る</summary><div>Vale社は設立初年度に、税引前会計利益$250,000を計上しました。製品保証費用を$50,000計上し、実際に$10,000を支払いました。税務上は、支払ったときに費用になります。制定済みの税率はすべての年で25%です。Vale社は、繰延税金資産の30%は実現しない可能性のほうが高いと判断しました。1年目に計上する金額はいくらですか。</div></details><div data-quiz="v3"></div><details><summary>解説を見る</summary><div>1. 永久差異なし。250,000<br>2. 250,000 ＋（50,000 − 10,000）＝ 290,000。将来の課税所得が減るのでDTA<br>3. 40,000 × 25% ＝ 10,000。30%は実現しないので 10,000 − 3,000 ＝ 7,000<br>4. 290,000 × 25% ＝ 72,500。72,500 − 7,000 ＝ 65,500<br><br>評価性引当金は、DTAを減らし、その分だけ税金費用を増やします。</div></details></div></section><section><h2>最後に、何も見ずに説明してみてください</h2><p>1. 永久差異に税効果を計上しないのはなぜですか。</p><p>2. 税務上の減価償却費が多いと、負債になるのはなぜですか。</p><p>3. 税金費用に、期末のDTLではなく増減を入れるのはなぜですか。</p><details><summary>答えの例を見る</summary><div>1. 将来も戻らないずれなので、将来の税金を増やすことも減らすこともないからです。<br>2. 将来の税務上の償却が少なくなり、その分だけ将来の課税所得と税金が増えるからです。<br>3. 期首にあった分は、前年までの税金費用にもう入っているからです。</div></details></section></div>
+</div></main>
+<script>
+const Q={"main": {"l": ["Income tax payable (current)", "Deferred tax liability, year-end", "Total income tax expense"], "a": [37500, 10000, 47500], "w": [[[50000, "税引前利益にそのまま税率を掛けています。課税所得に直してから計算します。"], [47500, "減価償却のずれ $40,000 を引いていません。"], [40000, "非課税の利息 $10,000 を除いていません。"], [57500, "減価償却のずれを足しています。税務のほうが費用が多いので、課税所得は小さくなります。"]], [[12500, "非課税の利息にも税率を掛けています。永久差異は将来も課税されないので、税効果はありません。"], [0, "減価償却のずれは将来の課税所得を増やすので、繰延税金負債が出ます。"], [37500, "当期税金の金額です。繰延税金負債は、ずれの $40,000 に税率を掛けます。"], [2500, "永久差異に税率を掛けています。使うのは減価償却のずれです。"]], [[50000, "税引前利益に税率を掛けています。非課税の利息は、当期も将来も課税されません。"], [37500, "当期税金だけです。繰延税金負債の増加分も税金費用に入れます。"], [27500, "繰延税金負債の増加を引いています。将来払う税金が増えたので、足します。"]]], "tol": 0.001}, "v1": {"l": ["Income tax payable (current)", "Deferred tax liability, year-end", "Total income tax expense"], "a": [62000, 18000, 80000], "w": [[[60000, "罰金 $8,000 を足し戻していません。"], [58000, "罰金を引いています。税務上は費用にならないので、足し戻します。"], [74400, "当期税金に30%を使っています。Year 1 の課税所得には25%を掛けます。"], [77000, "減価償却のずれを引いていません。"]], [[15000, "Year 1 の25%を使っています。ずれが解消する年の30%を掛けます。"], [20400, "罰金にも税率を掛けています。永久差異に税効果はありません。"]], [[77000, "全部に25%を掛けています。繰延分は、解消する年の30%で計算します。"], [75000, "税引前利益に25%を掛けています。"], [62000, "当期税金だけです。DTLの増加も足します。"], [44000, "DTLの増加を引いています。"]]], "tol": 0.001}, "v2": {"l": ["Income tax payable (current)", "Deferred tax liability, year-end", "Total income tax expense"], "a": [40000, 20000, 45000], "w": [[[45000, "当期のずれ $20,000 を引いていません。"], [50000, "ずれを足しています。税務のほうが費用が多いので、引きます。"], [30000, "累計のずれを引いています。課税所得の計算で使うのは、当期のずれだけです。"]], [[5000, "当期の増加分です。期末残高は、ずれの累計 $80,000 に税率を掛けます。"], [15000, "期首の残高です。当期のずれの分だけ増えます。"]], [[60000, "期末のDTLをそのまま足しています。足すのは、期首からの増加分 $5,000 だけです。"], [40000, "当期税金だけです。"], [35000, "DTLの増加を引いています。"]]], "tol": 0.001}, "v3": {"l": ["Income tax payable (current)", "Deferred tax asset (net), year-end", "Total income tax expense"], "a": [72500, 7000, 65500], "w": [[[62500, "製品保証のずれを足し戻していません。"], [52500, "ずれを引いています。税務上はまだ費用にならないので、足し戻します。"], [75000, "支払った $10,000 は税務上も費用です。足し戻すのは $40,000 だけです。"]], [[10000, "評価性引当金 $3,000 を引いていません。"], [3000, "評価性引当金の金額です。DTAから引いた残りを報告します。"], [12500, "計上額の $50,000 で計算しています。ずれは、支払った分を除いた $40,000 です。"], [8750, "ずれを $50,000 で計算しています。支払った $10,000 は税務上も費用です。"]], [[62500, "評価性引当金を反映していません。使えない見込みの $3,000 は、当期の税金費用を増やします。"], [79500, "DTAの増加を足しています。将来の税金が減るので、引きます。"], [72500, "当期税金だけです。DTAの増加を引きます。"], [59500, "評価性引当金を引いています。DTAが減る分、税金費用は増えます。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

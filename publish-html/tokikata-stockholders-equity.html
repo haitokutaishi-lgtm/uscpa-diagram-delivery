@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解き方解説｜純資産の増減：どの勘定が動くか</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説</p><h1>純資産の増減：どの勘定が動くか</h1><p>1問を最後まで解いて、条件が変わっても使える手順を身につけます。</p></div></header>
+<main><div class="wrap">
+<section id="q"><h2>まず、自分で解いてみてください</h2><div class="stem" id="stem">On January 1, Year 1, Lowell Co. had common stock of $100,000 (100,000 shares, $1 par), additional paid-in capital of $400,000, retained earnings of $300,000, and no other equity balances. The following occurred in Year 1:<br><br>Net income was $120,000<br><mark data-m="m2">Purchased 5,000 of its own shares at $20 per share</mark><br><mark data-m="m2">Reissued 2,000 of those shares at $26 per share</mark><br><mark data-m="m1">Declared cash dividends of $40,000 on December 20, payable in January</mark><br><mark data-m="m3">Unrealized loss on available-for-sale debt securities, net of tax: $15,000</mark><br><br>Lowell uses the cost method. What are the December 31, Year 1 balances?</div><details><summary>和訳を見る</summary><div>Lowell社の1年目の期首残高は、普通株式$100,000（額面$1、100,000株）、払込剰余金$400,000、利益剰余金$300,000で、ほかの純資産項目はありません。1年目に次の取引がありました。純利益$120,000。自己株式5,000株を1株$20で取得。そのうち2,000株を1株$26で再発行。12月20日に現金配当$40,000を宣言（支払いは翌年1月）。売却可能債券の未実現損失（税引後）$15,000。自己株式は原価法です。12月31日の残高はいくらですか。</div></details><div data-quiz="main"></div><button class="ghost" id="skip">解けないので解説を見る</button></section><div id="sol" hidden><section><h2>この問題で問われていること</h2><p>純資産の問題では、取引が起きたときに<strong>どの勘定がいくら動くか</strong>を先に決めます。取引ごとに1行ずつ書けば、項目が増えても落としません。</p><div class="tw"><table class="cmp"><tr><th class="t">取引</th><th>資本金・APIC</th><th>RE</th><th>AOCI</th><th>自己株式</th></tr><tr><td class="t">期首</td><td>500,000</td><td>300,000</td><td>0</td><td>0</td></tr><tr><td class="t">純利益</td><td></td><td>+120,000</td><td></td><td></td></tr><tr><td class="t">自己株式の取得</td><td></td><td></td><td></td><td>−100,000</td></tr><tr><td class="t">再発行</td><td>+12,000</td><td></td><td></td><td>+40,000</td></tr><tr><td class="t">配当の宣言</td><td></td><td>−40,000</td><td></td><td></td></tr><tr><td class="t">AFSの評価損</td><td></td><td></td><td>−15,000</td><td></td></tr><tr class="sum"><td class="t">期末</td><td>512,000</td><td>380,000</td><td>−15,000</td><td>−60,000</td></tr></table></div><p>利益剰余金が動くのは、純利益と配当だけです。自社の株の売買は株主との取引なので、差額が出ても利益にはなりません。</p><p class='note'>例外は、自己株式を安く再発行してAPICが足りないとき、株式配当、過年度の誤謬の訂正などです。</p></section><section><h2>4つの手順で解く</h2><div class="step"><h3><span class="n">1</span>当期に記録する取引かを確認する</h3><p class="see">問題文：<mark class="m1 en">Declared cash dividends of $40,000 on December 20, payable in January</mark></p><div class="calc">配当は宣言日に記録する → 当期</div><p>現金配当は、宣言した日に支払う義務が生まれます。支払日が翌年でも、当期の利益剰余金が減ります。期末後に宣言した配当は、当期には入れません。</p></div><div class="step"><h3><span class="n">2</span>取引ごとに仕訳を書く</h3><p class="see">問題文：<mark class="m2 en">Purchased 5,000 ... at $20 / Reissued 2,000 ... at $26</mark></p><div class="calc">再発行：現金 52,000、自己株式 40,000、差額 12,000 はAPIC</div><p>仕訳を書くと、動く勘定が自動的に決まります。頭の中だけで判断しないようにします。</p><table class="je"><tr><td>Dr. Treasury stock</td><td>100,000</td><td></td></tr><tr><td class="cr">Cr. Cash</td><td></td><td>100,000</td></tr></table><p class="note">取得</p><table class="je"><tr><td>Dr. Cash</td><td>52,000</td><td></td></tr><tr><td class="cr">Cr. Treasury stock</td><td></td><td>40,000</td></tr><tr><td class="cr">Cr. APIC—treasury stock</td><td></td><td>12,000</td></tr></table><p class="note">再発行</p><div class="miss"><b>間違えやすい点：</b>差額 $12,000 を「売却益」として純利益に入れると、REが $392,000 になります。</div></div><div class="step"><h3><span class="n">3</span>勘定ごとに集計する</h3><p class="see">問題文：<mark class="m3 en">Unrealized loss on available-for-sale debt securities</mark></p><div class="calc">RE ＝ 300,000 ＋ 120,000 − 40,000 ＝ 380,000<br>APIC ＝ 400,000 ＋ 12,000 ＝ 412,000<br>自己株式 ＝ 3,000株 × 20 ＝ 60,000<br>AOCI ＝ −15,000</div><p>売却可能債券の未実現損益は、純利益を通さずにAOCIへ入ります。</p></div><div class="step"><h3><span class="n">4</span>合計を、別の方法で確かめる</h3><div class="calc">残高から：100,000 ＋ 412,000 ＋ 380,000 − 15,000 − 60,000 ＝ 817,000<br>増減から：800,000 ＋ 120,000 − 100,000 ＋ 52,000 − 40,000 − 15,000 ＝ 817,000</div><p>増減から出すときは、株主とのお金のやり取りをそのまま足し引きします。2つが一致すれば、勘定の選び方も金額も合っています。</p></div><p><strong>答え：RE $380,000、APIC $412,000、自己株式 $60,000、純資産合計 $817,000</strong></p></section><section id="card"><h2>解法フォーマット：純資産の増減</h2><ol><li><span class="n">1</span><div><b>当期に記録する取引かを確認する</b><p>配当は宣言日。期末後の宣言は入れない</p></div></li><li><span class="n">2</span><div><b>取引ごとに仕訳を書く</b><p>自己株式の差額はAPIC、AFS債券の評価差額はAOCI</p></div></li><li><span class="n">3</span><div><b>勘定ごとに集計する</b><p>自己株式は取得原価で減らし、純資産から引く</p></div></li><li><span class="n">4</span><div><b>合計を、別の方法で確かめる</b><p>期末残高の合計と、期首 ＋ 増減 が一致するか</p></div></li></ol></section><section><h2>条件を変えて、同じ手順で解く</h2><p>数字の与え方は変わりますが、使う手順は同じ4つです。</p><div class="var"><h3>変化1：取得原価より安く再発行する</h3><div class="stem">On January 1, Lowell had retained earnings of $200,000, additional paid-in capital of $305,000 (including $5,000 from prior treasury stock transactions), and 3,000 treasury shares acquired at $30 per share. During the year, Lowell reissued 2,000 treasury shares at $25 per share and reported net income of $70,000. Lowell uses the cost method. What are the year-end balances?</div><details><summary>和訳を見る</summary><div>Lowell社の期首残高は、利益剰余金$200,000、払込剰余金$305,000（うち$5,000は過去の自己株式取引によるもの）です。自己株式3,000株を1株$30で取得済みです。当期に、自己株式2,000株を1株$25で再発行し、純利益は$70,000でした。原価法を使っています。期末の残高はいくらですか。</div></details><div data-quiz="v1"></div><details><summary>解説を見る</summary><div>1. 再発行も純利益も当期<br>2. 現金 50,000、自己株式 60,000。差額 10,000 は、APIC（自己株式分）5,000 → 残り 5,000 はRE<br>3. RE 200,000 ＋ 70,000 − 5,000 ＝ 265,000。APIC 300,000。自己株式 1,000株 × 30 ＝ 30,000<br>4. 純資産の増加 ＝ 70,000 ＋ 50,000 ＝ 120,000。勘定ごとの増減（＋65,000 − 5,000 ＋ 60,000）と一致<br><br>安く再発行しても、損失として純利益に入れることはありません。</div></details></div><div class="var"><h3>変化2：小規模な株式配当がある</h3><div class="stem">On January 1, Lowell had 50,000 common shares outstanding with a $2 par value (common stock $100,000), additional paid-in capital of $150,000, and retained earnings of $250,000. During the year, Lowell declared and issued a 10% stock dividend when the market price was $12 per share. Net income was $90,000. What are the year-end balances?</div><details><summary>和訳を見る</summary><div>Lowell社の期首残高は、普通株式$100,000（額面$2、50,000株）、払込剰余金$150,000、利益剰余金$250,000です。当期に10%の株式配当を宣言・発行しました。そのときの市場価格は1株$12です。純利益は$90,000でした。期末の残高はいくらですか。</div></details><div data-quiz="v2"></div><details><summary>解説を見る</summary><div>1. 当期に宣言・発行<br>2. 5,000株 × 12 ＝ 60,000 をREから、普通株式 10,000 とAPIC 50,000 へ<br>3. RE 250,000 ＋ 90,000 − 60,000 ＝ 280,000。APIC 200,000。普通株式 110,000<br>4. 110,000 ＋ 200,000 ＋ 280,000 ＝ 590,000。期首 500,000 ＋ 純利益 90,000 と一致<br><br>株式配当では、純資産の合計は変わりません。変わるのは内訳だけです。</div></details></div><div class="var"><h3>変化3：大規模な株式配当と、期末後の宣言がある</h3><div class="stem">On January 1, Year 1, Lowell had 40,000 common shares outstanding with a $5 par value (common stock $200,000), additional paid-in capital of $100,000, and retained earnings of $500,000. During Year 1, Lowell declared and issued a 40% stock dividend, accounted for at par value, when the market price was $30 per share. Net income was $110,000. On January 10, Year 2, Lowell declared a cash dividend of $25,000. What are the December 31, Year 1 balances?</div><details><summary>和訳を見る</summary><div>Lowell社の1年目の期首残高は、普通株式$200,000（額面$5、40,000株）、払込剰余金$100,000、利益剰余金$500,000です。1年目に40%の株式配当を宣言・発行し、額面で処理しました。市場価格は1株$30でした。純利益は$110,000です。2年目の1月10日に、現金配当$25,000を宣言しました。1年目の12月31日の残高はいくらですか。</div></details><div data-quiz="v3"></div><details><summary>解説を見る</summary><div>1. 現金配当の宣言は Year 2 なので、入れない<br>2. 16,000株 × 5 ＝ 80,000 をREから普通株式へ<br>3. RE 500,000 ＋ 110,000 − 80,000 ＝ 530,000。APIC 100,000。普通株式 280,000<br>4. 280,000 ＋ 100,000 ＋ 530,000 ＝ 910,000。期首 800,000 ＋ 110,000 と一致<br><br>株式配当は、20〜25%を境に、小規模なら市場価格、大規模なら額面で処理します。</div></details></div></section><section><h2>最後に、何も見ずに説明してみてください</h2><p>1. 自己株式を高く再発行しても、利益にならないのはなぜですか。</p><p>2. 株式配当で、純資産の合計が変わらないのはなぜですか。</p><p>3. 期末後に宣言した配当を、当期に入れないのはなぜですか。</p><details><summary>答えの例を見る</summary><div>1. 株主との取引であり、事業で稼いだものではないからです。差額はAPICに入れます。<br>2. 会社から現金や資産が出ていかず、REから資本金とAPICへ移るだけだからです。<br>3. 期末の時点では、まだ支払う義務がないからです。</div></details></section></div>
+</div></main>
+<script>
+const Q={"main": {"l": ["Retained earnings", "Additional paid-in capital", "Treasury stock (cost)", "Total stockholders' equity"], "a": [380000, 412000, 60000, 817000], "w": [[[392000, "自己株式の再発行差額 $12,000 を入れています。自社の株主との取引なので、利益にはなりません。"], [365000, "売却可能債券の評価損を入れています。行き先はAOCIです。"], [420000, "配当を引いていません。支払いが翌年でも、宣言した日に利益剰余金が減ります。"], [280000, "自己株式の取得額まで引いています。原価法では、自己株式の勘定で処理します。"]], [[400000, "再発行差額 $12,000 を足していません。"], [452000, "再発行で受け取った金額の全額を足しています。足すのは、取得原価を超えた分だけです。"], [388000, "再発行差額を引いています。取得原価より高く売ったので、増えます。"]], [[100000, "再発行した2,000株の原価 $40,000 を引いていません。"], [48000, "再発行で受け取った $52,000 を引いています。自己株式は取得原価で減らします。"]], [[857000, "宣言した配当 $40,000 を引いていません。"], [832000, "AOCIの $15,000 を引いていません。"], [937000, "自己株式を足しています。自己株式は純資産のマイナスです。"], [805000, "再発行差額 $12,000 が入っていません。"], [877000, "自己株式 $60,000 を引いていません。"]]], "tol": 0.001}, "v1": {"l": ["Retained earnings", "Additional paid-in capital", "Treasury stock (cost)"], "a": [265000, 300000, 30000], "w": [[[260000, "差額 $10,000 の全額をREから引いています。先に、自己株式取引から生じたAPIC $5,000 を使います。"], [270000, "差額をREから引いていません。APICで吸収できるのは $5,000 までです。"]], [[295000, "差額の全額をAPICから引いています。使えるのは、自己株式取引から生じた $5,000 だけです。"], [305000, "自己株式取引から生じたAPIC $5,000 を減らしていません。"], [315000, "差額を足しています。取得原価より安く再発行したので、減ります。"]], [[40000, "受け取った $50,000 を引いています。自己株式は取得原価 $60,000 で減らします。"], [90000, "再発行した分を減らしていません。"]]], "tol": 0.001}, "v2": {"l": ["Retained earnings", "Additional paid-in capital", "Total stockholders' equity"], "a": [280000, 200000, 590000], "w": [[[330000, "額面で振り替えています。10%は小規模な株式配当なので、市場価格で振り替えます。"], [340000, "株式配当でREを減らしていません。現金は出ませんが、REは減ります。"]], [[150000, "株式配当の額面を超える分を足していません。"], [210000, "市場価格の全額をAPICに入れています。額面の $10,000 は普通株式です。"]], [[530000, "株式配当の分だけ合計を減らしています。純資産の中の振替なので、合計は変わりません。"], [650000, "普通株式とAPICだけを増やして、REを減らしていません。"], [500000, "純利益を足していません。"]]], "tol": 0.001}, "v3": {"l": ["Retained earnings", "Additional paid-in capital", "Total stockholders' equity"], "a": [530000, 100000, 910000], "w": [[[130000, "市場価格で振り替えています。40%は大規模な株式配当なので、額面で振り替えます。"], [505000, "翌年に宣言した配当を引いています。期末の時点では、まだ宣言していません。"], [610000, "株式配当でREを減らしていません。"]], [[500000, "市場価格と額面の差をAPICに入れています。額面で処理するときは、APICは動きません。"]], [[885000, "翌年に宣言した配当を引いています。"], [830000, "株式配当の分だけ合計を減らしています。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

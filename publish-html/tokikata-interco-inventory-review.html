@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>復習版｜連結：内部取引の消去仕訳</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説　復習版</p><h1>連結：内部取引の消去仕訳</h1><p>数字も条件も新しい3問です。解説版の手順だけを使って解きます。</p></div></header>
+<main><div class="wrap">
+<section><h2>先に、4つの手順を思い出してください</h2><p>何も見ずに、手順を順番に言ってみます。言えたら開いて確かめてください。</p><details><summary>手順を確かめる</summary><div id="card" style="border:0"><ol><li><span class="n">1</span><div><b>内部売上を全額消す</b><p>Dr. Sales ／ Cr. COGS。残った割合も持株比率も掛けない</p></div></li><li><span class="n">2</span><div><b>期末に残った在庫を、内部売価で出す</b><p>売れた割合か、残った割合かを確認する</p></div></li><li><span class="n">3</span><div><b>売価に対する利益率を掛ける</b><p>原価に対する率（markup on cost）なら 率 ÷（1 ＋ 率）で直す</p></div></li><li><span class="n">4</span><div><b>残った利益を在庫から引く</b><p>Dr. COGS ／ Cr. Inventory。COGSの減少は、手順1の金額 − 手順3の金額</p></div></li></ol></div></details></section><section><h2>問題1</h2><div class="stem">Penn sold merchandise costing $90,000 to its wholly owned subsidiary, Sage, for $120,000. At year-end, 25% of the merchandise remained in Sage's inventory. By what amount should each account be reduced in consolidation?</div><details><summary>和訳を見る</summary><div>Pennは原価$90,000の商品を、100%子会社のSageに$120,000で販売しました。期末に、その25%がSageの在庫に残っています。連結で各勘定をいくら減らしますか。</div></details><div data-quiz="r1"></div><details><summary>解説を見る</summary><div>1. 120,000 を全額消す<br>2. 残った在庫 ＝ 120,000 × 25% ＝ 30,000<br>3. 利益率 30,000 ÷ 120,000 ＝ 25% → 7,500<br>4. COGS ＝ 120,000 − 7,500 ＝ 112,500<br><br>在庫が残った割合の25%と、利益率の25%は別の数字です。</div></details></section><section><h2>問題2</h2><div class="stem">Penn owns 90% of Sage. During the year, Penn sold merchandise to Sage for $240,000, at a markup of 50% on cost. Sage's ending inventory includes $45,000 of this merchandise. By what amount should each account be reduced in consolidation?</div><details><summary>和訳を見る</summary><div>PennはSageの株式を90%保有しています。当期に、Pennは原価の50%を上乗せした価格で、商品をSageに$240,000で販売しました。Sageの期末在庫には、この商品が$45,000含まれています。連結で各勘定をいくら減らしますか。</div></details><div data-quiz="r2"></div><details><summary>解説を見る</summary><div>1. 240,000 を全額消す<br>2. 残った在庫は 45,000<br>3. 50% ÷ 150% ＝ 1/3 → 45,000 × 1/3 ＝ 15,000<br>4. COGS ＝ 240,000 − 15,000 ＝ 225,000<br><br>90%は使いません。</div></details></section><section><h2>問題3</h2><div class="stem">Sage, a wholly owned subsidiary, sold merchandise to its parent, Penn, for $80,000. Sage's gross margin on the sale was 40% of the selling price. By year-end, Penn had resold 70% of the merchandise to outside customers for $90,000. By what amount should each account be reduced in consolidation?</div><details><summary>和訳を見る</summary><div>100%子会社のSageは、親会社のPennに商品を$80,000で販売しました。Sageの利益率は売価の40%です。Pennは期末までに、この商品の70%を外部の顧客へ$90,000で販売しました。連結で各勘定をいくら減らしますか。</div></details><div data-quiz="r3"></div><details><summary>解説を見る</summary><div>1. 80,000 を全額消す<br>2. 残った在庫 ＝ 80,000 × 30% ＝ 24,000<br>3. 40%は売価に対する率なので、そのまま掛ける → 9,600<br>4. COGS ＝ 80,000 − 9,600 ＝ 70,400<br><br>売り手が子会社でも、この3つの勘定の消去は同じです。</div></details></section><section><h2>間違えた問題があったら</h2><p>どの手順でずれたかを1つに決めて、その手順だけ解説版で読み直してください。読み直したら、同じ問題を何も見ずにもう一度解きます。</p><p class="top"><a href="../tokikata-interco-inventory/">解説版を開く</a></p></section>
+</div></main>
+<script>
+const Q={"r1": {"l": ["Sales (reduction)", "Cost of goods sold (reduction)", "Inventory (reduction)"], "a": [120000, 112500, 7500], "w": [[[30000, "残った分だけを消しています。内部売上は全額を消します。"], [90000, "外に売れた分だけを消しています。内部売上は全額を消します。"]], [[120000, "在庫に残った利益の分、COGSを戻していません。"], [127500, "在庫に残った利益を足しています。引きます。"], [97500, "外に売れた75%分の利益を使っています。"]], [[22500, "外に売れた75%分の利益を消しています。"], [30000, "在庫をまるごと消しているか、利益の全額を消しています。"], [10000, "原価に対する率を掛けています。売価に対する25%を掛けます。"]]], "tol": 0.001}, "r2": {"l": ["Sales (reduction)", "Cost of goods sold (reduction)", "Inventory (reduction)"], "a": [240000, 225000, 15000], "w": [[[216000, "90%を掛けています。消去は持株比率に関係なく全額です。"], [45000, "残った分だけを消しています。"]], [[217500, "原価に対する50%を在庫に掛けています。"], [240000, "在庫に残った利益の分、COGSを戻していません。"], [255000, "在庫に残った利益を足しています。"], [226500, "在庫の利益に90%を掛けています。"]], [[22500, "50%は原価に対する率です。50% ÷ 150% ＝ 1/3 に直します。"], [13500, "90%を掛けています。消去は全額です。"], [45000, "在庫をまるごと消しています。"]]], "tol": 0.001}, "r3": {"l": ["Sales (reduction)", "Cost of goods sold (reduction)", "Inventory (reduction)"], "a": [80000, 70400, 9600], "w": [[[56000, "70%を掛けています。内部売上は全額を消します。"], [90000, "外部への売上を消しています。これは連結でも売上です。"], [170000, "外部への売上まで消しています。"]], [[80000, "在庫に残った利益の分、COGSを戻していません。"], [89600, "在庫に残った利益を足しています。"], [57600, "外に売れた70%分の利益を使っています。"]], [[22400, "外に売れた70%分の利益を消しています。"], [24000, "在庫をまるごと消しています。"], [32000, "利益の全額を消しています。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

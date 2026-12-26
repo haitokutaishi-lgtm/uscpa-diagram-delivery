@@ -198,5 +198,173 @@
   {
     "slug": "aud-fraud-risk",
     "source": "publish-html/aud-fraud-risk.html"
+  },
+  {
+    "slug": "tokikata-interco-inventory",
+    "source": "publish-html/tokikata-interco-inventory.html"
+  },
+  {
+    "slug": "tokikata-interco-inventory-review",
+    "source": "publish-html/tokikata-interco-inventory-review.html"
+  },
+  {
+    "slug": "tokikata-lease-lessee",
+    "source": "publish-html/tokikata-lease-lessee.html"
+  },
+  {
+    "slug": "tokikata-lease-lessee-review",
+    "source": "publish-html/tokikata-lease-lessee-review.html"
+  },
+  {
+    "slug": "tokikata-cash-flow-indirect",
+    "source": "publish-html/tokikata-cash-flow-indirect.html"
+  },
+  {
+    "slug": "tokikata-cash-flow-indirect-review",
+    "source": "publish-html/tokikata-cash-flow-indirect-review.html"
+  },
+  {
+    "slug": "tokikata-income-tax",
+    "source": "publish-html/tokikata-income-tax.html"
+  },
+  {
+    "slug": "tokikata-income-tax-review",
+    "source": "publish-html/tokikata-income-tax-review.html"
+  },
+  {
+    "slug": "tokikata-bank-reconciliation",
+    "source": "publish-html/tokikata-bank-reconciliation.html"
+  },
+  {
+    "slug": "tokikata-bank-reconciliation-review",
+    "source": "publish-html/tokikata-bank-reconciliation-review.html"
+  },
+  {
+    "slug": "tokikata-diluted-eps",
+    "source": "publish-html/tokikata-diluted-eps.html"
+  },
+  {
+    "slug": "tokikata-diluted-eps-review",
+    "source": "publish-html/tokikata-diluted-eps-review.html"
+  },
+  {
+    "slug": "tokikata-bond-effective-interest",
+    "source": "publish-html/tokikata-bond-effective-interest.html"
+  },
+  {
+    "slug": "tokikata-bond-effective-interest-review",
+    "source": "publish-html/tokikata-bond-effective-interest-review.html"
+  },
+  {
+    "slug": "tokikata-stockholders-equity",
+    "source": "publish-html/tokikata-stockholders-equity.html"
+  },
+  {
+    "slug": "tokikata-stockholders-equity-review",
+    "source": "publish-html/tokikata-stockholders-equity-review.html"
+  },
+  {
+    "slug": "tokikata-long-term-contract",
+    "source": "publish-html/tokikata-long-term-contract.html"
+  },
+  {
+    "slug": "tokikata-long-term-contract-review",
+    "source": "publish-html/tokikata-long-term-contract-review.html"
+  },
+  {
+    "slug": "tokikata-impairment-ppe",
+    "source": "publish-html/tokikata-impairment-ppe.html"
+  },
+  {
+    "slug": "tokikata-impairment-ppe-review",
+    "source": "publish-html/tokikata-impairment-ppe-review.html"
+  },
+  {
+    "slug": "tokikata-cash-to-accrual",
+    "source": "publish-html/tokikata-cash-to-accrual.html"
+  },
+  {
+    "slug": "tokikata-cash-to-accrual-review",
+    "source": "publish-html/tokikata-cash-to-accrual-review.html"
+  },
+  {
+    "slug": "tokikata-goodwill-nci",
+    "source": "publish-html/tokikata-goodwill-nci.html"
+  },
+  {
+    "slug": "tokikata-goodwill-nci-review",
+    "source": "publish-html/tokikata-goodwill-nci-review.html"
+  },
+  {
+    "slug": "tokikata-equity-method",
+    "source": "publish-html/tokikata-equity-method.html"
+  },
+  {
+    "slug": "tokikata-equity-method-review",
+    "source": "publish-html/tokikata-equity-method-review.html"
+  },
+  {
+    "slug": "tokikata-securities",
+    "source": "publish-html/tokikata-securities.html"
+  },
+  {
+    "slug": "tokikata-securities-review",
+    "source": "publish-html/tokikata-securities-review.html"
+  },
+  {
+    "slug": "tokikata-ending-inventory",
+    "source": "publish-html/tokikata-ending-inventory.html"
+  },
+  {
+    "slug": "tokikata-ending-inventory-review",
+    "source": "publish-html/tokikata-ending-inventory-review.html"
+  },
+  {
+    "slug": "tokikata-allowance-credit-loss",
+    "source": "publish-html/tokikata-allowance-credit-loss.html"
+  },
+  {
+    "slug": "tokikata-allowance-credit-loss-review",
+    "source": "publish-html/tokikata-allowance-credit-loss-review.html"
+  },
+  {
+    "slug": "tokikata-change-in-estimate",
+    "source": "publish-html/tokikata-change-in-estimate.html"
+  },
+  {
+    "slug": "tokikata-change-in-estimate-review",
+    "source": "publish-html/tokikata-change-in-estimate-review.html"
+  },
+  {
+    "slug": "tokikata-error-correction",
+    "source": "publish-html/tokikata-error-correction.html"
+  },
+  {
+    "slug": "tokikata-error-correction-review",
+    "source": "publish-html/tokikata-error-correction-review.html"
+  },
+  {
+    "slug": "tokikata-transaction-price",
+    "source": "publish-html/tokikata-transaction-price.html"
+  },
+  {
+    "slug": "tokikata-transaction-price-review",
+    "source": "publish-html/tokikata-transaction-price-review.html"
+  },
+  {
+    "slug": "tokikata-warranty-contingency",
+    "source": "publish-html/tokikata-warranty-contingency.html"
+  },
+  {
+    "slug": "tokikata-warranty-contingency-review",
+    "source": "publish-html/tokikata-warranty-contingency-review.html"
+  },
+  {
+    "slug": "tokikata-nfp-net-assets",
+    "source": "publish-html/tokikata-nfp-net-assets.html"
+  },
+  {
+    "slug": "tokikata-nfp-net-assets-review",
+    "source": "publish-html/tokikata-nfp-net-assets-review.html"
   }
 ]

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解き方解説｜銀行勘定調整：正しい現金残高</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説</p><h1>銀行勘定調整：正しい現金残高</h1><p>1問を最後まで解いて、条件が変わっても使える手順を身につけます。</p></div></header>
+<main><div class="wrap">
+<section id="q"><h2>まず、自分で解いてみてください</h2><div class="stem" id="stem">At month-end, Corbin Co.'s bank statement showed a balance of $48,200. Corbin's cash account showed a balance of $42,700. The following items were found:<br><br><mark data-m="m1">Deposits in transit: $6,300</mark><br><mark data-m="m1">Outstanding checks: $9,100</mark><br><mark data-m="m2">Customer check returned for insufficient funds (NSF): $1,250</mark><br><mark data-m="m2">Bank service charge: $50</mark><br><mark data-m="m2">Note collected by the bank for Corbin: $4,000</mark><br><br>What is the adjusted cash balance, and what is the net effect on cash of the journal entries Corbin should record?</div><details><summary>和訳を見る</summary><div>月末の銀行残高証明書の残高は$48,200、Corbin社の現金勘定の残高は$42,700でした。差の原因は次のとおりです。未達預金（会社は入金済み、銀行は未記録）$6,300。未取付小切手$9,100。残高不足で戻ってきた得意先の小切手$1,250。銀行手数料$50。銀行がCorbin社に代わって回収した手形$4,000。調整後の現金残高と、Corbin社が記録する仕訳による現金の増加（純額）はいくらですか。</div></details><div data-quiz="main"></div><button class="ghost" id="skip">解けないので解説を見る</button></section><div id="sol" hidden><section><h2>この問題で問われていること</h2><p>銀行と会社の残高が違うのは、片方がまだ記録していない取引があるからです。<strong>まだ記録していない側だけを直せば</strong>、両方が同じ金額になります。</p><div class="tw"><table class="cmp"><tr><th class="t">項目</th><th class="t">まだ記録していないのは</th><th>直し方</th></tr><tr><td class="t">未達預金</td><td class="t">銀行</td><td>+6,300</td></tr><tr><td class="t">未取付小切手</td><td class="t">銀行</td><td>−9,100</td></tr><tr><td class="t">NSF小切手</td><td class="t">会社</td><td>−1,250</td></tr><tr><td class="t">銀行手数料</td><td class="t">会社</td><td>−50</td></tr><tr><td class="t">手形の回収</td><td class="t">会社</td><td>+4,000</td></tr></table></div><div class="fig"><span class="cap">両側から同じ金額にたどり着く</span><div class="bars" style="grid-template-columns:repeat(3,1fr)"><div class="bar"><span class="v">48,200</span><i class="lo" style="height:150px"></i></div><div class="bar"><span class="v">45,400</span><i class="hi" style="height:141px"></i></div><div class="bar"><span class="v">42,700</span><i class="lo" style="height:133px"></i></div></div><div class="labs" style="grid-template-columns:repeat(3,1fr)"><span><b>銀行の残高</b>＋6,300<br>−9,100</span><span><b>正しい残高</b>両側が<br>一致する</span><span><b>会社の残高</b>＋4,000<br>−1,250 −50</span></div></div><p>仕訳が必要なのは会社側の調整だけです。銀行側の項目は、会社の帳簿ではもう正しく記録されています。</p></section><section><h2>4つの手順で解く</h2><div class="step"><h3><span class="n">1</span>項目ごとに、まだ記録していない側を決める</h3><p class="see">問題文：<mark class="m1 en">Deposits in transit / Outstanding checks</mark></p><div class="calc">銀行：未達預金、未取付小切手<br>会社：NSF小切手、手数料、手形の回収</div><p>会社が先に知る取引（自分で入金した、小切手を切った）は、銀行が未記録です。銀行が先に知る取引（手数料、回収、不渡り）は、会社が未記録です。</p></div><div class="step"><h3><span class="n">2</span>記録していない側だけを足し引きする</h3><p class="see">問題文：<mark class="m2 en">NSF / service charge / note collected</mark></p><div class="calc">銀行側 ＝ 48,200 ＋ 6,300 − 9,100 ＝ 45,400<br>会社側 ＝ 42,700 ＋ 4,000 − 1,250 − 50 ＝ 45,400</div><p>現金が増える取引なら足し、減る取引なら引きます。1つの項目を両側で調整することはありません。</p><div class="miss"><b>間違えやすい点：</b>未達預金を会社側にも足すと、会社の残高だけが $6,300 多くなります。</div></div><div class="step"><h3><span class="n">3</span>両側が一致するか確かめる</h3><div class="calc">45,400 ＝ 45,400</div><p>一致すれば、分け方と符号は合っています。一致しないときは、差額と同じ金額か、差額の半分の金額の項目を探します。半分なら、符号が逆になっています。</p></div><div class="step"><h3><span class="n">4</span>会社側の調整だけを仕訳にする</h3><div class="calc">4,000 − 1,250 − 50 ＝ ＋2,700</div><p>銀行側の項目は、時間がたてば銀行が記録します。会社の仕訳は要りません。</p><table class="je"><tr><td>Dr. Cash</td><td>4,000</td><td></td></tr><tr><td class="cr">Cr. Note receivable</td><td></td><td>4,000</td></tr></table><table class="je"><tr><td>Dr. Accounts receivable</td><td>1,250</td><td></td></tr><tr><td>Dr. Bank service expense</td><td>50</td><td></td></tr><tr><td class="cr">Cr. Cash</td><td></td><td>1,300</td></tr></table></div><p><strong>答え：調整後の現金残高 $45,400、仕訳による現金の増加 $2,700</strong></p></section><section id="card"><h2>解法フォーマット：銀行勘定調整</h2><ol><li><span class="n">1</span><div><b>項目ごとに、まだ記録していない側を決める</b><p>会社が先に知る → 銀行側を直す。銀行が先に知る → 会社側を直す</p></div></li><li><span class="n">2</span><div><b>その側だけを足し引きする</b><p>記帳ミスは、間違えた側を正しい金額に直す</p></div></li><li><span class="n">3</span><div><b>両側が一致するか確かめる</b><p>差額の半分の項目があれば、符号が逆</p></div></li><li><span class="n">4</span><div><b>会社側の調整だけを仕訳にする</b><p>未達預金と未取付小切手は仕訳なし</p></div></li></ol></section><section><h2>条件を変えて、同じ手順で解く</h2><p>数字の与え方は変わりますが、使う手順は同じ4つです。</p><div class="var"><h3>変化1：会社に記帳ミスがある</h3><div class="stem">Corbin's bank statement showed a balance of $30,500, and its cash account showed $29,560. Outstanding checks were $4,200, and deposits in transit were $2,800. A check written for rent of $680 was recorded by Corbin as $860. The bank charged a service fee of $40 and returned a customer's NSF check for $600. What is the adjusted cash balance, and what is the net effect of Corbin's journal entries?</div><details><summary>和訳を見る</summary><div>銀行の残高は$30,500、会社の現金勘定は$29,560です。未取付小切手は$4,200、未達預金は$2,800でした。家賃として$680の小切手を切りましたが、会社は$860と記録していました。銀行手数料は$40、戻ってきた得意先のNSF小切手は$600です。調整後の残高と、会社の仕訳による現金の減少（純額）はいくらですか。</div></details><div data-quiz="v1"></div><details><summary>解説を見る</summary><div>1. 記帳ミスをしたのは会社なので、会社側を直す<br>2. 銀行 30,500 − 4,200 ＋ 2,800 ＝ 29,100。会社 29,560 ＋ 180 − 40 − 600 ＝ 29,100<br>3. 一致する<br>4. 180 − 40 − 600 ＝ −460<br><br>記帳ミスは「正しい金額なら残高はいくらになるか」で考えます。860引いたところを680に直すので、180増えます。</div></details></div><div class="var"><h3>変化2：銀行に記帳ミスがある</h3><div class="stem">Corbin's bank statement showed a balance of $61,000, and its cash account showed $58,000. Deposits in transit were $5,000, and outstanding checks were $7,400. The bank mistakenly charged Corbin's account for a $900 check written by another company. The bank also collected $1,500 from a customer on Corbin's behalf, which Corbin had not recorded. What is the adjusted cash balance, and what is the net effect of Corbin's journal entries?</div><details><summary>和訳を見る</summary><div>銀行の残高は$61,000、会社の現金勘定は$58,000です。未達預金は$5,000、未取付小切手は$7,400でした。銀行は、他社が切った$900の小切手を、誤ってCorbin社の口座から引き落としていました。また、銀行がCorbin社に代わって得意先から$1,500を回収しましたが、会社は未記録です。調整後の残高と、会社の仕訳による現金の増加（純額）はいくらですか。</div></details><div data-quiz="v2"></div><details><summary>解説を見る</summary><div>1. 間違えたのは銀行なので、銀行側を直す<br>2. 銀行 61,000 ＋ 5,000 − 7,400 ＋ 900 ＝ 59,500。会社 58,000 ＋ 1,500 ＝ 59,500<br>3. 一致する<br>4. ＋1,500 だけ<br><br>同じ「ミス」でも、間違えた側によって直す場所と仕訳の要否が変わります。</div></details></div><div class="var"><h3>変化3：銀行の残高を逆算する</h3><div class="stem">Corbin's cash account showed a balance of $22,400. The bank had credited interest of $60 and returned a customer's NSF check for $460, neither of which Corbin had recorded. Outstanding checks were $3,500, and deposits in transit were $1,900. What is the adjusted cash balance, and what balance did the bank statement show?</div><details><summary>和訳を見る</summary><div>会社の現金勘定は$22,400です。銀行は受取利息$60を入金し、得意先のNSF小切手$460を戻しましたが、会社はどちらも未記録です。未取付小切手は$3,500、未達預金は$1,900です。調整後の残高と、銀行残高証明書の残高はいくらですか。</div></details><div data-quiz="v3"></div><details><summary>解説を見る</summary><div>1. 会社側：利息、NSF小切手。銀行側：未取付小切手、未達預金<br>2. 会社 22,400 ＋ 60 − 460 ＝ 22,000<br>3. 銀行 ＋ 1,900 − 3,500 ＝ 22,000 になるはず<br>4. 銀行 ＝ 22,000 − 1,900 ＋ 3,500 ＝ 23,600<br><br>会社側から正しい残高を出し、そこから銀行側を逆にたどります。</div></details></div></section><section><h2>最後に、何も見ずに説明してみてください</h2><p>1. 未取付小切手を、会社の仕訳にしないのはなぜですか。</p><p>2. NSF小切手で、売掛金が増えるのはなぜですか。</p><p>3. 両側の残高が一致しないとき、最初に何を確かめますか。</p><details><summary>答えの例を見る</summary><div>1. 会社は小切手を切ったときに現金を減らしているからです。まだ記録していないのは銀行です。<br>2. 入金がなかったことになり、得意先への請求が元に戻るからです。<br>3. 差額と同じ金額、または差額の半分の金額の項目がないかを見ます。同じなら入れ忘れ、半分なら符号の逆を疑います。</div></details></section></div>
+</div></main>
+<script>
+const Q={"main": {"l": ["Adjusted cash balance", "Net increase in cash from journal entries"], "a": [45400, 2700], "w": [[[48200, "銀行の残高をそのまま答えています。銀行がまだ記録していない項目を調整します。"], [42700, "会社の残高をそのまま答えています。会社がまだ記録していない項目を調整します。"], [51000, "未達預金を引き、未取付小切手を足しています。銀行はまだ入金も引き落としもしていないので、逆です。"], [40000, "会社側の調整の符号が全部逆です。"], [47900, "NSF小切手を足しています。入金が取り消されたので、引きます。"]], [[-100, "銀行側の項目まで仕訳に入れています。未達預金と未取付小切手は、会社ではもう記録済みです。"], [4000, "手形の回収だけです。NSF小切手と手数料も、会社はまだ記録していません。"], [5300, "NSF小切手と手数料を足しています。どちらも現金が減る項目です。"], [5500, "銀行と会社の残高の差です。仕訳にするのは、会社側の調整だけです。"], [1300, "減る項目だけの合計です。"]]], "tol": 0.001}, "v1": {"l": ["Adjusted cash balance", "Net decrease in cash from journal entries"], "a": [29100, 460], "w": [[[28740, "記帳ミスの $180 を引いています。払いすぎに記録していたので、足し戻します。"], [28920, "記帳ミスの $180 を直していません。"], [31900, "未達預金と未取付小切手の符号が逆です。"]], [[820, "記帳ミスの $180 を引いています。会社は多く引きすぎていたので、足し戻します。"], [640, "手数料とNSF小切手だけです。記帳ミスの訂正 $180 も会社の仕訳です。"], [1860, "銀行側の項目まで仕訳に入れています。"]]], "tol": 0.001}, "v2": {"l": ["Adjusted cash balance", "Net increase in cash from journal entries"], "a": [59500, 1500], "w": [[[57700, "銀行のミス $900 を引いています。誤って引かれているので、足し戻します。"], [58600, "銀行のミス $900 を直していません。"], [60400, "銀行のミスを会社側で足しています。間違えたのは銀行です。"]], [[2400, "銀行のミスまで仕訳に入れています。会社の帳簿は正しいので、仕訳は不要です。"], [600, "銀行のミスを会社の仕訳で引いています。"]]], "tol": 0.001}, "v3": {"l": ["Adjusted cash balance", "Balance per bank statement"], "a": [22000, 23600], "w": [[[22400, "会社側の調整をしていません。"], [22800, "利息を引き、NSF小切手を足しています。"], [22920, "NSF小切手を足しています。会社の預金は減ります。"]], [[20400, "銀行の残高から正しい残高へ進む符号のまま計算しています。今回は逆にたどるので、符号も逆にします。"], [24000, "調整前の会社残高から計算しています。先に正しい残高 $22,000 を出します。"], [22000, "調整後の残高です。銀行側の項目を逆にたどります。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

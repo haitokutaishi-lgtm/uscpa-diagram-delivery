@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解き方解説｜連結：内部取引の消去</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p>FAR 解き方解説</p>
+<h1>連結：内部取引の消去仕訳</h1>
+<p>1問を最後まで解いて、条件が変わっても使える手順を身につけます。</p>
+</div></header>
+<main><div class="wrap">
+
+<section id="q">
+<h2>まず、自分で解いてみてください</h2>
+<div class="stem" id="stem">Penn Co. owns 100% of Sage Co. During Year 1, Penn <mark data-m="m1">sold merchandise to Sage for $100,000</mark>. The merchandise had <mark data-m="m2">cost Penn $80,000</mark>. By December 31, Year 1, Sage had <mark data-m="m3">resold 60% of the merchandise</mark> to outside customers for $75,000. Ignore income taxes.<br><br>In the Year 1 consolidation worksheet, by what amount should each account be reduced?</div>
+<details><summary>和訳を見る</summary><div>Penn社はSage社の株式を100%保有しています。1年目に、PennはSageへ商品を$100,000で販売しました。Pennの仕入原価は$80,000です。Sageは12月31日までに、この商品の60%を外部の顧客へ$75,000で販売しました。税金は無視します。1年目の連結精算表で、各勘定をいくら減らしますか。</div></details>
+<div data-quiz="main"></div>
+<button class="ghost" id="skip">解けないので解説を見る</button>
+</section>
+
+<div id="sol" hidden>
+<section>
+<h2>この問題で問われていること</h2>
+<p>連結財務諸表は、PennとSageを<strong>1つの会社</strong>とみなして作ります。1つの会社の中で商品を移しただけなら、売上も利益も出ません。利益が出るのは、グループの外に売れたときです。</p>
+<p>商品を5箱に分けて考えます。1箱の原価は$16,000で、Pennはそこに$4,000の利益をのせてSageに渡しています。</p>
+<div class="fig"><span class="cap">連結グループ（1つの会社とみなす）</span>
+<div class="flowrow">
+<div class="co"><b>Penn</b>原価 $80,000</div>
+<div class="arrow"><span>→</span>$100,000<br>で販売</div>
+<div class="co"><b>Sage</b>
+<div class="boxes"><i class="bx out"></i><i class="bx out"></i><i class="bx out"></i><i class="bx"></i><i class="bx"></i></div>
+2箱が在庫に残る<br>帳簿では $40,000</div>
+</div></div>
+<div class="exit"><span class="lab">↓ グループの外へ 60%</span><div class="boxes"><i class="bx"></i><i class="bx"></i><i class="bx"></i></div>3箱を $75,000 で販売。この3箱の利益は実現済み</div>
+<p class="legend"><span class="k"><span class="sw" style="background:#cbd5e1"></span>グループの原価（1箱 $16,000）</span><span class="k"><span class="sw" style="background:#f59e0b"></span>Pennがのせた利益（1箱 $4,000）</span></p>
+<p>残った2箱には、まだ外に売れていない利益が $4,000 × 2 ＝ <strong>$8,000</strong> のっています。これが、在庫から引く金額です。</p>
+
+<h3>消去仕訳は「足しただけの数字」と「正しい数字」の差</h3>
+<p>2社の帳簿を足しただけの数字と、1つの会社として見た数字を並べます。</p>
+<div class="tw"><table class="cmp">
+<tr><th></th><th>2社の<br>合計</th><th>1つの<br>会社</th><th>差＝<br>消去額</th></tr>
+<tr><td class="en">Sales</td><td>175,000</td><td>75,000</td><td class="d">100,000</td></tr>
+<tr><td class="en">COGS</td><td>140,000</td><td>48,000</td><td class="d">92,000</td></tr>
+<tr><td class="en">Gross profit</td><td>35,000</td><td>27,000</td><td class="d">8,000</td></tr>
+<tr><td class="en">Inventory</td><td>40,000</td><td>32,000</td><td class="d">8,000</td></tr>
+</table></div>
+<details><summary>この表の計算を見る</summary><div>
+<b>2社の合計</b><br>Sales：Penn 100,000 ＋ Sage 75,000<br>COGS：Penn 80,000 ＋ Sage 60,000（100,000 × 60%）<br>Inventory：100,000 × 40%<br><br>
+<b>1つの会社</b><br>Sales：外部への販売 75,000 だけ<br>COGS：グループの原価 80,000 × 60%<br>Inventory：グループの原価 80,000 × 40%</div></details>
+<p>試験で毎回この表を作る必要はありません。同じ差を、次の4つの手順で出せます。</p>
+</section>
+
+<section>
+<h2>4つの手順で解く</h2>
+<div class="step"><h3><span class="n">1</span>内部売上の全額を消す</h3>
+<p class="see">問題文：<mark class="m1 en">sold merchandise to Sage for $100,000</mark></p>
+<div class="calc">Sales 100,000 ／ COGS 100,000</div>
+<p>商品がいくつ残っていても、ここは必ず全額です。1つの会社として見ると、グループ内の販売は売上ではないためです。</p></div>
+
+<div class="step"><h3><span class="n">2</span>期末に残っている内部仕入の在庫を出す</h3>
+<p class="see">問題文：<mark class="m3 en">resold 60% of the merchandise</mark></p>
+<div class="calc">$100,000 ×（1 − 60%）＝ $40,000</div>
+<p>問題文が「売れた割合」か「残った割合」かを確認します。使うのは残ったほうです。在庫は買い手の帳簿にのっているので、金額は<strong>内部売価</strong>で出します。</p>
+<div class="miss"><b>間違えやすい点：</b>60%をそのまま使うと、利益は $12,000 になります。これは外に売れて実現した利益なので、消してはいけません。</div></div>
+
+<div class="step"><h3><span class="n">3</span>残った在庫に含まれる利益を出す</h3>
+<p class="see">問題文：<mark class="m2 en">cost Penn $80,000</mark></p>
+<div class="calc">利益率 ＝（100,000 − 80,000）÷ 100,000 ＝ 20%<br>$40,000 × 20% ＝ $8,000</div>
+<p>手順2の在庫は売価で出しているので、利益率も<strong>売価に対する率</strong>にそろえます。</p>
+<div class="miss"><b>間違えやすい点：</b>原価に対する率（20,000 ÷ 80,000 ＝ 25%）を掛けると $10,000 になります。</div></div>
+
+<div class="step"><h3><span class="n">4</span>仕訳にして、COGSをまとめる</h3>
+<table class="je"><tr><td>Dr. Sales</td><td>100,000</td><td></td></tr><tr><td class="cr">Cr. COGS</td><td></td><td>100,000</td></tr></table>
+<p class="note">手順1：内部売上の消去</p>
+<table class="je"><tr><td>Dr. COGS</td><td>8,000</td><td></td></tr><tr><td class="cr">Cr. Inventory</td><td></td><td>8,000</td></tr></table>
+<p class="note">手順3：残った在庫の利益の消去</p>
+<div class="calc">COGSの減少 ＝ 100,000 − 8,000 ＝ 92,000</div>
+<p>2本目でCOGSを増やすのは、1本目でCOGSを消しすぎているからです。正しい消去額は、上の表のとおり $92,000 です。</p>
+<p><strong>答え：Sales $100,000、COGS $92,000、Inventory $8,000</strong></p>
+<p class="note">Sageの外部売価 $75,000 は、消去額の計算には使いません。</p></div>
+</section>
+
+<section id="card">
+<h2>解法フォーマット：棚卸資産の内部取引</h2>
+<ol>
+<li><span class="n">1</span><div><b>内部売上を全額消す</b><p>Dr. Sales ／ Cr. COGS。残った割合も持株比率も掛けない</p></div></li>
+<li><span class="n">2</span><div><b>期末に残った在庫を、内部売価で出す</b><p><span class="en">resold / remained / ending inventory includes</span> のどれで書かれているかを見る</p></div></li>
+<li><span class="n">3</span><div><b>売価に対する利益率を掛ける</b><p><span class="en">markup on cost</span> なら 率 ÷（1 ＋ 率）で直す</p></div></li>
+<li><span class="n">4</span><div><b>残った利益を在庫から引く</b><p>Dr. COGS ／ Cr. Inventory。COGSの減少は、手順1の金額 − 手順3の金額</p></div></li>
+</ol>
+</section>
+
+<section>
+<h2>条件を変えて、同じ手順で解く</h2>
+<p>数字の与え方は変わりますが、使う手順は同じ4つです。</p>
+
+<div class="var"><h3>変化1：残り方が変わる</h3>
+<div class="stem">Penn sold merchandise costing $45,000 to its wholly owned subsidiary, Sage, for $60,000. Sage had resold all of the merchandise to outside customers by year-end. By what amount should each account be reduced in consolidation?</div>
+<details><summary>和訳を見る</summary><div>Pennは原価$45,000の商品を、100%子会社のSageに$60,000で販売しました。Sageは期末までに全部を外部へ販売しています。連結で各勘定をいくら減らしますか。</div></details>
+<div data-quiz="v1"></div>
+<details><summary>解説を見る</summary><div>1. 内部売上 60,000 を全額消す<br>2. 期末に残った在庫は 0<br>3. 残った利益も 0<br>4. COGS ＝ 60,000 − 0 ＝ 60,000<br><br>利益はすべて実現しているので、在庫の消去はありません。ただし、内部売上の消去は必要です。消し忘れると、連結の売上と売上原価が $60,000 ずつ多くなります。</div></details></div>
+
+<div class="var"><h3>変化2：利益率と在庫の与え方が変わる</h3>
+<div class="stem">Penn sells merchandise to its wholly owned subsidiary, Sage, at a markup of 25% on cost. Intercompany sales for the year were $150,000. Sage's ending inventory includes $30,000 of merchandise purchased from Penn during the year. By what amount should each account be reduced in consolidation?</div>
+<details><summary>和訳を見る</summary><div>Pennは100%子会社のSageに、原価の25%を上乗せした価格で商品を販売しています。当年の内部売上は$150,000です。Sageの期末在庫には、当年にPennから仕入れた商品が$30,000含まれています。連結で各勘定をいくら減らしますか。</div></details>
+<div data-quiz="v2"></div>
+<details><summary>解説を見る</summary><div>1. 内部売上 150,000 を全額消す<br>2. 残った在庫は 30,000（問題文に金額で書かれている）<br>3. 売価に対する利益率 ＝ 25% ÷ 125% ＝ 20%。30,000 × 20% ＝ 6,000<br>4. COGS ＝ 150,000 − 6,000 ＝ 144,000<br><br>原価を100とすると売価は125です。在庫の $30,000 は125のほうの金額なので、25%をそのまま掛けることはできません。</div></details></div>
+
+<div class="var"><h3>変化3：持株比率と売り手が変わる</h3>
+<div class="stem">Sage, an 80%-owned subsidiary of Penn, sold merchandise costing $72,000 to Penn for $90,000. At year-end, one-third of the merchandise remained in Penn's inventory. By what amount should each account be reduced in consolidation?</div>
+<details><summary>和訳を見る</summary><div>Pennが80%を保有する子会社Sageは、原価$72,000の商品をPennに$90,000で販売しました。期末に、その3分の1がPennの在庫に残っています。連結で各勘定をいくら減らしますか。</div></details>
+<div data-quiz="v3"></div>
+<details><summary>解説を見る</summary><div>1. 内部売上 90,000 を全額消す<br>2. 残った在庫 ＝ 90,000 × 1/3 ＝ 30,000<br>3. 利益率 ＝ 18,000 ÷ 90,000 ＝ 20%。30,000 × 20% ＝ 6,000<br>4. COGS ＝ 90,000 − 6,000 ＝ 84,000<br><br>80%しか持っていなくても、Sageの売上や在庫は100%合算されます。そのため、消去も100%です。80%は掛けません。<br><br>持株比率を使うのは、その先のNCIの計算です。売り手が子会社なので、消した利益 6,000 のうち20%の 1,200 は、通常、非支配株主に帰属する利益から減らします。</div></details></div>
+</section>
+
+<section>
+<h2>最後に、何も見ずに説明してみてください</h2>
+<p>1. 商品が全部外に売れていても、内部売上を消すのはなぜですか。</p>
+<p>2. 在庫から引く利益に、持株比率を掛けないのはなぜですか。</p>
+<p>3. COGSの減少額が、内部売上の全額より小さくなるのはどんなときですか。</p>
+<details><summary>答えの例を見る</summary><div>1. グループを1つの会社と見ると、会社の中で商品を移しただけで、売上は発生していないからです。<br>2. 子会社の売上や在庫を100%合算しているので、消すときも100%にそろえるからです。<br>3. 期末に内部仕入の在庫が残っていて、そこに利益が含まれているときです。</div></details>
+</section>
+</div>
+</div></main>
+<script>
+const Q={
+main:{a:[100000,92000,8000],w:[
+ {60000:'60%を掛けています。内部売上は、外に売れた割合に関係なく全額を消します。',40000:'残った分だけを消しています。内部売上は全額を消します。',175000:'外部への売上 $75,000 まで消しています。外部への販売は連結でも売上です。',75000:'$75,000 は外部への売上なので、連結に残ります。消すのは内部売上です。'},
+ {100000:'内部売上の消去だけで止まっています。在庫に残った利益の分、COGSを戻す必要があります。',108000:'在庫に残った利益を足しています。2本目の仕訳はCOGSの借方なので、引きます。',80000:'Pennの原価だけを消しているか、利益 $20,000 を全額未実現とみています。',88000:'外に売れた60%分の利益を使っています。使うのは残った40%です。',90000:'原価に対する利益率25%を使っています。在庫は売価なので、売価に対する20%を掛けます。'},
+ {20000:'利益の全額を消しています。外に売れた60%分の利益は実現済みなので、残します。',12000:'外に売れた60%分の利益を消しています。消すのは残った40%分です。',40000:'在庫をまるごと消しています。商品は残っているので、消すのは中に含まれる利益だけです。',10000:'原価に対する利益率25%を使っています。在庫は売価なので、売価に対する20%を掛けます。',32000:'$32,000 は連結に残る在庫の金額です。減らす金額は $40,000 との差です。'}]},
+v1:{a:[60000,60000,0],w:[{0:'全部外に売れていても、内部売上は消します。'},{0:'内部売上と同額のCOGSを消します。',45000:'Pennの原価だけを消しています。残った在庫がないので、COGSの減少は内部売上と同額です。'},{15000:'利益は全部実現しています。在庫に残っている商品はありません。'}]},
+v2:{a:[150000,144000,6000],w:[{30000:'残った分だけを消しています。内部売上は全額を消します。'},{142500:'原価に対する25%を在庫に掛けています。売価に対する率に直してください。',150000:'在庫に残った利益の分、COGSを戻す必要があります。',156000:'在庫に残った利益は、足すのではなく引きます。'},{7500:'25%は原価に対する率です。25% ÷ 125% ＝ 20% に直してから掛けます。',30000:'在庫をまるごと消しています。消すのは中に含まれる利益だけです。'}]},
+v3:{a:[90000,84000,6000],w:[{72000:'80%を掛けた金額か、原価の金額になっています。内部売上は持株比率に関係なく全額を消します。'},{85200:'在庫の利益に80%を掛けています。消去は100%です。',90000:'在庫に残った利益の分、COGSを戻す必要があります。',96000:'在庫に残った利益は、足すのではなく引きます。',78000:'外に売れた3分の2の利益を使っています。使うのは残った3分の1です。'},{4800:'80%を掛けています。消去額は持株比率に関係なく全額です。',18000:'利益の全額を消しています。残っているのは3分の1だけです。',12000:'外に売れた3分の2の利益を消しています。消すのは残った3分の1です。',1200:'これはNCIに配分する金額です。在庫からは全額を消します。'}]}
+};
+const L=['Sales','Cost of goods sold','Inventory'];
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){
+ sol.hidden=false;skip.hidden=true;
+ document.querySelectorAll('#stem mark').forEach(m=>{m.className=m.dataset.m});
+}
+document.querySelectorAll('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k];
+ box.innerHTML='<table class="ans">'+L.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="numeric" aria-label="'+l+'の減少額"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const t=el.value.normalize('NFKC').replace(/[,$\s()\-−]/g,'');
+   el.className='';
+   if(t===''||isNaN(t)){blank++;return}
+   const v=Number(t);
+   if(v===q.a[i]){ok++;el.className='ok';return}
+   el.className='ng';
+   out+='<div><b>'+L[i]+'</b>：'+(q.w[i][v]||(k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。'))+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。減らす必要がない勘定には 0 を入れてください。</div>';
+  if(ok===3)out='<div class="good">3つとも正解です。'+(k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

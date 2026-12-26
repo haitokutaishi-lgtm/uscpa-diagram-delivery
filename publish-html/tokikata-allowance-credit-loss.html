@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解き方解説｜貸倒引当金：費用と期末残高</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#dbe2ea;--teal:#0f766e;--navy:#1e3a5f;--red:#b91c1c;
+--c1:#dbeafe;--c2:#fef3c7;--c3:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.8;font-size:15px}
+header{background:var(--navy);color:#fff;padding:1.6rem 1rem 1.5rem}
+.wrap{max-width:760px;margin:0 auto}
+header p{font-size:.82rem;opacity:.88}
+h1{font-size:1.45rem;line-height:1.45;margin:.2rem 0 .4rem}
+main{padding:1rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.15rem;margin-bottom:1rem}
+h2{font-size:1.12rem;line-height:1.5;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p+p{margin-top:.6rem}
+.en{font-family:system-ui,sans-serif}
+.stem{font-family:system-ui,sans-serif;border-left:3px solid #64748b;padding-left:.9rem;margin:.6rem 0;line-height:1.75}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#1d4ed8}
+details>div{background:#f8fafc;border-radius:8px;padding:.7rem .9rem;margin-top:.4rem;font-size:.88rem}
+.note{font-size:.82rem;color:var(--sub)}
+.ans{width:100%;border-collapse:collapse;margin:.8rem 0 .4rem}
+.ans td{border-bottom:1px solid var(--line);padding:.5rem .2rem;font-size:.9rem}
+.ans td:last-child{text-align:right;white-space:nowrap}
+input{width:7.5rem;font:inherit;text-align:right;border:1px solid #94a3b8;border-radius:6px;padding:.25rem .5rem}
+input.ok{border-color:#16a34a;background:#f0fdf4}
+input.ng{border-color:#dc2626;background:#fef2f2}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;margin:.3rem .4rem .2rem 0}
+button.ghost{background:#fff;color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.fb{font-size:.87rem}
+.fb div{border-left:4px solid #dc2626;background:#fef2f2;padding:.5rem .8rem;margin-top:.5rem}
+.fb div.good{border-color:#16a34a;background:#f0fdf4}
+/* 図 */
+.fig{border:2px dashed var(--navy);border-radius:12px;padding:.8rem;position:relative;margin-top:1.4rem}
+.fig>.cap{position:absolute;top:-.85rem;left:.8rem;background:#fff;padding:0 .5rem;font-size:.8rem;font-weight:700;color:var(--navy)}
+.flowrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6rem;align-items:center}
+.co{border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.82rem;text-align:center;line-height:1.55}
+.co b{display:block;font-size:.92rem}
+.boxes{display:flex;gap:4px;justify-content:center;margin:.4rem 0}
+.bx{width:30px;height:38px;border-radius:4px;border:1px solid var(--navy);background:linear-gradient(#f59e0b 20%,#cbd5e1 20%)}
+.bx.out{opacity:.28;border-style:dashed}
+.arrow{font-size:.76rem;text-align:center;color:var(--sub);line-height:1.4}
+.arrow span{display:block;font-size:1.3rem;color:var(--navy);line-height:1}
+.exit{text-align:center;font-size:.84rem;margin-top:.5rem}
+.exit .boxes{margin:.25rem 0}
+.exit .lab{color:var(--navy);font-weight:700}
+.legend{font-size:.8rem;color:var(--sub);margin-top:.6rem}
+.legend span.k{display:inline-block;margin-right:.9rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+/* 表 */
+.tw{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:.86rem;margin:.7rem 0}
+.cmp th,.cmp td{border:1px solid var(--line);padding:.45rem .5rem;text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{background:#f1f5f9;font-size:.77rem;line-height:1.45}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td.d{font-weight:700;background:#f0fdfa;color:var(--teal)}
+/* 手順 */
+.step{border-top:1px solid var(--line);padding:1.1rem 0 .3rem}
+.step h3{margin:0 0 .4rem;display:flex;gap:.55rem;align-items:flex-start}
+.n{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.see{font-size:.85rem;margin:.3rem 0}
+mark{background:none;padding:.05rem 0;border-radius:3px;color:inherit}
+mark.m1{background:var(--c1)}mark.m2{background:var(--c2)}mark.m3{background:var(--c3)}
+.calc{background:#f8fafc;border-radius:8px;padding:.6rem .9rem;font-weight:700;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.miss{border-left:4px solid #dc2626;background:#fef2f2;padding:.55rem .85rem;font-size:.87rem;margin:.6rem 0}
+.miss b{color:var(--red)}
+table.je{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.86rem;background:#f8fafc;border-radius:8px;margin:.6rem 0 .3rem}
+.je td{padding:.3rem .8rem;font-variant-numeric:tabular-nums}
+.je td+td{text-align:right;width:6rem}
+.je .cr{padding-left:2.2rem}
+/* 保存用 */
+#card{border:2px solid var(--teal)}
+#card ol{list-style:none}
+#card li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line)}
+#card li b{display:block}
+#card li p{font-size:.86rem;color:var(--sub);line-height:1.65}
+#card .n{background:var(--teal)}
+.var{border-top:1px solid var(--line);padding:1.1rem 0 .6rem;margin-top:.8rem}
+.var h3{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:480px){.flowrow{grid-template-columns:1fr}.arrow span{transform:rotate(90deg);margin-bottom:.3rem}section{padding:1.15rem .95rem}.cmp th,.cmp td{padding:.4rem .3rem;font-size:.77rem}.je td+td{width:4.6rem;padding-left:.2rem}}
+
+mark.m4{background:#fce7f3}
+.bars,.labs{display:grid;gap:.5rem}
+.bars{align-items:end;margin-top:.6rem}
+.bar{text-align:center;font-size:.76rem;line-height:1.45}
+.bar .v{font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin:0 auto;width:72%;background:#64748b}
+.bar i.hi{background:#f59e0b}.bar i.lo{background:#cbd5e1}
+.labs{border-top:2px solid var(--navy);padding-top:.4rem;font-size:.74rem;line-height:1.5;text-align:center;color:var(--sub)}
+.labs b{display:block;color:var(--ink);font-size:.78rem}
+.cmp td.t,.cmp th.t{text-align:left}
+h1,h2,h3,li b{text-wrap:balance;word-break:auto-phrase}
+.fig+p:not(.legend){margin-top:1rem}
+.cmp tr.sum td{font-weight:700;background:#f8fafc}
+.top{font-size:.85rem;margin-top:.7rem}.top a{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>FAR 解き方解説</p><h1>貸倒引当金：費用と期末残高</h1><p>1問を最後まで解いて、条件が変わっても使える手順を身につけます。</p></div></header>
+<main><div class="wrap">
+<section id="q"><h2>まず、自分で解いてみてください</h2><div class="stem" id="stem">On January 1, Orley Co. had accounts receivable of $200,000 and an <mark data-m="m3">allowance for credit losses of $9,000</mark>. During the year, credit sales were $900,000, and collections were $850,000, excluding recoveries. Orley <mark data-m="m2">wrote off $7,000 of accounts</mark> and <mark data-m="m2">recovered $1,000 of accounts written off in a prior year</mark>.<br><br><mark data-m="m1">At December 31, expected credit losses</mark> were estimated as follows:<br>Current: $200,000, 2%<br>1–60 days past due: $30,000, 10%<br>Over 60 days past due: $13,000, 40%<br><br>What amounts should Orley report?</div><details><summary>和訳を見る</summary><div>Orley社の1月1日の売掛金は$200,000、貸倒引当金は$9,000です。当期の掛売上は$900,000、回収額は$850,000（貸倒れ後の回収を除く）でした。当期に売掛金$7,000を貸倒れとして減らし、前期以前に貸倒れとした$1,000を回収しました。12月31日の予想信用損失は、期日前$200,000の2%、1〜60日遅れ$30,000の10%、60日超の遅れ$13,000の40%と見積もりました。計上する金額はいくらですか。</div></details><div data-quiz="main"></div><button class="ghost" id="skip">解けないので解説を見る</button></section><div id="sol" hidden><section><h2>この問題で問われていること</h2><p>期末にやることは1つです。<strong>期末に必要な引当金の残高</strong>を先に決めて、今の残高との差だけを費用にします。</p><div class="tw"><table class="cmp"><tr><th class="t">引当金</th><th>金額</th></tr><tr><td class="t">期首残高</td><td>9,000</td></tr><tr><td class="t">− 当期の貸倒れ</td><td>7,000</td></tr><tr><td class="t">＋ 過去の貸倒れの回収</td><td>1,000</td></tr><tr><td class="t">＝ 調整前の残高</td><td>3,000</td></tr><tr><td class="t">＋ 当期の費用</td><td>9,200</td></tr><tr class="sum"><td class="t">＝ 期末に必要な残高</td><td>12,200</td></tr></table></div><p>貸倒れが起きたときに費用は出ません。引当金を使って、売掛金を減らすだけです。費用は、将来の損失を見積もった時点で計上しています。</p></section><section><h2>4つの手順で解く</h2><div class="step"><h3><span class="n">1</span>期末に必要な残高を出す</h3><p class="see">問題文：<mark class="m1 en">At December 31, expected credit losses</mark></p><div class="calc">200,000 × 2% ＝ 4,000<br>30,000 × 10% ＝ 3,000<br>13,000 × 40% ＝ 5,200<br>合計 12,200</div><p>期末の売掛金から見積もるので、出てくるのは費用ではなく、引当金の残高です。</p></div><div class="step"><h3><span class="n">2</span>当期の貸倒れと回収を、引当金に反映する</h3><p class="see">問題文：<mark class="m2 en">wrote off $7,000 / recovered $1,000</mark></p><div class="calc">9,000 − 7,000 ＋ 1,000 ＝ 3,000</div><p>貸倒れは引当金を減らし、過去の貸倒れの回収は引当金を増やします。</p><table class="je"><tr><td>Dr. Allowance for credit losses</td><td>7,000</td><td></td></tr><tr><td class="cr">Cr. Accounts receivable</td><td></td><td>7,000</td></tr></table><p class="note">貸倒れ。売掛金の純額は変わりません</p></div><div class="step"><h3><span class="n">3</span>足りない分を、当期の費用にする</h3><p class="see">問題文：<mark class="m3 en">allowance for credit losses of $9,000</mark></p><div class="calc">12,200 − 3,000 ＝ 9,200</div><p>比べる相手は期首の残高ではなく、手順2で動かした後の残高です。</p><table class="je"><tr><td>Dr. Credit loss expense</td><td>9,200</td><td></td></tr><tr><td class="cr">Cr. Allowance for credit losses</td><td></td><td>9,200</td></tr></table><div class="miss"><b>間違えやすい点：</b>期首の $9,000 と比べると、費用が $3,200 になります。</div></div><div class="step"><h3><span class="n">4</span>売掛金から引当金を引いて、純額にする</h3><div class="calc">売掛金 ＝ 200,000 ＋ 900,000 − 850,000 − 7,000 ＝ 243,000<br>純額 ＝ 243,000 − 12,200 ＝ 230,800</div><p>貸倒れにした分は、売掛金からも引きます。年齢別の合計 $243,000 と一致するかも確かめられます。</p></div><p><strong>答え：費用 $9,200、引当金 $12,200、売掛金の純額 $230,800</strong></p></section><section id="card"><h2>解法フォーマット：貸倒引当金</h2><ol><li><span class="n">1</span><div><b>期末に必要な残高を出す</b><p>期末の売掛金 × 予想損失率。出てくるのは残高</p></div></li><li><span class="n">2</span><div><b>当期の貸倒れと回収を、引当金に反映する</b><p>貸倒れは減らす、過去の貸倒れの回収は増やす</p></div></li><li><span class="n">3</span><div><b>足りない分を、当期の費用にする</b><p>必要な残高 − 調整前の残高</p></div></li><li><span class="n">4</span><div><b>売掛金から引当金を引いて、純額にする</b><p>売掛金は、貸倒れの分も減らしておく</p></div></li></ol></section><section><h2>条件を変えて、同じ手順で解く</h2><p>数字の与え方は変わりますが、使う手順は同じ4つです。</p><div class="var"><h3>変化1：引当金がマイナスになっている</h3><div class="stem">On January 1, Orley's allowance for credit losses had a credit balance of $5,000. During the year, Orley wrote off $8,000 of accounts. At December 31, accounts receivable were $150,000, and expected credit losses were estimated at 3% of that balance. What amounts should Orley report?</div><details><summary>和訳を見る</summary><div>Orley社の1月1日の貸倒引当金は、貸方残高$5,000です。当期に売掛金$8,000を貸倒れとして減らしました。12月31日の売掛金は$150,000で、予想信用損失はその3%と見積もりました。計上する金額はいくらですか。</div></details><div data-quiz="v1"></div><details><summary>解説を見る</summary><div>1. 150,000 × 3% ＝ 4,500<br>2. 5,000 − 8,000 ＝ −3,000（借方残高）<br>3. 4,500 −（−3,000）＝ 7,500<br>4. 150,000 − 4,500 ＝ 145,500<br><br>引当金が足りず、借方残高になることもあります。その場合は、マイナスを埋める分も費用に入ります。</div></details></div><div class="var"><h3>変化2：貸倒れの金額を逆算する</h3><div class="stem">Orley's allowance for credit losses was $14,000 on January 1 and $11,000 on December 31. For the year, credit loss expense was $16,000, and Orley recovered $2,000 of accounts previously written off. What was the amount of accounts written off during the year, and by how much did the write-offs reduce net accounts receivable?</div><details><summary>和訳を見る</summary><div>Orley社の貸倒引当金は、1月1日に$14,000、12月31日に$11,000でした。当期の貸倒費用は$16,000で、過去に貸倒れとした$2,000を回収しました。当期に貸倒れとした金額と、その処理で売掛金の純額がいくら減ったかを答えてください。</div></details><div data-quiz="v2"></div><details><summary>解説を見る</summary><div>1. 期末の残高 11,000 は与えられている<br>2. 14,000 ＋ 2,000 − 貸倒れ<br>3. 14,000 ＋ 2,000 ＋ 16,000 − 貸倒れ ＝ 11,000 → 21,000<br>4. 売掛金と引当金が同じだけ減るので、純額への影響は 0</div></details></div><div class="var"><h3>変化3：個別に評価する顧客がいる</h3><div class="stem">At December 31, Orley had accounts receivable of $400,000. One customer that owed $30,000 had filed for bankruptcy, and Orley expected to collect only 20% of that amount, so it evaluated the account individually. Expected credit losses on the remaining receivables were 3%. Before adjustment, the allowance had a credit balance of $15,100. What amounts should Orley report?</div><details><summary>和訳を見る</summary><div>Orley社の12月31日の売掛金は$400,000です。$30,000の売掛金がある顧客1社が破産を申請し、回収できるのは20%だけと見込んだため、個別に評価しました。残りの売掛金の予想信用損失は3%です。調整前の引当金は、貸方残高$15,100でした。計上する金額はいくらですか。</div></details><div data-quiz="v3"></div><details><summary>解説を見る</summary><div>1. 個別 30,000 × 80% ＝ 24,000。残り 370,000 × 3% ＝ 11,100。合計 35,100<br>2. 調整前の残高 15,100（反映済み）<br>3. 35,100 − 15,100 ＝ 20,000<br>4. 400,000 − 35,100 ＝ 364,900<br><br>個別に評価した売掛金は、率を掛けるグループから外します。</div></details></div></section><section><h2>最後に、何も見ずに説明してみてください</h2><p>1. 貸倒れが起きたときに、費用が出ないのはなぜですか。</p><p>2. 期末の売掛金に率を掛けた金額が、費用にならないのはなぜですか。</p><p>3. 貸倒れの処理で、売掛金の純額が変わらないのはなぜですか。</p><details><summary>答えの例を見る</summary><div>1. 損失は見積もった時点で費用にしていて、貸倒れでは引当金を使うだけだからです。<br>2. それは期末に必要な引当金の残高だからです。費用は、今の残高から足りない分だけです。<br>3. 売掛金と引当金が、同じ金額だけ減るからです。</div></details></section></div>
+</div></main>
+<script>
+const Q={"main": {"l": ["Credit loss expense", "Allowance for credit losses, year-end", "Net accounts receivable, year-end"], "a": [9200, 12200, 230800], "w": [[[12200, "期末に必要な残高を、そのまま費用にしています。費用は、足りない分だけです。"], [3200, "期首の残高と比べています。先に、当期の貸倒れと回収を反映します。"], [10200, "過去の貸倒れの回収 $1,000 を引当金に戻していません。"], [11200, "過去の貸倒れの回収を、引当金から引いています。回収したら、引当金を増やします。"], [7000, "当期の貸倒れの金額です。貸倒れは引当金を使うだけで、費用にはなりません。"]], [[3000, "調整前の残高です。期末に必要な $12,200 まで増やします。"], [9200, "当期の費用の金額です。"], [21200, "費用を、期末に必要な残高にして足しています。"]], [[243000, "引当金を引いていません。"], [233800, "引当金の残高ではなく、費用を引いています。"], [240000, "調整前の引当金を引いています。"]]], "tol": 0.001}, "v1": {"l": ["Credit loss expense", "Allowance for credit losses, year-end", "Net accounts receivable, year-end"], "a": [7500, 4500, 145500], "w": [[[4500, "期末に必要な残高です。調整前の残高がマイナスなので、その分も埋めます。"], [1500, "マイナスの残高 $3,000 を引いています。足りない分なので、足します。"], [-500, "期首の残高と比べています。"]], [[7500, "当期の費用です。残高は、期末に必要な $4,500 です。"], [1500, "マイナスの残高の扱いを確認してください。期末に必要な残高は $4,500 です。"]], [[142500, "引当金ではなく、費用を引いています。"], [150000, "引当金を引いていません。"], [137500, "貸倒れを、もう一度引いています。"]]], "tol": 0.001}, "v2": {"l": ["Accounts written off", "Decrease in net accounts receivable from write-offs"], "a": [21000, 0], "w": [[[19000, "過去の貸倒れの回収 $2,000 を足していません。"], [17000, "過去の貸倒れの回収を引いています。引当金を増やすので、足します。"], [15000, "期首と期末の差を引く向きが逆です。引当金は減っています。"]], [[21000, "売掛金と引当金が同じだけ減るので、純額は変わりません。"]]], "tol": 0.001}, "v3": {"l": ["Credit loss expense", "Allowance for credit losses, year-end", "Net accounts receivable, year-end"], "a": [20000, 35100, 364900], "w": [[[35100, "期末に必要な残高です。調整前の残高 $15,100 を引きます。"], [20900, "個別に評価した $30,000 にも3%を掛けています。"], [26000, "破産した顧客の全額を損失にしています。20%は回収できる見込みです。"]], [[36000, "個別に評価した $30,000 にも3%を掛けています。二重になります。"], [11100, "個別に評価した $24,000 を入れていません。"], [41100, "破産した顧客の全額を損失にしています。"], [17100, "回収できる20%を損失にしています。"]], [[380000, "引当金ではなく、費用を引いています。"], [364000, "個別に評価した分にも3%を掛けています。"]]], "tol": 0.001}};
+
+const box$=s=>document.querySelectorAll(s);
+const sol=document.getElementById('sol'),skip=document.getElementById('skip');
+function reveal(){if(!sol)return;sol.hidden=false;skip.hidden=true;box$('#stem mark').forEach(m=>{m.className=m.dataset.m})}
+function num(s){
+ let t=s.normalize('NFKC').replace(/[,$\s]/g,'').replace(/[−–]/g,'-');
+ const neg=/^\(.*\)$/.test(t)||t.startsWith('-');
+ t=t.replace(/[()\-]/g,'');
+ if(t===''||isNaN(t))return null;
+ return neg?-Number(t):Number(t);
+}
+box$('[data-quiz]').forEach(box=>{
+ const k=box.dataset.quiz,q=Q[k],near=(a,b)=>Math.abs(a-b)<=q.tol;
+ box.innerHTML='<table class="ans">'+q.l.map(l=>'<tr><td class="en">'+l+'</td><td>$ <input inputmode="decimal" aria-label="'+l+'"></td></tr>').join('')+'</table><button>答え合わせをする</button><div class="fb" aria-live="polite"></div>';
+ box.querySelector('button').onclick=()=>{
+  let ok=0,out='',blank=0;
+  box.querySelectorAll('input').forEach((el,i)=>{
+   const v=num(el.value);el.className='';
+   if(v===null){blank++;return}
+   if(near(v,q.a[i])){ok++;el.className='ok';return}
+   el.className='ng';
+   const hit=q.w[i].find(x=>near(v,x[0]));
+   const msg=hit?hit[1]:near(-v,q.a[i])?'金額は合っています。プラスの数字で入力してください。':(sol&&k==='main'?'下の解説の手順と、自分の計算を見比べてください。':'4つの手順のどこで数字がずれたかを確認してください。');
+   out+='<div><b>'+q.l[i]+'</b>：'+msg+'</div>';
+  });
+  if(blank)out+='<div>空欄か、数字以外の入力があります。金額がない項目には 0 を入れてください。</div>';
+  if(ok===q.a.length)out='<div class="good">すべて正解です。'+(sol&&k==='main'?'同じ手順で解けていたか、下の解説で確認してください。':'')+'</div>';
+  box.querySelector('.fb').innerHTML=out;
+  if(k==='main'&&!blank)reveal();
+ };
+});
+if(skip)skip.onclick=()=>{reveal();sol.scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>
