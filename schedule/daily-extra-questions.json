@@ -1,4 +1,509 @@
 {
   "_comment": "図解にない論点の毎日問題（週1回まとめて作成・検算済みのものだけ）。形は daily-question-bank.json と同じ。id は extra-YYYYMMDD-n。",
-  "questions": []
+  "questions": [
+    {
+      "id": "extra-20261011-far-1",
+      "subject": "FAR",
+      "slug": "extra-inventory-lcnrv",
+      "topic": "棚卸資産の評価｜FIFOの正味実現可能価額",
+      "text": "Entity A uses the FIFO method. At year-end it holds 1,000 units of a product with a cost of $42 per unit. The estimated selling price is $60 per unit, and the estimated costs of completion and disposal are $22 per unit. What amount of inventory write-down should Entity A recognize?",
+      "choiceA": "$4,000",
+      "choiceB": "$0",
+      "choiceC": "$22,000",
+      "choiceD": "$38,000",
+      "correctAnswer": "A",
+      "explanation": "正解：A（NRV＝$60－$22＝$38。原価$42＞NRV$38なので、1個あたり$4、$4×1,000個＝$4,000の評価損。FIFO・平均原価法は LCNRV（原価と NRV の低い方）で評価する。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "棚卸資産の評価｜FIFOの正味実現可能価額",
+        "conceptBody": "【和訳】\nA社は先入先出法（FIFO）を採用している。期末に1個あたり原価$42の製品を1,000個保有している。見積売価は1個$60、完成および販売にかかる見積費用は1個$22である。A社が認識すべき棚卸資産の評価損はいくらか。",
+        "steps": "NRV＝$60－$22＝$38。原価$42＞NRV$38なので、1個あたり$4、$4×1,000個＝$4,000の評価損。FIFO・平均原価法は LCNRV（原価と NRV の低い方）で評価する。\nB：見積売価だけを原価と比べています。完成・販売費用を引いた NRV と比べる必要があります。\nC：完成・販売費用の合計をそのまま評価損にしています。評価損は原価と NRV の差額です。\nD：NRV の総額を損失にしています。損失は原価と NRV の差額です。",
+        "wrongAnswers": "",
+        "memoryTip": "FIFO・平均原価法は LCNRV。NRV は売価から完成・販売費用を引いた額で、売価そのものとは比べない。"
+      }
+    },
+    {
+      "id": "extra-20261011-far-2",
+      "subject": "FAR",
+      "slug": "extra-inventory-lcnrv",
+      "topic": "棚卸資産の評価｜LIFOのLCM（市場価額の上限・下限）",
+      "text": "Entity B uses the LIFO method, so inventory is measured at the lower of cost or market. For one product, cost is $100 per unit, replacement cost is $85, net realizable value (NRV) is $95, and NRV less a normal profit margin of $12 is $83. Ending inventory is 500 units. What is the carrying amount of the inventory?",
+      "choiceA": "$50,000",
+      "choiceB": "$42,500",
+      "choiceC": "$47,500",
+      "choiceD": "$41,500",
+      "correctAnswer": "B",
+      "explanation": "正解：B（市場価額＝上限（NRV $95）・下限（$83）・再調達原価（$85）の中間値＝$85。原価$100と比べて低い$85で評価し、$85×500個＝$42,500。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "棚卸資産の評価｜LIFOのLCM（市場価額の上限・下限）",
+        "conceptBody": "【和訳】\nB社は後入先出法（LIFO）を採用しており、棚卸資産は原価と市場価額の低い方で評価する。ある製品について、原価は1個$100、再調達原価は$85、正味実現可能価額（NRV）は$95、NRVから通常の利益相当額$12を引いた額は$83である。期末在庫は500個である。棚卸資産の帳簿価額はいくらか。",
+        "steps": "市場価額＝上限（NRV $95）・下限（$83）・再調達原価（$85）の中間値＝$85。原価$100と比べて低い$85で評価し、$85×500個＝$42,500。\nA：原価で据え置いています。LIFO は LCM が適用され、市場価額が原価より低ければ切り下げます。\nC：市場価額に NRV（上限）を選んでいます。市場は上限・下限・再調達原価の真ん中の値です。\nD：下限（$83）を選んでいます。再調達原価$85は下限と上限の間にあるので、市場価額は$85です。",
+        "wrongAnswers": "",
+        "memoryTip": "LIFO・小売法は LCM。市場価額は上限・下限・再調達原価の中間値で、そのあと原価と比べる。"
+      }
+    },
+    {
+      "id": "extra-20261011-far-3",
+      "subject": "FAR",
+      "slug": "extra-eps",
+      "topic": "EPS｜自己株式法（オプション）",
+      "text": "During the year, Entity C had net income of $900,000 and 400,000 weighted-average common shares outstanding. It had no preferred stock. Throughout the year, 50,000 stock options were outstanding, each exercisable for one common share at $30. Assume all options are vested and there are no other assumed proceeds or potentially dilutive instruments. The average market price of the common stock during the year was $40. Using the treasury stock method, what is diluted earnings per share (rounded to the nearest cent)?",
+      "choiceA": "$2.25",
+      "choiceB": "$2.00",
+      "choiceC": "$2.18",
+      "choiceD": "$2.12",
+      "correctAnswer": "C",
+      "explanation": "正解：C（行使代金＝50,000×$30＝$1,500,000。平均株価$40で買い戻せる株数＝37,500株。追加株式＝50,000－37,500＝12,500株。希薄化後EPS＝$900,000÷412,500株＝$2.18。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "EPS｜自己株式法（オプション）",
+        "conceptBody": "【和訳】\nC社の当期純利益は$900,000、加重平均普通株式数は400,000株であった。優先株式はない。期中ずっと、行使価格$30のストックオプション50,000個が未行使で残っていた。期中の普通株式の平均市場価格は$40であった。自己株式法を用いた場合の希薄化後EPS（セント未満四捨五入）はいくらか。 オプション1個で普通株式1株を取得でき、すべて権利確定済みで、他のみなし行使収入や潜在株式はないものとします。",
+        "steps": "行使代金＝50,000×$30＝$1,500,000。平均株価$40で買い戻せる株数＝37,500株。追加株式＝50,000－37,500＝12,500株。希薄化後EPS＝$900,000÷412,500株＝$2.18。\nA：基本的EPSです。オプションは行使価格が平均株価より低く希薄化効果があるため、含めます。\nB：オプション50,000株を全部、追加株式として足しています（900,000÷450,000）。自己株式法では行使代金で買い戻す分を引きます。\nD：追加株式を25,000株としています（誤り）。正しい追加株式は50,000－（50,000×$30÷$40）＝12,500株です。",
+        "wrongAnswers": "",
+        "memoryTip": "自己株式法の追加株式＝オプション数×（平均株価－行使価格）÷平均株価。行使価格が平均株価より高ければ含めない。"
+      }
+    },
+    {
+      "id": "extra-20261011-far-4",
+      "subject": "FAR",
+      "slug": "extra-eps",
+      "topic": "EPS｜株式分割の遡及と累積優先配当",
+      "text": "Entity D had net income of $1,500,000. On January 1 it had 200,000 common shares outstanding. On July 1 it issued 60,000 additional shares for cash. On October 1 it effected a 2-for-1 stock split. It also has cumulative preferred stock with annual dividends of $100,000, which were not declared during the year. What is basic earnings per share (rounded to the nearest cent)?",
+      "choiceA": "$3.26",
+      "choiceB": "$6.09",
+      "choiceC": "$2.69",
+      "choiceD": "$3.04",
+      "correctAnswer": "D",
+      "explanation": "正解：D（加重平均（分割前ベース）＝200,000＋60,000×6/12＝230,000株。2対1の分割を遡及して460,000株。分子＝$1,500,000－$100,000＝$1,400,000。EPS＝$1,400,000÷460,000＝$3.04。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "EPS｜株式分割の遡及と累積優先配当",
+        "conceptBody": "【和訳】\nD社の当期純利益は$1,500,000である。1月1日の発行済普通株式は200,000株で、7月1日に現金で60,000株を追加発行し、10月1日に2対1の株式分割を行った。年間配当$100,000の累積的優先株式もあるが、当期は配当が宣言されなかった。基本的EPS（セント未満四捨五入）はいくらか。",
+        "steps": "加重平均（分割前ベース）＝200,000＋60,000×6/12＝230,000株。2対1の分割を遡及して460,000株。分子＝$1,500,000－$100,000＝$1,400,000。EPS＝$1,400,000÷460,000＝$3.04。\nA：優先配当を引いていません（1,500,000÷460,000）。累積的優先株式の当期分は、宣言の有無にかかわらず控除します。\nB：株式分割を遡及していません（1,400,000÷230,000）。分割は期首に行われたものとして全体に反映します。\nC：7月の発行を期間按分せず、260,000株×2＝520,000株としています（1,400,000÷520,000）。",
+        "wrongAnswers": "",
+        "memoryTip": "株式分割・株式配当は期首から行われたものとして遡及。累積的優先配当は未宣言でも当期分を分子から引く。"
+      }
+    },
+    {
+      "id": "extra-20261011-far-5",
+      "subject": "FAR",
+      "slug": "extra-debt-securities",
+      "topic": "債務証券｜AFSの信用損失とOCI",
+      "text": "Entity E classified a debt security as available-for-sale. At year-end its amortized cost is $500,000 and its fair value is $460,000. Entity E has no intent to sell and it is not more likely than not that it will be required to sell the security. Entity E estimates the credit loss portion of the decline to be $15,000. Ignoring income taxes, what pre-tax amount is reported in other comprehensive income (OCI) for the unrealized loss?",
+      "choiceA": "$25,000",
+      "choiceB": "$40,000",
+      "choiceC": "$15,000",
+      "choiceD": "$0",
+      "correctAnswer": "A",
+      "explanation": "正解：A（下落額＝$500,000－$460,000＝$40,000。信用損失$15,000は引当金として純利益（信用損失費用）に計上し、残り$25,000をOCIに計上する。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "債務証券｜AFSの信用損失とOCI",
+        "conceptBody": "【和訳】\nE社は債務証券をAFS（売却可能）に分類している。期末の償却原価は$500,000、公正価値は$460,000である。E社に売却する意図はなく、売却を要求される可能性が高いともいえない。E社は下落額のうち信用損失部分を$15,000と見積もっている。法人税を無視した場合、未実現損失としてOCI（その他の包括利益）に計上される税引前の金額はいくらか。",
+        "steps": "下落額＝$500,000－$460,000＝$40,000。信用損失$15,000は引当金として純利益（信用損失費用）に計上し、残り$25,000をOCIに計上する。\nB：下落額の全額です。信用損失部分は引当金（信用損失費用）として純利益に計上し、OCI には残りだけを計上します。\nC：信用損失部分の金額です。これは純利益側に計上する分で、OCI は残りの部分です。\nD：売却意図がないからといって OCI が不要になるわけではありません。信用損失以外の下落は OCI に計上します。",
+        "wrongAnswers": "",
+        "memoryTip": "AFS の下落は、信用損失部分＝引当金（純利益）、それ以外＝OCI。引当金の上限は公正価値が償却原価を下回る額。"
+      }
+    },
+    {
+      "id": "extra-20261011-far-6",
+      "subject": "FAR",
+      "slug": "extra-debt-securities",
+      "topic": "債務証券｜AFSの公正価値変動",
+      "text": "Entity F purchased a debt security for $400,000 on January 1, Year 1, and classified it as available-for-sale. There is no premium or discount, and no credit loss. The fair value was $415,000 at December 31, Year 1, and $405,000 at December 31, Year 2. Ignoring income taxes, what is the effect on OCI for Year 2?",
+      "choiceA": "$5,000 decrease",
+      "choiceB": "$10,000 decrease",
+      "choiceC": "$15,000 decrease",
+      "choiceD": "No effect on OCI; a $10,000 loss in net income",
+      "correctAnswer": "B",
+      "explanation": "正解：B（第2年度の公正価値の変動＝$405,000－$415,000＝△$10,000。AFS の未実現損益は OCI に計上するので、第2年度の OCI は$10,000の減少。期末の AOCI 残高は$5,000（利益側）。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "債務証券｜AFSの公正価値変動",
+        "conceptBody": "【和訳】\nF社は第1年度の1月1日に債務証券を$400,000で取得し、AFSに分類した。プレミアム・ディスカウントはなく、信用損失もない。公正価値は第1年度末が$415,000、第2年度末が$405,000であった。法人税を無視した場合、第2年度のOCIへの影響はいくらか。",
+        "steps": "第2年度の公正価値の変動＝$405,000－$415,000＝△$10,000。AFS の未実現損益は OCI に計上するので、第2年度の OCI は$10,000の減少。期末の AOCI 残高は$5,000（利益側）。\nA：取得原価と第2年度末の公正価値の差額です。第2年度の変動は、前年度末の公正価値からの差額で測ります。\nC：第1年度の評価益全額を取り消しています。第2年度の変動は$415,000→$405,000の$10,000だけです。\nD：トレーディング証券の扱いです。AFS の未実現損益は OCI に計上します。",
+        "wrongAnswers": "",
+        "memoryTip": "AFS は公正価値評価。当期の OCI は、前期末の公正価値からの変動額。"
+      }
+    },
+    {
+      "id": "extra-20261011-far-7",
+      "subject": "FAR",
+      "slug": "extra-business-combination",
+      "topic": "企業結合｜のれんの計算（100%取得）",
+      "text": "Entity G acquired 100% of Entity T for $900,000 cash. At the acquisition date, the fair value of T's identifiable assets was $1,100,000 and the fair value of T's liabilities was $400,000. G also paid $30,000 of legal fees related to the acquisition. What amount of goodwill should G recognize? Assume the acquired entity is a business and the acquisition method applies; no accounting alternative is elected.",
+      "choiceA": "$230,000",
+      "choiceB": "$0",
+      "choiceC": "$200,000",
+      "choiceD": "$500,000",
+      "correctAnswer": "C",
+      "explanation": "正解：C（識別可能純資産の公正価値＝$1,100,000－$400,000＝$700,000。のれん＝移転対価$900,000－$700,000＝$200,000。取得関連費用$30,000は費用処理。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "企業結合｜のれんの計算（100%取得）",
+        "conceptBody": "【和訳】\nG社は現金$900,000でT社の株式を100%取得した。取得日におけるT社の識別可能資産の公正価値は$1,100,000、負債の公正価値は$400,000であった。G社は取得に関する弁護士費用$30,000も支払った。G社が認識すべきのれんはいくらか。 取得対象は事業に該当し、取得法を適用し、代替的な会計処理は選択していないものとします。",
+        "steps": "識別可能純資産の公正価値＝$1,100,000－$400,000＝$700,000。のれん＝移転対価$900,000－$700,000＝$200,000。取得関連費用$30,000は費用処理。\nA：弁護士費用をのれんに含めています。取得関連費用は発生時の費用で、対価に含めません。\nB：のれんを認識しないと考えています。対価$900,000が識別可能純資産$700,000を上回る分がのれんです。\nD：負債だけを引いています（900,000－400,000）。引くのは識別可能資産と負債の差額、つまり純資産の公正価値です。",
+        "wrongAnswers": "",
+        "memoryTip": "のれん＝移転対価＋非支配持分の公正価値－識別可能純資産の公正価値。取得関連費用は対価に入れない。"
+      }
+    },
+    {
+      "id": "extra-20261011-far-8",
+      "subject": "FAR",
+      "slug": "extra-business-combination",
+      "topic": "企業結合｜非支配持分がある場合ののれん",
+      "text": "Entity H acquired 80% of Entity S for $720,000 cash. The fair value of the 20% noncontrolling interest at the acquisition date was $170,000. The fair value of S's identifiable net assets was $800,000. Under U.S. GAAP, what amount of goodwill should H report in the consolidated financial statements? Assume the acquired entity is a business and the acquisition method applies; no accounting alternative is elected.",
+      "choiceA": "$80,000",
+      "choiceB": "$80,000 bargain purchase gain",
+      "choiceC": "$250,000",
+      "choiceD": "$90,000",
+      "correctAnswer": "D",
+      "explanation": "正解：D（のれん＝移転対価$720,000＋非支配持分の公正価値$170,000－識別可能純資産$800,000＝$90,000。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "企業結合｜非支配持分がある場合ののれん",
+        "conceptBody": "【和訳】\nH社はS社の株式の80%を現金$720,000で取得した。取得日における20%の非支配持分の公正価値は$170,000であった。S社の識別可能純資産の公正価値は$800,000であった。米国会計基準では、H社の連結財務諸表に計上されるのれんはいくらか。 取得対象は事業に該当し、取得法を適用し、代替的な会計処理は選択していないものとします。",
+        "steps": "のれん＝移転対価$720,000＋非支配持分の公正価値$170,000－識別可能純資産$800,000＝$90,000。\nA：非支配持分を純資産の持分割合（20%）で測った場合の計算です（720,000－80%×800,000）。米国基準では非支配持分は公正価値で測ります。\nB：非支配持分を無視して対価$720,000と純資産$800,000だけを比べています。\nC：純資産の80%（$640,000）しか引いていません（720,000＋170,000－640,000）。引くのは純資産の100%です。",
+        "wrongAnswers": "",
+        "memoryTip": "米国基準の非支配持分は公正価値で測るので、のれんは親の持分に限らず全体（full goodwill）。"
+      }
+    },
+    {
+      "id": "extra-20261011-far-9",
+      "subject": "FAR",
+      "slug": "extra-nfp-contributions",
+      "topic": "非営利｜無条件の約束（将来受取）",
+      "text": "On December 20, Year 1, a donor made an unconditional promise to give a not-for-profit organization $100,000, payable in Year 2. The donor did not impose any purpose restriction. Ignore present value discounting. How should the organization report the promise at December 31, Year 1?",
+      "choiceA": "A $100,000 receivable and contribution revenue with donor restrictions",
+      "choiceB": "A $100,000 receivable and contribution revenue without donor restrictions",
+      "choiceC": "A $100,000 deferred revenue liability",
+      "choiceD": "No recognition until cash is received in Year 2",
+      "correctAnswer": "A",
+      "explanation": "正解：A（無条件の約束は受け取った時点で受取約束（資産）と収益を認識する。支払が将来の期にあるため時期の制限付きとなり、「寄付者による制限のある純資産」に分類する（第2年度に制限が解除される）。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "非営利｜無条件の約束（将来受取）",
+        "conceptBody": "【和訳】\n第1年度の12月20日、寄付者は非営利組織に対し、第2年度に支払う$100,000を無条件で約束した。寄付者は使途の制限を付けていない。現在価値への割引は無視する。この組織は第1年度末にこの約束をどう報告するか。",
+        "steps": "無条件の約束は受け取った時点で受取約束（資産）と収益を認識する。支払が将来の期にあるため時期の制限付きとなり、「寄付者による制限のある純資産」に分類する（第2年度に制限が解除される）。\nB：時期の制限が付いた扱いになるため、制限のある純資産です。受取時期が将来の約束は、時の経過で制限が解除されるまで制限付きとなります。\nC：無条件の約束は条件付きではないので負債にしません。約束を受けた時点で収益を認識します。\nD：無条件の約束は現金受取を待たず、約束を受けた時点で認識します。",
+        "wrongAnswers": "",
+        "memoryTip": "無条件の約束＝即時に収益認識。将来期の入金予定は時期制限で「制限あり」。条件付きなら認識を待つ。"
+      }
+    },
+    {
+      "id": "extra-20261011-far-10",
+      "subject": "FAR",
+      "slug": "extra-nfp-contributions",
+      "topic": "非営利｜条件付き寄付（バリアと返還請求権）",
+      "text": "A not-for-profit organization received a $200,000 grant in cash. The grant agreement requires the organization to incur qualifying program expenses before it may keep the funds, and unspent funds must be returned to the grantor. By year-end the organization had incurred $120,000 of qualifying expenses. What amount of contribution revenue should the organization recognize for the year?",
+      "choiceA": "$200,000",
+      "choiceB": "$120,000",
+      "choiceC": "$80,000",
+      "choiceD": "$0",
+      "correctAnswer": "B",
+      "explanation": "正解：B（資金の保持にはバリア（適格費用の支出）と返還請求権があるので条件付き寄付。条件を満たした$120,000を収益に認識し、未達成の$80,000は払戻義務のある前受金（負債）として残す。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "非営利｜条件付き寄付（バリアと返還請求権）",
+        "conceptBody": "【和訳】\n非営利組織が$200,000の補助金を現金で受け取った。補助金契約では、使う前に適格なプログラム費用を支出することが資金を保持する条件で、未使用分は寄付者に返還する必要がある。期末までに適格費用$120,000が支出された。当期に認識すべき寄付収益はいくらか。",
+        "steps": "資金の保持にはバリア（適格費用の支出）と返還請求権があるので条件付き寄付。条件を満たした$120,000を収益に認識し、未達成の$80,000は払戻義務のある前受金（負債）として残す。\nA：受領額全額を収益にしています。この補助金は条件付きで、条件を満たした分だけを収益にします。\nC：残りの未使用額です。これは収益ではなく、返還義務のある残高（払戻義務のある前受金）です。\nD：条件が一部満たされていれば、その分は収益にします。全部が満たされるまで待つ必要はありません。",
+        "wrongAnswers": "",
+        "memoryTip": "条件付き＝バリア＋返還請求権。受け取った現金でも、条件が満たされた分だけ収益。残りは負債。"
+      }
+    },
+    {
+      "id": "extra-20261011-far-11",
+      "subject": "FAR",
+      "slug": "extra-loss-contingency",
+      "topic": "偶発損失｜損失の範囲",
+      "text": "Entity J is the defendant in a lawsuit. At year-end, its attorneys believe an unfavorable outcome is probable, and the loss is estimated within a range of $200,000 to $500,000. No amount within the range is a better estimate than any other. What amount should Entity J accrue at year-end?",
+      "choiceA": "$0; disclosure only",
+      "choiceB": "$350,000",
+      "choiceC": "$200,000",
+      "choiceD": "$500,000",
+      "correctAnswer": "C",
+      "explanation": "正解：C（損失が probable で金額を合理的に見積もれる場合は計上する。範囲内に最善の見積りがなければ最低額の$200,000を計上し、追加で生じうる損失は注記で開示する。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "偶発損失｜損失の範囲",
+        "conceptBody": "【和訳】\nJ社は訴訟の被告である。期末時点で、弁護士は敗訴の可能性が高い（probable）とみており、損失は$200,000〜$500,000の範囲と見積もられる。範囲内で最も良い見積りといえる金額はない。J社が期末に計上すべき負債はいくらか。",
+        "steps": "損失が probable で金額を合理的に見積もれる場合は計上する。範囲内に最善の見積りがなければ最低額の$200,000を計上し、追加で生じうる損失は注記で開示する。\nA：注記のみとなるのは、損失の可能性が合理的に起こりうる（reasonably possible）ときです。probable で金額を見積もれるなら計上します。\nB：範囲の中間値です。範囲内に最善の見積りがない場合は、最低額を計上します。\nD：範囲の上限です。最低額だけを計上し、上限との差額は注記で開示します。",
+        "wrongAnswers": "",
+        "memoryTip": "probable＋見積可能→計上、範囲に最善値なし→最低額。reasonably possible→注記のみ。"
+      }
+    },
+    {
+      "id": "extra-20261011-far-12",
+      "subject": "FAR",
+      "slug": "extra-loss-contingency",
+      "topic": "偶発損失｜保険による回収",
+      "text": "Entity K is a defendant in a lawsuit and concludes that a loss of $80,000 is probable and can be reasonably estimated. Its insurer has acknowledged coverage in writing, and recovery of $50,000 of the loss is probable. What is the net effect on K's pre-tax income for the year?",
+      "choiceA": "$80,000 decrease",
+      "choiceB": "$50,000 decrease",
+      "choiceC": "No effect",
+      "choiceD": "$30,000 decrease",
+      "correctAnswer": "D",
+      "explanation": "正解：D（損失の負債$80,000を計上し、回収が probable なので回収債権$50,000を別の資産として認識する（貸借対照表では相殺しない）。損益への影響は$80,000－$50,000＝$30,000の減少。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "偶発損失｜保険による回収",
+        "conceptBody": "【和訳】\nK社は訴訟の被告で、$80,000の損失が probable で合理的に見積もれると判断した。保険会社は書面で補償を認めており、損失のうち$50,000の回収は probable である。当期のK社の税引前利益への純影響はいくらか。",
+        "steps": "損失の負債$80,000を計上し、回収が probable なので回収債権$50,000を別の資産として認識する（貸借対照表では相殺しない）。損益への影響は$80,000－$50,000＝$30,000の減少。\nA：保険回収を考慮していません。回収が probable であれば、回収債権を別の資産として認識し、損益に反映します。\nB：回収額だけを損益に反映しています。損失の見積額から回収額を引いた額が損益への影響です。\nC：損失の計上と回収の認識が相殺されると考えていますが、回収額は損失の一部（$50,000）なので、差額$30,000が残ります。",
+        "wrongAnswers": "",
+        "memoryTip": "回収債権は損失額が上限。貸借対照表は総額、損益計算書は純額で表示できる。"
+      }
+    },
+    {
+      "id": "extra-20261011-aud-1",
+      "subject": "AUD",
+      "slug": "extra-attribute-sampling",
+      "topic": "属性サンプリング｜サンプル数を動かす要因",
+      "text": "An auditor is using attribute sampling to test a control. Assuming all other factors remain unchanged, which change would increase the required sample size?",
+      "choiceA": "Decrease the tolerable deviation rate from 8% to 5%",
+      "choiceB": "Increase the allowable risk of assessing control risk too low",
+      "choiceC": "Increase the tolerable deviation rate from 8% to 12%",
+      "choiceD": "Decrease the expected population deviation rate from 3% to 1%",
+      "correctAnswer": "A",
+      "explanation": "正解：A（許容逸脱率が低いほど、より精度の高い結論が必要になり、サンプル数は増える。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "属性サンプリング｜サンプル数を動かす要因",
+        "conceptBody": "【和訳】\n監査人は統制のテストに属性サンプリングを用いている。ほかの条件が同じとして、必要なサンプル数が増えるのはどの変更か。",
+        "steps": "許容逸脱率が低いほど、より精度の高い結論が必要になり、サンプル数は増える。\nB：許容するリスクを上げると、少ないサンプルで済みます。サンプル数は減ります。\nC：許容できる逸脱が増えるので、少ないサンプルで結論を出せます。サンプル数は減ります。\nD：予想される逸脱が少ないほど、少ないサンプルで済みます。サンプル数は減ります。",
+        "wrongAnswers": "",
+        "memoryTip": "サンプル数は、許容逸脱率が低い・予想逸脱率が高い・許容リスクが低いほど増える。"
+      }
+    },
+    {
+      "id": "extra-20261011-aud-2",
+      "subject": "AUD",
+      "slug": "extra-attribute-sampling",
+      "topic": "属性サンプリング｜結果の評価",
+      "text": "An auditor tested 100 items in a sample for a control and found 4 deviations. The tolerable deviation rate is 6%. Based on the sample results and the auditor's risk level, the computed upper deviation limit is 8.2%. What should the auditor conclude?",
+      "choiceA": "Planned reliance is supported because the 4% sample deviation rate is below 6%",
+      "choiceB": "Planned reliance is not supported because the 8.2% upper deviation limit exceeds 6%",
+      "choiceC": "Controls operate effectively because the upper limit exceeds the sample rate",
+      "choiceD": "Substantive procedures may be reduced because deviations are below 10%",
+      "correctAnswer": "B",
+      "explanation": "正解：B（UDL（8.2%）＞許容逸脱率（6%）なので、統制リスクを低く評価する前提は支持されない。統制リスクの評価を引き上げ、実証手続の範囲を広げる。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "属性サンプリング｜結果の評価",
+        "conceptBody": "【和訳】\n監査人は統制のテストで100件をサンプルとして抽出し、逸脱が4件あった。許容逸脱率は6%である。サンプル結果と監査人のリスク水準から計算した逸脱率の上限（UDL）は8.2%であった。監査人はどう結論づけるべきか。",
+        "steps": "UDL（8.2%）＞許容逸脱率（6%）なので、統制リスクを低く評価する前提は支持されない。統制リスクの評価を引き上げ、実証手続の範囲を広げる。\nA：標本の逸脱率ではなく、UDL を許容逸脱率と比べます。\nC：UDL は常に標本逸脱率を上回ります。比べる相手は許容逸脱率です。\nD：統制に依拠できないなら、実証手続を減らすのでなく、増やす方向になります。",
+        "wrongAnswers": "",
+        "memoryTip": "属性サンプリングは UDL と許容逸脱率を比べる。UDL が許容逸脱率以下なら依拠できる。"
+      }
+    },
+    {
+      "id": "extra-20261011-aud-3",
+      "subject": "AUD",
+      "slug": "extra-ar-confirmation",
+      "topic": "売掛金の確認｜積極的確認の無回答",
+      "text": "Under AICPA standards, an auditor sent positive confirmation requests for accounts receivable. Some customers did not respond to either the first or second request. Which procedure is most appropriate for those accounts? Assume a direct response is not necessary to obtain sufficient appropriate audit evidence.",
+      "choiceA": "Treat nonresponses as agreement and perform no further procedures",
+      "choiceB": "Resend the requests as negative confirmations",
+      "choiceC": "Perform alternative procedures, such as examining subsequent cash receipts and shipping documents",
+      "choiceD": "Accept oral assurances from management as a substitute for direct responses",
+      "correctAnswer": "C",
+      "explanation": "正解：C（積極的確認状の無回答には、後日の入金、出荷書類、売上請求書などを調べる代替手続で、実在性と評価の証拠を得る。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "売掛金の確認｜積極的確認の無回答",
+        "conceptBody": "【和訳】\n監査人は売掛金に積極的確認状を送付した。一部の得意先は、1回目の依頼にも2回目の依頼にも回答しなかった。これらの残高に対して最も適切な手続はどれか。 AICPA基準を適用し、十分かつ適切な証拠の入手に直接回答が不可欠な状況ではないものとします。",
+        "steps": "積極的確認状の無回答には、後日の入金、出荷書類、売上請求書などを調べる代替手続で、実在性と評価の証拠を得る。\nA：無回答自体は残高の正しさの証拠になりません。積極的確認状の無回答は、代替手続で証拠を得る必要があります。\nB：無回答の先に消極的確認状を送っても、証拠の質は上がりません。\nD：経営者の口頭説明だけでは、外部回答に代わる十分な証拠になりません。",
+        "wrongAnswers": "",
+        "memoryTip": "積極的確認の無回答には代替手続を検討します。消極的確認の無回答も、それ自体で残高の正しさを証明するものではありません。"
+      }
+    },
+    {
+      "id": "extra-20261011-aud-4",
+      "subject": "AUD",
+      "slug": "extra-ar-confirmation",
+      "topic": "売掛金の確認｜消極的確認が適切な場面",
+      "text": "Under AICPA AU-C 505 before adoption of SAS No. 150, in which situation may negative accounts receivable confirmations be used as the sole substantive audit procedure for the relevant assertion?",
+      "choiceA": "High assessed risk and large balances",
+      "choiceB": "A few customers with predominantly large balances",
+      "choiceC": "Recipients are unlikely to consider the requests carefully",
+      "choiceD": "Low assessed risk supported by tested effective controls; many small homogeneous balances; a very low expected exception rate; no reason to expect recipients to disregard requests",
+      "correctAnswer": "D",
+      "explanation": "正解：D（唯一の実証手続として用いるには、低い重要な虚偽表示リスクと関連統制の有効な運用の証拠、少額で同質な多数の残高、非常に低い予想例外率、受取人が依頼を無視すると考える事情がないことが必要です。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "売掛金の確認｜消極的確認が適切な場面",
+        "conceptBody": "【和訳】\nSAS第150号を適用する前のAICPA AU-C 505において、関連アサーションに対する唯一の実証手続として売掛金の消極的確認を用いることができる状況はどれですか。",
+        "steps": "唯一の実証手続として用いるには、低い重要な虚偽表示リスクと関連統制の有効な運用の証拠、少額で同質な多数の残高、非常に低い予想例外率、受取人が依頼を無視すると考える事情がないことが必要です。\nA：リスクが高く、大口残高であるため条件を満たしません。\nB：少額で同質な多数の残高という条件を満たしません。\nC：受取人が依頼を検討しない見込みでは条件を満たしません。",
+        "wrongAnswers": "",
+        "memoryTip": "消極的確認だけに依拠する場合の条件をまとめて確認します。PCAOB基準や将来適用基準と区別します。"
+      }
+    },
+    {
+      "id": "extra-20261011-aud-5",
+      "subject": "AUD",
+      "slug": "extra-control-deficiencies",
+      "topic": "内部統制の不備｜重要な欠陥（PCAOB）",
+      "text": "In an integrated audit of an issuer under PCAOB standards, an auditor identifies a deficiency in internal control over financial reporting. There is a reasonable possibility that a material misstatement of the annual or interim financial statements will not be prevented or detected on a timely basis. How should the auditor classify the deficiency?",
+      "choiceA": "Material weakness",
+      "choiceB": "Significant deficiency",
+      "choiceC": "Control deficiency that is neither a significant deficiency nor a material weakness",
+      "choiceD": "Significant deficiency; a material weakness exists only if a material misstatement is probable",
+      "correctAnswer": "A",
+      "explanation": "正解：A（重要な虚偽表示が適時に防止・発見されない合理的な可能性（reasonable possibility）がある不備は、重要な欠陥。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "内部統制の不備｜重要な欠陥（PCAOB）",
+        "conceptBody": "【和訳】\nPCAOB基準による公開企業の統合監査で、監査人は財務報告に係る内部統制の不備を識別した。年度または中間の財務諸表の重要な虚偽表示が、適時に防止または発見されない合理的な可能性がある。監査人はこの不備をどう分類するか。",
+        "steps": "重要な虚偽表示が適時に防止・発見されない合理的な可能性（reasonable possibility）がある不備は、重要な欠陥。\nB：重大な不備は、重要な欠陥より程度は軽いが、監督者の注意を払う価値がある不備です。重要な虚偽表示の合理的な可能性がある場合は重要な欠陥です。\nC：重要な虚偽表示の合理的な可能性があるなら、単なる不備ではなく重要な欠陥です。\nD：重要な欠陥の判断基準は probable ではなく「合理的な可能性（reasonable possibility）」です。",
+        "wrongAnswers": "",
+        "memoryTip": "重要な欠陥＝重要な虚偽表示の合理的な可能性。重大な不備はそれより軽いが注意に値する不備。"
+      }
+    },
+    {
+      "id": "extra-20261011-aud-6",
+      "subject": "AUD",
+      "slug": "extra-control-deficiencies",
+      "topic": "内部統制の不備｜伝達の要件（AICPA）",
+      "text": "Under AICPA standards (AU-C 265) in the audit of a nonissuer, which communication about control deficiencies is required in writing?",
+      "choiceA": "Only material weaknesses; significant deficiencies may be communicated orally",
+      "choiceB": "Significant deficiencies and material weaknesses to those charged with governance",
+      "choiceC": "All identified control deficiencies to those charged with governance",
+      "choiceD": "Only to management; written communication to those charged with governance is required only for issuers",
+      "correctAnswer": "B",
+      "explanation": "正解：B（AU-C 265 は、重大な不備と重要な欠陥を統治責任者に書面で伝達することを求める。そのほかの不備のうち、経営者の注意に値するものも経営者に伝達します。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "内部統制の不備｜伝達の要件（AICPA）",
+        "conceptBody": "【和訳】\nAICPA基準（AU-C 265）による非公開企業の監査で、内部統制の不備について書面での伝達が求められるのはどれか。",
+        "steps": "AU-C 265 は、重大な不備と重要な欠陥を統治責任者に書面で伝達することを求める。そのほかの不備のうち、経営者の注意に値するものも経営者に伝達します。\nA：重大な不備も、重要な欠陥と同様に書面で伝達が必要です。\nC：すべての不備を統治責任者へ書面で伝える必要はありません。そのほかの不備のうち経営者の注意に値するものは経営者に伝達し、書面か口頭かは監査人が判断します。\nD：非公開企業でも、重大な不備と重要な欠陥は統治責任者に書面で伝達します。",
+        "wrongAnswers": "",
+        "memoryTip": "非公開企業でも、重大な不備と重要な欠陥は書面で統治責任者へ。"
+      }
+    },
+    {
+      "id": "extra-20261011-aud-7",
+      "subject": "AUD",
+      "slug": "extra-report-paragraphs",
+      "topic": "監査報告書｜強調事項区分",
+      "text": "Under AICPA standards, an auditor wants to draw users' attention to a matter that is appropriately presented and disclosed in the financial statements and is fundamental to users' understanding of them. What is the effect of including an emphasis-of-matter paragraph on the auditor's opinion?",
+      "choiceA": "It changes the opinion to qualified",
+      "choiceB": "It changes the opinion to adverse",
+      "choiceC": "It does not modify the opinion; the report includes an emphasis-of-matter paragraph",
+      "choiceD": "It changes the opinion to a disclaimer",
+      "correctAnswer": "C",
+      "explanation": "正解：C（強調事項区分を追加すること自体は、監査意見を修正する理由になりません。既に別の理由で修正された意見がある場合にも、この区分はその意見を無限定意見に変えません。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "監査報告書｜強調事項区分",
+        "conceptBody": "【和訳】\nAICPA基準で、監査人は、財務諸表に適切に表示・開示されており、利用者の理解に根本的に重要な事項に注意を向けさせたいと考えている。強調事項区分を設けることは、監査意見にどう影響するか。",
+        "steps": "強調事項区分は、財務諸表に適切に開示された事項を強調するもので、強調事項区分を付けること自体では意見は修正されません。\nA：適切に開示された事項の強調は、意見の修正の理由になりません。\nB：不適正意見は、財務諸表が広範に誤っているときの意見です。強調事項とは関係しません。\nD：意見差控えには、証拠を入手できず、その影響が重要かつ広範な場合などの要件があります。",
+        "wrongAnswers": "",
+        "memoryTip": "強調事項＝開示済みの事項を強調するだけ。意見の種類は変わらない。"
+      }
+    },
+    {
+      "id": "extra-20261011-aud-8",
+      "subject": "AUD",
+      "slug": "extra-report-paragraphs",
+      "topic": "監査報告書｜CAM（PCAOB）",
+      "text": "Under PCAOB standards, which of the following describes a critical audit matter (CAM)?",
+      "choiceA": "All matters discussed with management",
+      "choiceB": "Only matters that cause a modified opinion",
+      "choiceC": "An immaterial matter recorded only in the audit documentation",
+      "choiceD": "A matter communicated or required to be communicated to the audit committee that relates to material accounts or disclosures and involves especially challenging, subjective, or complex auditor judgment",
+      "correctAnswer": "D",
+      "explanation": "正解：D（CAM は、監査委員会に伝達された（または伝達が求められる）事項のうち、重要な勘定や開示に関係し、特に困難・主観的・複雑な監査人の判断を伴ったもの。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "監査報告書｜CAM（PCAOB）",
+        "conceptBody": "【和訳】\nPCAOB基準で、監査上の主要な事項（CAM）の説明として正しいものはどれか。",
+        "steps": "CAM は、監査委員会に伝達された（または伝達が求められる）事項のうち、重要な勘定や開示に関係し、特に困難・主観的・複雑な監査人の判断を伴ったもの。\nA：CAM は、経営者と協議した事項ではなく、監査委員会に伝達された事項から選びます。\nB：CAM は意見の修正とは別の概念で、無限定意見でも記載されます。\nC：CAM は重要な勘定や開示に関係する事項です。",
+        "wrongAnswers": "",
+        "memoryTip": "CAM は監査委員会への伝達＋重要な勘定・開示＋特に困難な判断、の3要素。"
+      }
+    },
+    {
+      "id": "extra-20261011-aud-9",
+      "subject": "AUD",
+      "slug": "extra-subsequent-events",
+      "topic": "後発事象｜修正が必要なもの",
+      "text": "Which of the following events occurring after the balance sheet date but before the financial statements are issued would require adjustment of the financial statements?",
+      "choiceA": "A customer bankruptcy caused by financial deterioration existing at the balance sheet date",
+      "choiceB": "A factory destroyed by a fire that began after the balance sheet date",
+      "choiceC": "Bonds issued after the balance sheet date",
+      "choiceD": "An acquisition completed after the balance sheet date",
+      "correctAnswer": "A",
+      "explanation": "正解：A（貸借対照表日に存在していた状況に追加の証拠を与える事象（タイプ1）は財務諸表を修正する。貸借対照表日後に生じた事象（タイプ2）は修正せず、重要なら注記で開示する。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "後発事象｜修正が必要なもの",
+        "conceptBody": "【和訳】\n貸借対照表日後、財務諸表の発行前に発生した次の事象のうち、財務諸表の修正が必要なものはどれか。",
+        "steps": "貸借対照表日に存在していた状況に追加の証拠を与える事象（タイプ1）は財務諸表を修正する。貸借対照表日後に生じた事象（タイプ2）は修正せず、重要なら注記で開示する。\nB：貸借対照表日後に生じた事象なので、修正は不要で、重要なら注記で開示します。\nC：貸借対照表日後に生じた事象なので、修正はせず、重要なら注記で開示します。\nD：貸借対照表日後に生じた事象なので、修正はせず、重要なら注記で開示します。",
+        "wrongAnswers": "",
+        "memoryTip": "タイプ1＝貸借対照表日に原因がある→修正。タイプ2＝日後に生じた→注記。"
+      }
+    },
+    {
+      "id": "extra-20261011-aud-10",
+      "subject": "AUD",
+      "slug": "extra-subsequent-events",
+      "topic": "後発事象｜二重日付",
+      "text": "Under AICPA standards, the auditor obtained sufficient appropriate evidence to support the report dated February 15, Year 2. A material subsequent event occurred after that date, before report release, and was appropriately disclosed in Note X. On March 1, Year 2, the auditor obtained sufficient appropriate evidence about Note X. To limit additional responsibility after February 15 to Note X, how should the report be dated?",
+      "choiceA": "February 15, Year 2 only",
+      "choiceB": "February 15, Year 2, except for Note X, as to which the date is March 1, Year 2",
+      "choiceC": "March 1, Year 2 only",
+      "choiceD": "Use two dates without identifying Note X",
+      "correctAnswer": "B",
+      "explanation": "正解：B（後発事象の責任を特定の注記に限定するときは、二重日付（dual dating）にして、当該注記に限り後の日付を示す。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "後発事象｜二重日付",
+        "conceptBody": "【和訳】\nAICPA基準で、監査人は2月15日付の報告書を裏付ける十分かつ適切な証拠を入手しました。その後、報告書のリリース前に重要な後発事象が生じ、注記Xに適切に開示されました。監査人は3月1日に注記Xについて十分かつ適切な証拠を入手しました。追加の責任を注記Xに限定するには、報告書の日付をどうしますか。",
+        "steps": "後発事象の責任を特定の注記に限定するときは、二重日付（dual dating）にして、当該注記に限り後の日付を示す。\nA：注記Xの事象について手続を実施した事実が、日付に表れません。\nC：全体を3月1日付にすると、2月15日から3月1日までのすべての事象に対する手続が必要になります。\nD：どの事項について日付が異なるかを示す必要があります。",
+        "wrongAnswers": "",
+        "memoryTip": "二重日付＝元の日付＋「注記Xについては○月○日」。全体を後の日付にすると責任の範囲が広がる。"
+      }
+    },
+    {
+      "id": "extra-20261011-aud-11",
+      "subject": "AUD",
+      "slug": "extra-materiality",
+      "topic": "重要性｜手続実施上の重要性",
+      "text": "Under AICPA standards, what is the relationship between performance materiality and materiality for the financial statements as a whole?",
+      "choiceA": "At or above overall financial statement materiality",
+      "choiceB": "A threshold below which misstatements need not be accumulated",
+      "choiceC": "Below overall financial statement materiality to reduce the probability that aggregate uncorrected and undetected misstatements exceed overall materiality",
+      "choiceD": "An amount determined by management",
+      "correctAnswer": "C",
+      "explanation": "正解：C（手続実施上の重要性は、未修正および未発見の虚偽表示の合計が全体の重要性を超える可能性を適切に低くするため、全体の重要性より低く設定する。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "重要性｜手続実施上の重要性",
+        "conceptBody": "【和訳】\nAICPA基準で、手続実施上の重要性と財務諸表全体の重要性の関係として正しいものはどれか。",
+        "steps": "手続実施上の重要性は、未修正および未発見の虚偽表示の合計が全体の重要性を超える可能性を適切に低くするため、全体の重要性より低く設定する。\nA：手続実施上の重要性は、財務諸表全体の重要性より低く設定します。\nB：集計しなくてよい金額は、明らかに僅少な虚偽表示の基準です。\nD：重要性は監査人が職業的専門家としての判断で決定します。",
+        "wrongAnswers": "",
+        "memoryTip": "手続実施上の重要性は全体の重要性より低く設定します。明らかに僅少な金額は、重要性とは別の、はるかに小さい概念です。"
+      }
+    },
+    {
+      "id": "extra-20261011-aud-12",
+      "subject": "AUD",
+      "slug": "extra-materiality",
+      "topic": "重要性｜明らかに僅少な虚偽表示",
+      "text": "Under AICPA standards, which of the following describes misstatements that are clearly trivial?",
+      "choiceA": "All misstatements below performance materiality",
+      "choiceB": "All misstatements below 5% of pretax income",
+      "choiceC": "Immaterial misstatements that must always be accumulated",
+      "choiceD": "Matters clearly inconsequential, individually or in aggregate, under any criterion of size, nature, or circumstances; ordinarily not accumulated",
+      "correctAnswer": "D",
+      "explanation": "正解：D（明らかに僅少とは、単独でも合計でも、規模・性質・状況のどの基準で見ても明らかに重要でない事項をいう。通常は集計しない。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "重要性｜明らかに僅少な虚偽表示",
+        "conceptBody": "【和訳】\nAICPA基準で、明らかに僅少な虚偽表示の説明として正しいものはどれか。",
+        "steps": "明らかに僅少とは、単独でも合計でも、規模・性質・状況のどの基準で見ても明らかに重要でない事項をいう。通常は集計しない。\nA：明らかに僅少な水準は、手続実施上の重要性よりもはるかに低い水準です。\nB：利益に対する割合で機械的に決まるものではありません。\nC：明らかに僅少なものは、集計の対象外とするのが通常です。",
+        "wrongAnswers": "",
+        "memoryTip": "明らかに僅少＝重要性とは別の概念で、はるかに小さく、集計しない水準。"
+      }
+    }
+  ]
 }
