@@ -388,7 +388,7 @@
    "subject": "AUD",
    "slug": "aud-fraud-risk",
    "topic": "不正リスク｜不正リスク要因",
-   "text": "Which condition is an example of an opportunity to commit fraud?",
+   "text": "An auditor is evaluating fraud risk factors at Weldon Co. Which condition is an example of an opportunity to commit fraud?",
    "choiceA": "The company is close to violating a debt covenant.",
    "choiceB": "One employee records cash receipts and reconciles the bank account, and no one reviews the work.",
    "choiceC": "The CEO's bonus depends on meeting an earnings target.",
@@ -398,7 +398,7 @@
    "richData": {
     "questionType": "図解の確認問題",
     "conceptTitle": "不正リスク｜不正リスク要因",
-    "conceptBody": "【和訳】\n不正を行う「機会」の例はどれですか。",
+    "conceptBody": "【和訳】\n監査人は、Weldon社の不正リスク要因を評価しています。不正を行う「機会」の例はどれですか。",
     "steps": "「なぜしたいのか」は動機、「なぜできるのか」は機会、「なぜ許されると思うのか」は正当化です。\nA：違反を避けたいという圧力なので、動機・プレッシャーです。\nC：利益を良く見せたい理由なので、動機・プレッシャーです。\nD：統制を軽く見る態度なので、姿勢・正当化です。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-fraud-risk/"
