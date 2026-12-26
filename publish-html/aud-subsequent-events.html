@@ -153,93 +153,148 @@ table.tbs select.ng { border-color: #dc2626; background: #fef2f2; }
 .ruler > div { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 480px) { .ruler { font-size: .72rem; } .ruler b { font-size: .78rem; } }
 
+.colbars { border: 1px solid #cbd5e1; border-radius: .75rem; padding: .9rem .6rem .7rem; margin: 1rem 0; background: #fff; }
+.cb-title { font-size: .82rem; font-weight: 700; text-align: center; margin-bottom: .6rem; }
+.cb-grid { display: flex; justify-content: space-around; gap: .5rem; }
+.cb-col { flex: 1 1 0; min-width: 0; max-width: 11rem; display: flex; flex-direction: column; }
+.cb-bar { height: 200px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 2px solid #0f172a; }
+.cb-bar > b { font-size: .82rem; margin-bottom: .2rem; font-variant-numeric: tabular-nums; }
+.cb-bar > div { width: 78%; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow: hidden; }
+.cb-hi { background: #f59e0b; color: #1c1917; } .cb-base { background: #cbd5e1; color: #1e293b; } .cb-ng { background: #dc2626; color: #fff; } .cb-navy { background: #1e3a5f; color: #fff; }
+.cb-lab { text-align: center; font-size: .72rem; line-height: 1.6; margin-top: .4rem; color: #334155; } .cb-lab > b { display: block; font-size: .8rem; color: #0f172a; }
+.cb-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1rem; font-size: .74rem; margin-top: .6rem; }
+.cb-key i { display: inline-block; width: .7rem; height: .7rem; border-radius: .15rem; margin-right: .3rem; vertical-align: -1px; }
+mark { color: inherit; border-radius: .2rem; padding: 0 .15rem; } .k1 { background: #dbeafe; } .k2 { background: #fef3c7; } .k3 { background: #dcfce7; } .k4 { background: #fce7f3; }
+.read-keys { margin-top: .9rem; } .read-keys li { padding: .6rem 0; border-top: 1px solid #e2e8f0; font-size: .82rem; line-height: 1.7; } .read-keys mark { font-family: ui-sans-serif, system-ui; font-size: .8rem; } .read-keys span { display: block; margin-top: .15rem; }
+.pick button { display: block; width: 100%; text-align: left; border: 1px solid #cbd5e1; border-radius: .5rem; background: #fff; padding: .55rem .75rem; margin-top: .5rem; font-size: .86rem; line-height: 1.6; font-family: ui-sans-serif, system-ui; }
+.pick button:hover { border-color: #0f766e; } .pick button.ok { border-color: #16a34a; background: #f0fdf4; font-weight: 700; } .pick button.ng { border-color: #dc2626; background: #fef2f2; }
+.pick .why { font-size: .8rem; line-height: 1.7; padding: .35rem .75rem .1rem; } .pick .why[hidden] { display: none; }
+.tbs-msg li { font-size: .8rem; line-height: 1.7; margin-top: .4rem; padding: .45rem .7rem; background: #fef2f2; border-left: 4px solid #dc2626; }
+.body-text { font-size: .88rem; line-height: 1.9; margin: .7rem 0; }
+table.years { width: 100%; border-collapse: collapse; font-size: .78rem; margin: .8rem 0; } table.years th, table.years td { border: 1px solid #e2e8f0; padding: .45rem .35rem; text-align: right; font-variant-numeric: tabular-nums; }
+table.years th { background: #f1f5f9; } table.years th:first-child, table.years td:first-child { text-align: left; } table.years tr.hi td { background: #fffbeb; font-weight: 700; } table.years tr.sub td { background: #f8fafc; font-weight: 700; }
+table.journal { width: 100%; border-collapse: collapse; font-size: .8rem; margin-bottom: .3rem; } table.journal td { padding: .22rem .3rem; } table.journal td:nth-child(n+2) { text-align: right; width: 4.6rem; font-variant-numeric: tabular-nums; } table.journal td.cr { padding-left: 1.5rem; }
+.j-box { border: 1px solid #e2e8f0; border-radius: .6rem; padding: .7rem .8rem; margin-bottom: .7rem; } .j-box > b { font-size: .84rem; } .j-box > p { font-size: .8rem; line-height: 1.7; color: #475569; margin-top: .3rem; }
+.point-no { white-space: nowrap; flex: none; } h1, .section-card h2, .point-head, .flow-step b { text-wrap: balance; word-break: auto-phrase; }
+.whyq { font-size: .88rem; line-height: 1.7; margin-top: .8rem; font-weight: 500; }
+
   </style>
 </head>
 <body>
   <header class="header-gradient text-white">
     <div class="max-w-4xl mx-auto px-4 py-7">
       <p class="text-xs font-bold bg-white/20 inline-block rounded px-2 py-1 mb-3">AUD 復習シート｜AU-C 560 / ASC 855</p>
-      <h1 class="text-xl md:text-2xl font-bold leading-snug">後発事象：監査手続と報告書の日付</h1>
-      <p class="text-sm mt-3 leading-relaxed text-white/90">全体図で判定の軸を確認し、差がつく論点と初見問題を解いて復習します。</p>
+      <h1 class="text-xl md:text-2xl font-bold leading-snug">後発事象：報告書の日付を境に、監査人の義務が変わる</h1>
+      <p class="text-sm mt-3 leading-relaxed text-white/90">期末から報告書の発行後までを1つの例で追いながら、会計処理、監査手続、報告書の日付を復習します。</p>
     </div>
   </header>
 
   <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
-    <nav class="toc" aria-label="目次"><a href="#map">1 全体図</a><a href="#points">2 差がつく論点</a><a href="#traps">3 引っかけ</a><a href="#mc">4 確認問題</a><a href="#check">5 チェック</a></nav>
+    <nav class="toc" aria-label="目次"><a href="#map">1 全体図</a><a href="#judge">2 修正か注記か</a><a href="#read">3 問題文の読み方</a><a href="#steps">4 監査手続</a><a href="#points">5 差がつく論点</a><a href="#traps">6 引っかけ</a><a href="#mc">7 確認問題</a><a href="#check">8 チェック</a></nav>
 
     <section id="map" class="section-card">
-      <h2><span class="sec-no">1</span>全体図：判断の流れ</h2>
+      <h2><span class="sec-no">1</span>全体図：いつ知ったかで、やることが変わる</h2>
       
-      <div class="flow diagram-visual"><div class="flow-step "><span class="flow-no">1</span><div><b>12/31：財務諸表日</b><p>期末の状況を裏付けるものは修正。期末後に発生した状況は重要なら注記。</p></div></div><div class="flow-step "><span class="flow-no">2</span><div><b>2/10：監査報告書日</b><p>この日まで後発事象の監査手続を実施し、必要な修正・開示が反映されているか確認。</p></div></div><div class="flow-step "><span class="flow-no">3</span><div><b>2/25：報告書発行日</b><p>報告書日以降に通常の追加手続義務はない。ただし、新たな事実を知った場合は必要な対応を検討。</p></div></div><div class="flow-step key"><span class="flow-no">4</span><div><b>発行後</b><p>知った事実が当初の報告書に影響し得るなら、経営者等と協議し、修正や利用防止措置を検討。</p></div></div></div>
-      <div class="table-wrap"><table class="je"><thead><tr><th>事象</th><th>財務諸表処理</th></tr></thead><tbody><tr><td>期末前の財政悪化が原因の期末後の破産</td><td>期末売掛金の評価を修正</td></tr><tr><td>期末後の災害で資産焼失</td><td>期末残高は修正せず重要なら注記</td></tr></tbody></table></div>
+      <p class="body-text">監査報告書の日付は、「この日までに十分な証拠を集めた」と示す日です。そのため、<b>報告書の日付までは自分から調べ</b>、その後は<b>知ってしまったときだけ対応</b>します。</p>
+      <div class="ruler mb-4 diagram-visual" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr)"><div class="r2"><b>自分から調べる</b>12/31 期末<br>〜 2/10 報告書の日付</div><div class="r1"><b>知ったら対応</b>2/10<br>〜 3/8 発行</div><div class="r3"><b>知ったら対応</b>3/8 発行の後</div></div>
+      <div class="facts"><p class="font-bold mb-1">例：Harlan社の監査で起きたこと</p><ul><li>12/31：期末</li><li>1/20：得意先が倒産。期末の時点で、すでに経営が悪化していた</li><li>2/10：監査報告書の日付</li><li>2/22：倉庫が火災で焼失したと知る。経営者が注記9を追加した</li><li>3/1：監査人が注記9の確認を終える</li><li>3/8：監査報告書を発行</li><li>4/15：期末の在庫が過大だったと知る</li></ul></div>
+      <div class="table-wrap"><table class="je"><thead><tr><th>出来事</th><th>監査人がすること</th></tr></thead><tbody><tr><td>1/20 得意先の倒産</td><td>報告書の日付より前。後発事象の手続で見つけ、期末の売掛金の評価に反映されているかを確かめる</td></tr><tr><td>2/22 倉庫の火災</td><td>日付の後、発行の前。経営者と協議し、注記9を確認して、報告書の日付を決め直す</td></tr><tr><td>4/15 在庫の過大計上</td><td>発行の後。経営者と協議し、修正が必要か、すでに読んだ人にどう知らせるかを確かめる</td></tr></tbody></table></div>
+      
+    </section>
+
+    <section id="judge" class="section-card">
+      <h2><span class="sec-no">2</span>財務諸表を修正するか、注記するか</h2>
+      
+      <p class="body-text">会計処理を決めるのは、出来事の日付ではなく、<b>原因となる状況が期末にあったかどうか</b>です。</p>
+      <div class="matrix diagram-visual" style="grid-template-columns:minmax(4.2rem,.7fr) repeat(2,minmax(0,1fr))"><div class="mx-corner">原因の状況</div><div class="mx-col">会計処理</div><div class="mx-col">例</div><div class="mx-row">期末に<br>あった</div><div class="mx-cell ok"><b>修正する</b><span class='en'>recognized</span></div><div class="mx-cell ">期末に経営が悪化していた得意先の倒産<br>期末に係争中だった訴訟の和解</div><div class="mx-row">期末の後に<br>生じた</div><div class="mx-cell mid"><b>修正しない</b>重要なら注記<span class='en'>nonrecognized</span></div><div class="mx-cell ">期末後の火災や地震<br>期末後の社債発行、会社の買収</div></div>
+      <p class="text-[13px] text-slate-600 mt-3 leading-relaxed">後発事象を調べる期限は、SEC登録企業なら財務諸表の発行日まで、それ以外の多くの会社は発行できる状態になった日までです。これは経営者側の期限で、監査人の手続の期限（報告書の日付）とは別です。</p>
+      
+    </section>
+
+    <section id="read" class="section-card">
+      <h2><span class="sec-no">3</span>問題文のどこを見て判断するか</h2>
+      <p class="lead">例の2/22の火災を、英語の問題文にしたものです。日付を順に並べると、答えが決まります。</p>
+      <p class="en-stem">An auditor's report on Harlan Co.'s financial statements was <mark class="k1">dated February 10</mark>. On February 22, <mark class="k2">before the report was released</mark>, the auditor learned that <mark class="k3">a fire on February 20 had destroyed a warehouse</mark>. Management added Note 9, and the auditor completed procedures on the note on March 1. <mark class="k4">The auditor did not extend other subsequent events procedures beyond February 10.</mark> How should the report be dated?</p><details><summary>和訳を見る</summary><div class="body">Harlan社の財務諸表に対する監査報告書の日付は、2月10日でした。報告書を発行する前の2月22日、監査人は、2月20日の火災で倉庫が焼失したことを知りました。経営者は注記9を追加し、監査人は3月1日にこの注記の手続を終えました。それ以外の後発事象の手続は、2月10日より後には延長していません。報告書の日付はどうすべきですか。</div></details><ul class="read-keys"><li><mark class="k1">dated February 10</mark><span>ここまでは、全体について後発事象の手続が済んでいます。</span></li><li><mark class="k2">before the report was released</mark><span>発行の前なので、報告書の日付をまだ決め直せます。</span></li><li><mark class="k3">a fire on February 20 had destroyed a warehouse</mark><span>期末の後に生じた状況です。期末の金額は修正せず、注記で開示します。</span></li><li><mark class="k4">did not extend other … procedures</mark><span>3月1日を全体の日付にはできません。答えは<b>二重日付</b>で、「2月10日。ただし注記9は3月1日」とします。</span></li></ul>
+      
+    </section>
+
+    <section id="steps" class="section-card">
+      <h2><span class="sec-no">4</span>報告書の日付までに行う手続</h2>
+      
+      <p class="body-text">期末後の出来事は、期末の帳簿を見ても出てきません。そこで、<b>期末後に作られた資料と、期末後のことを知っている人</b>を調べます。</p>
+      <div class="table-wrap"><table class="je"><thead><tr><th>手続</th><th>何がわかるか</th></tr></thead><tbody><tr><td>経営者が後発事象を見つける仕組みを理解する</td><td>会社の側で漏れが起きやすい場所</td></tr><tr><td>経営者とガバナンス責任者に質問する</td><td>新しい借入、訴訟、資産の売却、異例の修正</td></tr><tr><td>期末後の株主総会や取締役会の議事録を読む</td><td>買収や増資の決議。議事録がまだない会議は、内容を質問する</td></tr><tr><td>期末後の最新の月次や四半期の財務諸表を読む</td><td>売上の急減、大きな損失</td></tr><tr><td>経営者確認書を入手する</td><td>必要な後発事象をすべて修正・開示したという表明</td></tr></tbody></table></div>
+      <p class="text-[13px] text-slate-600 mt-3 leading-relaxed">期末後の入金の確認など、残高を確かめる手続から後発事象が見つかることもあります。経営者確認書は必要ですが、それだけで他の手続の代わりにはなりません。</p>
       
     </section>
 
     <section id="points" class="section-card">
-      <h2><span class="sec-no">2</span>差がつく論点</h2>
+      <h2><span class="sec-no">5</span>差がつく論点</h2>
       
-      <div class="point"><div class="point-head"><span class="point-no">論点1</span>後発事象の種類</div><div class="rule">期末時点の状況について追加証拠を与える事象はrecognized。後から新たに生じた状況はnonrecognized。</div><div class="calc">期末時点で係争していた訴訟の和解額は見積りの判断材料。</div><div class="miss"><b>こう間違える：</b>支払日が翌期なので期末の負債を修正しない。</div></div>
-      <div class="point"><div class="point-head"><span class="point-no">論点2</span>報告書日までの手続</div><div class="rule">経営者への質問、議事録・最新の中間財務諸表の閲覧、後発事象識別手続の理解、確認書等。必要に応じ弁護士への質問。</div><div class="calc">決算後の大きな取引や偶発債務について質問。</div><div class="miss"><b>こう間違える：</b>後発事象は経営者責任だから監査人は確認不要とする。</div></div>
-      <div class="point"><div class="point-head"><span class="point-no">論点3</span>二重日付（dual dating）</div><div class="rule">報告書日後に判明した事項を財務諸表で修正した場合、条件に応じ当該修正に限定した追加日付、又は報告書全体を新日付にすることが可能。後者では後発事象手続も新日付まで延長します。</div><div class="calc">2/10報告書日、注記X修正2/18：追加日付を注記Xに限定する選択肢。</div><div class="miss"><b>こう間違える：</b>単一の新日付にしても責任範囲は旧日付までと考える。</div></div>
-      <div class="point"><div class="point-head"><span class="point-no">論点4</span>発行後に判明した事実</div><div class="rule">監査人に常時探索義務はないが、知っていれば報告書を変更したと考えられる事実は協議し、財務諸表修正の必要性と経営者の対応を評価します。</div><div class="calc">必要な修正を拒まれた場合、既存報告書への依拠を防ぐ対応を検討。</div><div class="miss"><b>こう間違える：</b>発行済みだから一切対応不要。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点1</span>倒産でも、修正しないことがある</div><div class="rule">得意先が期末後に倒産しても、<b>なぜ倒産したか</b>で処理が変わります。</div><div class="calc">期末にすでに経営が悪化していた → 期末の売掛金の評価を修正<br>期末は健全で、期末後の災害が原因だった → 修正せず、重要なら注記</div><div class="miss"><b>こう間違える：</b>「倒産＝修正」と覚えていて、原因となった災害の日付を読み飛ばします。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点2</span>日付の後は、調べる義務はないが、無視もできない</div><div class="rule">報告書の日付の後は、自分から調べ続ける義務はありません。ただし、日付の時点で知っていれば報告書を変えた可能性のある事実を知ったら、<b>経営者と協議</b>し、修正が必要かを確かめます。</div><div class="calc">例の2/22と4/15は、どちらもここに入ります。</div><div class="miss"><b>こう間違える：</b>「調べる義務がない」を「何もしなくてよい」と読み替えます。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点3</span>二重日付と、新しい日付</div><div class="rule">発行前に財務諸表が直されたとき、日付の付け方は2つあります。違いは、<b>追加で責任を負う範囲</b>です。</div><div class="calc">二重日付：追加の責任は、直した箇所だけ<br>新しい日付：後発事象の手続を全体について新しい日まで延長し、全体に責任を負う</div><div class="miss"><b>こう間違える：</b>手続を延長していないのに、報告書全体を新しい日付にします。</div></div>
+      <div class="diagram-visual"><div class="split-wrap"><p class="split-title">二重日付：February 10, except as to Note 9, which is as of March 1</p><div class="split"><div class="s-teal" style="width:68%">全体</div><div class="s-amber" style="width:32%">注記9だけ</div></div><div class="split-legend"><span style="--c:#0f766e">全体 <b class="en">2/10まで</b></span><span style="--c:#d97706">注記9だけ <b class="en">3/1まで</b></span></div></div><div class="split-wrap"><p class="split-title">新しい日付：March 1</p><div class="split"><div class="s-teal" style="width:100%">全体</div></div><div class="split-legend"><span style="--c:#0f766e">全体 <b class="en">3/1まで（後発事象の手続も延長）</b></span></div></div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点4</span>経営者が直さないとき</div><div class="rule">発行の<b>前</b>なら、必要な修正がされていないので、限定付意見か不適正意見にします。発行の<b>後</b>なら、経営者とガバナンス責任者に伝え、それでも必要な対応をしないときは、報告書が信頼されるのを防ぐ措置をとります。</div><div class="calc">例の4/15で経営者が何もしない → 財務諸表を持っている人が報告書を信頼しないよう、監査人が動く</div><div class="miss"><b>こう間違える：</b>発行後なのに、発行済みの報告書の意見を差し替えるだけで終わりにします。</div></div>
       
     </section>
 
     <section id="traps" class="section-card">
-      <h2><span class="sec-no">3</span>引っかけ一覧</h2>
+      <h2><span class="sec-no">6</span>引っかけ一覧：この言葉を見たら確認</h2>
       
-      <div class="table-wrap"><table class="traps"><thead><tr><th>問題文の言葉</th><th>確認すること</th><th>よくある誤答</th></tr></thead><tbody><tr><td>conditions existed at year-end</td><td>修正</td><td>注記のみ</td></tr><tr><td>arose after year-end</td><td>重要なら注記</td><td>期末残高修正</td></tr><tr><td>subsequent events procedures</td><td>報告書日まで</td><td>発行日まで常に実施</td></tr><tr><td>dual date</td><td>当該修正に責任を限定</td><td>全手続延長</td></tr><tr><td>later report date</td><td>新日付まで手続延長</td><td>旧日付まで</td></tr><tr><td>subsequently discovered facts</td><td>影響を評価</td><td>探索義務なし=無視</td></tr></tbody></table></div>
+      <div class="table-wrap"><table class="traps"><thead><tr><th>問題文の言葉</th><th>確認すること</th><th>よくある誤答</th></tr></thead><tbody><tr><td>conditions existed at year-end</td><td>期末の金額を修正する</td><td>注記だけで済ませる</td></tr><tr><td>bankruptcy after year-end</td><td>倒産の原因が期末にあったか</td><td>必ず修正する</td></tr><tr><td>date of the auditor's report</td><td>後発事象の手続はこの日まで</td><td>発行日まで調べ続ける</td></tr><tr><td>report release date</td><td>この日の前か後かで、とれる対応が変わる</td><td>報告書の日付と混同する</td></tr><tr><td>except as to Note X</td><td>追加の責任は注記Xだけ</td><td>全体の手続を延長したと考える</td></tr><tr><td>subsequently discovered facts</td><td>まず経営者と協議する</td><td>すぐに意見を撤回する</td></tr><tr><td>written representations</td><td>必要だが、他の手続の代わりにならない</td><td>これだけで証拠は十分とする</td></tr></tbody></table></div>
       
     </section>
 
     <section id="mc" class="section-card">
-      <h2><span class="sec-no">4</span>確認問題（初見の設定）</h2>
-      
+      <h2><span class="sec-no">7</span>確認問題（初見の設定）</h2>
+      <p class="lead">選択肢を押すと、その答えが合っているか、どこで間違えたかが出ます。</p>
       <div class="mc-card">
-        <p class="mc-label">問題1｜期末状況</p>
-        <p class="en-stem">A customer was in severe financial distress at year-end and went bankrupt before the auditor report date. What is the likely appropriate treatment of the related receivable?</p>
-        <div class="choices">A. Adjust the year-end allowance if necessary<br>B. Only disclose regardless of collectibility<br>C. Recognize sales again<br>D. Do nothing because bankruptcy occurred after year-end</div>
-        <details><summary>和訳を見る</summary><div class="body">期末時点で財政悪化、監査報告書日前に破産。売掛金は？</div></details>
-        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：A</b><br>既存状況の追加証拠、必要なら引当修正。B/Dは時点誤認、Cは無関係。</div></details>
+        <p class="mc-label">問題1｜得意先の倒産</p>
+        <p class="en-stem">Kessler Co.'s year-end is December 31. A major customer was financially sound on that date. On January 28, a fire destroyed the customer's only plant, which was uninsured, and the customer filed for bankruptcy on February 3. Kessler's financial statements have not been issued. How should Kessler treat the material receivable from this customer?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">Kessler社の期末は12月31日です。主要な得意先は、その時点では健全でした。1月28日の火災で得意先の唯一の工場（無保険）が焼失し、2月3日に得意先は破産を申し立てました。Kessler社の財務諸表はまだ発行されていません。この得意先への重要な売掛金をどう扱いますか。</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. Increase the December 31 allowance for credit losses because the bankruptcy occurred before issuance.</button><p class="why" hidden>倒産の日付だけで判断しています。原因の火災は1月28日で、期末にはなかった状況です。</p><button type="button" data-ok="0">B. Take no action because the fire occurred at the customer's plant.</button><p class="why" hidden>火災は得意先で起きても、Kessler社の売掛金に重要な影響があります。開示が必要です。</p><button type="button" data-ok="1">C. Make no adjustment, but disclose the event.</button><p class="why" hidden>正解です。原因が期末の後に生じたので、修正せずに注記します。</p><button type="button" data-ok="0">D. Restate the prior-year financial statements.</button><p class="why" hidden>前年の財務諸表に誤りがあったわけではありません。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：C</b><br>得意先は期末に健全だったので、期末の売掛金の評価は正しかったことになります。期末後に生じた状況で、重要なので注記します。</div></details>
       </div>
       <div class="mc-card">
-        <p class="mc-label">問題2｜期末後に発生</p>
-        <p class="en-stem">A fire after year-end destroys a material factory that was undamaged at year-end. What is generally appropriate?</p>
-        <div class="choices">A. Write down the factory at year-end<br>B. Disclose the material nonrecognized subsequent event<br>C. Recognize a year-end liability equal to replacement cost<br>D. Backdate the financial statements to the fire date</div>
-        <details><summary>和訳を見る</summary><div class="body">期末後に初めて発生した火災。期末は損傷なし。処理は？</div></details>
-        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：B</b><br>新規状況なので重要なら開示。A/Cは遡及認識、Dは日付変更不適切。</div></details>
+        <p class="mc-label">問題2｜後発事象を見つける手続</p>
+        <p class="en-stem">Which procedure would most directly help an auditor identify subsequent events?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">後発事象を見つけるのに、最も直接役立つ手続はどれですか。<br>1つ目：期末後に開かれた取締役会の議事録を読む　2つ目：監査対象年度の減価償却費を再計算する　3つ目：期中の棚卸に立ち会う　4つ目：10月の出荷書類の連番を確かめる</div></details>
+        <div class="pick"><button type="button" data-ok="1">A. Reading minutes of board meetings held after year-end</button><p class="why" hidden>正解です。期末後に決まった買収、増資、訴訟への対応などがわかります。</p><button type="button" data-ok="0">B. Recalculating depreciation expense for the year under audit</button><p class="why" hidden>監査対象の年度の計算を確かめる手続です。期末後の出来事は出てきません。</p><button type="button" data-ok="0">C. Observing the physical inventory count at an interim date</button><p class="why" hidden>期中の在庫の実在性を確かめる手続です。</p><button type="button" data-ok="0">D. Testing the numerical sequence of shipping documents issued in October</button><p class="why" hidden>10月の取引の網羅性を確かめる手続です。期末の前のことしかわかりません。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：A</b><br>期末の後に作られた資料を調べているのは、議事録だけです。</div></details>
       </div>
       <div class="mc-card">
-        <p class="mc-label">問題3｜二重日付</p>
-        <p class="en-stem">A material event becomes known after the original report date but before release. Management revises a note. Which approach may limit the auditor’s additional dating responsibility to that revision?</p>
-        <div class="choices">A. Use the new date alone<br>B. Use the release date for all sections<br>C. Dual-date the report for the revision<br>D. Use the original date without addressing the revision</div>
-        <details><summary>和訳を見る</summary><div class="body">報告書日後・発行前、重要事象を知り注記改訂。責任を改訂部分に限定する方法は？</div></details>
-        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：C</b><br>二重日付。A/Bは責任の延長、Dは改訂を反映しない。</div></details>
+        <p class="mc-label">問題3｜報告書の日付</p>
+        <p class="en-stem">An auditor's report was dated February 14. On February 26, before the report was released, management revised Note 12 for a subsequent event. The auditor completed procedures on the revision on March 2 but did not extend subsequent events procedures for the rest of the financial statements. How should the report be dated?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">監査報告書の日付は2月14日でした。発行前の2月26日、経営者は後発事象のために注記12を修正しました。監査人は3月2日にその修正の手続を終えましたが、財務諸表の残りの部分について、後発事象の手続は延長していません。報告書の日付はどうすべきですか。</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. February 14</button><p class="why" hidden>修正した注記12を、2月14日までに確認したように見えてしまいます。</p><button type="button" data-ok="0">B. February 26</button><p class="why" hidden>経営者が注記を直した日です。監査人の手続が終わった日ではありません。</p><button type="button" data-ok="0">C. March 2</button><p class="why" hidden>全体を3月2日にするには、後発事象の手続を全体について延長する必要があります。</p><button type="button" data-ok="1">D. February 14, except as to Note 12, which is as of March 2</button><p class="why" hidden>正解です。2月14日より後の責任を、注記12だけに限定しています。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：D</b><br>手続の延長がないので、全体の日付は2月14日のままです。注記12だけに、手続を終えた3月2日を付けます。</div></details>
       </div>
       <div class="mc-card">
-        <p class="mc-label">問題4｜発行後</p>
-        <p class="en-stem">After release, an auditor learns a fact that may have affected the report had it been known at the report date. What should the auditor do first?</p>
-        <div class="choices">A. Ignore it because the report was released<br>B. Automatically disclaim the prior opinion<br>C. Send a revised report without management involvement<br>D. Discuss the matter with management and determine whether revision is needed</div>
-        <details><summary>和訳を見る</summary><div class="body">発行後に当初報告に影響し得る事実を知った。まず？</div></details>
-        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：D</b><br>経営者等と協議して修正必要性を判断。Aは無視、Bは自動判断、Cは経営者との協議を省く。</div></details>
+        <p class="mc-label">問題4｜複合：発行後に知った事実</p>
+        <p class="en-stem">After releasing an unmodified report, an auditor learned of facts that existed at the report date. The auditor determined that the financial statements were materially misstated and required revision. Management refused to revise them or to inform anyone who had received them. What should the auditor do?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">無限定の報告書を発行した後、監査人は、報告書の日付の時点で存在していた事実を知りました。財務諸表には重要な虚偽表示があり、修正が必要だと判断しました。経営者は、修正することも、受け取った人に知らせることも拒みました。監査人はどうすべきですか。</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. Take no action, because the auditor has no duty to perform procedures after the report date.</button><p class="why" hidden>調べる義務はありませんが、知ってしまった事実には対応が必要です。</p><button type="button" data-ok="1">B. Notify management and those charged with governance that the auditor will seek to prevent reliance on the report, and then do so if they still do not act.</button><p class="why" hidden>正解です。先に経営者とガバナンス責任者に伝え、それでも動かなければ、報告書が信頼されるのを防ぎます。</p><button type="button" data-ok="0">C. Add a second date to the released report for the newly discovered facts.</button><p class="why" hidden>二重日付は、財務諸表が修正され、その修正を確認したときに使います。今回は修正されていません。</p><button type="button" data-ok="0">D. Obtain a written representation that management accepts responsibility, and leave the report unchanged.</button><p class="why" hidden>確認書を入手しても、誤った財務諸表が使われ続けることは変わりません。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：B</b><br>「発行後」「重要な虚偽表示」「経営者が拒否」の3つがそろっています。報告書を信頼する人を守る措置が必要です。</div></details>
       </div>
-      <div class="mc-card tbs-block" data-tbs="12">
-        <p class="mc-label">問題5｜TBS形式：状況別の対応</p>
-        <p class="text-[13px] leading-relaxed mb-2">重要性がある場合を前提に、適切な処理・対応を選択。</p>
-        <div class="table-wrap"><table class="tbs"><thead><tr><th>項目</th><th class="text-right">判断</th></tr></thead><tbody><tr><td>① 期末の訴訟に関する和解額が報告書日前に確定。</td><td class="num"><select data-ans="修正" aria-label="① 期末の訴訟に関する和解額が報告書日前に確定。"><option value="">選ぶ</option><option value="修正">修正</option><option value="重要なら注記">重要なら注記</option><option value="通常対応不要">通常対応不要</option><option value="経営者と協議し対応を評価">経営者と協議し対応を評価</option></select></td></tr><tr><td>② 期末後に初めて起きた自然災害。</td><td class="num"><select data-ans="重要なら注記" aria-label="② 期末後に初めて起きた自然災害。"><option value="">選ぶ</option><option value="修正">修正</option><option value="重要なら注記">重要なら注記</option><option value="通常対応不要">通常対応不要</option><option value="経営者と協議し対応を評価">経営者と協議し対応を評価</option></select></td></tr><tr><td>③ 発行後に報告書を変え得る事実を知った。</td><td class="num"><select data-ans="経営者と協議し対応を評価" aria-label="③ 発行後に報告書を変え得る事実を知った。"><option value="">選ぶ</option><option value="修正">修正</option><option value="重要なら注記">重要なら注記</option><option value="通常対応不要">通常対応不要</option><option value="経営者と協議し対応を評価">経営者と協議し対応を評価</option></select></td></tr><tr><td>④ 報告書日以降、新たな事実を知っておらず通常の追加監査手続。</td><td class="num"><select data-ans="通常対応不要" aria-label="④ 報告書日以降、新たな事実を知っておらず通常の追加監査手続。"><option value="">選ぶ</option><option value="修正">修正</option><option value="重要なら注記">重要なら注記</option><option value="通常対応不要">通常対応不要</option><option value="経営者と協議し対応を評価">経営者と協議し対応を評価</option></select></td></tr></tbody></table></div>
+      <div class="mc-card tbs-block" data-tbs="22">
+        <p class="mc-label">問題5｜TBS形式：出来事ごとの対応</p>
+        <p class="text-[13px] leading-relaxed mb-2">Lowell社の期末は12/31、監査報告書の日付は2/18、発行日は3/4です。どの出来事も重要です。最も適切な対応を選んでください。</p>
+        <div class="table-wrap"><table class="tbs"><thead><tr><th>項目</th><th class="text-right">対応</th></tr></thead><tbody><tr><td>1/15　期末に係争中だった訴訟が、計上額より高い金額で和解した</td><td class="num"><select data-ans="財務諸表を修正" data-wrong="{&quot;注記だけ&quot;: &quot;訴訟の原因は期末にありました。和解額は、期末の負債がいくらだったかを示す証拠です。&quot;, &quot;経営者と協議&quot;: &quot;報告書の日付より前なので、通常の手続の中で修正を求めます。&quot;, &quot;追加の手続は不要&quot;: &quot;報告書の日付より前の出来事です。手続の対象に入ります。&quot;}" aria-label="1/15　期末に係争中だった訴訟が、計上額より高い金額で和解した"><option value="">選ぶ</option><option value="財務諸表を修正">財務諸表を修正</option><option value="注記だけ">注記だけ</option><option value="経営者と協議">経営者と協議</option><option value="追加の手続は不要">追加の手続は不要</option></select></td></tr><tr><td>2/5　会社が、同業の会社を買収した</td><td class="num"><select data-ans="注記だけ" data-wrong="{&quot;財務諸表を修正&quot;: &quot;買収は期末の後の新しい取引です。期末の金額は変わりません。&quot;, &quot;経営者と協議&quot;: &quot;報告書の日付より前なので、通常の手続の中で開示を確かめます。&quot;, &quot;追加の手続は不要&quot;: &quot;報告書の日付より前の出来事です。手続の対象に入ります。&quot;}" aria-label="2/5　会社が、同業の会社を買収した"><option value="">選ぶ</option><option value="財務諸表を修正">財務諸表を修正</option><option value="注記だけ">注記だけ</option><option value="経営者と協議">経営者と協議</option><option value="追加の手続は不要">追加の手続は不要</option></select></td></tr><tr><td>2/25　新しい事実は何も知らない</td><td class="num"><select data-ans="追加の手続は不要" data-wrong="{&quot;財務諸表を修正&quot;: &quot;修正が必要な事実は見つかっていません。&quot;, &quot;注記だけ&quot;: &quot;開示が必要な事実は見つかっていません。&quot;, &quot;経営者と協議&quot;: &quot;協議が必要なのは、報告書を変えた可能性のある事実を知ったときです。&quot;}" aria-label="2/25　新しい事実は何も知らない"><option value="">選ぶ</option><option value="財務諸表を修正">財務諸表を修正</option><option value="注記だけ">注記だけ</option><option value="経営者と協議">経営者と協議</option><option value="追加の手続は不要">追加の手続は不要</option></select></td></tr><tr><td>4/10　期末の売上が過大だったと知った</td><td class="num"><select data-ans="経営者と協議" data-wrong="{&quot;財務諸表を修正&quot;: &quot;財務諸表を修正するのは経営者です。監査人は、まず協議して修正が必要かを確かめます。&quot;, &quot;注記だけ&quot;: &quot;期末の時点で誤っていた金額は、注記だけでは直りません。&quot;, &quot;追加の手続は不要&quot;: &quot;調べる義務はありませんが、知った事実には対応が必要です。&quot;}" aria-label="4/10　期末の売上が過大だったと知った"><option value="">選ぶ</option><option value="財務諸表を修正">財務諸表を修正</option><option value="注記だけ">注記だけ</option><option value="経営者と協議">経営者と協議</option><option value="追加の手続は不要">追加の手続は不要</option></select></td></tr></tbody></table></div>
         <div class="mt-3 flex flex-wrap items-center gap-3">
           <button type="button" class="btn tbs-check"><i data-lucide="check-circle" class="w-4 h-4"></i>答え合わせ</button>
           <span class="tbs-result text-sm font-bold"></span>
-        </div>
-        <details><summary>解説を見る</summary><div class="body">①既存状況の追加証拠→修正。②新規状況→注記。③新事実→協議・対応を評価。④通常の追加探索義務なし。</div></details>
+        </div><ul class="tbs-msg"></ul>
+        <details><summary>解説を見る</summary><div class="body"><b>1/15</b>：原因が期末にあるので修正します。<br><b>2/5</b>：期末後の取引なので注記します。<br><b>2/25</b>：報告書の日付の後は、自分から調べる義務はありません。<br><b>4/10</b>：発行後に知った事実です。まず経営者と協議し、修正が必要か、読んだ人にどう知らせるかを確かめます。</div></details>
       </div>
       
     </section>
 
     <section id="check" class="section-card">
-      <h2><span class="sec-no">5</span>見ないで言えるかチェック</h2>
+      <h2><span class="sec-no">8</span>最後に、何も見ずに説明してみてください</h2>
       
-      <ul class="check"><li><input type="checkbox" id="c13-1"><label for="c13-1">報告書日・発行日を区別</label></li><li><input type="checkbox" id="c13-2"><label for="c13-2">後発事象2種を判定</label></li><li><input type="checkbox" id="c13-3"><label for="c13-3">二重日付の責任範囲を説明</label></li><li><input type="checkbox" id="c13-4"><label for="c13-4">発行後の対応を説明</label></li></ul>
+      <p class="whyq">1. 報告書の日付までは自分から調べるのに、その後は調べる義務がないのはなぜですか。</p><p class="whyq">2. 期末後の倒産を、修正する場合としない場合があるのはなぜですか。</p><p class="whyq">3. 二重日付を使うと、監査人の責任はどう変わりますか。</p><details><summary>答えの例を見る</summary><div class="body">1. 報告書の日付が「この日までに十分な証拠を集めた」と示す日だからです。<br>2. 期末の財務諸表は、期末の状況を示すものだからです。原因が期末になければ、期末の金額は正しかったことになります。<br>3. 追加の責任が直した箇所だけになり、それ以外は最初の日付までの責任のままです。</div></details>
+      <p class="body-text mt-5"><b>できるようになったこと</b></p>
+      <ul class="check"><li><input type="checkbox" id="c25-1"><label for="c25-1">期末に原因があったかどうかで、修正と注記を分けられる</label></li><li><input type="checkbox" id="c25-2"><label for="c25-2">報告書の日付と発行日の違いを言える</label></li><li><input type="checkbox" id="c25-3"><label for="c25-3">後発事象を見つける手続を4つ挙げられる</label></li><li><input type="checkbox" id="c25-4"><label for="c25-4">二重日付と新しい日付を使い分けられる</label></li><li><input type="checkbox" id="c25-5"><label for="c25-5">発行後に事実を知ったときの順番を言える</label></li></ul>
       <p class="text-xs text-slate-500 mt-4">オリジナル教材。第三者問題・商用テキストの転載なし。</p>
     </section>
 
@@ -266,6 +321,27 @@ table.tbs select.ng { border-color: #dc2626; background: #fef2f2; }
           if (hit) ok++;
         });
         box.querySelector('.tbs-result').textContent = `${inputs.length}問中 ${ok}問正解`;
+      });
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.pick button').forEach((btn) => btn.addEventListener('click', () => {
+      btn.classList.add(btn.dataset.ok === '1' ? 'ok' : 'ng');
+      btn.nextElementSibling.hidden = false;
+    }));
+    document.querySelectorAll('.tbs-block').forEach((box) => {
+      const msg = box.querySelector('.tbs-msg');
+      if (!msg) return;
+      box.querySelector('.tbs-check').addEventListener('click', () => {
+        msg.innerHTML = '';
+        box.querySelectorAll('table.tbs input.ng, table.tbs select.ng').forEach((el) => {
+          if (!el.value.trim()) return;
+          const v = el.tagName === 'SELECT' ? el.value : Number(el.value.replace(/[,\s$＄%]/g, '').replace(/[−ー–]/g, '-').replace(/^\((.*)\)$/, '-$1'));
+          const hint = (JSON.parse(el.dataset.wrong || '{}'))[v] || '解説の計算と、どこから違うかを比べてください。';
+          const li = document.createElement('li');
+          li.textContent = `${el.getAttribute('aria-label')}：${hint}`;
+          msg.appendChild(li);
+        });
       });
     });
   </script>

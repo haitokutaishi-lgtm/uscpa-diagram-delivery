@@ -4,7 +4,14 @@
 v2 の topic-spec に "post" があれば、問いかけ＋できること＋リアクションの選択肢つきの投稿にする。
 無ければ従来どおり「【図解配信】タイトル」＋ embed（title / description / url）。
 
-spec の "post":
+spec の "post"（2026-12〜。毎回その回だけの見どころを書く）:
+  name       … 論点名（例：長期工事の収益）
+  headline   … その回でいちばん意外な点や間違えやすい点を、具体的な数字か場面で問いにする
+  story      … 問いの背景を1〜3文で。答えは書かない
+  highlights … この回の見どころ2〜3個。どの回にも使える文は書かない
+  start      … 最初に見る場所（例：「差がつく論点2」の棒グラフ）
+
+旧形式（headline が無いとき）:
   name      … 論点名（例：短期債務の借換え）
   hook_q    … 開く前に考えてほしい問い（1〜2文）
   hook_where… 答えがページのどこにあるか（例：差がつく論点2と問題2）
@@ -34,10 +41,18 @@ def build(entry: dict, spec: dict | None) -> dict:
     head = f"{SUBJECT_EMOJI.get(subject, '📘')} **{subject}図解｜{post['name']}**"
     if entry.get("revised"):
         head += "　※改訂版"
+    if post.get("headline"):
+        lines = [head, "", f"**{post['headline']}**", post["story"], "", "**今回の見どころ**"]
+        lines += [f"・{h}" for h in post["highlights"]]
+        lines += ["", f"時間がない日は、{post['start']}だけでも見てみてください。", "", REACTIONS]
+        return pack("\n".join(lines), post, spec, entry)
     lines = [head, "", f"**Q.** {post['hook_q']}", f"→ 答えは図解の「{post['hook_where']}」で", "", "**このページでできること**"]
     lines += [f"・{b}" for b in post["bullets"]]
     lines += ["", REACTIONS]
-    content = "\n".join(lines)
+    return pack("\n".join(lines), post, spec, entry)
+
+
+def pack(content: str, post: dict, spec: dict, entry: dict) -> dict:
     if len(content) > 1900:
         raise SystemExit(f"content too long: {len(content)}")
     return {

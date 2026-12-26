@@ -4,7 +4,7 @@ description: >-
   USCPA FAR 向け publish-html 図解の品質基準。2026-10 から「復習シート型（v2）」が標準
   （全体図1枚・差がつく論点・引っかけ一覧・初見の数字のMC＋TBS入力式）。
   図解の新規作成・全面改稿・読みやすさ改善・配信予定確認・diagram-site 同期のときは必ず使用。
-  完成形は equity-method-basic（topic-spec v2）。旧10部構成（対話形式）は新規では使わない。
+  完成形は revenue-over-time-poc（計算）・loss-contingency-accrual（判定＋計算）・aud-subsequent-events（AUD）。配信には ops/check_diagram_quality.py の合格が必要。旧10部構成（対話形式）は新規では使わない。
 ---
 
 # USCPA FAR 図解品質（読者目線）
@@ -13,7 +13,8 @@ description: >-
 
 | 参照 | パス |
 |------|------|
-| 完成形（v2） | `schedule/topic-specs/equity-method-basic.json` → `publish-html/equity-method-basic.html` |
+| 完成形（v2・2026-12〜） | FAR計算 `revenue-over-time-poc`、FAR判定 `loss-contingency-accrual`、AUD `aud-subsequent-events`・`aud-fraud-risk`（`schedule/topic-specs/<slug>.json`） |
+| 品質の自動確認 | `ops/check_diagram_quality.py`（通らない原稿は配信予定に入らず、配信もされない） |
 | v2 生成 | `ops/generate_diagram_v2.py`（spec に `"version": 2` があれば `generate_diagram_from_spec.py` から自動で切替） |
 | v2 スタイル | `ops/diagram_v2_styles.css` |
 | 配信カレンダー | `schedule/posts.json`（**自動補充**あり） |
@@ -44,6 +45,21 @@ v2 はテキストで一度学んだ受講生の**復習ツール**として作�
 - **確認問題は初見の数字**：本文に出した問題・答えを再利用しない
 - **FARテキストに合わせる**：`07_ナレッジ/ナレッジ/予備校の教材/OCR済みMarkdown/` に該当章があれば用語・論点の範囲をそろえる（転載はしない）
 
+## 2026-12 からの品質基準（必須）
+
+2026-12 に、原稿が10月の半分ほどに薄くなり「質が落ちた」と指摘を受けた。見本（長期工事）の作り直しが承認されたので、以後はこれを下限にする。
+
+1. **最初に理由を説明する**：全体図の冒頭で「なぜその処理をするのか」を文章で書く。計算の手順だけを並べない
+2. **論点に合う図を選ぶ**：積み上げや増減は `colbars`、期間や内訳は `splitbar`・`ruler`・`timeline`、判定は `matrix`、関係は SVG。箱を縦に並べるだけ（`flow` と表だけ）にしない
+3. **問題文の読み方を入れる**（`read`）：英語の問題文に `<mark class="k1">`〜`k4` で色をつけ、その言葉を計算や判定のどこで使うかを書く
+4. **1つの具体例を最後まで使う**：会社名と数字のある例を1つ決め、全体図・読み方・仕訳・論点で使い回す。確認問題は別の会社と数字にする
+5. **誤答は「どう間違えるとその答えになるか」を選択肢ごとに書く**（mcq の `why` と `ok`、tbs の `wrong`）。「Bは総利益」のような一言で済ませない
+6. **計算式を残す**：`knowledge.calc_checks` に `["式", 答え]` を書く。MC と TBS の金額の正解は、全部ここに式が必要
+7. **最後に理由を説明させる**：「なぜ〜ですか」の問い3つと答えの例
+
+spec の先頭に `"rich": true` を書くと、新しい部品の見た目と動きが読み込まれる。
+**作り終えたら必ず `python3 ops/check_diagram_quality.py <slug>` を通す。** 自動で確かめられるのは、必要なものがそろっているかと計算だけ。会計基準の正しさと、正解が1つに決まるかは、答えを見ずに解き直して確かめる。基準を下げて通すことはしない。
+
 ## ナレッジの読み書き（必須）
 
 `knowledge/` に図解づくりの知見を貯めている（使い方は `knowledge/README.md`）。
@@ -55,14 +71,17 @@ v2 はテキストで一度学んだ受講生の**復習ツール**として作�
 
 ## Discord の投稿文（spec の "post"）
 
-投稿文は `ops/build_discord_payload.py` が spec の `post` から組み立てる（無いと旧来の1行投稿になる）。v2 では必ず書く。
+投稿文は `ops/build_discord_payload.py` が spec の `post` から組み立てる。2026-12 に「毎回同じ文で見る気が失せる」と指摘を受け、**その回だけの見どころ**を書く形に変えた。
 
 | キー | 書くこと |
 |---|---|
 | `name` | 論点名（例：短期債務の借換え） |
-| `hook_q` | 開く前に考えてほしい問い。基本ではなく「差がつく論点」から、二択・三択で答えが割れるものを選ぶ |
-| `hook_where` | 答えのある場所（例：差がつく論点2と問題2）。答えそのものは投稿に書かない |
-| `bullets` | このページでできること3つ。最後は「初見の英語MC◯問＋TBS（入力すると自動で答え合わせ）」 |
+| `headline` | その回でいちばん意外な点や間違えやすい点を、具体的な数字か場面で問いにする（12〜60字） |
+| `story` | 問いの背景を1〜3文で（40〜160字）。答えは書かない |
+| `highlights` | 見どころ2〜3個。数字、問題文の英語、図の内容を入れる。前の回と同じ文や、どの回にも使える文（「全体図で整理」「MC4問＋TBS」など）は書かない |
+| `start` | 時間がない人が最初に見る場所。ページの見出しと同じ言葉にする（例：「差がつく論点2」の棒グラフ） |
+
+見本は `loss-contingency-accrual`。`ops/build_discord_payload.py --date <日付> --output /dev/null` で文面を確認できる。
 
 改訂した図解を再配信するときは posts.json の該当日に `"revised": true` を付ける（見出しに「※改訂版」が付く）。
 リアクションは ✅ 全問正解／🤔 間違えた問題があった／📌 あとで解く の3択で固定（反応を比べるため変えない）。
@@ -73,10 +92,11 @@ v2 はテキストで一度学んだ受講生の**復習ツール**として作�
 |---|----|-----------|------|-----------|
 | 1 | `map` | 全体図：〇〇はこの5つで動く | 例題の前提（facts）＋図＋覚える式 | `facts` `taccount_map` / `html`（SVG等） `formulas` |
 | 2 | `judge` | いつ〇〇か | 適用の判定・前提（比率・条件・例外） | `ruler` `rule` `cards2` `note` |
+| − | `read` | 問題文のどこを使うか | 例の数字の英語の問題文に色をつけ、使い道を書く（必須。2の後） | `read` |
 | 3 | `je` | 仕訳一覧（1の例の数字） | 場面ごとの仕訳とポイント | `table`（`en_cols: [1]`） |
 | 4 | `points` | 差がつく論点 | 1論点＝ルール → 数字 → こう間違える | `point`（`rule_html` `calc_html` `miss_html`） |
 | 5 | `traps` | 引っかけ一覧 | 問題文の英語 → 確認すること → よくある誤答（6〜8行） | `traps` |
-| 6 | `mc` | 確認問題（初見の数字） | 英語MC 3〜4問（うち複合1問以上）＋TBS形式1問 | `mcq` `tbs` |
+| 6 | `mc` | 確認問題（初見の数字） | 英語MC 4問以上（うち複合1問以上、正解の記号は散らす）＋TBS形式1問 | `mcq`（`why` `ok`） `tbs`（`wrong`） |
 | 7 | `check` | 見ないで言えるかチェック | 5項目前後 | `checklist` |
 
 論点によって 2 は省略してよい。判定・分類の論点は `flow`（手順・判定の流れ。`steps: [{head, body_html, tone}]`）と `matrix`（2軸の判定表。`col_heads` `row_heads` `cells[行][列]={html, tone: ok|mid|ng}`）を使う。TBS を選択式にするときは行に `options` と `ans`（文字列）、ブロックに `"select": true` と `"value_head"`。
@@ -114,12 +134,12 @@ v2 はテキストで一度学んだ受講生の**復習ツール**として作�
 
 1. `publish-html/` または `schedule/topic-specs/<slug>.json` を用意
 2. `ops/diagram-publish-manifest.json` に slug を追加
-3. キューにはロードマップの全テーマが並んでいる。spec を作れば順番が来たときに自動で入る（v2 spec が無いテーマで補充が止まる＝旧型は配信しない）
+3. キューにはロードマップの全テーマが並んでいる。spec を作れば順番が来たときに自動で入る（品質の自動確認を通った原稿が無いテーマで補充が止まる）
 
 `posts.json` の日付キーは **書かなくてよい**（cron が補充）。除外テーマは `delivery-config.json` の `excluded_slugs`。
 
 - **cron**: FAR 水・土／AUD 火・金（各週2本）9:05 JST（科目・曜日は `delivery-config.json` の `subjects`。AUD は `enabled: true` で開始。AUD 用チャンネルは Secret `DISCORD_WEBHOOK_URL_AUD`、無ければ FAR と同じ Webhook）
-- **止めないために**：各科目、4本先まで v2 spec を作っておく
+- **止めないために**：各科目8本先まで作っておく（毎週日・木の定期タスク `camp-diagram-stock` が補充する）
 - **手動**: `gh workflow run "図解 自動生成→配信" -f post_date=YYYY-MM-DD`
 
 ---
@@ -135,6 +155,7 @@ v2 はテキストで一度学んだ受講生の**復習ツール**として作�
 ## 改稿チェックリスト（v2）
 
 ```
+- [ ] python3 ops/check_diagram_quality.py <slug> が OK
 - [ ] topic-spec に "version": 2 と knowledge、publish-html は spec から生成（手書きしない）
 - [ ] knowledge/topics/<slug>.md を作成・追記した
 - [ ] 1 全体図だけで計算・処理の全体が分かる。例題の数字は1セットのみ

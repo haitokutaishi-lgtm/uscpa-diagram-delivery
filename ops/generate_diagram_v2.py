@@ -19,6 +19,7 @@ v1（10部構成・対話形式）は generate_diagram_from_spec.py。spec に "
 from __future__ import annotations
 
 import argparse
+import html as _html_mod
 import json
 from pathlib import Path
 
@@ -129,7 +130,44 @@ def _traps(b: dict) -> str:
     return _table({"head": ["問題文の言葉", "確認すること", "よくある誤答"], "rows": b["rows"], "class": "traps"})
 
 
+def _colbars(b: dict) -> str:
+    """縦の積み上げ棒。cols: [{top, parts: [{v, tone, text}], head, body_html}]。tone は hi / base / ng。下から順に積む。"""
+    m = max(sum(p["v"] for p in c["parts"]) for c in b["cols"])
+    out = ""
+    for c in b["cols"]:
+        segs = "".join(
+            f'<div class="cb-{p.get("tone", "base")}" style="height:{p["v"] / m * 170:.1f}px">{p.get("text", "")}</div>' for p in reversed(c["parts"])
+        )
+        out += f'<div class="cb-col"><div class="cb-bar"><b>{c["top"]}</b>{segs}</div><div class="cb-lab"><b>{c["head"]}</b>{c["body_html"]}</div></div>'
+    leg = "".join(f'<span class="cb-key"><i class="cb-{t}"></i>{x}</span>' for t, x in b.get("legend", []))
+    return f'<div class="colbars diagram-visual"><p class="cb-title">{b["title"]}</p><div class="cb-grid">{out}</div><div class="cb-legend">{leg}</div></div>'
+
+
+def _read(b: dict) -> str:
+    """問題文の読み方。stem 内の <mark class="k1">〜k4 と、keys: [[番号, 言葉, 使い道]] の色をそろえる。"""
+    keys = "".join(f'<li><mark class="k{n}">{w}</mark><span>{u}</span></li>' for n, w, u in b["keys"])
+    ja = f'<details><summary>和訳を見る</summary><div class="body">{b["ja_html"]}</div></details>' if b.get("ja_html") else ""
+    return f'<p class="en-stem">{b["stem"]}</p>{ja}<ul class="read-keys">{keys}</ul>'
+
+
+def _mcq_pick(b: dict) -> str:
+    """選択肢を押すと、その選択肢になる理由が出る形。why は choices と同じ順、ok は正解の番号（0始まり）。"""
+    btns = "".join(
+        f'<button type="button" data-ok="{int(i == b["ok"])}">{c}</button><p class="why" hidden>{w}</p>'
+        for i, (c, w) in enumerate(zip(b["choices"], b["why"]))
+    )
+    return f"""<div class="mc-card">
+        <p class="mc-label">{b["label"]}</p>
+        <p class="en-stem">{b["stem"]}</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">{b["ja_html"]}</div></details>
+        <div class="pick">{btns}</div>
+        <details><summary>解き方を見る</summary><div class="body">{b["answer_html"]}</div></details>
+      </div>"""
+
+
 def _mcq(b: dict) -> str:
+    if b.get("why"):
+        return _mcq_pick(b)
     choices = "<br>".join(b["choices"])
     return f"""<div class="mc-card">
         <p class="mc-label">{b["label"]}</p>
@@ -144,11 +182,12 @@ def _tbs(b: dict, idx: int) -> str:
     rows = ""
     for r in b["rows"]:
         tag = "th" if r.get("head") else "td"
+        wrong = f' data-wrong="{_html_mod.escape(json.dumps(r["wrong"], ensure_ascii=False))}"' if r.get("wrong") else ""
         if "options" in r:
             opts = '<option value="">選ぶ</option>' + "".join(f'<option value="{o}">{o}</option>' for o in r["options"])
-            val = f'<select data-ans="{r["ans"]}" aria-label="{r["label"]}">{opts}</select>'
+            val = f'<select data-ans="{r["ans"]}"{wrong} aria-label="{r["label"]}">{opts}</select>'
         elif "ans" in r:
-            val = f'<input inputmode="numeric" data-ans="{r["ans"]}" aria-label="{r["label"]}">'
+            val = f'<input inputmode="numeric" data-ans="{r["ans"]}"{wrong} aria-label="{r["label"]}">'
         else:
             val = r.get("value", "")
         rows += f'<tr><{tag}>{r["label"]}</{tag}><td class="num">{val}</td></tr>'
@@ -159,7 +198,7 @@ def _tbs(b: dict, idx: int) -> str:
         <div class="mt-3 flex flex-wrap items-center gap-3">
           <button type="button" class="btn tbs-check"><i data-lucide="check-circle" class="w-4 h-4"></i>答え合わせ</button>
           <span class="tbs-result text-sm font-bold"></span>
-        </div>
+        </div>{'<ul class="tbs-msg"></ul>' if any(r.get("wrong") for r in b["rows"]) else ""}
         <details><summary>解説を見る</summary><div class="body">{b["explain_html"]}</div></details>
       </div>"""
 
@@ -237,6 +276,8 @@ BLOCKS = {
     "flow": _flow,
     "matrix": _matrix,
     "html": _html,
+    "colbars": _colbars,
+    "read": _read,
 }
 
 
@@ -278,8 +319,61 @@ SCRIPT = """
   </script>"""
 
 
+SCRIPT_PICK = """
+  <script>
+    document.querySelectorAll('.pick button').forEach((btn) => btn.addEventListener('click', () => {
+      btn.classList.add(btn.dataset.ok === '1' ? 'ok' : 'ng');
+      btn.nextElementSibling.hidden = false;
+    }));
+    document.querySelectorAll('.tbs-block').forEach((box) => {
+      const msg = box.querySelector('.tbs-msg');
+      if (!msg) return;
+      box.querySelector('.tbs-check').addEventListener('click', () => {
+        msg.innerHTML = '';
+        box.querySelectorAll('table.tbs input.ng, table.tbs select.ng').forEach((el) => {
+          if (!el.value.trim()) return;
+          const v = el.tagName === 'SELECT' ? el.value : Number(el.value.replace(/[,\\s$＄%]/g, '').replace(/[−ー–]/g, '-').replace(/^\\((.*)\\)$/, '-$1'));
+          const hint = (JSON.parse(el.dataset.wrong || '{}'))[v] || '解説の計算と、どこから違うかを比べてください。';
+          const li = document.createElement('li');
+          li.textContent = `${el.getAttribute('aria-label')}：${hint}`;
+          msg.appendChild(li);
+        });
+      });
+    });
+  </script>"""
+
+CSS_PLUS = """
+.colbars { border: 1px solid #cbd5e1; border-radius: .75rem; padding: .9rem .6rem .7rem; margin: 1rem 0; background: #fff; }
+.cb-title { font-size: .82rem; font-weight: 700; text-align: center; margin-bottom: .6rem; }
+.cb-grid { display: flex; justify-content: space-around; gap: .5rem; }
+.cb-col { flex: 1 1 0; min-width: 0; max-width: 11rem; display: flex; flex-direction: column; }
+.cb-bar { height: 200px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 2px solid #0f172a; }
+.cb-bar > b { font-size: .82rem; margin-bottom: .2rem; font-variant-numeric: tabular-nums; }
+.cb-bar > div { width: 78%; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow: hidden; }
+.cb-hi { background: #f59e0b; color: #1c1917; } .cb-base { background: #cbd5e1; color: #1e293b; } .cb-ng { background: #dc2626; color: #fff; } .cb-navy { background: #1e3a5f; color: #fff; }
+.cb-lab { text-align: center; font-size: .72rem; line-height: 1.6; margin-top: .4rem; color: #334155; } .cb-lab > b { display: block; font-size: .8rem; color: #0f172a; }
+.cb-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1rem; font-size: .74rem; margin-top: .6rem; }
+.cb-key i { display: inline-block; width: .7rem; height: .7rem; border-radius: .15rem; margin-right: .3rem; vertical-align: -1px; }
+mark { color: inherit; border-radius: .2rem; padding: 0 .15rem; } .k1 { background: #dbeafe; } .k2 { background: #fef3c7; } .k3 { background: #dcfce7; } .k4 { background: #fce7f3; }
+.read-keys { margin-top: .9rem; } .read-keys li { padding: .6rem 0; border-top: 1px solid #e2e8f0; font-size: .82rem; line-height: 1.7; } .read-keys mark { font-family: ui-sans-serif, system-ui; font-size: .8rem; } .read-keys span { display: block; margin-top: .15rem; }
+.pick button { display: block; width: 100%; text-align: left; border: 1px solid #cbd5e1; border-radius: .5rem; background: #fff; padding: .55rem .75rem; margin-top: .5rem; font-size: .86rem; line-height: 1.6; font-family: ui-sans-serif, system-ui; }
+.pick button:hover { border-color: #0f766e; } .pick button.ok { border-color: #16a34a; background: #f0fdf4; font-weight: 700; } .pick button.ng { border-color: #dc2626; background: #fef2f2; }
+.pick .why { font-size: .8rem; line-height: 1.7; padding: .35rem .75rem .1rem; } .pick .why[hidden] { display: none; }
+.tbs-msg li { font-size: .8rem; line-height: 1.7; margin-top: .4rem; padding: .45rem .7rem; background: #fef2f2; border-left: 4px solid #dc2626; }
+.body-text { font-size: .88rem; line-height: 1.9; margin: .7rem 0; }
+table.years { width: 100%; border-collapse: collapse; font-size: .78rem; margin: .8rem 0; } table.years th, table.years td { border: 1px solid #e2e8f0; padding: .45rem .35rem; text-align: right; font-variant-numeric: tabular-nums; }
+table.years th { background: #f1f5f9; } table.years th:first-child, table.years td:first-child { text-align: left; } table.years tr.hi td { background: #fffbeb; font-weight: 700; } table.years tr.sub td { background: #f8fafc; font-weight: 700; }
+table.journal { width: 100%; border-collapse: collapse; font-size: .8rem; margin-bottom: .3rem; } table.journal td { padding: .22rem .3rem; } table.journal td:nth-child(n+2) { text-align: right; width: 4.6rem; font-variant-numeric: tabular-nums; } table.journal td.cr { padding-left: 1.5rem; }
+.j-box { border: 1px solid #e2e8f0; border-radius: .6rem; padding: .7rem .8rem; margin-bottom: .7rem; } .j-box > b { font-size: .84rem; } .j-box > p { font-size: .8rem; line-height: 1.7; color: #475569; margin-top: .3rem; }
+.point-no { white-space: nowrap; flex: none; } h1, .section-card h2, .point-head, .flow-step b { text-wrap: balance; word-break: auto-phrase; }
+.whyq { font-size: .88rem; line-height: 1.7; margin-top: .8rem; font-weight: 500; }
+"""
+
+
 def build_html(spec: dict, styles: str) -> str:
     meta = spec["meta"]
+    rich = spec.get("rich", False)  # 新しい部品を使う原稿だけ、追加の見た目と動きを読み込む
+    styles += CSS_PLUS if rich else ""
     nav = ""
     body = ""
     counter = 0
@@ -324,7 +418,7 @@ def build_html(spec: dict, styles: str) -> str:
     <nav class="toc" aria-label="目次">{nav}</nav>
 {body}
   </main>
-{SCRIPT}
+{SCRIPT}{SCRIPT_PICK if rich else ""}
 </body>
 </html>
 """

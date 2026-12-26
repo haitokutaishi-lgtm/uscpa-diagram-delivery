@@ -11,6 +11,9 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_diagram_quality import check as quality_check  # noqa: E402
+
 JST = ZoneInfo("Asia/Tokyo")
 
 
@@ -75,11 +78,17 @@ def subject_of(entry: dict) -> str:
 
 
 def is_v2_spec(slug: str) -> bool:
+    """配信してよい原稿か。v2 で、品質の自動確認（check_diagram_quality.py）を通るものだけ True。"""
     spec = Path(f"schedule/topic-specs/{slug}.json")
     if not spec.is_file():
         return False
     try:
-        return json.loads(spec.read_text(encoding="utf-8")).get("version") == 2
+        if json.loads(spec.read_text(encoding="utf-8")).get("version") != 2:
+            return False
+        problems = quality_check(slug)
+        for x in problems:
+            print(f"::warning::{slug}: {x}", file=sys.stderr)
+        return not problems
     except json.JSONDecodeError:
         return False
 
@@ -149,7 +158,7 @@ def fill_subject(
         spec_ok = spec.is_file()
         if require_v2 and not is_v2_spec(slug):
             # 順番を守るため、v2 の spec ができていないテーマで止める（旧型は配信しない）
-            print(f"::warning::[{name}] {item.get('id')} の v2 spec がまだ無いので補充をここで止めます ({slug})", file=sys.stderr)
+            print(f"::warning::[{name}] {item.get('id')} は、品質基準を通った原稿がまだ無いので補充をここで止めます ({slug})", file=sys.stderr)
             break
         if require_ready and not html_ok and not spec_ok:
             print(f"::warning::[{name}] スキップ {item.get('id')}: HTML も topic-spec も無い ({slug})", file=sys.stderr)

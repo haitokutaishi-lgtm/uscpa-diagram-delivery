@@ -86,6 +86,15 @@ def main() -> int:
         return 1
     run_generate = spec_file.is_file() and (auto_flag or args.force_regenerate)
 
+    # 品質基準を通らない原稿は配信しない（過去分の手動再投稿は対象外）
+    if not args.manual_date:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from check_diagram_quality import check as quality_check
+        problems = quality_check(slug, check_html=not run_generate)
+        if problems:
+            print(f"::error::{post_date} {slug} は品質基準を通らないため配信を止めました: " + " / ".join(problems), file=sys.stderr)
+            return 1
+
     skip = "false"
     _emit(
         args.github_output,

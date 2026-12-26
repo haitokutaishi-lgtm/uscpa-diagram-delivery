@@ -6,7 +6,7 @@
 
 spec の先頭に `"version": 2` を書くと `ops/generate_diagram_v2.py` で生成される。
 `sections` の配列順にセクションが並び、番号と目次は自動。block の種類は `generate_diagram_v2.py` の `BLOCKS` を参照。
-見本は `equity-method-basic.json`。品質基準は `.cursor/skills/uscpa-far-diagram-quality/SKILL.md`。
+見本は `revenue-over-time-poc.json`・`loss-contingency-accrual.json`・`aud-subsequent-events.json`（2026-12〜の基準）。作ったら `python3 ops/check_diagram_quality.py <slug>` を通す。品質基準は `.cursor/skills/uscpa-far-diagram-quality/SKILL.md`。
 
 ## 構成 v1（10部・2026-07改訂、新規では使わない）
 

@@ -153,93 +153,145 @@ table.tbs select.ng { border-color: #dc2626; background: #fef2f2; }
 .ruler > div { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 480px) { .ruler { font-size: .72rem; } .ruler b { font-size: .78rem; } }
 
+.colbars { border: 1px solid #cbd5e1; border-radius: .75rem; padding: .9rem .6rem .7rem; margin: 1rem 0; background: #fff; }
+.cb-title { font-size: .82rem; font-weight: 700; text-align: center; margin-bottom: .6rem; }
+.cb-grid { display: flex; justify-content: space-around; gap: .5rem; }
+.cb-col { flex: 1 1 0; min-width: 0; max-width: 11rem; display: flex; flex-direction: column; }
+.cb-bar { height: 200px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 2px solid #0f172a; }
+.cb-bar > b { font-size: .82rem; margin-bottom: .2rem; font-variant-numeric: tabular-nums; }
+.cb-bar > div { width: 78%; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow: hidden; }
+.cb-hi { background: #f59e0b; color: #1c1917; } .cb-base { background: #cbd5e1; color: #1e293b; } .cb-ng { background: #dc2626; color: #fff; } .cb-navy { background: #1e3a5f; color: #fff; }
+.cb-lab { text-align: center; font-size: .72rem; line-height: 1.6; margin-top: .4rem; color: #334155; } .cb-lab > b { display: block; font-size: .8rem; color: #0f172a; }
+.cb-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1rem; font-size: .74rem; margin-top: .6rem; }
+.cb-key i { display: inline-block; width: .7rem; height: .7rem; border-radius: .15rem; margin-right: .3rem; vertical-align: -1px; }
+mark { color: inherit; border-radius: .2rem; padding: 0 .15rem; } .k1 { background: #dbeafe; } .k2 { background: #fef3c7; } .k3 { background: #dcfce7; } .k4 { background: #fce7f3; }
+.read-keys { margin-top: .9rem; } .read-keys li { padding: .6rem 0; border-top: 1px solid #e2e8f0; font-size: .82rem; line-height: 1.7; } .read-keys mark { font-family: ui-sans-serif, system-ui; font-size: .8rem; } .read-keys span { display: block; margin-top: .15rem; }
+.pick button { display: block; width: 100%; text-align: left; border: 1px solid #cbd5e1; border-radius: .5rem; background: #fff; padding: .55rem .75rem; margin-top: .5rem; font-size: .86rem; line-height: 1.6; font-family: ui-sans-serif, system-ui; }
+.pick button:hover { border-color: #0f766e; } .pick button.ok { border-color: #16a34a; background: #f0fdf4; font-weight: 700; } .pick button.ng { border-color: #dc2626; background: #fef2f2; }
+.pick .why { font-size: .8rem; line-height: 1.7; padding: .35rem .75rem .1rem; } .pick .why[hidden] { display: none; }
+.tbs-msg li { font-size: .8rem; line-height: 1.7; margin-top: .4rem; padding: .45rem .7rem; background: #fef2f2; border-left: 4px solid #dc2626; }
+.body-text { font-size: .88rem; line-height: 1.9; margin: .7rem 0; }
+table.years { width: 100%; border-collapse: collapse; font-size: .78rem; margin: .8rem 0; } table.years th, table.years td { border: 1px solid #e2e8f0; padding: .45rem .35rem; text-align: right; font-variant-numeric: tabular-nums; }
+table.years th { background: #f1f5f9; } table.years th:first-child, table.years td:first-child { text-align: left; } table.years tr.hi td { background: #fffbeb; font-weight: 700; } table.years tr.sub td { background: #f8fafc; font-weight: 700; }
+table.journal { width: 100%; border-collapse: collapse; font-size: .8rem; margin-bottom: .3rem; } table.journal td { padding: .22rem .3rem; } table.journal td:nth-child(n+2) { text-align: right; width: 4.6rem; font-variant-numeric: tabular-nums; } table.journal td.cr { padding-left: 1.5rem; }
+.j-box { border: 1px solid #e2e8f0; border-radius: .6rem; padding: .7rem .8rem; margin-bottom: .7rem; } .j-box > b { font-size: .84rem; } .j-box > p { font-size: .8rem; line-height: 1.7; color: #475569; margin-top: .3rem; }
+.point-no { white-space: nowrap; flex: none; } h1, .section-card h2, .point-head, .flow-step b { text-wrap: balance; word-break: auto-phrase; }
+.whyq { font-size: .88rem; line-height: 1.7; margin-top: .8rem; font-weight: 500; }
+
   </style>
 </head>
 <body>
   <header class="header-gradient text-white">
     <div class="max-w-4xl mx-auto px-4 py-7">
       <p class="text-xs font-bold bg-white/20 inline-block rounded px-2 py-1 mb-3">AUD 復習シート｜AU-C 240（非公開会社の財務諸表監査）</p>
-      <h1 class="text-xl md:text-2xl font-bold leading-snug">不正リスク：財務報告の不正と資産の横領</h1>
-      <p class="text-sm mt-3 leading-relaxed text-white/90">全体図で判定の軸を確認し、差がつく論点と初見問題を解いて復習します。</p>
+      <h1 class="text-xl md:text-2xl font-bold leading-snug">不正リスク：統制が有効でも、経営者は統制を無視できる</h1>
+      <p class="text-sm mt-3 leading-relaxed text-white/90">売上を水増しした会社の例で、不正の種類、起きる条件、監査人の対応を復習します。</p>
     </div>
   </header>
 
   <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
-    <nav class="toc" aria-label="目次"><a href="#map">1 全体図</a><a href="#points">2 差がつく論点</a><a href="#traps">3 引っかけ</a><a href="#mc">4 確認問題</a><a href="#check">5 チェック</a></nav>
+    <nav class="toc" aria-label="目次"><a href="#map">1 全体図</a><a href="#judge">2 3つの条件</a><a href="#read">3 仕訳の見方</a><a href="#points">4 差がつく論点</a><a href="#traps">5 引っかけ</a><a href="#mc">6 確認問題</a><a href="#check">7 チェック</a></nav>
 
     <section id="map" class="section-card">
-      <h2><span class="sec-no">1</span>全体図：判断の流れ</h2>
+      <h2><span class="sec-no">1</span>全体図：不正の種類と、監査人の対応</h2>
       
-      <div class="table-wrap"><table class="je"><thead><tr><th>不正の型</th><th>典型例</th><th>監査上の着眼点</th></tr></thead><tbody><tr><td>不正な財務報告</td><td>架空売上、費用の意図的繰延</td><td>認識時期、仕訳、見積り偏向</td></tr><tr><td>資産の横領</td><td>現金窃盗、架空の支払先</td><td>職務分掌、実在性、照合</td></tr></tbody></table></div>
-      <div class="flow diagram-visual"><div class="flow-step "><span class="flow-no">1</span><div><b>リスク要因</b><p>動機・プレッシャー、機会、姿勢・正当化を評価。</p></div></div><div class="flow-step "><span class="flow-no">2</span><div><b>識別・評価</b><p>経営者等への質問、チーム内協議、分析的手続等。</p></div></div><div class="flow-step key"><span class="flow-no">3</span><div><b>リスク対応</b><p>不正リスクを踏まえた対応、経営者による統制無効化への手続、必要なコミュニケーション。</p></div></div></div>
+      <p class="body-text">不正と誤謬の違いは、金額の大きさではなく、<b>わざとかどうか</b>です。不正は隠されるので、ふつうの間違いより見つけにくくなります。</p>
+      <div class="matrix diagram-visual" style="grid-template-columns:minmax(4.2rem,.7fr) repeat(2,minmax(0,1fr))"><div class="mx-corner"></div><div class="mx-col">目的</div><div class="mx-col">例</div><div class="mx-row">不正な<br>財務報告</div><div class="mx-cell ng">財務諸表を読む人をだます</div><div class="mx-cell ">架空の売上、費用の先送り、必要な開示の省略</div><div class="mx-row">資産の<br>横領</div><div class="mx-cell mid">会社の資産を盗む</div><div class="mx-cell ">現金の着服、架空の仕入先への支払い、会社のカードの私用</div><div class="mx-row">誤謬</div><div class="mx-cell ok">わざとではない</div><div class="mx-cell ">入力ミス、基準の読み違い</div></div>
+      <div class="facts"><p class="font-bold mb-1">例：Delmar社の売上</p><ul><li>年間の売上目標に届けば、CFOに賞与が出る</li><li>12月の途中まで、目標に $300,000 足りなかった</li><li>12/31の深夜、CFOが売上 $300,000 の仕訳を自分で入力した</li><li>1/4に、同じ金額が取り消された</li></ul></div>
+      <div class="colbars diagram-visual"><p class="cb-title">Delmar社の月別の売上（単位：千ドル）</p><div class="cb-grid"><div class="cb-col"><div class="cb-bar"><b>410</b><div class="cb-base" style="height:95.5px"></div></div><div class="cb-lab"><b>10月</b></div></div><div class="cb-col"><div class="cb-bar"><b>430</b><div class="cb-base" style="height:100.1px"></div></div><div class="cb-lab"><b>11月</b></div></div><div class="cb-col"><div class="cb-bar"><b>730</b><div class="cb-ng" style="height:69.9px">300</div><div class="cb-base" style="height:100.1px">430</div></div><div class="cb-lab"><b>12月</b></div></div><div class="cb-col"><div class="cb-bar"><b>120</b><div class="cb-base" style="height:27.9px"></div></div><div class="cb-lab"><b>1月</b>420 − 300</div></div></div><div class="cb-legend"><span class="cb-key"><i class="cb-base"></i>ふつうの売上</span><span class="cb-key"><i class="cb-ng"></i>12/31に入力された売上</span></div></div>
+      <p class="body-text">12月だけ急に増え、1月に同じ金額だけ減っています。監査人は、こうした動きを分析的手続で見つけ、仕訳まで戻って確かめます。</p>
+      <div class="flow diagram-visual"><div class="flow-step "><span class="flow-no">1</span><div><b>リスクを見つける</b><p>チームで話し合う。経営者、内部監査人、ガバナンス責任者などに質問する。売上の分析的手続を行う。</p></div></div><div class="flow-step "><span class="flow-no">2</span><div><b>リスクを評価する</b><p>不正による重要な虚偽表示のリスクは、<b>特別な検討を必要とするリスク</b>（significant risk）として扱い、関連する統制も理解する。</p></div></div><div class="flow-step key"><span class="flow-no">3</span><div><b>対応する</b><p>経験のある人を割り当てる。会社が予想できない手続を入れる。リスクに合わせて手続の種類、時期、範囲を変える。</p></div></div><div class="flow-step "><span class="flow-no">4</span><div><b>伝えて、記録する</b><p>不正や不正の疑いを、適切な人に伝える。評価と対応を文書に残す。</p></div></div></div>
+      
+    </section>
+
+    <section id="judge" class="section-card">
+      <h2><span class="sec-no">2</span>不正リスク要因：3つの条件に分ける</h2>
+      
+      <p class="body-text">不正は、理由があり、できる環境があり、自分を納得させられるときに起きやすくなります。問題では、事実がどれに当たるかを選びます。</p>
+      <div class="diagram-visual colbars"><p class="cb-title">不正が起きやすくなる3つの条件</p><svg viewBox="0 0 360 236" style="width:100%;max-width:30rem;margin:auto;display:block" role="img" aria-label="動機、機会、正当化の三角形">
+<path d="M180 62 L62 190 L298 190 Z" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="180" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Delmar社の不正</text>
+<g text-anchor="middle"><rect x="70" y="4" width="220" height="56" rx="9" fill="#f59e0b"/><text x="180" y="27" font-size="14" font-weight="700">動機・プレッシャー</text><text x="180" y="47" font-size="12">売上目標に届けば賞与が出る</text>
+<rect x="2" y="176" width="172" height="56" rx="9" fill="#1e3a5f"/><text x="88" y="199" font-size="14" font-weight="700" fill="#fff">機会</text><text x="88" y="219" font-size="12" fill="#fff">CFOが1人で仕訳できる</text>
+<rect x="186" y="176" width="172" height="56" rx="9" fill="#cbd5e1"/><text x="272" y="199" font-size="14" font-weight="700">姿勢・正当化</text><text x="272" y="219" font-size="12">「来月には売れるから」</text></g></svg></div>
+      <div class="table-wrap"><table class="je"><thead><tr><th>条件</th><th>問題文に出てくる事実</th></tr></thead><tbody><tr><td>動機・プレッシャー</td><td>利益に連動する賞与、借入契約の条件に違反しそう、業績予想への圧力、個人の借金</td></tr><tr><td>機会</td><td>1人が記帳と現金を担当、経営者を監督する人がいない、複雑な取引や見積り、持ち運びやすい在庫</td></tr><tr><td>姿勢・正当化</td><td>統制の不備を直さない、監査人と何度も対立する、以前にも違反がある、待遇への不満</td></tr></tbody></table></div>
+      <p class="text-[13px] text-slate-600 mt-3 leading-relaxed">3つがそろっていなくても、不正のリスクがあると判断することがあります。リスク要因があるだけで、不正があったと決まるわけでもありません。</p>
+      
+    </section>
+
+    <section id="read" class="section-card">
+      <h2><span class="sec-no">3</span>怪しい仕訳は、どこを見るか</h2>
+      <p class="lead">例の12/31の仕訳を、英語で説明したものです。色のついた言葉が、調べる仕訳を選ぶときの手がかりです。</p>
+      <p class="en-stem">While testing journal entries, an auditor noted a <mark class="k1">$300,000</mark> credit to sales <mark class="k2">recorded at 11:40 p.m. on December 31</mark>. The entry was <mark class="k3">made by the CFO, who does not normally record entries</mark>, had <mark class="k4">no description or support</mark>, and was reversed on January 4.</p><details><summary>和訳を見る</summary><div class="body">監査人は仕訳のテスト中に、12月31日の午後11時40分に記録された$300,000の売上（貸方）に気づきました。この仕訳は、ふだん仕訳を入力しないCFOが入力し、説明も証拠書類もなく、1月4日に取り消されていました。</div></details><ul class="read-keys"><li><mark class="k1">$300,000</mark><span>端数のない金額です。目標に足りない金額とも一致しています。</span></li><li><mark class="k2">recorded at 11:40 p.m. on December 31</mark><span>期末の直前です。財務諸表を動かす仕訳は、期末や決算後の修正に集まりやすくなります。</span></li><li><mark class="k3">made by the CFO</mark><span>ふつうの担当者を通していません。統制が有効でも、経営者は飛び越えられます。</span></li><li><mark class="k4">no description or support</mark><span>取引があった証拠がありません。注文書、出荷書類、入金を確かめ、CFO以外の人にも質問します。</span></li></ul>
       
     </section>
 
     <section id="points" class="section-card">
-      <h2><span class="sec-no">2</span>差がつく論点</h2>
+      <h2><span class="sec-no">4</span>差がつく論点</h2>
       
-      <div class="point"><div class="point-head"><span class="point-no">論点1</span>不正と誤謬</div><div class="rule">意図的な虚偽表示が不正、意図的でない虚偽表示が誤謬です。監査人は重要な虚偽表示がないという合理的保証を得る責任があります。</div><div class="calc">売上目標達成のため存在しない販売を記録→不正な財務報告。</div><div class="miss"><b>こう間違える：</b>金額が小さいと不正ではない、と分類する。</div></div>
-      <div class="point"><div class="point-head"><span class="point-no">論点2</span>経営者による統制無効化</div><div class="rule">統制が有効でも経営者によるoverrideリスクへの対応は必要。仕訳及びその他調整のテスト、見積り偏向の検討、重要な異常取引の事業上の合理性の検討を行います。</div><div class="calc">経営者のみ承認可能な決算修正仕訳を抽出し根拠を確認。</div><div class="miss"><b>こう間違える：</b>内部統制が有効だからoverride対応を省略。</div></div>
-      <div class="point"><div class="point-head"><span class="point-no">論点3</span>収益認識の不正リスク</div><div class="rule">収益認識に不正リスクがあるとの推定を置いて検討します。事情により推定が当てはまらないと結論づける場合は根拠を文書化。</div><div class="calc">売上インセンティブと期末の異常売上があるのでカットオフ等を検討。</div><div class="miss"><b>こう間違える：</b>全ての収益アサーションが必ず不正リスクと決めつける。</div></div>
-      <div class="point"><div class="point-head"><span class="point-no">論点4</span>経営者責任と監査人対応</div><div class="rule">防止・発見の主たる責任は経営者とガバナンス責任者。監査人は職業的懐疑心を維持し、不正・疑いを適切な経営者へ、経営者関与などはガバナンス責任者へ伝達します。</div><div class="calc">経営幹部の架空仕訳を知ったら関与した経営者だけに報告して終えない。</div><div class="miss"><b>こう間違える：</b>監査人がすべての不正を発見する責任を負うと思う。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点1</span>不正を防ぐ責任と、監査人の責任</div><div class="rule">不正を防ぎ、見つける第一の責任は、<b>経営者とガバナンス責任者</b>にあります。監査人の責任は、不正か誤謬かを問わず、財務諸表に重要な虚偽表示がないという<b>合理的な保証</b>を得ることです。</div><div class="calc">基準どおりに監査しても、巧妙に隠された不正が見つからないことはあります。経営者の不正は、従業員の不正より見つけにくくなります。</div><div class="miss"><b>こう間違える：</b>後で不正が見つかっただけで、監査が基準に違反していたと判断します。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点2</span>統制が有効でも、必ず行う3つの手続</div><div class="rule">経営者が統制を無視するリスク（management override）は、<b>すべての会社</b>にあります。リスク評価の結果に関係なく、次の3つを行います。</div><div class="calc">① 仕訳と、その他の修正をテストする<br>② 会計上の見積りに偏りがないか確かめる。前年の見積りも、結果と比べて見直す<br>③ 通常でない重要な取引に、事業上の理由があるか確かめる</div><div class="miss"><b>こう間違える：</b>「統制が有効だった」「リスク要因がなかった」を理由に、仕訳のテストを省きます。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点3</span>収益認識は、不正リスクがあると推定する</div><div class="rule">収益認識には不正リスクがあると<b>推定</b>したうえで、どの収益、取引、アサーションにリスクがあるかを評価します。当てはまらないと結論づけたときは、<b>理由を文書に残します</b>。</div><div class="calc">Delmar社では、発生（occurrence）とカットオフに注目します。注文書と出荷書類を確かめ、契約の条件を得意先に確認します。</div><div class="miss"><b>こう間違える：</b>「必ず不正リスクがある」と考え、理由を示して推定を外す選択肢を消してしまいます。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点4</span>不正を誰に伝えるか</div><div class="rule">不正があるかもしれない証拠を得たら、小さな金額でも、適切な役職の経営者に伝えます。ふつうは、<b>関係者より1つ以上上の役職</b>です。次のときは、<b>ガバナンス責任者</b>にも伝えます。</div><div class="calc">・経営者が関わっている<br>・統制で重要な役割を持つ従業員が関わっている<br>・財務諸表に重要な虚偽表示が生じる</div><div class="miss"><b>こう間違える：</b>金額が小さいので、CFOの不正をCFOに伝えて終わりにします。外部への通報は、法令などで求められる場合に限られます。</div></div>
       
     </section>
 
     <section id="traps" class="section-card">
-      <h2><span class="sec-no">3</span>引っかけ一覧</h2>
+      <h2><span class="sec-no">5</span>引っかけ一覧：この言葉を見たら確認</h2>
       
-      <div class="table-wrap"><table class="traps"><thead><tr><th>問題文の言葉</th><th>確認すること</th><th>よくある誤答</th></tr></thead><tbody><tr><td>intentional</td><td>不正</td><td>単なる誤謬</td></tr><tr><td>incentive or pressure</td><td>動機・プレッシャー</td><td>機会</td></tr><tr><td>opportunity</td><td>職務分掌不足等</td><td>動機</td></tr><tr><td>management override</td><td>有効な統制でも対応</td><td>省略</td></tr><tr><td>presumed fraud risk in revenue recognition</td><td>収益認識のリスク推定</td><td>常に全アサーション</td></tr><tr><td>professional skepticism</td><td>過去の誠実性だけに頼らない</td><td>無条件で信用</td></tr></tbody></table></div>
+      <div class="table-wrap"><table class="traps"><thead><tr><th>問題文の言葉</th><th>確認すること</th><th>よくある誤答</th></tr></thead><tbody><tr><td>intentional</td><td>わざとなら不正</td><td>金額が小さいので誤謬とする</td></tr><tr><td>falsified records to conceal a theft</td><td>目的は盗み。資産の横領</td><td>記録を変えたので不正な財務報告とする</td></tr><tr><td>controls are operating effectively</td><td>経営者は統制を無視できる</td><td>仕訳のテストを省く</td></tr><tr><td>bonus based on earnings</td><td>動機・プレッシャー</td><td>機会を選ぶ</td></tr><tr><td>lack of segregation of duties</td><td>機会</td><td>姿勢・正当化を選ぶ</td></tr><tr><td>presumption … revenue recognition</td><td>外すなら理由を文書に残す</td><td>絶対に外せないと考える</td></tr><tr><td>inconsequential fraud by management</td><td>金額に関係なくガバナンス責任者へ</td><td>小さいので伝えない</td></tr></tbody></table></div>
       
     </section>
 
     <section id="mc" class="section-card">
-      <h2><span class="sec-no">4</span>確認問題（初見の設定）</h2>
-      
+      <h2><span class="sec-no">6</span>確認問題（初見の設定）</h2>
+      <p class="lead">選択肢を押すと、その答えが合っているか、どこで間違えたかが出ます。</p>
       <div class="mc-card">
-        <p class="mc-label">問題1｜分類</p>
-        <p class="en-stem">Which example best represents fraudulent financial reporting rather than misappropriation of assets?</p>
-        <div class="choices">A. A clerk steals petty cash<br>B. An employee uses a company card for personal purchases<br>C. Management records fictitious revenue to meet a profit target<br>D. A cashier takes customer receipts</div>
-        <details><summary>和訳を見る</summary><div class="body">資産横領ではなく不正な財務報告の例は？</div></details>
-        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：C</b><br>架空売上は意図的財務報告操作。A/B/Dは資産の横領。</div></details>
+        <p class="mc-label">問題1｜不正の種類</p>
+        <p class="en-stem">A warehouse manager stole inventory and recorded fictitious write-offs so that the inventory records would agree with the physical count. How should this act be classified?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">倉庫の責任者が在庫を盗み、帳簿と実際の数が合うように、架空の評価減を記録しました。この行為はどう分類されますか。<br>1つ目：記録を改ざんしたので、不正な財務報告　2つ目：資産の横領　3つ目：帳簿と実際の数が合うので、誤謬　4つ目：在庫の合計は正しいので、どちらでもない</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. Fraudulent financial reporting, because accounting records were falsified</button><p class="why" hidden>記録の改ざんは、盗みを隠すためです。財務諸表を読む人をだますことが目的ではありません。</p><button type="button" data-ok="1">B. Misappropriation of assets</button><p class="why" hidden>正解です。盗みを隠すために記録を変えることは、横領でよくあります。</p><button type="button" data-ok="0">C. An error, because the inventory records agree with the physical count</button><p class="why" hidden>わざと行っているので、誤謬ではありません。</p><button type="button" data-ok="0">D. Neither fraud nor error, because total inventory is now correct</button><p class="why" hidden>数が合っていても、会社の資産は盗まれています。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：B</b><br>記録が変えられたかどうかではなく、目的で分けます。目的は在庫を盗むことです。</div></details>
       </div>
       <div class="mc-card">
         <p class="mc-label">問題2｜不正リスク要因</p>
-        <p class="en-stem">A bonus plan strongly rewards achieving a sales target. Which fraud risk factor is most directly illustrated?</p>
-        <div class="choices">A. Incentive or pressure<br>B. Opportunity<br>C. Rationalization<br>D. Sampling risk</div>
-        <details><summary>和訳を見る</summary><div class="body">売上目標を強く報奨する賞与制度。どの要因？</div></details>
-        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：A</b><br>動機・プレッシャー。Bは仕組み上の機会、Cは正当化、Dは監査サンプリング概念。</div></details>
+        <p class="en-stem">An auditor is evaluating fraud risk factors at Weldon Co. Which condition is an example of an opportunity to commit fraud?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">監査人は、Weldon社の不正リスク要因を評価しています。不正を行う「機会」の例はどれですか。<br>1つ目：CEOの賞与が利益目標の達成で決まる　2つ目：会社が借入契約の条件に違反しそうである　3つ目：経営者が、わかっている統制の不備を直すことを何度も拒んでいる　4つ目：1人の従業員が入金の記帳と銀行勘定の照合を行い、誰も確認していない</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. The CEO's bonus depends on meeting an earnings target.</button><p class="why" hidden>利益を良く見せたい理由なので、動機・プレッシャーです。</p><button type="button" data-ok="0">B. The company is close to violating a debt covenant.</button><p class="why" hidden>違反を避けたいという圧力なので、動機・プレッシャーです。</p><button type="button" data-ok="0">C. Management has repeatedly refused to correct known control deficiencies.</button><p class="why" hidden>統制を軽く見る態度なので、姿勢・正当化です。</p><button type="button" data-ok="1">D. One employee records cash receipts and reconciles the bank account, and no one reviews the work.</button><p class="why" hidden>正解です。1人で盗んで隠せる環境なので、機会です。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：D</b><br>「なぜしたいのか」は動機、「なぜできるのか」は機会、「なぜ許されると思うのか」は正当化です。</div></details>
       </div>
       <div class="mc-card">
-        <p class="mc-label">問題3｜override</p>
-        <p class="en-stem">Which procedure addresses management override risk even when controls appear effective?</p>
-        <div class="choices">A. Omit journal entry testing<br>B. Test selected journal entries and other adjustments<br>C. Rely solely on management representations<br>D. Reduce skepticism because controls are strong</div>
-        <details><summary>和訳を見る</summary><div class="body">統制が有効でもoverrideに対応する手続は？</div></details>
-        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：B</b><br>仕訳等をテスト。Aは省略、Cは証拠不足、Dは懐疑心を下げる。</div></details>
+        <p class="mc-label">問題3｜必ず行う手続</p>
+        <p class="en-stem">An auditor of a nonissuer found that controls over financial reporting were operating effectively and identified no specific fraud risk factors. Which procedure must the auditor still perform?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">非公開会社の監査人は、財務報告の統制が有効に運用されていると判断し、具体的な不正リスク要因も見つけませんでした。それでも必ず行う手続はどれですか。</div></details>
+        <div class="pick"><button type="button" data-ok="1">A. Test the appropriateness of journal entries and other adjustments.</button><p class="why" hidden>正解です。経営者が統制を無視するリスクは、すべての会社にあるためです。</p><button type="button" data-ok="0">B. Confirm every accounts receivable balance.</button><p class="why" hidden>売掛金の確認は、全件に行うとは限りません。</p><button type="button" data-ok="0">C. Count cash at all locations without advance notice.</button><p class="why" hidden>予告なしの現金の実査は、リスクに応じて選ぶ手続です。</p><button type="button" data-ok="0">D. Engage a forensic specialist.</button><p class="why" hidden>専門家を使うのは、リスクに応じて必要なときです。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：A</b><br>仕訳のテスト、見積りの偏りの検討、通常でない重要な取引の検討は、リスク評価の結果に関係なく行います。</div></details>
       </div>
       <div class="mc-card">
-        <p class="mc-label">問題4｜収益・文書化</p>
-        <p class="en-stem">An auditor concludes that the presumed fraud risk related to revenue recognition is not applicable in a particular engagement. What is required?</p>
-        <div class="choices">A. No further consideration or documentation<br>B. Automatically qualify the audit opinion<br>C. Discontinue the audit in all circumstances<br>D. Document the reasons for the conclusion</div>
-        <details><summary>和訳を見る</summary><div class="body">収益認識の不正リスク推定が該当しないと判断。必要な対応は？</div></details>
-        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：D</b><br>理由を文書化。Aは記録漏れ、B/Cは自動的な意見修正・辞退不要。</div></details>
+        <p class="mc-label">問題4｜複合：不正の伝え先</p>
+        <p class="en-stem">During the audit of a nonissuer, an auditor found evidence that the CFO had submitted $6,000 of fictitious expense claims. The amount is clearly immaterial. Which action is most appropriate?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">非公開会社の監査中に、監査人は、CFOが$6,000の架空の経費を請求していた証拠を見つけました。金額は明らかに重要ではありません。最も適切な対応はどれですか。</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. Discuss the matter only with the CFO and request repayment.</button><p class="why" hidden>不正をした本人だけに伝えても、会社として対応できません。</p><button type="button" data-ok="0">B. Take no action, because the amount is immaterial.</button><p class="why" hidden>金額が小さくても、経営者の不正です。経営者の説明を信頼できるかにも影響します。</p><button type="button" data-ok="1">C. Communicate the matter to those charged with governance.</button><p class="why" hidden>正解です。経営者が関わる不正は、金額に関係なくガバナンス責任者に伝えます。</p><button type="button" data-ok="0">D. Immediately report the matter to law enforcement in all cases.</button><p class="why" hidden>外部への通報は、法令などで求められる場合に限られます。すべての場合ではありません。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：C</b><br>関わった人がCFOなので、伝える先はガバナンス責任者です。ほかの監査証拠を信頼できるかも、見直します。</div></details>
       </div>
-      <div class="mc-card tbs-block" data-tbs="12">
-        <p class="mc-label">問題5｜TBS形式：分類と対応</p>
-        <p class="text-[13px] leading-relaxed mb-2">次の事例に最も直接対応する選択肢を選択。</p>
-        <div class="table-wrap"><table class="tbs"><thead><tr><th>項目</th><th class="text-right">判断</th></tr></thead><tbody><tr><td>① 経営者が利益を良く見せるため架空売上を計上。</td><td class="num"><select data-ans="不正な財務報告" aria-label="① 経営者が利益を良く見せるため架空売上を計上。"><option value="">選ぶ</option><option value="不正な財務報告">不正な財務報告</option><option value="資産横領">資産横領</option><option value="誤謬">誤謬</option></select></td></tr><tr><td>② 担当者が会社の現金を盗んだ。</td><td class="num"><select data-ans="資産横領" aria-label="② 担当者が会社の現金を盗んだ。"><option value="">選ぶ</option><option value="不正な財務報告">不正な財務報告</option><option value="資産横領">資産横領</option><option value="誤謬">誤謬</option></select></td></tr><tr><td>③ 担当者が意図せず金額を誤入力。</td><td class="num"><select data-ans="誤謬" aria-label="③ 担当者が意図せず金額を誤入力。"><option value="">選ぶ</option><option value="不正な財務報告">不正な財務報告</option><option value="資産横領">資産横領</option><option value="誤謬">誤謬</option></select></td></tr><tr><td>④ 記帳と資産保管が同一担当でチェック不在。</td><td class="num"><select data-ans="機会" aria-label="④ 記帳と資産保管が同一担当でチェック不在。"><option value="">選ぶ</option><option value="動機">動機</option><option value="機会">機会</option><option value="正当化">正当化</option></select></td></tr><tr><td>⑤ 経営者の統制無効化に対応する。</td><td class="num"><select data-ans="仕訳テスト等" aria-label="⑤ 経営者の統制無効化に対応する。"><option value="">選ぶ</option><option value="仕訳テスト等">仕訳テスト等</option><option value="懐疑心不要">懐疑心不要</option><option value="全手続省略">全手続省略</option></select></td></tr></tbody></table></div>
+      <div class="mc-card tbs-block" data-tbs="21">
+        <p class="mc-label">問題5｜TBS形式：分類と伝え先</p>
+        <p class="text-[13px] leading-relaxed mb-2">Farrow社（非公開会社）の監査で見つかった事実です。最も適切なものを選んでください。</p>
+        <div class="table-wrap"><table class="tbs"><thead><tr><th>項目</th><th class="text-right">選択</th></tr></thead><tbody><tr><td>期末後に出荷した商品を、わざと当期の売上にした。分類は？</td><td class="num"><select data-ans="不正な財務報告" data-wrong="{&quot;資産の横領&quot;: &quot;会社の資産は盗まれていません。財務諸表を良く見せる行為です。&quot;, &quot;誤謬&quot;: &quot;「わざと」なので、誤謬ではありません。&quot;}" aria-label="期末後に出荷した商品を、わざと当期の売上にした。分類は？"><option value="">選ぶ</option><option value="不正な財務報告">不正な財務報告</option><option value="資産の横領">資産の横領</option><option value="誤謬">誤謬</option></select></td></tr><tr><td>購買担当者が架空の仕入先を作り、会社の支払いを受け取った。分類は？</td><td class="num"><select data-ans="資産の横領" data-wrong="{&quot;不正な財務報告&quot;: &quot;架空の請求書は、お金を盗むための手段です。&quot;, &quot;誤謬&quot;: &quot;わざと行っているので、誤謬ではありません。&quot;}" aria-label="購買担当者が架空の仕入先を作り、会社の支払いを受け取った。分類は？"><option value="">選ぶ</option><option value="不正な財務報告">不正な財務報告</option><option value="資産の横領">資産の横領</option><option value="誤謬">誤謬</option></select></td></tr><tr><td>経理担当者が、耐用年数の表を読み違えた。分類は？</td><td class="num"><select data-ans="誤謬" data-wrong="{&quot;不正な財務報告&quot;: &quot;だます意図がありません。&quot;, &quot;資産の横領&quot;: &quot;会社の資産は盗まれていません。&quot;}" aria-label="経理担当者が、耐用年数の表を読み違えた。分類は？"><option value="">選ぶ</option><option value="不正な財務報告">不正な財務報告</option><option value="資産の横領">資産の横領</option><option value="誤謬">誤謬</option></select></td></tr><tr><td>増資を成功させるため、利益を増やすよう求められている。要因は？</td><td class="num"><select data-ans="動機・プレッシャー" data-wrong="{&quot;機会&quot;: &quot;機会は「なぜできるのか」です。これは「なぜしたいのか」に当たります。&quot;, &quot;姿勢・正当化&quot;: &quot;正当化は「なぜ許されると思うのか」です。&quot;}" aria-label="増資を成功させるため、利益を増やすよう求められている。要因は？"><option value="">選ぶ</option><option value="動機・プレッシャー">動機・プレッシャー</option><option value="機会">機会</option><option value="姿勢・正当化">姿勢・正当化</option></select></td></tr><tr><td>統制で重要な役割を持たない店員が、$40を着服した。まず誰に伝える？</td><td class="num"><select data-ans="1つ上の役職の経営者" data-wrong="{&quot;ガバナンス責任者&quot;: &quot;経営者も、統制で重要な役割を持つ人も関わっておらず、金額も小さい事例です。まず適切な役職の経営者に伝えます。&quot;, &quot;誰にも伝えない&quot;: &quot;小さな金額でも、不正の証拠があれば伝えます。&quot;}" aria-label="統制で重要な役割を持たない店員が、$40を着服した。まず誰に伝える？"><option value="">選ぶ</option><option value="1つ上の役職の経営者">1つ上の役職の経営者</option><option value="ガバナンス責任者">ガバナンス責任者</option><option value="誰にも伝えない">誰にも伝えない</option></select></td></tr></tbody></table></div>
         <div class="mt-3 flex flex-wrap items-center gap-3">
           <button type="button" class="btn tbs-check"><i data-lucide="check-circle" class="w-4 h-4"></i>答え合わせ</button>
           <span class="tbs-result text-sm font-bold"></span>
-        </div>
-        <details><summary>解説を見る</summary><div class="body">①意図的な報告操作、②資産窃取、③非意図的、④統制不足で機会、⑤overrideへ仕訳等をテスト。</div></details>
+        </div><ul class="tbs-msg"></ul>
+        <details><summary>解説を見る</summary><div class="body">上の3つは、わざとかどうか、次に目的で分けます。<br>増資のための圧力は、動機・プレッシャーです。<br>店員の着服は小さな金額でも伝えます。相手は、関係者より1つ以上上の役職の経営者です。</div></details>
       </div>
       
     </section>
 
     <section id="check" class="section-card">
-      <h2><span class="sec-no">5</span>見ないで言えるかチェック</h2>
+      <h2><span class="sec-no">7</span>最後に、何も見ずに説明してみてください</h2>
       
-      <ul class="check"><li><input type="checkbox" id="c13-1"><label for="c13-1">不正2分類と誤謬を区別できる</label></li><li><input type="checkbox" id="c13-2"><label for="c13-2">不正リスク要因3要素を言える</label></li><li><input type="checkbox" id="c13-3"><label for="c13-3">override対応の3手続を言える</label></li><li><input type="checkbox" id="c13-4"><label for="c13-4">収益認識リスク推定の扱いを説明できる</label></li></ul>
+      <p class="whyq">1. 統制が有効でも、仕訳のテストが必要なのはなぜですか。</p><p class="whyq">2. 在庫を盗んで帳簿を変えた場合、不正な財務報告にならないのはなぜですか。</p><p class="whyq">3. 監査で不正を見つけられなくても、基準違反とは限らないのはなぜですか。</p><details><summary>答えの例を見る</summary><div class="body">1. 経営者は、ふつうの担当者や承認を通さずに記録を変えられるからです。<br>2. 帳簿を変えた目的が、読む人をだますことではなく、盗みを隠すことだからです。<br>3. 監査で得るのは合理的な保証で、不正は共謀や偽の書類で隠されることがあるからです。</div></details>
+      <p class="body-text mt-5"><b>できるようになったこと</b></p>
+      <ul class="check"><li><input type="checkbox" id="c24-1"><label for="c24-1">不正な財務報告、資産の横領、誤謬を分けられる</label></li><li><input type="checkbox" id="c24-2"><label for="c24-2">事実を、動機・機会・正当化に分けられる</label></li><li><input type="checkbox" id="c24-3"><label for="c24-3">すべての監査で行う3つの手続を言える</label></li><li><input type="checkbox" id="c24-4"><label for="c24-4">収益認識の推定を外すときに必要なことを言える</label></li><li><input type="checkbox" id="c24-5"><label for="c24-5">不正を誰に伝えるかを決められる</label></li></ul>
       <p class="text-xs text-slate-500 mt-4">オリジナル教材。第三者問題・商用テキストの転載なし。</p>
     </section>
 
@@ -266,6 +318,27 @@ table.tbs select.ng { border-color: #dc2626; background: #fef2f2; }
           if (hit) ok++;
         });
         box.querySelector('.tbs-result').textContent = `${inputs.length}問中 ${ok}問正解`;
+      });
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.pick button').forEach((btn) => btn.addEventListener('click', () => {
+      btn.classList.add(btn.dataset.ok === '1' ? 'ok' : 'ng');
+      btn.nextElementSibling.hidden = false;
+    }));
+    document.querySelectorAll('.tbs-block').forEach((box) => {
+      const msg = box.querySelector('.tbs-msg');
+      if (!msg) return;
+      box.querySelector('.tbs-check').addEventListener('click', () => {
+        msg.innerHTML = '';
+        box.querySelectorAll('table.tbs input.ng, table.tbs select.ng').forEach((el) => {
+          if (!el.value.trim()) return;
+          const v = el.tagName === 'SELECT' ? el.value : Number(el.value.replace(/[,\s$＄%]/g, '').replace(/[−ー–]/g, '-').replace(/^\((.*)\)$/, '-$1'));
+          const hint = (JSON.parse(el.dataset.wrong || '{}'))[v] || '解説の計算と、どこから違うかを比べてください。';
+          const li = document.createElement('li');
+          li.textContent = `${el.getAttribute('aria-label')}：${hint}`;
+          msg.appendChild(li);
+        });
       });
     });
   </script>

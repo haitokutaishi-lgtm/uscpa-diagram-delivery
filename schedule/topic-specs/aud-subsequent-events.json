@@ -1,74 +1,234 @@
 {
   "version": 2,
+  "rich": true,
   "subject": "AUD",
   "knowledge": {
     "aud_text": "AUD論点まとめ.md 11-10〜11-14",
     "asc": "AU-C 560 / ASC 855",
-    "updated": "2026-12-20",
+    "updated": "2026-12-26",
     "sources": [
+      "AU-C 560（後発事象と、後で判明した事実）",
+      "ASC 855-10-25-1〜3（認識する後発事象・しない後発事象）",
       "https://us.aicpa.org/content/dam/aicpa/research/standards/auditattest/downloadabledocuments/au-c-00560.pdf"
+    ],
+    "calc_checks": [
+      [
+        "41/60*100",
+        68
+      ]
     ]
   },
   "post": {
-    "name": "後発事象：監査手続と報告書の日付",
-    "hook_q": "監査報告書の日付後、発行前に重要な事実を知った場合、報告書をそのまま発行してよいですか？",
-    "hook_where": "全体図と差がつく論点",
-    "bullets": [
-      "判定・計算の全体図で整理",
-      "誤答の理由と処理の違いを確認",
-      "初見の英語MC4問＋TBS（選ぶと自動で答え合わせ）"
-    ]
+    "name": "後発事象と報告書の日付",
+    "headline": "報告書は2/10付。発行前の2/22に、倉庫が燃えたと知ったら？",
+    "story": "監査はもう終わったつもりでも、報告書はまだ渡していません。注記を1つ足すことになったとき、報告書の日付をどう書くかで、監査人が責任を負う範囲が変わります。",
+    "highlights": [
+      "得意先が期末後に倒産しても、売掛金を修正しないことがある。分かれ目は倒産の日付ではない",
+      "「except as to Note 9」の一言で、責任の範囲がどこまで変わるか",
+      "4/15に在庫の誤りを知った。発行済みの報告書はどうする？"
+    ],
+    "start": "「差がつく論点3」の2本の帯"
   },
   "meta": {
     "page_title": "【復習シート】後発事象：監査手続と報告書の日付",
     "badge": "AUD 復習シート｜AU-C 560 / ASC 855",
-    "h1_html": "後発事象：監査手続と報告書の日付",
-    "lead_html": "全体図で判定の軸を確認し、差がつく論点と初見問題を解いて復習します。"
+    "h1_html": "後発事象：報告書の日付を境に、監査人の義務が変わる",
+    "lead_html": "期末から報告書の発行後までを1つの例で追いながら、会計処理、監査手続、報告書の日付を復習します。"
   },
   "sections": [
     {
       "id": "map",
       "nav": "全体図",
-      "title_html": "全体図：判断の流れ",
+      "title_html": "全体図：いつ知ったかで、やることが変わる",
       "blocks": [
         {
-          "type": "flow",
-          "steps": [
+          "type": "html",
+          "html": "<p class=\"body-text\">監査報告書の日付は、「この日までに十分な証拠を集めた」と示す日です。そのため、<b>報告書の日付までは自分から調べ</b>、その後は<b>知ってしまったときだけ対応</b>します。</p>"
+        },
+        {
+          "type": "ruler",
+          "segments": [
             {
-              "head": "12/31：財務諸表日",
-              "body_html": "期末の状況を裏付けるものは修正。期末後に発生した状況は重要なら注記。"
+              "head": "自分から調べる",
+              "body_html": "12/31 期末<br>〜 2/10 報告書の日付",
+              "style": "r2",
+              "width": "minmax(0,1.25fr)"
             },
             {
-              "head": "2/10：監査報告書日",
-              "body_html": "この日まで後発事象の監査手続を実施し、必要な修正・開示が反映されているか確認。"
+              "head": "知ったら対応",
+              "body_html": "2/10<br>〜 3/8 発行",
+              "style": "r1",
+              "width": "minmax(0,1fr)"
             },
             {
-              "head": "2/25：報告書発行日",
-              "body_html": "報告書日以降に通常の追加手続義務はない。ただし、新たな事実を知った場合は必要な対応を検討。"
-            },
-            {
-              "head": "発行後",
-              "body_html": "知った事実が当初の報告書に影響し得るなら、経営者等と協議し、修正や利用防止措置を検討。",
-              "tone": "key"
+              "head": "知ったら対応",
+              "body_html": "3/8 発行の後",
+              "style": "r3",
+              "width": "minmax(0,1fr)"
             }
           ]
         },
         {
+          "type": "facts",
+          "title_html": "例：Harlan社の監査で起きたこと",
+          "items": [
+            "12/31：期末",
+            "1/20：得意先が倒産。期末の時点で、すでに経営が悪化していた",
+            "2/10：監査報告書の日付",
+            "2/22：倉庫が火災で焼失したと知る。経営者が注記9を追加した",
+            "3/1：監査人が注記9の確認を終える",
+            "3/8：監査報告書を発行",
+            "4/15：期末の在庫が過大だったと知る"
+          ]
+        },
+        {
           "type": "table",
+          "class": "je",
           "head": [
-            "事象",
-            "財務諸表処理"
+            "出来事",
+            "監査人がすること"
           ],
           "rows": [
             [
-              "期末前の財政悪化が原因の期末後の破産",
-              "期末売掛金の評価を修正"
+              "1/20 得意先の倒産",
+              "報告書の日付より前。後発事象の手続で見つけ、期末の売掛金の評価に反映されているかを確かめる"
             ],
             [
-              "期末後の災害で資産焼失",
-              "期末残高は修正せず重要なら注記"
+              "2/22 倉庫の火災",
+              "日付の後、発行の前。経営者と協議し、注記9を確認して、報告書の日付を決め直す"
+            ],
+            [
+              "4/15 在庫の過大計上",
+              "発行の後。経営者と協議し、修正が必要か、すでに読んだ人にどう知らせるかを確かめる"
             ]
           ]
+        }
+      ]
+    },
+    {
+      "id": "judge",
+      "nav": "修正か注記か",
+      "title_html": "財務諸表を修正するか、注記するか",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">会計処理を決めるのは、出来事の日付ではなく、<b>原因となる状況が期末にあったかどうか</b>です。</p>"
+        },
+        {
+          "type": "matrix",
+          "corner_html": "原因の状況",
+          "col_heads": [
+            "会計処理",
+            "例"
+          ],
+          "row_heads": [
+            "期末に<br>あった",
+            "期末の後に<br>生じた"
+          ],
+          "cells": [
+            [
+              {
+                "html": "<b>修正する</b><span class='en'>recognized</span>",
+                "tone": "ok"
+              },
+              {
+                "html": "期末に経営が悪化していた得意先の倒産<br>期末に係争中だった訴訟の和解"
+              }
+            ],
+            [
+              {
+                "html": "<b>修正しない</b>重要なら注記<span class='en'>nonrecognized</span>",
+                "tone": "mid"
+              },
+              {
+                "html": "期末後の火災や地震<br>期末後の社債発行、会社の買収"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "html": "後発事象を調べる期限は、SEC登録企業なら財務諸表の発行日まで、それ以外の多くの会社は発行できる状態になった日までです。これは経営者側の期限で、監査人の手続の期限（報告書の日付）とは別です。"
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "nav": "問題文の読み方",
+      "title_html": "問題文のどこを見て判断するか",
+      "lead_html": "例の2/22の火災を、英語の問題文にしたものです。日付を順に並べると、答えが決まります。",
+      "blocks": [
+        {
+          "type": "read",
+          "stem": "An auditor's report on Harlan Co.'s financial statements was <mark class=\"k1\">dated February 10</mark>. On February 22, <mark class=\"k2\">before the report was released</mark>, the auditor learned that <mark class=\"k3\">a fire on February 20 had destroyed a warehouse</mark>. Management added Note 9, and the auditor completed procedures on the note on March 1. <mark class=\"k4\">The auditor did not extend other subsequent events procedures beyond February 10.</mark> How should the report be dated?",
+          "ja_html": "Harlan社の財務諸表に対する監査報告書の日付は、2月10日でした。報告書を発行する前の2月22日、監査人は、2月20日の火災で倉庫が焼失したことを知りました。経営者は注記9を追加し、監査人は3月1日にこの注記の手続を終えました。それ以外の後発事象の手続は、2月10日より後には延長していません。報告書の日付はどうすべきですか。",
+          "keys": [
+            [
+              1,
+              "dated February 10",
+              "ここまでは、全体について後発事象の手続が済んでいます。"
+            ],
+            [
+              2,
+              "before the report was released",
+              "発行の前なので、報告書の日付をまだ決め直せます。"
+            ],
+            [
+              3,
+              "a fire on February 20 had destroyed a warehouse",
+              "期末の後に生じた状況です。期末の金額は修正せず、注記で開示します。"
+            ],
+            [
+              4,
+              "did not extend other … procedures",
+              "3月1日を全体の日付にはできません。答えは<b>二重日付</b>で、「2月10日。ただし注記9は3月1日」とします。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "nav": "監査手続",
+      "title_html": "報告書の日付までに行う手続",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">期末後の出来事は、期末の帳簿を見ても出てきません。そこで、<b>期末後に作られた資料と、期末後のことを知っている人</b>を調べます。</p>"
+        },
+        {
+          "type": "table",
+          "class": "je",
+          "head": [
+            "手続",
+            "何がわかるか"
+          ],
+          "rows": [
+            [
+              "経営者が後発事象を見つける仕組みを理解する",
+              "会社の側で漏れが起きやすい場所"
+            ],
+            [
+              "経営者とガバナンス責任者に質問する",
+              "新しい借入、訴訟、資産の売却、異例の修正"
+            ],
+            [
+              "期末後の株主総会や取締役会の議事録を読む",
+              "買収や増資の決議。議事録がまだない会議は、内容を質問する"
+            ],
+            [
+              "期末後の最新の月次や四半期の財務諸表を読む",
+              "売上の急減、大きな損失"
+            ],
+            [
+              "経営者確認書を入手する",
+              "必要な後発事象をすべて修正・開示したという表明"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "html": "期末後の入金の確認など、残高を確かめる手続から後発事象が見つかることもあります。経営者確認書は必要ですが、それだけで他の手続の代わりにはなりません。"
         }
       ]
     },
@@ -80,74 +240,115 @@
         {
           "type": "point",
           "no": "論点1",
-          "title_html": "後発事象の種類",
-          "rule_html": "期末時点の状況について追加証拠を与える事象はrecognized。後から新たに生じた状況はnonrecognized。",
-          "calc_html": "期末時点で係争していた訴訟の和解額は見積りの判断材料。",
-          "miss_html": "支払日が翌期なので期末の負債を修正しない。"
+          "title_html": "倒産でも、修正しないことがある",
+          "rule_html": "得意先が期末後に倒産しても、<b>なぜ倒産したか</b>で処理が変わります。",
+          "calc_html": "期末にすでに経営が悪化していた → 期末の売掛金の評価を修正<br>期末は健全で、期末後の災害が原因だった → 修正せず、重要なら注記",
+          "miss_html": "「倒産＝修正」と覚えていて、原因となった災害の日付を読み飛ばします。"
         },
         {
           "type": "point",
           "no": "論点2",
-          "title_html": "報告書日までの手続",
-          "rule_html": "経営者への質問、議事録・最新の中間財務諸表の閲覧、後発事象識別手続の理解、確認書等。必要に応じ弁護士への質問。",
-          "calc_html": "決算後の大きな取引や偶発債務について質問。",
-          "miss_html": "後発事象は経営者責任だから監査人は確認不要とする。"
+          "title_html": "日付の後は、調べる義務はないが、無視もできない",
+          "rule_html": "報告書の日付の後は、自分から調べ続ける義務はありません。ただし、日付の時点で知っていれば報告書を変えた可能性のある事実を知ったら、<b>経営者と協議</b>し、修正が必要かを確かめます。",
+          "calc_html": "例の2/22と4/15は、どちらもここに入ります。",
+          "miss_html": "「調べる義務がない」を「何もしなくてよい」と読み替えます。"
         },
         {
           "type": "point",
           "no": "論点3",
-          "title_html": "二重日付（dual dating）",
-          "rule_html": "報告書日後に判明した事項を財務諸表で修正した場合、条件に応じ当該修正に限定した追加日付、又は報告書全体を新日付にすることが可能。後者では後発事象手続も新日付まで延長します。",
-          "calc_html": "2/10報告書日、注記X修正2/18：追加日付を注記Xに限定する選択肢。",
-          "miss_html": "単一の新日付にしても責任範囲は旧日付までと考える。"
+          "title_html": "二重日付と、新しい日付",
+          "rule_html": "発行前に財務諸表が直されたとき、日付の付け方は2つあります。違いは、<b>追加で責任を負う範囲</b>です。",
+          "calc_html": "二重日付：追加の責任は、直した箇所だけ<br>新しい日付：後発事象の手続を全体について新しい日まで延長し、全体に責任を負う",
+          "miss_html": "手続を延長していないのに、報告書全体を新しい日付にします。"
+        },
+        {
+          "type": "splitbar",
+          "bars": [
+            {
+              "title": "二重日付：February 10, except as to Note 9, which is as of March 1",
+              "parts": [
+                {
+                  "label": "全体",
+                  "amt": "2/10まで",
+                  "pct": 68,
+                  "color": "teal",
+                  "short": "全体"
+                },
+                {
+                  "label": "注記9だけ",
+                  "amt": "3/1まで",
+                  "pct": 32,
+                  "color": "amber",
+                  "short": "注記9だけ"
+                }
+              ]
+            },
+            {
+              "title": "新しい日付：March 1",
+              "parts": [
+                {
+                  "label": "全体",
+                  "amt": "3/1まで（後発事象の手続も延長）",
+                  "pct": 100,
+                  "color": "teal",
+                  "short": "全体"
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "point",
           "no": "論点4",
-          "title_html": "発行後に判明した事実",
-          "rule_html": "監査人に常時探索義務はないが、知っていれば報告書を変更したと考えられる事実は協議し、財務諸表修正の必要性と経営者の対応を評価します。",
-          "calc_html": "必要な修正を拒まれた場合、既存報告書への依拠を防ぐ対応を検討。",
-          "miss_html": "発行済みだから一切対応不要。"
+          "title_html": "経営者が直さないとき",
+          "rule_html": "発行の<b>前</b>なら、必要な修正がされていないので、限定付意見か不適正意見にします。発行の<b>後</b>なら、経営者とガバナンス責任者に伝え、それでも必要な対応をしないときは、報告書が信頼されるのを防ぐ措置をとります。",
+          "calc_html": "例の4/15で経営者が何もしない → 財務諸表を持っている人が報告書を信頼しないよう、監査人が動く",
+          "miss_html": "発行後なのに、発行済みの報告書の意見を差し替えるだけで終わりにします。"
         }
       ]
     },
     {
       "id": "traps",
       "nav": "引っかけ",
-      "title_html": "引っかけ一覧",
+      "title_html": "引っかけ一覧：この言葉を見たら確認",
       "blocks": [
         {
           "type": "traps",
           "rows": [
             [
               "conditions existed at year-end",
-              "修正",
-              "注記のみ"
+              "期末の金額を修正する",
+              "注記だけで済ませる"
             ],
             [
-              "arose after year-end",
-              "重要なら注記",
-              "期末残高修正"
+              "bankruptcy after year-end",
+              "倒産の原因が期末にあったか",
+              "必ず修正する"
             ],
             [
-              "subsequent events procedures",
-              "報告書日まで",
-              "発行日まで常に実施"
+              "date of the auditor's report",
+              "後発事象の手続はこの日まで",
+              "発行日まで調べ続ける"
             ],
             [
-              "dual date",
-              "当該修正に責任を限定",
-              "全手続延長"
+              "report release date",
+              "この日の前か後かで、とれる対応が変わる",
+              "報告書の日付と混同する"
             ],
             [
-              "later report date",
-              "新日付まで手続延長",
-              "旧日付まで"
+              "except as to Note X",
+              "追加の責任は注記Xだけ",
+              "全体の手続を延長したと考える"
             ],
             [
               "subsequently discovered facts",
-              "影響を評価",
-              "探索義務なし=無視"
+              "まず経営者と協議する",
+              "すぐに意見を撤回する"
+            ],
+            [
+              "written representations",
+              "必要だが、他の手続の代わりにならない",
+              "これだけで証拠は十分とする"
             ]
           ]
         }
@@ -157,123 +358,181 @@
       "id": "mc",
       "nav": "確認問題",
       "title_html": "確認問題（初見の設定）",
+      "lead_html": "選択肢を押すと、その答えが合っているか、どこで間違えたかが出ます。",
       "blocks": [
         {
           "type": "mcq",
-          "label": "問題1｜期末状況",
-          "stem": "A customer was in severe financial distress at year-end and went bankrupt before the auditor report date. What is the likely appropriate treatment of the related receivable?",
+          "label": "問題1｜得意先の倒産",
+          "ok": 2,
+          "stem": "Kessler Co.'s year-end is December 31. A major customer was financially sound on that date. On January 28, a fire destroyed the customer's only plant, which was uninsured, and the customer filed for bankruptcy on February 3. Kessler's financial statements have not been issued. How should Kessler treat the material receivable from this customer?",
           "choices": [
-            "A. Adjust the year-end allowance if necessary",
-            "B. Only disclose regardless of collectibility",
-            "C. Recognize sales again",
-            "D. Do nothing because bankruptcy occurred after year-end"
+            "A. Increase the December 31 allowance for credit losses because the bankruptcy occurred before issuance.",
+            "B. Take no action because the fire occurred at the customer's plant.",
+            "C. Make no adjustment, but disclose the event.",
+            "D. Restate the prior-year financial statements."
           ],
-          "ja_html": "期末時点で財政悪化、監査報告書日前に破産。売掛金は？",
-          "answer_html": "<b>正解：A</b><br>既存状況の追加証拠、必要なら引当修正。B/Dは時点誤認、Cは無関係。"
+          "ja_html": "Kessler社の期末は12月31日です。主要な得意先は、その時点では健全でした。1月28日の火災で得意先の唯一の工場（無保険）が焼失し、2月3日に得意先は破産を申し立てました。Kessler社の財務諸表はまだ発行されていません。この得意先への重要な売掛金をどう扱いますか。",
+          "why": [
+            "倒産の日付だけで判断しています。原因の火災は1月28日で、期末にはなかった状況です。",
+            "火災は得意先で起きても、Kessler社の売掛金に重要な影響があります。開示が必要です。",
+            "正解です。原因が期末の後に生じたので、修正せずに注記します。",
+            "前年の財務諸表に誤りがあったわけではありません。"
+          ],
+          "answer_html": "<b>正解：C</b><br>得意先は期末に健全だったので、期末の売掛金の評価は正しかったことになります。期末後に生じた状況で、重要なので注記します。"
         },
         {
           "type": "mcq",
-          "label": "問題2｜期末後に発生",
-          "stem": "A fire after year-end destroys a material factory that was undamaged at year-end. What is generally appropriate?",
+          "label": "問題2｜後発事象を見つける手続",
+          "ok": 0,
+          "stem": "Which procedure would most directly help an auditor identify subsequent events?",
           "choices": [
-            "A. Write down the factory at year-end",
-            "B. Disclose the material nonrecognized subsequent event",
-            "C. Recognize a year-end liability equal to replacement cost",
-            "D. Backdate the financial statements to the fire date"
+            "A. Reading minutes of board meetings held after year-end",
+            "B. Recalculating depreciation expense for the year under audit",
+            "C. Observing the physical inventory count at an interim date",
+            "D. Testing the numerical sequence of shipping documents issued in October"
           ],
-          "ja_html": "期末後に初めて発生した火災。期末は損傷なし。処理は？",
-          "answer_html": "<b>正解：B</b><br>新規状況なので重要なら開示。A/Cは遡及認識、Dは日付変更不適切。"
+          "ja_html": "後発事象を見つけるのに、最も直接役立つ手続はどれですか。<br>1つ目：期末後に開かれた取締役会の議事録を読む　2つ目：監査対象年度の減価償却費を再計算する　3つ目：期中の棚卸に立ち会う　4つ目：10月の出荷書類の連番を確かめる",
+          "why": [
+            "正解です。期末後に決まった買収、増資、訴訟への対応などがわかります。",
+            "監査対象の年度の計算を確かめる手続です。期末後の出来事は出てきません。",
+            "期中の在庫の実在性を確かめる手続です。",
+            "10月の取引の網羅性を確かめる手続です。期末の前のことしかわかりません。"
+          ],
+          "answer_html": "<b>正解：A</b><br>期末の後に作られた資料を調べているのは、議事録だけです。"
         },
         {
           "type": "mcq",
-          "label": "問題3｜二重日付",
-          "stem": "A material event becomes known after the original report date but before release. Management revises a note. Which approach may limit the auditor’s additional dating responsibility to that revision?",
+          "label": "問題3｜報告書の日付",
+          "ok": 3,
+          "stem": "An auditor's report was dated February 14. On February 26, before the report was released, management revised Note 12 for a subsequent event. The auditor completed procedures on the revision on March 2 but did not extend subsequent events procedures for the rest of the financial statements. How should the report be dated?",
           "choices": [
-            "A. Use the new date alone",
-            "B. Use the release date for all sections",
-            "C. Dual-date the report for the revision",
-            "D. Use the original date without addressing the revision"
+            "A. February 14",
+            "B. February 26",
+            "C. March 2",
+            "D. February 14, except as to Note 12, which is as of March 2"
           ],
-          "ja_html": "報告書日後・発行前、重要事象を知り注記改訂。責任を改訂部分に限定する方法は？",
-          "answer_html": "<b>正解：C</b><br>二重日付。A/Bは責任の延長、Dは改訂を反映しない。"
+          "ja_html": "監査報告書の日付は2月14日でした。発行前の2月26日、経営者は後発事象のために注記12を修正しました。監査人は3月2日にその修正の手続を終えましたが、財務諸表の残りの部分について、後発事象の手続は延長していません。報告書の日付はどうすべきですか。",
+          "why": [
+            "修正した注記12を、2月14日までに確認したように見えてしまいます。",
+            "経営者が注記を直した日です。監査人の手続が終わった日ではありません。",
+            "全体を3月2日にするには、後発事象の手続を全体について延長する必要があります。",
+            "正解です。2月14日より後の責任を、注記12だけに限定しています。"
+          ],
+          "answer_html": "<b>正解：D</b><br>手続の延長がないので、全体の日付は2月14日のままです。注記12だけに、手続を終えた3月2日を付けます。"
         },
         {
           "type": "mcq",
-          "label": "問題4｜発行後",
-          "stem": "After release, an auditor learns a fact that may have affected the report had it been known at the report date. What should the auditor do first?",
+          "label": "問題4｜複合：発行後に知った事実",
+          "ok": 1,
+          "stem": "After releasing an unmodified report, an auditor learned of facts that existed at the report date. The auditor determined that the financial statements were materially misstated and required revision. Management refused to revise them or to inform anyone who had received them. What should the auditor do?",
           "choices": [
-            "A. Ignore it because the report was released",
-            "B. Automatically disclaim the prior opinion",
-            "C. Send a revised report without management involvement",
-            "D. Discuss the matter with management and determine whether revision is needed"
+            "A. Take no action, because the auditor has no duty to perform procedures after the report date.",
+            "B. Notify management and those charged with governance that the auditor will seek to prevent reliance on the report, and then do so if they still do not act.",
+            "C. Add a second date to the released report for the newly discovered facts.",
+            "D. Obtain a written representation that management accepts responsibility, and leave the report unchanged."
           ],
-          "ja_html": "発行後に当初報告に影響し得る事実を知った。まず？",
-          "answer_html": "<b>正解：D</b><br>経営者等と協議して修正必要性を判断。Aは無視、Bは自動判断、Cは経営者との協議を省く。"
+          "ja_html": "無限定の報告書を発行した後、監査人は、報告書の日付の時点で存在していた事実を知りました。財務諸表には重要な虚偽表示があり、修正が必要だと判断しました。経営者は、修正することも、受け取った人に知らせることも拒みました。監査人はどうすべきですか。",
+          "why": [
+            "調べる義務はありませんが、知ってしまった事実には対応が必要です。",
+            "正解です。先に経営者とガバナンス責任者に伝え、それでも動かなければ、報告書が信頼されるのを防ぎます。",
+            "二重日付は、財務諸表が修正され、その修正を確認したときに使います。今回は修正されていません。",
+            "確認書を入手しても、誤った財務諸表が使われ続けることは変わりません。"
+          ],
+          "answer_html": "<b>正解：B</b><br>「発行後」「重要な虚偽表示」「経営者が拒否」の3つがそろっています。報告書を信頼する人を守る措置が必要です。"
         },
         {
           "type": "tbs",
-          "label": "問題5｜TBS形式：状況別の対応",
-          "intro_html": "重要性がある場合を前提に、適切な処理・対応を選択。",
+          "label": "問題5｜TBS形式：出来事ごとの対応",
+          "select": true,
+          "value_head": "対応",
+          "intro_html": "Lowell社の期末は12/31、監査報告書の日付は2/18、発行日は3/4です。どの出来事も重要です。最も適切な対応を選んでください。",
           "rows": [
             {
-              "label": "① 期末の訴訟に関する和解額が報告書日前に確定。",
-              "ans": "修正",
+              "label": "1/15　期末に係争中だった訴訟が、計上額より高い金額で和解した",
+              "ans": "財務諸表を修正",
+              "wrong": {
+                "注記だけ": "訴訟の原因は期末にありました。和解額は、期末の負債がいくらだったかを示す証拠です。",
+                "経営者と協議": "報告書の日付より前なので、通常の手続の中で修正を求めます。",
+                "追加の手続は不要": "報告書の日付より前の出来事です。手続の対象に入ります。"
+              },
               "options": [
-                "修正",
-                "重要なら注記",
-                "通常対応不要",
-                "経営者と協議し対応を評価"
+                "財務諸表を修正",
+                "注記だけ",
+                "経営者と協議",
+                "追加の手続は不要"
               ]
             },
             {
-              "label": "② 期末後に初めて起きた自然災害。",
-              "ans": "重要なら注記",
+              "label": "2/5　会社が、同業の会社を買収した",
+              "ans": "注記だけ",
+              "wrong": {
+                "財務諸表を修正": "買収は期末の後の新しい取引です。期末の金額は変わりません。",
+                "経営者と協議": "報告書の日付より前なので、通常の手続の中で開示を確かめます。",
+                "追加の手続は不要": "報告書の日付より前の出来事です。手続の対象に入ります。"
+              },
               "options": [
-                "修正",
-                "重要なら注記",
-                "通常対応不要",
-                "経営者と協議し対応を評価"
+                "財務諸表を修正",
+                "注記だけ",
+                "経営者と協議",
+                "追加の手続は不要"
               ]
             },
             {
-              "label": "③ 発行後に報告書を変え得る事実を知った。",
-              "ans": "経営者と協議し対応を評価",
+              "label": "2/25　新しい事実は何も知らない",
+              "ans": "追加の手続は不要",
+              "wrong": {
+                "財務諸表を修正": "修正が必要な事実は見つかっていません。",
+                "注記だけ": "開示が必要な事実は見つかっていません。",
+                "経営者と協議": "協議が必要なのは、報告書を変えた可能性のある事実を知ったときです。"
+              },
               "options": [
-                "修正",
-                "重要なら注記",
-                "通常対応不要",
-                "経営者と協議し対応を評価"
+                "財務諸表を修正",
+                "注記だけ",
+                "経営者と協議",
+                "追加の手続は不要"
               ]
             },
             {
-              "label": "④ 報告書日以降、新たな事実を知っておらず通常の追加監査手続。",
-              "ans": "通常対応不要",
+              "label": "4/10　期末の売上が過大だったと知った",
+              "ans": "経営者と協議",
+              "wrong": {
+                "財務諸表を修正": "財務諸表を修正するのは経営者です。監査人は、まず協議して修正が必要かを確かめます。",
+                "注記だけ": "期末の時点で誤っていた金額は、注記だけでは直りません。",
+                "追加の手続は不要": "調べる義務はありませんが、知った事実には対応が必要です。"
+              },
               "options": [
-                "修正",
-                "重要なら注記",
-                "通常対応不要",
-                "経営者と協議し対応を評価"
+                "財務諸表を修正",
+                "注記だけ",
+                "経営者と協議",
+                "追加の手続は不要"
               ]
             }
           ],
-          "explain_html": "①既存状況の追加証拠→修正。②新規状況→注記。③新事実→協議・対応を評価。④通常の追加探索義務なし。",
-          "select": true,
-          "value_head": "判断"
+          "explain_html": "<b>1/15</b>：原因が期末にあるので修正します。<br><b>2/5</b>：期末後の取引なので注記します。<br><b>2/25</b>：報告書の日付の後は、自分から調べる義務はありません。<br><b>4/10</b>：発行後に知った事実です。まず経営者と協議し、修正が必要か、読んだ人にどう知らせるかを確かめます。"
         }
       ]
     },
     {
       "id": "check",
       "nav": "チェック",
-      "title_html": "見ないで言えるかチェック",
+      "title_html": "最後に、何も見ずに説明してみてください",
       "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"whyq\">1. 報告書の日付までは自分から調べるのに、その後は調べる義務がないのはなぜですか。</p><p class=\"whyq\">2. 期末後の倒産を、修正する場合としない場合があるのはなぜですか。</p><p class=\"whyq\">3. 二重日付を使うと、監査人の責任はどう変わりますか。</p><details><summary>答えの例を見る</summary><div class=\"body\">1. 報告書の日付が「この日までに十分な証拠を集めた」と示す日だからです。<br>2. 期末の財務諸表は、期末の状況を示すものだからです。原因が期末になければ、期末の金額は正しかったことになります。<br>3. 追加の責任が直した箇所だけになり、それ以外は最初の日付までの責任のままです。</div></details>"
+        },
+        {
+          "type": "html",
+          "html": "<p class=\"body-text mt-5\"><b>できるようになったこと</b></p>"
+        },
         {
           "type": "checklist",
           "items": [
-            "報告書日・発行日を区別",
-            "後発事象2種を判定",
-            "二重日付の責任範囲を説明",
-            "発行後の対応を説明"
+            "期末に原因があったかどうかで、修正と注記を分けられる",
+            "報告書の日付と発行日の違いを言える",
+            "後発事象を見つける手続を4つ挙げられる",
+            "二重日付と新しい日付を使い分けられる",
+            "発行後に事実を知ったときの順番を言える"
           ]
         }
       ]

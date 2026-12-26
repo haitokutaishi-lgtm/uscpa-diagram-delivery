@@ -88,6 +88,8 @@ def from_spec(slug: str, spec: dict) -> list[dict]:
             if not m:
                 raise SystemExit(f"{slug} {b['label']}: 正解の記号が読めない")
             first, _, rest = ans.partition("\n")
+            if b.get("why"):  # 選択肢ごとの理由がある原稿は、誤答の理由を「X：…」の行で足す
+                rest += "".join(f"\n{l}：{plain(w)}" for l, w in zip("ABCD", b["why"]) if l != m.group(1))
             label = b["label"].split("｜", 1)[-1]
             out.append({
                 "id": f"{slug}#{n}",

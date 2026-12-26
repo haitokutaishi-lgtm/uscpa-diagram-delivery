@@ -1,72 +1,266 @@
 {
   "version": 2,
+  "rich": true,
   "subject": "AUD",
   "knowledge": {
     "aud_text": "AUD論点まとめ.md 2-14〜2-20",
     "asc": "AU-C 240（非公開会社の財務諸表監査）",
-    "updated": "2026-12-20",
+    "updated": "2026-12-26",
     "sources": [
       "AICPA AU-C 240 Consideration of Fraud in a Financial Statement Audit"
+    ],
+    "calc_checks": [
+      [
+        "430+300",
+        730
+      ],
+      [
+        "420-300",
+        120
+      ]
     ]
   },
   "post": {
-    "name": "不正リスク：財務報告の不正と資産の横領",
-    "hook_q": "不正リスクを管理する責任は、監査人と経営者のどちらにあるのでしょうか？",
-    "hook_where": "全体図と差がつく論点",
-    "bullets": [
-      "判定・計算の全体図で整理",
-      "誤答の理由と処理の違いを確認",
-      "初見の英語MC4問＋TBS（選ぶと自動で答え合わせ）"
-    ]
+    "name": "不正リスク",
+    "headline": "統制は有効、不正の兆候もなし。それでも省けない3つの手続は？",
+    "story": "12/31の午後11時40分、CFOが$300,000の売上を1人で入力し、1/4に取り消しました。統制がうまく動いている会社でも、こうした仕訳は入ります。",
+    "highlights": [
+      "月別の売上グラフで、12月だけ増えた$300,000に気づけるか",
+      "在庫を盗んで帳簿を書き換えた。「不正な財務報告」と「資産の横領」のどちら？",
+      "CFOの$6,000の架空経費。金額が小さければ、伝える相手は変わる？"
+    ],
+    "start": "「怪しい仕訳は、どこを見るか」の色つきの英文"
   },
   "meta": {
     "page_title": "【復習シート】不正リスク：財務報告の不正と資産の横領",
     "badge": "AUD 復習シート｜AU-C 240（非公開会社の財務諸表監査）",
-    "h1_html": "不正リスク：財務報告の不正と資産の横領",
-    "lead_html": "全体図で判定の軸を確認し、差がつく論点と初見問題を解いて復習します。"
+    "h1_html": "不正リスク：統制が有効でも、経営者は統制を無視できる",
+    "lead_html": "売上を水増しした会社の例で、不正の種類、起きる条件、監査人の対応を復習します。"
   },
   "sections": [
     {
       "id": "map",
       "nav": "全体図",
-      "title_html": "全体図：判断の流れ",
+      "title_html": "全体図：不正の種類と、監査人の対応",
       "blocks": [
         {
-          "type": "table",
-          "head": [
-            "不正の型",
-            "典型例",
-            "監査上の着眼点"
+          "type": "html",
+          "html": "<p class=\"body-text\">不正と誤謬の違いは、金額の大きさではなく、<b>わざとかどうか</b>です。不正は隠されるので、ふつうの間違いより見つけにくくなります。</p>"
+        },
+        {
+          "type": "matrix",
+          "corner_html": "",
+          "col_heads": [
+            "目的",
+            "例"
           ],
-          "rows": [
+          "row_heads": [
+            "不正な<br>財務報告",
+            "資産の<br>横領",
+            "誤謬"
+          ],
+          "cells": [
             [
-              "不正な財務報告",
-              "架空売上、費用の意図的繰延",
-              "認識時期、仕訳、見積り偏向"
+              {
+                "html": "財務諸表を読む人をだます",
+                "tone": "ng"
+              },
+              {
+                "html": "架空の売上、費用の先送り、必要な開示の省略"
+              }
             ],
             [
-              "資産の横領",
-              "現金窃盗、架空の支払先",
-              "職務分掌、実在性、照合"
+              {
+                "html": "会社の資産を盗む",
+                "tone": "mid"
+              },
+              {
+                "html": "現金の着服、架空の仕入先への支払い、会社のカードの私用"
+              }
+            ],
+            [
+              {
+                "html": "わざとではない",
+                "tone": "ok"
+              },
+              {
+                "html": "入力ミス、基準の読み違い"
+              }
             ]
           ]
+        },
+        {
+          "type": "facts",
+          "title_html": "例：Delmar社の売上",
+          "items": [
+            "年間の売上目標に届けば、CFOに賞与が出る",
+            "12月の途中まで、目標に $300,000 足りなかった",
+            "12/31の深夜、CFOが売上 $300,000 の仕訳を自分で入力した",
+            "1/4に、同じ金額が取り消された"
+          ]
+        },
+        {
+          "type": "colbars",
+          "title": "Delmar社の月別の売上（単位：千ドル）",
+          "legend": [
+            [
+              "base",
+              "ふつうの売上"
+            ],
+            [
+              "ng",
+              "12/31に入力された売上"
+            ]
+          ],
+          "cols": [
+            {
+              "top": "410",
+              "parts": [
+                {
+                  "v": 410
+                }
+              ],
+              "head": "10月",
+              "body_html": ""
+            },
+            {
+              "top": "430",
+              "parts": [
+                {
+                  "v": 430
+                }
+              ],
+              "head": "11月",
+              "body_html": ""
+            },
+            {
+              "top": "730",
+              "parts": [
+                {
+                  "v": 430,
+                  "text": "430"
+                },
+                {
+                  "v": 300,
+                  "tone": "ng",
+                  "text": "300"
+                }
+              ],
+              "head": "12月",
+              "body_html": ""
+            },
+            {
+              "top": "120",
+              "parts": [
+                {
+                  "v": 120
+                }
+              ],
+              "head": "1月",
+              "body_html": "420 − 300"
+            }
+          ]
+        },
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">12月だけ急に増え、1月に同じ金額だけ減っています。監査人は、こうした動きを分析的手続で見つけ、仕訳まで戻って確かめます。</p>"
         },
         {
           "type": "flow",
           "steps": [
             {
-              "head": "リスク要因",
-              "body_html": "動機・プレッシャー、機会、姿勢・正当化を評価。"
+              "head": "リスクを見つける",
+              "body_html": "チームで話し合う。経営者、内部監査人、ガバナンス責任者などに質問する。売上の分析的手続を行う。"
             },
             {
-              "head": "識別・評価",
-              "body_html": "経営者等への質問、チーム内協議、分析的手続等。"
+              "head": "リスクを評価する",
+              "body_html": "不正による重要な虚偽表示のリスクは、<b>特別な検討を必要とするリスク</b>（significant risk）として扱い、関連する統制も理解する。"
             },
             {
-              "head": "リスク対応",
-              "body_html": "不正リスクを踏まえた対応、経営者による統制無効化への手続、必要なコミュニケーション。",
+              "head": "対応する",
+              "body_html": "経験のある人を割り当てる。会社が予想できない手続を入れる。リスクに合わせて手続の種類、時期、範囲を変える。",
               "tone": "key"
+            },
+            {
+              "head": "伝えて、記録する",
+              "body_html": "不正や不正の疑いを、適切な人に伝える。評価と対応を文書に残す。"
             }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "judge",
+      "nav": "3つの条件",
+      "title_html": "不正リスク要因：3つの条件に分ける",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">不正は、理由があり、できる環境があり、自分を納得させられるときに起きやすくなります。問題では、事実がどれに当たるかを選びます。</p>"
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"diagram-visual colbars\"><p class=\"cb-title\">不正が起きやすくなる3つの条件</p><svg viewBox=\"0 0 360 236\" style=\"width:100%;max-width:30rem;margin:auto;display:block\" role=\"img\" aria-label=\"動機、機会、正当化の三角形\">\n<path d=\"M180 62 L62 190 L298 190 Z\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\"/><text x=\"180\" y=\"150\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">Delmar社の不正</text>\n<g text-anchor=\"middle\"><rect x=\"70\" y=\"4\" width=\"220\" height=\"56\" rx=\"9\" fill=\"#f59e0b\"/><text x=\"180\" y=\"27\" font-size=\"14\" font-weight=\"700\">動機・プレッシャー</text><text x=\"180\" y=\"47\" font-size=\"12\">売上目標に届けば賞与が出る</text>\n<rect x=\"2\" y=\"176\" width=\"172\" height=\"56\" rx=\"9\" fill=\"#1e3a5f\"/><text x=\"88\" y=\"199\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">機会</text><text x=\"88\" y=\"219\" font-size=\"12\" fill=\"#fff\">CFOが1人で仕訳できる</text>\n<rect x=\"186\" y=\"176\" width=\"172\" height=\"56\" rx=\"9\" fill=\"#cbd5e1\"/><text x=\"272\" y=\"199\" font-size=\"14\" font-weight=\"700\">姿勢・正当化</text><text x=\"272\" y=\"219\" font-size=\"12\">「来月には売れるから」</text></g></svg></div>"
+        },
+        {
+          "type": "table",
+          "class": "je",
+          "head": [
+            "条件",
+            "問題文に出てくる事実"
+          ],
+          "rows": [
+            [
+              "動機・プレッシャー",
+              "利益に連動する賞与、借入契約の条件に違反しそう、業績予想への圧力、個人の借金"
+            ],
+            [
+              "機会",
+              "1人が記帳と現金を担当、経営者を監督する人がいない、複雑な取引や見積り、持ち運びやすい在庫"
+            ],
+            [
+              "姿勢・正当化",
+              "統制の不備を直さない、監査人と何度も対立する、以前にも違反がある、待遇への不満"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "html": "3つがそろっていなくても、不正のリスクがあると判断することがあります。リスク要因があるだけで、不正があったと決まるわけでもありません。"
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "nav": "仕訳の見方",
+      "title_html": "怪しい仕訳は、どこを見るか",
+      "lead_html": "例の12/31の仕訳を、英語で説明したものです。色のついた言葉が、調べる仕訳を選ぶときの手がかりです。",
+      "blocks": [
+        {
+          "type": "read",
+          "stem": "While testing journal entries, an auditor noted a <mark class=\"k1\">$300,000</mark> credit to sales <mark class=\"k2\">recorded at 11:40 p.m. on December 31</mark>. The entry was <mark class=\"k3\">made by the CFO, who does not normally record entries</mark>, had <mark class=\"k4\">no description or support</mark>, and was reversed on January 4.",
+          "ja_html": "監査人は仕訳のテスト中に、12月31日の午後11時40分に記録された$300,000の売上（貸方）に気づきました。この仕訳は、ふだん仕訳を入力しないCFOが入力し、説明も証拠書類もなく、1月4日に取り消されていました。",
+          "keys": [
+            [
+              1,
+              "$300,000",
+              "端数のない金額です。目標に足りない金額とも一致しています。"
+            ],
+            [
+              2,
+              "recorded at 11:40 p.m. on December 31",
+              "期末の直前です。財務諸表を動かす仕訳は、期末や決算後の修正に集まりやすくなります。"
+            ],
+            [
+              3,
+              "made by the CFO",
+              "ふつうの担当者を通していません。統制が有効でも、経営者は飛び越えられます。"
+            ],
+            [
+              4,
+              "no description or support",
+              "取引があった証拠がありません。注文書、出荷書類、入金を確かめ、CFO以外の人にも質問します。"
+            ]
           ]
         }
       ]
@@ -79,74 +273,79 @@
         {
           "type": "point",
           "no": "論点1",
-          "title_html": "不正と誤謬",
-          "rule_html": "意図的な虚偽表示が不正、意図的でない虚偽表示が誤謬です。監査人は重要な虚偽表示がないという合理的保証を得る責任があります。",
-          "calc_html": "売上目標達成のため存在しない販売を記録→不正な財務報告。",
-          "miss_html": "金額が小さいと不正ではない、と分類する。"
+          "title_html": "不正を防ぐ責任と、監査人の責任",
+          "rule_html": "不正を防ぎ、見つける第一の責任は、<b>経営者とガバナンス責任者</b>にあります。監査人の責任は、不正か誤謬かを問わず、財務諸表に重要な虚偽表示がないという<b>合理的な保証</b>を得ることです。",
+          "calc_html": "基準どおりに監査しても、巧妙に隠された不正が見つからないことはあります。経営者の不正は、従業員の不正より見つけにくくなります。",
+          "miss_html": "後で不正が見つかっただけで、監査が基準に違反していたと判断します。"
         },
         {
           "type": "point",
           "no": "論点2",
-          "title_html": "経営者による統制無効化",
-          "rule_html": "統制が有効でも経営者によるoverrideリスクへの対応は必要。仕訳及びその他調整のテスト、見積り偏向の検討、重要な異常取引の事業上の合理性の検討を行います。",
-          "calc_html": "経営者のみ承認可能な決算修正仕訳を抽出し根拠を確認。",
-          "miss_html": "内部統制が有効だからoverride対応を省略。"
+          "title_html": "統制が有効でも、必ず行う3つの手続",
+          "rule_html": "経営者が統制を無視するリスク（management override）は、<b>すべての会社</b>にあります。リスク評価の結果に関係なく、次の3つを行います。",
+          "calc_html": "① 仕訳と、その他の修正をテストする<br>② 会計上の見積りに偏りがないか確かめる。前年の見積りも、結果と比べて見直す<br>③ 通常でない重要な取引に、事業上の理由があるか確かめる",
+          "miss_html": "「統制が有効だった」「リスク要因がなかった」を理由に、仕訳のテストを省きます。"
         },
         {
           "type": "point",
           "no": "論点3",
-          "title_html": "収益認識の不正リスク",
-          "rule_html": "収益認識に不正リスクがあるとの推定を置いて検討します。事情により推定が当てはまらないと結論づける場合は根拠を文書化。",
-          "calc_html": "売上インセンティブと期末の異常売上があるのでカットオフ等を検討。",
-          "miss_html": "全ての収益アサーションが必ず不正リスクと決めつける。"
+          "title_html": "収益認識は、不正リスクがあると推定する",
+          "rule_html": "収益認識には不正リスクがあると<b>推定</b>したうえで、どの収益、取引、アサーションにリスクがあるかを評価します。当てはまらないと結論づけたときは、<b>理由を文書に残します</b>。",
+          "calc_html": "Delmar社では、発生（occurrence）とカットオフに注目します。注文書と出荷書類を確かめ、契約の条件を得意先に確認します。",
+          "miss_html": "「必ず不正リスクがある」と考え、理由を示して推定を外す選択肢を消してしまいます。"
         },
         {
           "type": "point",
           "no": "論点4",
-          "title_html": "経営者責任と監査人対応",
-          "rule_html": "防止・発見の主たる責任は経営者とガバナンス責任者。監査人は職業的懐疑心を維持し、不正・疑いを適切な経営者へ、経営者関与などはガバナンス責任者へ伝達します。",
-          "calc_html": "経営幹部の架空仕訳を知ったら関与した経営者だけに報告して終えない。",
-          "miss_html": "監査人がすべての不正を発見する責任を負うと思う。"
+          "title_html": "不正を誰に伝えるか",
+          "rule_html": "不正があるかもしれない証拠を得たら、小さな金額でも、適切な役職の経営者に伝えます。ふつうは、<b>関係者より1つ以上上の役職</b>です。次のときは、<b>ガバナンス責任者</b>にも伝えます。",
+          "calc_html": "・経営者が関わっている<br>・統制で重要な役割を持つ従業員が関わっている<br>・財務諸表に重要な虚偽表示が生じる",
+          "miss_html": "金額が小さいので、CFOの不正をCFOに伝えて終わりにします。外部への通報は、法令などで求められる場合に限られます。"
         }
       ]
     },
     {
       "id": "traps",
       "nav": "引っかけ",
-      "title_html": "引っかけ一覧",
+      "title_html": "引っかけ一覧：この言葉を見たら確認",
       "blocks": [
         {
           "type": "traps",
           "rows": [
             [
               "intentional",
-              "不正",
-              "単なる誤謬"
+              "わざとなら不正",
+              "金額が小さいので誤謬とする"
             ],
             [
-              "incentive or pressure",
+              "falsified records to conceal a theft",
+              "目的は盗み。資産の横領",
+              "記録を変えたので不正な財務報告とする"
+            ],
+            [
+              "controls are operating effectively",
+              "経営者は統制を無視できる",
+              "仕訳のテストを省く"
+            ],
+            [
+              "bonus based on earnings",
               "動機・プレッシャー",
-              "機会"
+              "機会を選ぶ"
             ],
             [
-              "opportunity",
-              "職務分掌不足等",
-              "動機"
+              "lack of segregation of duties",
+              "機会",
+              "姿勢・正当化を選ぶ"
             ],
             [
-              "management override",
-              "有効な統制でも対応",
-              "省略"
+              "presumption … revenue recognition",
+              "外すなら理由を文書に残す",
+              "絶対に外せないと考える"
             ],
             [
-              "presumed fraud risk in revenue recognition",
-              "収益認識のリスク推定",
-              "常に全アサーション"
-            ],
-            [
-              "professional skepticism",
-              "過去の誠実性だけに頼らない",
-              "無条件で信用"
+              "inconsequential fraud by management",
+              "金額に関係なくガバナンス責任者へ",
+              "小さいので伝えない"
             ]
           ]
         }
@@ -156,128 +355,186 @@
       "id": "mc",
       "nav": "確認問題",
       "title_html": "確認問題（初見の設定）",
+      "lead_html": "選択肢を押すと、その答えが合っているか、どこで間違えたかが出ます。",
       "blocks": [
         {
           "type": "mcq",
-          "label": "問題1｜分類",
-          "stem": "Which example best represents fraudulent financial reporting rather than misappropriation of assets?",
+          "label": "問題1｜不正の種類",
+          "ok": 1,
+          "stem": "A warehouse manager stole inventory and recorded fictitious write-offs so that the inventory records would agree with the physical count. How should this act be classified?",
           "choices": [
-            "A. A clerk steals petty cash",
-            "B. An employee uses a company card for personal purchases",
-            "C. Management records fictitious revenue to meet a profit target",
-            "D. A cashier takes customer receipts"
+            "A. Fraudulent financial reporting, because accounting records were falsified",
+            "B. Misappropriation of assets",
+            "C. An error, because the inventory records agree with the physical count",
+            "D. Neither fraud nor error, because total inventory is now correct"
           ],
-          "ja_html": "資産横領ではなく不正な財務報告の例は？",
-          "answer_html": "<b>正解：C</b><br>架空売上は意図的財務報告操作。A/B/Dは資産の横領。"
+          "ja_html": "倉庫の責任者が在庫を盗み、帳簿と実際の数が合うように、架空の評価減を記録しました。この行為はどう分類されますか。<br>1つ目：記録を改ざんしたので、不正な財務報告　2つ目：資産の横領　3つ目：帳簿と実際の数が合うので、誤謬　4つ目：在庫の合計は正しいので、どちらでもない",
+          "why": [
+            "記録の改ざんは、盗みを隠すためです。財務諸表を読む人をだますことが目的ではありません。",
+            "正解です。盗みを隠すために記録を変えることは、横領でよくあります。",
+            "わざと行っているので、誤謬ではありません。",
+            "数が合っていても、会社の資産は盗まれています。"
+          ],
+          "answer_html": "<b>正解：B</b><br>記録が変えられたかどうかではなく、目的で分けます。目的は在庫を盗むことです。"
         },
         {
           "type": "mcq",
           "label": "問題2｜不正リスク要因",
-          "stem": "A bonus plan strongly rewards achieving a sales target. Which fraud risk factor is most directly illustrated?",
+          "ok": 3,
+          "stem": "An auditor is evaluating fraud risk factors at Weldon Co. Which condition is an example of an opportunity to commit fraud?",
           "choices": [
-            "A. Incentive or pressure",
-            "B. Opportunity",
-            "C. Rationalization",
-            "D. Sampling risk"
+            "A. The CEO's bonus depends on meeting an earnings target.",
+            "B. The company is close to violating a debt covenant.",
+            "C. Management has repeatedly refused to correct known control deficiencies.",
+            "D. One employee records cash receipts and reconciles the bank account, and no one reviews the work."
           ],
-          "ja_html": "売上目標を強く報奨する賞与制度。どの要因？",
-          "answer_html": "<b>正解：A</b><br>動機・プレッシャー。Bは仕組み上の機会、Cは正当化、Dは監査サンプリング概念。"
+          "ja_html": "監査人は、Weldon社の不正リスク要因を評価しています。不正を行う「機会」の例はどれですか。<br>1つ目：CEOの賞与が利益目標の達成で決まる　2つ目：会社が借入契約の条件に違反しそうである　3つ目：経営者が、わかっている統制の不備を直すことを何度も拒んでいる　4つ目：1人の従業員が入金の記帳と銀行勘定の照合を行い、誰も確認していない",
+          "why": [
+            "利益を良く見せたい理由なので、動機・プレッシャーです。",
+            "違反を避けたいという圧力なので、動機・プレッシャーです。",
+            "統制を軽く見る態度なので、姿勢・正当化です。",
+            "正解です。1人で盗んで隠せる環境なので、機会です。"
+          ],
+          "answer_html": "<b>正解：D</b><br>「なぜしたいのか」は動機、「なぜできるのか」は機会、「なぜ許されると思うのか」は正当化です。"
         },
         {
           "type": "mcq",
-          "label": "問題3｜override",
-          "stem": "Which procedure addresses management override risk even when controls appear effective?",
+          "label": "問題3｜必ず行う手続",
+          "ok": 0,
+          "stem": "An auditor of a nonissuer found that controls over financial reporting were operating effectively and identified no specific fraud risk factors. Which procedure must the auditor still perform?",
           "choices": [
-            "A. Omit journal entry testing",
-            "B. Test selected journal entries and other adjustments",
-            "C. Rely solely on management representations",
-            "D. Reduce skepticism because controls are strong"
+            "A. Test the appropriateness of journal entries and other adjustments.",
+            "B. Confirm every accounts receivable balance.",
+            "C. Count cash at all locations without advance notice.",
+            "D. Engage a forensic specialist."
           ],
-          "ja_html": "統制が有効でもoverrideに対応する手続は？",
-          "answer_html": "<b>正解：B</b><br>仕訳等をテスト。Aは省略、Cは証拠不足、Dは懐疑心を下げる。"
+          "ja_html": "非公開会社の監査人は、財務報告の統制が有効に運用されていると判断し、具体的な不正リスク要因も見つけませんでした。それでも必ず行う手続はどれですか。",
+          "why": [
+            "正解です。経営者が統制を無視するリスクは、すべての会社にあるためです。",
+            "売掛金の確認は、全件に行うとは限りません。",
+            "予告なしの現金の実査は、リスクに応じて選ぶ手続です。",
+            "専門家を使うのは、リスクに応じて必要なときです。"
+          ],
+          "answer_html": "<b>正解：A</b><br>仕訳のテスト、見積りの偏りの検討、通常でない重要な取引の検討は、リスク評価の結果に関係なく行います。"
         },
         {
           "type": "mcq",
-          "label": "問題4｜収益・文書化",
-          "stem": "An auditor concludes that the presumed fraud risk related to revenue recognition is not applicable in a particular engagement. What is required?",
+          "label": "問題4｜複合：不正の伝え先",
+          "ok": 2,
+          "stem": "During the audit of a nonissuer, an auditor found evidence that the CFO had submitted $6,000 of fictitious expense claims. The amount is clearly immaterial. Which action is most appropriate?",
           "choices": [
-            "A. No further consideration or documentation",
-            "B. Automatically qualify the audit opinion",
-            "C. Discontinue the audit in all circumstances",
-            "D. Document the reasons for the conclusion"
+            "A. Discuss the matter only with the CFO and request repayment.",
+            "B. Take no action, because the amount is immaterial.",
+            "C. Communicate the matter to those charged with governance.",
+            "D. Immediately report the matter to law enforcement in all cases."
           ],
-          "ja_html": "収益認識の不正リスク推定が該当しないと判断。必要な対応は？",
-          "answer_html": "<b>正解：D</b><br>理由を文書化。Aは記録漏れ、B/Cは自動的な意見修正・辞退不要。"
+          "ja_html": "非公開会社の監査中に、監査人は、CFOが$6,000の架空の経費を請求していた証拠を見つけました。金額は明らかに重要ではありません。最も適切な対応はどれですか。",
+          "why": [
+            "不正をした本人だけに伝えても、会社として対応できません。",
+            "金額が小さくても、経営者の不正です。経営者の説明を信頼できるかにも影響します。",
+            "正解です。経営者が関わる不正は、金額に関係なくガバナンス責任者に伝えます。",
+            "外部への通報は、法令などで求められる場合に限られます。すべての場合ではありません。"
+          ],
+          "answer_html": "<b>正解：C</b><br>関わった人がCFOなので、伝える先はガバナンス責任者です。ほかの監査証拠を信頼できるかも、見直します。"
         },
         {
           "type": "tbs",
-          "label": "問題5｜TBS形式：分類と対応",
-          "intro_html": "次の事例に最も直接対応する選択肢を選択。",
+          "label": "問題5｜TBS形式：分類と伝え先",
+          "select": true,
+          "value_head": "選択",
+          "intro_html": "Farrow社（非公開会社）の監査で見つかった事実です。最も適切なものを選んでください。",
           "rows": [
             {
-              "label": "① 経営者が利益を良く見せるため架空売上を計上。",
+              "label": "期末後に出荷した商品を、わざと当期の売上にした。分類は？",
               "ans": "不正な財務報告",
+              "wrong": {
+                "資産の横領": "会社の資産は盗まれていません。財務諸表を良く見せる行為です。",
+                "誤謬": "「わざと」なので、誤謬ではありません。"
+              },
               "options": [
                 "不正な財務報告",
-                "資産横領",
+                "資産の横領",
                 "誤謬"
               ]
             },
             {
-              "label": "② 担当者が会社の現金を盗んだ。",
-              "ans": "資産横領",
+              "label": "購買担当者が架空の仕入先を作り、会社の支払いを受け取った。分類は？",
+              "ans": "資産の横領",
+              "wrong": {
+                "不正な財務報告": "架空の請求書は、お金を盗むための手段です。",
+                "誤謬": "わざと行っているので、誤謬ではありません。"
+              },
               "options": [
                 "不正な財務報告",
-                "資産横領",
+                "資産の横領",
                 "誤謬"
               ]
             },
             {
-              "label": "③ 担当者が意図せず金額を誤入力。",
+              "label": "経理担当者が、耐用年数の表を読み違えた。分類は？",
               "ans": "誤謬",
+              "wrong": {
+                "不正な財務報告": "だます意図がありません。",
+                "資産の横領": "会社の資産は盗まれていません。"
+              },
               "options": [
                 "不正な財務報告",
-                "資産横領",
+                "資産の横領",
                 "誤謬"
               ]
             },
             {
-              "label": "④ 記帳と資産保管が同一担当でチェック不在。",
-              "ans": "機会",
+              "label": "増資を成功させるため、利益を増やすよう求められている。要因は？",
+              "ans": "動機・プレッシャー",
+              "wrong": {
+                "機会": "機会は「なぜできるのか」です。これは「なぜしたいのか」に当たります。",
+                "姿勢・正当化": "正当化は「なぜ許されると思うのか」です。"
+              },
               "options": [
-                "動機",
+                "動機・プレッシャー",
                 "機会",
-                "正当化"
+                "姿勢・正当化"
               ]
             },
             {
-              "label": "⑤ 経営者の統制無効化に対応する。",
-              "ans": "仕訳テスト等",
+              "label": "統制で重要な役割を持たない店員が、$40を着服した。まず誰に伝える？",
+              "ans": "1つ上の役職の経営者",
+              "wrong": {
+                "ガバナンス責任者": "経営者も、統制で重要な役割を持つ人も関わっておらず、金額も小さい事例です。まず適切な役職の経営者に伝えます。",
+                "誰にも伝えない": "小さな金額でも、不正の証拠があれば伝えます。"
+              },
               "options": [
-                "仕訳テスト等",
-                "懐疑心不要",
-                "全手続省略"
+                "1つ上の役職の経営者",
+                "ガバナンス責任者",
+                "誰にも伝えない"
               ]
             }
           ],
-          "explain_html": "①意図的な報告操作、②資産窃取、③非意図的、④統制不足で機会、⑤overrideへ仕訳等をテスト。",
-          "select": true,
-          "value_head": "判断"
+          "explain_html": "上の3つは、わざとかどうか、次に目的で分けます。<br>増資のための圧力は、動機・プレッシャーです。<br>店員の着服は小さな金額でも伝えます。相手は、関係者より1つ以上上の役職の経営者です。"
         }
       ]
     },
     {
       "id": "check",
       "nav": "チェック",
-      "title_html": "見ないで言えるかチェック",
+      "title_html": "最後に、何も見ずに説明してみてください",
       "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"whyq\">1. 統制が有効でも、仕訳のテストが必要なのはなぜですか。</p><p class=\"whyq\">2. 在庫を盗んで帳簿を変えた場合、不正な財務報告にならないのはなぜですか。</p><p class=\"whyq\">3. 監査で不正を見つけられなくても、基準違反とは限らないのはなぜですか。</p><details><summary>答えの例を見る</summary><div class=\"body\">1. 経営者は、ふつうの担当者や承認を通さずに記録を変えられるからです。<br>2. 帳簿を変えた目的が、読む人をだますことではなく、盗みを隠すことだからです。<br>3. 監査で得るのは合理的な保証で、不正は共謀や偽の書類で隠されることがあるからです。</div></details>"
+        },
+        {
+          "type": "html",
+          "html": "<p class=\"body-text mt-5\"><b>できるようになったこと</b></p>"
+        },
         {
           "type": "checklist",
           "items": [
-            "不正2分類と誤謬を区別できる",
-            "不正リスク要因3要素を言える",
-            "override対応の3手続を言える",
-            "収益認識リスク推定の扱いを説明できる"
+            "不正な財務報告、資産の横領、誤謬を分けられる",
+            "事実を、動機・機会・正当化に分けられる",
+            "すべての監査で行う3つの手続を言える",
+            "収益認識の推定を外すときに必要なことを言える",
+            "不正を誰に伝えるかを決められる"
           ]
         }
       ]

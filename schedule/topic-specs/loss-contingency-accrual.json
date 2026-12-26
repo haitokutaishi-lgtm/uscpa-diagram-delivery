@@ -1,82 +1,308 @@
 {
   "version": 2,
+  "rich": true,
   "subject": "FAR",
   "knowledge": {
     "far_text": "FAR1-3_全範囲サンプル.md 4-8〜4-9",
     "asc": "ASC 450-20",
-    "updated": "2026-12-20",
+    "updated": "2026-12-26",
     "sources": [
+      "ASC 450-20-25-2（計上の2つの条件）",
+      "ASC 450-20-30-1（範囲で見積もるとき）",
+      "ASC 450-20-50（注記）",
+      "ASC 450-30（偶発利得）",
       "https://storage.fasb.org/2023%20FRIC%20Materials.pdf"
+    ],
+    "calc_checks": [
+      [
+        "200000+90000",
+        290000
+      ],
+      [
+        "350000-200000",
+        150000
+      ],
+      [
+        "140000-90000",
+        50000
+      ],
+      [
+        "(200000+350000)/2",
+        275000
+      ],
+      [
+        "260000-200000",
+        60000
+      ],
+      [
+        "180000*1",
+        180000
+      ],
+      [
+        "300000-180000",
+        120000
+      ],
+      [
+        "150000+35000",
+        185000
+      ],
+      [
+        "160000+90000",
+        250000
+      ],
+      [
+        "80000*1",
+        80000
+      ],
+      [
+        "45000*1",
+        45000
+      ],
+      [
+        "80000+45000",
+        125000
+      ],
+      [
+        "125000+60000",
+        185000
+      ],
+      [
+        "125000+95000",
+        220000
+      ],
+      [
+        "125000+60000+95000",
+        280000
+      ],
+      [
+        "80000+30000",
+        110000
+      ]
     ]
   },
   "post": {
-    "name": "偶発損失：認識・開示・レンジの測定",
-    "hook_q": "訴訟損失が$40,000〜$80,000でどの金額も同程度にあり得る場合、いくら計上しますか？",
-    "hook_where": "全体図と差がつく論点",
-    "bullets": [
-      "判定・計算の全体図で整理",
-      "誤答の理由と処理の違いを確認",
-      "初見の英語MC4問＋TBS（入力すると自動で答え合わせ）"
-    ]
+    "name": "偶発損失",
+    "headline": "損失は$200,000〜$350,000。真ん中の$275,000を計上する？",
+    "story": "Norwell社が抱える訴訟は4つ。計上するもの、注記だけのもの、何もしないものが混ざっています。4つを棒グラフに並べると、違いがひと目でわかります。",
+    "highlights": [
+      "同じ「範囲で見積もる」でも、best estimate があるかどうかで計上額が変わる",
+      "8月のけがが2月に和解した場合と、1月に爆発が起きた場合。期末の負債になるのは？",
+      "別の訴訟で受け取れそうな$90,000を、負債から引いていい？"
+    ],
+    "start": "「全体図」の棒グラフ"
   },
   "meta": {
     "page_title": "【復習シート】偶発損失：認識・開示・レンジの測定",
     "badge": "FAR 復習シート｜ASC 450-20",
-    "h1_html": "偶発損失：認識・開示・レンジの測定",
-    "lead_html": "全体図で判定の軸を確認し、差がつく論点と初見問題を解いて復習します。"
+    "h1_html": "偶発損失：計上する金額と、注記する金額を分ける",
+    "lead_html": "4つの訴訟を1つの例で比べながら、計上するか、注記するか、いくらにするかを復習します。"
   },
   "sections": [
     {
       "id": "map",
       "nav": "全体図",
-      "title_html": "全体図：判断の流れ",
+      "title_html": "全体図：4つの訴訟をどう処理するか",
       "blocks": [
         {
-          "type": "flow",
-          "steps": [
+          "type": "html",
+          "html": "<p class=\"body-text\">訴訟の結果は、期末にはまだわかりません。それでも、損をする可能性が高く金額も見積もれるなら、<b>原因が起きた年の損失</b>にします。結果を待つと、費用が別の年に入ってしまうからです。</p>"
+        },
+        {
+          "type": "facts",
+          "title_html": "例：Norwell社が期末に抱えている4つの訴訟（原因はすべて期末より前）",
+          "items": [
+            "訴訟1：負ける可能性が高い（probable）。損失は $200,000〜$350,000 で、どの金額も同じくらいあり得る",
+            "訴訟2：負ける可能性が高い。損失は $60,000〜$140,000 で、最も適切な見積りは $90,000",
+            "訴訟3：負ける可能性がある（reasonably possible）。損失は $70,000",
+            "訴訟4：負ける可能性はごく低い（remote）"
+          ]
+        },
+        {
+          "type": "colbars",
+          "title": "計上する金額と、注記する金額",
+          "legend": [
+            [
+              "hi",
+              "計上する"
+            ],
+            [
+              "base",
+              "注記する"
+            ]
+          ],
+          "cols": [
             {
-              "head": "過去の事象",
-              "body_html": "期末に負債発生または資産毀損の可能性が高いか確認"
+              "top": "350,000",
+              "parts": [
+                {
+                  "v": 200,
+                  "tone": "hi",
+                  "text": "200,000"
+                },
+                {
+                  "v": 150,
+                  "text": "150,000"
+                }
+              ],
+              "head": "訴訟1",
+              "body_html": "範囲の下限"
             },
             {
-              "head": "Probable ＋ reasonably estimable",
-              "body_html": "認識：最善の見積額。範囲で最善がなければ下限を認識。"
+              "top": "140,000",
+              "parts": [
+                {
+                  "v": 90,
+                  "tone": "hi",
+                  "text": "90,000"
+                },
+                {
+                  "v": 50,
+                  "text": "50,000"
+                }
+              ],
+              "head": "訴訟2",
+              "body_html": "最も適切な<br>見積り"
             },
             {
-              "head": "Reasonably possible ／ probableだが見積不能",
-              "body_html": "原則として注記（性質、見積損失額又は範囲、見積不能ならその旨）。"
+              "top": "70,000",
+              "parts": [
+                {
+                  "v": 70,
+                  "text": "70,000"
+                }
+              ],
+              "head": "訴訟3",
+              "body_html": "計上なし"
             },
             {
-              "head": "Remote",
-              "body_html": "一般的に認識・開示不要。保証など例外あり。",
-              "tone": "key"
+              "top": "なし",
+              "parts": [
+                {
+                  "v": 0
+                }
+              ],
+              "head": "訴訟4",
+              "body_html": "処理なし"
             }
           ]
         },
         {
-          "type": "table",
-          "head": [
-            "例：期末訴訟の見積",
-            "認識",
-            "追加開示"
+          "type": "html",
+          "html": "<p class=\"body-text\">計上する負債は 200,000 ＋ 90,000 ＝ <b>$290,000</b> です。訴訟1と2では、計上額を超える損失が出る可能性もあるので、その分を注記します。</p>"
+        }
+      ]
+    },
+    {
+      "id": "judge",
+      "nav": "判定",
+      "title_html": "計上するか、注記するか",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">計上には、2つの条件が<b>両方</b>必要です。①期末までに損失が発生している可能性が高い、②金額を合理的に見積もれる。</p>"
+        },
+        {
+          "type": "matrix",
+          "corner_html": "可能性",
+          "col_heads": [
+            "金額を見積もれる",
+            "見積もれない"
           ],
-          "rows": [
+          "row_heads": [
+            "高い<span class='en'>probable</span>",
+            "ある<span class='en'>reasonably possible</span>",
+            "ごく低い<span class='en'>remote</span>"
+          ],
+          "cells": [
             [
-              "probable 40,000〜80,000、最善なし",
-              "$40,000",
-              "追加損失の合理的可能性があれば最大$40,000等"
+              {
+                "html": "<b>計上</b>必要な注記もする",
+                "tone": "ok"
+              },
+              {
+                "html": "<b>注記だけ</b>",
+                "tone": "mid"
+              }
             ],
             [
-              "probable、最善60,000",
-              "$60,000",
-              "追加損失の可能性等"
+              {
+                "html": "<b>注記だけ</b>",
+                "tone": "mid"
+              },
+              {
+                "html": "<b>注記だけ</b>",
+                "tone": "mid"
+              }
             ],
             [
-              "reasonably possible",
-              "なし",
-              "性質・見積額等"
+              {
+                "html": "<b>原則なし</b>",
+                "tone": ""
+              },
+              {
+                "html": "<b>原則なし</b>",
+                "tone": ""
+              }
             ]
           ]
+        },
+        {
+          "type": "note",
+          "html": "注記には、内容と、損失の見積額か範囲を書きます。見積もれないときは、見積もれないことを書きます。他社の債務の保証は、可能性がごく低くても注記します。"
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "nav": "問題文の読み方",
+      "title_html": "問題文のどこを使うか",
+      "lead_html": "例の訴訟1を、英語の問題文にしたものです。色のついた言葉を順に見ると、処理が決まります。",
+      "blocks": [
+        {
+          "type": "read",
+          "stem": "Norwell Co. is being sued over <mark class=\"k1\">an accident that occurred in October, Year 1</mark>. At December 31, Year 1, Norwell's attorneys believe that <mark class=\"k2\">an unfavorable outcome is probable</mark> and that the loss will be <mark class=\"k3\">between $200,000 and $350,000</mark>. <mark class=\"k4\">No amount within the range is a better estimate than any other.</mark> What amount should Norwell accrue at December 31, Year 1?",
+          "ja_html": "Norwell社は、Year 1 の10月に起きた事故について訴えられています。Year 1 の12月31日時点で、弁護士は、不利な結果になる可能性が高く、損失は$200,000から$350,000の間だと考えています。範囲の中に、ほかより適切な見積額はありません。12月31日に計上すべき金額はいくらですか。",
+          "keys": [
+            [
+              1,
+              "an accident that occurred in October, Year 1",
+              "原因は期末より前です。Year 1 の損失になる可能性があります。"
+            ],
+            [
+              2,
+              "an unfavorable outcome is probable",
+              "1つ目の条件を満たします。"
+            ],
+            [
+              3,
+              "between $200,000 and $350,000",
+              "範囲で見積もれれば、「金額を合理的に見積もれる」に当たります。"
+            ],
+            [
+              4,
+              "No amount … is a better estimate",
+              "下限の <b>$200,000</b> を計上します。残りの $150,000 は、追加で損失が出る可能性があれば注記します。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "je",
+      "nav": "仕訳",
+      "title_html": "仕訳：計上から支払いまで",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">訴訟1で、Year 1 に下限を計上し、Year 1 の財務諸表を発行した後の Year 2 に $260,000 で和解した場合です。</p>"
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"j-box\"><b>Year 1 の期末：下限を計上した</b><table class=\"journal en\"><tr><td class=\"\">Dr. Loss on litigation</td><td>200,000</td><td></td></tr><tr><td class=\"cr\">Cr. Estimated litigation liability</td><td></td><td>200,000</td></tr></table></div><div class=\"j-box\"><b>Year 2：$260,000 で和解し、支払った</b><table class=\"journal en\"><tr><td class=\"\">Dr. Estimated litigation liability</td><td>200,000</td><td></td></tr><tr><td class=\"\">Dr. Loss on litigation</td><td>60,000</td><td></td></tr><tr><td class=\"cr\">Cr. Cash</td><td></td><td>260,000</td></tr></table><p>見積りとの差額は、和解した Year 2 の損失です。Year 1 は直しません。</p></div>"
+        },
+        {
+          "type": "note",
+          "html": "Year 1 の財務諸表を発行する前に和解したときは、Year 1 の計上額を $260,000 にします。次の論点2で確認します。"
         }
       ]
     },
@@ -88,74 +314,84 @@
         {
           "type": "point",
           "no": "論点1",
-          "title_html": "二つの条件",
-          "rule_html": "期末時点の損失発生がprobableかつ金額を合理的に見積可能なら計上します。",
-          "calc_html": "期末時点の訴訟を翌期の判決が裏付けるなら、発行前に得た情報を認識判定に含める。",
-          "miss_html": "判決前は必ずゼロ。"
+          "title_html": "範囲で見積もるときは、まず「最も適切な金額」を探す",
+          "rule_html": "範囲の中に最も適切な見積りがあれば、<b>その金額</b>を計上します。どの金額も同じくらいなら、<b>下限</b>を計上します。",
+          "calc_html": "訴訟1：200,000（下限）<br>訴訟2：90,000（下限の 60,000 ではない）",
+          "miss_html": "訴訟1で、真ん中の $275,000 や上限の $350,000 を計上します。"
         },
         {
           "type": "point",
           "no": "論点2",
-          "title_html": "範囲の測定",
-          "rule_html": "最善見積があればその金額、なければ範囲の最小値を計上します。",
-          "calc_html": "40,000〜80,000で最善なし＝40,000。仕訳：Dr Loss / Cr Liability 40,000。",
-          "miss_html": "平均60,000を選ぶ。"
+          "title_html": "期末後にわかったことは、原因の日付で分ける",
+          "rule_html": "財務諸表を発行する前にわかった情報は使います。ただし計上できるのは、<b>原因が期末までに起きている</b>損失だけです。",
+          "calc_html": "10月の事故で2月に $260,000 で和解 → 12月31日の負債は 260,000<br>1月の事故で2月に損失が確実に → 計上せず、重要なら注記",
+          "miss_html": "訴えられた日や和解した日で判断します。見るのは、事故など原因が起きた日です。"
         },
         {
           "type": "point",
           "no": "論点3",
-          "title_html": "追加損失の開示",
-          "rule_html": "認識した損失を超える追加損失が合理的に可能なら、追加の見積額・範囲又は見積不能を注記。",
-          "calc_html": "認識40,000、最大80,000なら追加損失最大40,000の可能性を説明。",
-          "miss_html": "計上したため開示は常に不要と判断。"
+          "title_html": "偶発利得は、実現するまで計上しない",
+          "rule_html": "訴訟で勝てそうでも、<b>利得は実現するまで計上しません</b>。注記はできますが、確実に受け取れると誤解させないように書きます。",
+          "calc_html": "損害賠償 $120,000 を受け取る可能性が高い → 計上額は 0",
+          "miss_html": "損失と同じように、可能性が高いからと利得を計上します。損失の負債と相殺するのも誤りです。"
         },
         {
           "type": "point",
           "no": "論点4",
-          "title_html": "偶発利得・特殊な保証",
-          "rule_html": "偶発利得は未実現のうちに認識しない。保証取引等は別基準の認識・開示要件も確認します。",
-          "calc_html": "訴訟で勝訴が予想されても未実現の利得を前倒し計上しない。",
-          "miss_html": "損失と同じprobable基準で利得計上。"
+          "title_html": "まだ訴えられていない損失、漠然とした備え",
+          "rule_html": "まだ請求されていなくても、請求される可能性が高く、不利な結果になる可能性もあるなら、注記が必要です。計上の条件を満たせば計上します。一方、「何かあるかもしれない」という<b>一般的な備えは計上できません</b>。",
+          "calc_html": "欠陥を知っているが、顧客はまだ気づいていない → 請求される可能性から判定する<br>将来の不景気に備えた $100,000 → 計上できない",
+          "miss_html": "請求がないので何もしない、または、慎重にするために一般的な備えを負債にします。"
         }
       ]
     },
     {
       "id": "traps",
       "nav": "引っかけ",
-      "title_html": "引っかけ一覧",
+      "title_html": "引っかけ一覧：この言葉を見たら確認",
       "blocks": [
         {
           "type": "traps",
           "rows": [
             [
               "probable",
-              "合理的に見積可能か",
-              "probableだけで計上"
+              "金額も見積もれるか",
+              "これだけで計上する"
             ],
             [
-              "reasonably estimable",
-              "金額条件",
-              "見積不能でも仮額計上"
+              "no amount is a better estimate",
+              "下限を計上する",
+              "真ん中を計上する"
             ],
             [
-              "no amount better estimate",
-              "下限",
-              "中央値"
+              "best estimate within the range",
+              "その金額を計上する",
+              "下限を計上する"
             ],
             [
               "reasonably possible",
-              "注記",
-              "計上"
+              "注記だけ",
+              "計上する"
             ],
             [
-              "remote",
-              "通常不要・例外",
-              "常に開示"
+              "settled after year-end, before issuance",
+              "原因が期末前なら、和解額を計上する",
+              "期末の見積額のままにする"
             ],
             [
-              "gain contingency",
-              "未実現利得の先取り不可",
-              "probableで利益"
+              "occurred after year-end",
+              "計上しない。重要なら注記",
+              "期末の負債にする"
+            ],
+            [
+              "counterclaim / expected recovery",
+              "負債と相殺しない",
+              "差額だけを計上する"
+            ],
+            [
+              "guarantee of another's debt",
+              "ごく低い可能性でも注記",
+              "何もしない"
             ]
           ]
         }
@@ -164,97 +400,163 @@
     {
       "id": "mc",
       "nav": "確認問題",
-      "title_html": "確認問題（初見の設定）",
+      "title_html": "確認問題（初見の数字）",
+      "lead_html": "選択肢を押すと、その答えが合っているか、どこで間違えたかが出ます。",
       "blocks": [
         {
           "type": "mcq",
-          "label": "問題1｜範囲",
-          "stem": "A probable litigation loss is reasonably estimated at $75,000 to $125,000, with no amount a better estimate. What liability is accrued?",
+          "label": "問題1｜範囲で見積もる",
+          "ok": 1,
+          "stem": "At year-end, Ashby Co. determines that a loss from a pending lawsuit is probable and will be between $180,000 and $300,000. No amount within the range is a better estimate than any other, and a loss above the minimum is reasonably possible. What amounts should Ashby accrue and disclose as additional exposure?",
+          "choices": [
+            "A. Accrue $0; disclose $300,000",
+            "B. Accrue $180,000; disclose $120,000",
+            "C. Accrue $240,000; disclose $60,000",
+            "D. Accrue $300,000; disclose $0"
+          ],
+          "ja_html": "期末に Ashby社は、係争中の訴訟で損失が生じる可能性が高く、金額は$180,000から$300,000の間だと判断しました。範囲の中に、ほかより適切な見積額はなく、下限を超える損失が出る可能性もあります。計上する金額と、追加の損失として注記する金額はいくらですか。",
+          "why": [
+            "可能性が高く、範囲で見積もれているので、計上の条件を満たします。",
+            "正解です。下限を計上し、上限までの差額を注記します。",
+            "範囲の真ん中を計上しています。同じくらいあり得るときは下限です。",
+            "上限を計上しています。下限を超える分は、注記にとどめます。"
+          ],
+          "answer_html": "<b>正解：B</b><br>計上は下限の 180,000。注記は 300,000 − 180,000 ＝ <b>120,000</b>"
+        },
+        {
+          "type": "mcq",
+          "label": "問題2｜発行前の和解",
+          "ok": 3,
+          "stem": "In November, Year 1, a customer sued Bryce Co. for an injury that occurred in Bryce's store in August, Year 1. At December 31, Year 1, Bryce estimated a probable loss of $150,000. On February 9, Year 2, before the financial statements were issued, the case was settled for $185,000. What liability should Bryce report at December 31, Year 1?",
           "choices": [
             "A. $0",
-            "B. $75,000",
-            "C. $100,000",
-            "D. $125,000"
+            "B. $35,000",
+            "C. $150,000",
+            "D. $185,000"
           ],
-          "ja_html": "probable、範囲75,000〜125,000、最善なし。計上額は？",
-          "answer_html": "<b>正解：B</b><br>下限75,000。Aは未認識、Cは中央値、Dは上限。"
+          "ja_html": "Year 1 の8月に Bryce社の店舗で起きたけがについて、11月に顧客が訴えました。Year 1 の12月31日時点で、Bryce社は、可能性の高い損失を$150,000と見積もっていました。財務諸表を発行する前の Year 2 の2月9日、$185,000で和解しました。Year 1 の12月31日に報告する負債はいくらですか。",
+          "why": [
+            "和解は Year 2 でも、原因は Year 1 の8月です。",
+            "見積りとの差額だけです。負債は全額を報告します。",
+            "期末の見積額のままです。発行前にわかった和解額を使います。",
+            "正解です。発行前の和解額が、期末の負債の証拠になります。"
+          ],
+          "answer_html": "<b>正解：D</b><br>けがは8月、発行前に金額が決まりました。期末の負債は和解額の <b>185,000</b> です。"
         },
         {
           "type": "mcq",
-          "label": "問題2｜最善見積",
-          "stem": "A probable loss ranges from $90,000 to $140,000, and $120,000 is the best estimate. What is accrued?",
+          "label": "問題3｜期末後の事故",
+          "ok": 0,
+          "stem": "On January 14, Year 2, an explosion at Colton Co.'s plant injured several people. Before the Year 1 financial statements were issued, Colton concluded that a material loss of $400,000 was probable. How should this be reported in the December 31, Year 1, financial statements?",
           "choices": [
-            "A. $90,000",
-            "B. $115,000",
-            "C. $120,000",
-            "D. $140,000"
+            "A. Disclose the loss without accruing it.",
+            "B. Accrue $400,000 because the loss is probable and can be estimated.",
+            "C. Accrue $400,000 only if a lawsuit has been filed.",
+            "D. Neither accrue nor disclose the loss."
           ],
-          "ja_html": "範囲90,000〜140,000、最善120,000。計上額は？",
-          "answer_html": "<b>正解：C</b><br>最善120,000。Aは下限、Bは中央値、Dは上限。"
+          "ja_html": "Year 2 の1月14日、Colton社の工場の爆発で、数人がけがをしました。Year 1 の財務諸表を発行する前に、Colton社は、$400,000の重要な損失が生じる可能性が高いと判断しました。Year 1 の12月31日の財務諸表で、どう報告すべきですか。",
+          "why": [
+            "正解です。原因は期末の後ですが、重要なので注記します。",
+            "可能性と金額だけで判断しています。爆発は、期末にはまだ起きていません。",
+            "訴えられたかどうかでは決まりません。原因が起きた日を見ます。",
+            "重要な後発事象なので、知らせないと財務諸表の読み手が誤解します。"
+          ],
+          "answer_html": "<b>正解：A</b><br>損失は Year 2 のものです。Year 1 では計上せず、内容と見積額を注記します。"
         },
         {
           "type": "mcq",
-          "label": "問題3｜開示",
-          "stem": "A material loss is reasonably possible but not probable. It can be estimated. What should the entity generally do?",
+          "label": "問題4｜複合：損失と利得",
+          "ok": 2,
+          "stem": "At year-end, Denby Co. is a defendant in a lawsuit. A loss is probable, with a range of $200,000 to $320,000 and a best estimate of $250,000. In an unrelated case, Denby is the plaintiff and will probably receive $90,000. What litigation liability should Denby report?",
           "choices": [
-            "A. Accrue and disclose",
-            "B. Accrue without disclosure",
-            "C. Neither accrue nor disclose",
-            "D. Disclose the contingency without accrual"
+            "A. $160,000",
+            "B. $200,000",
+            "C. $250,000",
+            "D. $320,000"
           ],
-          "ja_html": "重要な損失がreasonably possibleで見積可能。処理は？",
-          "answer_html": "<b>正解：D</b><br>注記のみ。A/Bは認識条件不足、Cは必要な開示を省略。"
-        },
-        {
-          "type": "mcq",
-          "label": "問題4｜複合",
-          "stem": "A material probable and estimable loss is $60,000, with an additional loss of up to $25,000 reasonably possible. What treatment is appropriate?",
-          "choices": [
-            "A. Accrue $60,000 and disclose the additional exposure",
-            "B. Accrue $85,000 without disclosure",
-            "C. Disclose $85,000 without accrual",
-            "D. Accrue $25,000"
+          "ja_html": "期末に Denby社は、ある訴訟の被告です。損失の可能性は高く、範囲は$200,000から$320,000、最も適切な見積りは$250,000です。別の訴訟では原告で、$90,000を受け取る可能性が高いとされています。報告すべき訴訟の負債はいくらですか。",
+          "why": [
+            "見込まれる利得 $90,000 を引いています。偶発利得は実現するまで計上しません。",
+            "範囲の下限です。最も適切な見積りがあるときは、その金額を使います。",
+            "正解です。最も適切な見積りを計上し、別の訴訟の利得は引きません。",
+            "範囲の上限です。最も適切な見積りを超える分は、注記の対象です。"
           ],
-          "ja_html": "probable見積60,000、追加最大25,000がreasonably possible。処理は？",
-          "answer_html": "<b>正解：A</b><br>60,000認識・追加可能性開示。Bは追加を先取り、Cは認識漏れ、Dは額違い。"
+          "answer_html": "<b>正解：C</b><br>損失は最も適切な見積りの 250,000。利得 90,000 は計上も相殺もしないので、負債は <b>250,000</b> です。"
         },
         {
           "type": "tbs",
-          "label": "問題5｜TBS形式：複数の訴訟",
-          "intro_html": "いずれも期末事象。A：probable、範囲50,000〜90,000、最善なし。B：probable、最善35,000。C：reasonably possible、25,000。一般的なASC450のみ。",
+          "label": "問題5｜TBS形式：期末に計上する負債",
+          "value_head": "計上額",
+          "intro_html": "Pemberton社の期末は12/31で、財務諸表はまだ発行していません。各案件について、12/31に計上する負債を入力してください（計上しない場合は 0）。<br>案件1：11月の事故。損失の可能性は高く、$80,000〜$130,000 でどの金額も同じくらい<br>案件2：9月の契約違反。損失の可能性は高く、$30,000〜$70,000 で最も適切な見積りは $45,000<br>案件3：10月の特許の争い。損失の可能性はあるが高くはなく、$60,000<br>案件4：翌年1/20の事故。損失の可能性は高く、$95,000",
           "rows": [
             {
-              "label": "Aの計上額",
-              "ans": 50000
+              "label": "案件1",
+              "ans": 80000,
+              "wrong": {
+                "105000": "範囲の真ん中です。どの金額も同じくらいなら、下限を使います。",
+                "130000": "範囲の上限です。どの金額も同じくらいなら、下限を使います。",
+                "0": "可能性が高く、範囲で見積もれているので計上します。"
+              }
             },
             {
-              "label": "Bの計上額",
-              "ans": 35000
+              "label": "案件2",
+              "ans": 45000,
+              "wrong": {
+                "30000": "範囲の下限です。最も適切な見積りがあるときは、その金額を使います。",
+                "50000": "範囲の真ん中です。最も適切な見積りを使います。",
+                "70000": "範囲の上限です。最も適切な見積りを使います。"
+              }
             },
             {
-              "label": "Cの計上額",
-              "ans": 0
+              "label": "案件3",
+              "ans": 0,
+              "wrong": {
+                "60000": "可能性が「高い」ところまで達していないので、注記だけです。"
+              }
             },
             {
-              "label": "負債合計",
-              "ans": 85000
+              "label": "案件4",
+              "ans": 0,
+              "wrong": {
+                "95000": "事故は期末の後です。期末の負債にはせず、重要なら注記します。"
+              }
+            },
+            {
+              "label": "負債の合計",
+              "ans": 125000,
+              "wrong": {
+                "185000": "案件3を入れています。注記だけの案件です。",
+                "220000": "案件4を入れています。期末後の事故です。",
+                "280000": "案件3と案件4を入れています。どちらも計上しません。",
+                "110000": "案件2に下限の $30,000 を使っています。"
+              }
             }
           ],
-          "explain_html": "Aは下限50,000、Bは35,000、Cは注記のみ、合計85,000。Aの追加損失可能性も確認。"
+          "explain_html": "案件1：下限の <b>80,000</b><br>案件2：最も適切な見積りの <b>45,000</b><br>案件3：注記だけなので <b>0</b><br>案件4：原因が期末の後なので <b>0</b>（重要なら注記）<br>合計：80,000 ＋ 45,000 ＝ <b>125,000</b>"
         }
       ]
     },
     {
       "id": "check",
       "nav": "チェック",
-      "title_html": "見ないで言えるかチェック",
+      "title_html": "最後に、何も見ずに説明してみてください",
       "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"whyq\">1. 結果がまだわからない訴訟の損失を、期末に計上するのはなぜですか。</p><p class=\"whyq\">2. どの金額も同じくらいのとき、真ん中ではなく下限を計上するのはなぜですか。</p><p class=\"whyq\">3. 損失は計上するのに、利得は実現するまで計上しないのはなぜですか。</p><details><summary>答えの例を見る</summary><div class=\"body\">1. 損失の原因が当期に起きているからです。結果を待つと、費用が別の年に入ります。<br>2. 少なくとも下限の損失は見込まれますが、それを超える金額には、ほかより確かな根拠がないからです。<br>3. 受け取れないかもしれない利益を、先に見せないためです。</div></details>"
+        },
+        {
+          "type": "html",
+          "html": "<p class=\"body-text mt-5\"><b>できるようになったこと</b></p>"
+        },
         {
           "type": "checklist",
           "items": [
-            "probableとreasonably estimableを区別",
-            "範囲で計上する額を判定",
-            "追加損失の開示を説明"
+            "計上の2つの条件を言える",
+            "範囲で見積もるとき、計上額と注記額を分けられる",
+            "原因の日付で、期末後の情報を使い分けられる",
+            "偶発利得を負債と相殺しないと説明できる",
+            "計上から和解までの仕訳を書ける"
           ]
         }
       ]

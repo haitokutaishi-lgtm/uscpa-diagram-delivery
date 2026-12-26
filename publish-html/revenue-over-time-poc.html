@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>【復習シート】長期工事：進捗による収益認識と損失契約</title>
+  <title>【復習シート】長期工事：進捗度による収益認識</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -153,93 +153,154 @@ table.tbs select.ng { border-color: #dc2626; background: #fef2f2; }
 .ruler > div { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 480px) { .ruler { font-size: .72rem; } .ruler b { font-size: .78rem; } }
 
+.colbars { border: 1px solid #cbd5e1; border-radius: .75rem; padding: .9rem .6rem .7rem; margin: 1rem 0; background: #fff; }
+.cb-title { font-size: .82rem; font-weight: 700; text-align: center; margin-bottom: .6rem; }
+.cb-grid { display: flex; justify-content: space-around; gap: .5rem; }
+.cb-col { flex: 1 1 0; min-width: 0; max-width: 11rem; display: flex; flex-direction: column; }
+.cb-bar { height: 200px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 2px solid #0f172a; }
+.cb-bar > b { font-size: .82rem; margin-bottom: .2rem; font-variant-numeric: tabular-nums; }
+.cb-bar > div { width: 78%; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow: hidden; }
+.cb-hi { background: #f59e0b; color: #1c1917; } .cb-base { background: #cbd5e1; color: #1e293b; } .cb-ng { background: #dc2626; color: #fff; } .cb-navy { background: #1e3a5f; color: #fff; }
+.cb-lab { text-align: center; font-size: .72rem; line-height: 1.6; margin-top: .4rem; color: #334155; } .cb-lab > b { display: block; font-size: .8rem; color: #0f172a; }
+.cb-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1rem; font-size: .74rem; margin-top: .6rem; }
+.cb-key i { display: inline-block; width: .7rem; height: .7rem; border-radius: .15rem; margin-right: .3rem; vertical-align: -1px; }
+mark { color: inherit; border-radius: .2rem; padding: 0 .15rem; } .k1 { background: #dbeafe; } .k2 { background: #fef3c7; } .k3 { background: #dcfce7; } .k4 { background: #fce7f3; }
+.read-keys { margin-top: .9rem; } .read-keys li { padding: .6rem 0; border-top: 1px solid #e2e8f0; font-size: .82rem; line-height: 1.7; } .read-keys mark { font-family: ui-sans-serif, system-ui; font-size: .8rem; } .read-keys span { display: block; margin-top: .15rem; }
+.pick button { display: block; width: 100%; text-align: left; border: 1px solid #cbd5e1; border-radius: .5rem; background: #fff; padding: .55rem .75rem; margin-top: .5rem; font-size: .86rem; line-height: 1.6; font-family: ui-sans-serif, system-ui; }
+.pick button:hover { border-color: #0f766e; } .pick button.ok { border-color: #16a34a; background: #f0fdf4; font-weight: 700; } .pick button.ng { border-color: #dc2626; background: #fef2f2; }
+.pick .why { font-size: .8rem; line-height: 1.7; padding: .35rem .75rem .1rem; } .pick .why[hidden] { display: none; }
+.tbs-msg li { font-size: .8rem; line-height: 1.7; margin-top: .4rem; padding: .45rem .7rem; background: #fef2f2; border-left: 4px solid #dc2626; }
+.body-text { font-size: .88rem; line-height: 1.9; margin: .7rem 0; }
+table.years { width: 100%; border-collapse: collapse; font-size: .78rem; margin: .8rem 0; } table.years th, table.years td { border: 1px solid #e2e8f0; padding: .45rem .35rem; text-align: right; font-variant-numeric: tabular-nums; }
+table.years th { background: #f1f5f9; } table.years th:first-child, table.years td:first-child { text-align: left; } table.years tr.hi td { background: #fffbeb; font-weight: 700; } table.years tr.sub td { background: #f8fafc; font-weight: 700; }
+table.journal { width: 100%; border-collapse: collapse; font-size: .8rem; margin-bottom: .3rem; } table.journal td { padding: .22rem .3rem; } table.journal td:nth-child(n+2) { text-align: right; width: 4.6rem; font-variant-numeric: tabular-nums; } table.journal td.cr { padding-left: 1.5rem; }
+.j-box { border: 1px solid #e2e8f0; border-radius: .6rem; padding: .7rem .8rem; margin-bottom: .7rem; } .j-box > b { font-size: .84rem; } .j-box > p { font-size: .8rem; line-height: 1.7; color: #475569; margin-top: .3rem; }
+.point-no { white-space: nowrap; flex: none; } h1, .section-card h2, .point-head, .flow-step b { text-wrap: balance; word-break: auto-phrase; }
+.whyq { font-size: .88rem; line-height: 1.7; margin-top: .8rem; font-weight: 500; }
+
   </style>
 </head>
 <body>
   <header class="header-gradient text-white">
     <div class="max-w-4xl mx-auto px-4 py-7">
       <p class="text-xs font-bold bg-white/20 inline-block rounded px-2 py-1 mb-3">FAR 復習シート｜ASC 606 / ASC 605-35</p>
-      <h1 class="text-xl md:text-2xl font-bold leading-snug">長期工事：進捗による収益認識と損失契約</h1>
-      <p class="text-sm mt-3 leading-relaxed text-white/90">全体図で判定の軸を確認し、差がつく論点と初見問題を解いて復習します。</p>
+      <h1 class="text-xl md:text-2xl font-bold leading-snug">長期工事：毎年、累計を計算し直して前年分を引く</h1>
+      <p class="text-sm mt-3 leading-relaxed text-white/90">3年間の工事を1つの例で追いながら、収益、利益、契約資産・契約負債、損失の計算を復習します。</p>
     </div>
   </header>
 
   <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
-    <nav class="toc" aria-label="目次"><a href="#map">1 全体図</a><a href="#points">2 差がつく論点</a><a href="#traps">3 引っかけ</a><a href="#mc">4 確認問題</a><a href="#check">5 チェック</a></nav>
+    <nav class="toc" aria-label="目次"><a href="#map">1 全体図</a><a href="#judge">2 いつ使うか</a><a href="#read">3 問題文の読み方</a><a href="#je">4 仕訳と残高</a><a href="#points">5 差がつく論点</a><a href="#traps">6 引っかけ</a><a href="#mc">7 確認問題</a><a href="#check">8 チェック</a></nav>
 
     <section id="map" class="section-card">
-      <h2><span class="sec-no">1</span>全体図：判断の流れ</h2>
+      <h2><span class="sec-no">1</span>全体図：3年間の収益はこう決まる</h2>
       
-      <div class="facts"><p class="font-bold mb-1">例：一定期間にわたり履行し、原価が進捗を表す工事契約</p><ul><li>契約価格$800,000、見積総原価$500,000。Year 1の発生原価$200,000、請求$280,000。</li></ul></div>
-      <div class="flow diagram-visual"><div class="flow-step "><span class="flow-no">1</span><div><b>進捗率</b><p>200,000÷500,000=40%</p></div></div><div class="flow-step "><span class="flow-no">2</span><div><b>累積収益</b><p>800,000×40%=320,000</p></div></div><div class="flow-step "><span class="flow-no">3</span><div><b>当期利益</b><p>320,000−200,000=120,000</p></div></div><div class="flow-step key"><span class="flow-no">4</span><div><b>契約残高</b><p>履行に対応する収益320,000−請求280,000＝40,000（契約資産。請求債権は別）</p></div></div></div>
+      <p class="body-text">工事は何年もかかりますが、完成まで収益を0にすると、毎年の成績がわかりません。そこで、<b>どこまで進んだか</b>に合わせて収益を認識します。</p>
+      <p class="body-text">難しいのは、総原価の見積りが途中で変わることです。そのため当期の分だけを計算するのではなく、<b>最初からの累計を最新の見積りで計算し直し、前年までの分を引きます</b>。</p>
+      <div class="facts"><p class="font-bold mb-1">例：Arden社が請け負った3年間の工事</p><ul><li>契約価格は <b>$1,200,000</b>。原価で進捗度を測る</li><li>Year 1：発生原価 $240,000、完成までの見積原価 $720,000</li><li>Year 2：発生原価 $360,000、完成までの見積原価 <b>$400,000</b></li><li>Year 3：発生原価 $400,000 で完成</li></ul></div>
+      <div class="colbars diagram-visual"><p class="cb-title">累計の収益</p><div class="cb-grid"><div class="cb-col"><div class="cb-bar"><b>300,000</b><div class="cb-hi" style="height:42.5px">300,000</div></div><div class="cb-lab"><b>Year 1</b>240 ÷ 960<br>＝ 25%</div></div><div class="cb-col"><div class="cb-bar"><b>720,000</b><div class="cb-hi" style="height:59.5px">420,000</div><div class="cb-base" style="height:42.5px">300,000</div></div><div class="cb-lab"><b>Year 2</b>600 ÷ 1,000<br>＝ 60%</div></div><div class="cb-col"><div class="cb-bar"><b>1,200,000</b><div class="cb-hi" style="height:68.0px">480,000</div><div class="cb-base" style="height:102.0px">720,000</div></div><div class="cb-lab"><b>Year 3</b>1,000 ÷ 1,000<br>＝ 100%</div></div></div><div class="cb-legend"><span class="cb-key"><i class="cb-hi"></i>当期の収益</span><span class="cb-key"><i class="cb-base"></i>前年までに認識した収益</span></div></div>
+      <p class="body-text">棒の高さが累計、オレンジが当期の収益です。下の割り算は「累計の原価 ÷ 見積総原価」で、単位は千ドルです。</p>
+      <div class="table-wrap"><table class="years"><tr><th></th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr><tr class=""><td>累計の原価</td><td>240,000</td><td>600,000</td><td>1,000,000</td></tr><tr class=""><td>見積総原価</td><td>960,000</td><td>1,000,000</td><td>1,000,000</td></tr><tr class="sub"><td>進捗度</td><td>25%</td><td>60%</td><td>100%</td></tr><tr class=""><td>累計の収益</td><td>300,000</td><td>720,000</td><td>1,200,000</td></tr><tr class=""><td>前年までの収益</td><td>0</td><td>300,000</td><td>720,000</td></tr><tr class="hi"><td>当期の収益</td><td>300,000</td><td>420,000</td><td>480,000</td></tr><tr class=""><td>当期の原価</td><td>240,000</td><td>360,000</td><td>400,000</td></tr><tr class="hi"><td>当期の利益</td><td>60,000</td><td>60,000</td><td>80,000</td></tr></table></div>
+      <p class="body-text">Year 2 に見積総原価が $960,000 から $1,000,000 に増えました。それでも Year 1 の収益 $300,000 は直しません。増えた影響は、Year 2 の差額の中に入ります。</p>
+      <div class="mt-4 text-sm leading-relaxed bg-slate-50 border border-slate-200 rounded-lg p-3"><p class="font-bold mb-1">覚える式</p><p class="en text-[13px]">進捗度 ＝ 累計の原価 ÷（累計の原価 ＋ 完成までの見積原価）</p><p class="en text-[13px]">当期の収益 ＝ 契約価格 × 進捗度 − 前年までの収益</p><p class="en text-[13px]">当期の利益 ＝ 当期の収益 − 当期の原価</p></div>
+      
+    </section>
+
+    <section id="judge" class="section-card">
+      <h2><span class="sec-no">2</span>進捗度で収益を認識するのはいつか</h2>
+      
+      <p class="body-text">工期が長いだけでは、進捗度を使えません。次の3つの<b>どれか1つ</b>に当てはまるときに、一定の期間にわたって認識します。</p>
+      <div class="flow diagram-visual"><div class="flow-step "><span class="flow-no">1</span><div><b>提供すると同時に、顧客が便益を受け取るか</b><p>例：毎週の清掃、月ごとの給与計算の代行</p></div></div><div class="flow-step "><span class="flow-no">2</span><div><b>作っている途中の資産を、顧客が支配しているか</b><p>例：顧客の土地に建てている建物</p></div></div><div class="flow-step "><span class="flow-no">3</span><div><b>他に転用できず、完了した分の支払いを請求できるか</b><p>2つともそろう必要があります。請求できる金額は、原価に合理的な利益を足した程度が必要です。例：特注の機械</p></div></div><div class="flow-step warn"><span class="flow-no">4</span><div><b>どれにも当てはまらない</b><p>一時点で認識します。支配が顧客に移った時に、全額を収益にします。</p></div></div></div>
+      <p class="text-[13px] text-slate-600 mt-3 leading-relaxed">進捗度を合理的に測れなくても、原価を回収できる見込みがあれば、測れるようになるまで、発生した原価と同じ金額だけ収益を認識します。その間の利益は0です。</p>
+      
+    </section>
+
+    <section id="read" class="section-card">
+      <h2><span class="sec-no">3</span>問題文のどこを使うか</h2>
+      <p class="lead">例の Year 2 を、英語の問題文にしたものです。色のついた言葉が、計算のどこに入るかを確認してください。</p>
+      <p class="en-stem">Arden Co. has a construction contract with a <mark class="k1">fixed price of $1,200,000</mark> and recognizes revenue over time using costs incurred. In Year 1, Arden incurred costs of $240,000 and <mark class="k4">recognized revenue of $300,000</mark>. In Year 2, it incurred <mark class="k2">additional costs of $360,000</mark>, and <mark class="k3">estimated costs to complete were $400,000</mark> at year-end. What revenue should Arden recognize for Year 2?</p><details><summary>和訳を見る</summary><div class="body">Arden社は、固定価格$1,200,000の工事契約について、発生原価を使って一定期間にわたり収益を認識しています。Year 1 の発生原価は$240,000、認識した収益は$300,000でした。Year 2 に追加で$360,000の原価が発生し、期末時点の完成までの見積原価は$400,000でした。Year 2 に認識する収益はいくらですか。</div></details><ul class="read-keys"><li><mark class="k2">additional costs of $360,000</mark><span>Year 2 だけの原価です。Year 1 の $240,000 を足して、累計 $600,000 にします。</span></li><li><mark class="k3">estimated costs to complete were $400,000</mark><span>これから発生する分です。総原価ではないので、累計を足して $1,000,000 にします。進捗度は 600,000 ÷ 1,000,000 ＝ 60% です。</span></li><li><mark class="k1">fixed price of $1,200,000</mark><span>進捗度を掛ける相手です。1,200,000 × 60% ＝ $720,000 が累計の収益です。</span></li><li><mark class="k4">recognized revenue of $300,000</mark><span>最後に引く金額です。720,000 − 300,000 ＝ <b>$420,000</b> が Year 2 の収益です。</span></li></ul>
+      
+    </section>
+
+    <section id="je" class="section-card">
+      <h2><span class="sec-no">4</span>仕訳と、契約資産・契約負債</h2>
+      
+      <p class="body-text">収益は進捗で決まり、請求は契約の約束で決まります。2つの金額はずれるので、差額を<b>契約資産</b>か<b>契約負債</b>で示します。ここでは、請求した金額にはすべて無条件の権利があるとします。</p>
+      <div class="colbars diagram-visual"><p class="cb-title">累計の収益と、累計の請求額</p><div class="cb-grid"><div class="cb-col"><div class="cb-bar"><b>300,000</b><div class="cb-navy" style="height:70.8px"></div></div><div class="cb-lab"><b>Year 1</b>収益</div></div><div class="cb-col"><div class="cb-bar"><b>340,000</b><div class="cb-base" style="height:80.3px"></div></div><div class="cb-lab"><b>Year 1</b>請求</div></div><div class="cb-col"><div class="cb-bar"><b>720,000</b><div class="cb-navy" style="height:170.0px"></div></div><div class="cb-lab"><b>Year 2</b>収益</div></div><div class="cb-col"><div class="cb-bar"><b>650,000</b><div class="cb-base" style="height:153.5px"></div></div><div class="cb-lab"><b>Year 2</b>請求</div></div></div><div class="cb-legend"><span class="cb-key"><i class="cb-navy"></i>累計の収益</span><span class="cb-key"><i class="cb-base"></i>累計の請求額</span></div></div>
+      <div class="matrix diagram-visual" style="grid-template-columns:minmax(4.2rem,.7fr) repeat(2,minmax(0,1fr))"><div class="mx-corner"></div><div class="mx-col">累計の差額</div><div class="mx-col">意味</div><div class="mx-row">Year 1</div><div class="mx-cell mid">340,000 − 300,000<b>契約負債 $40,000</b></div><div class="mx-cell ">請求のほうが多い。まだ進んでいない分まで請求した</div><div class="mx-row">Year 2</div><div class="mx-cell ok">720,000 − 650,000<b>契約資産 $70,000</b></div><div class="mx-cell ">収益のほうが多い。進んだのに、まだ請求していない</div></div>
+      <p class="body-text"><b>Year 1 の仕訳</b></p><div class="j-box"><b>原価が発生した</b><table class="journal en"><tr><td class="">Dr. Cost of revenue</td><td>240,000</td><td></td></tr><tr><td class="cr">Cr. Cash, A/P, etc.</td><td></td><td>240,000</td></tr></table></div><div class="j-box"><b>収益を認識した</b><table class="journal en"><tr><td class="">Dr. Contract asset</td><td>300,000</td><td></td></tr><tr><td class="cr">Cr. Revenue</td><td></td><td>300,000</td></tr></table></div><div class="j-box"><b>請求した</b><table class="journal en"><tr><td class="">Dr. Accounts receivable</td><td>340,000</td><td></td></tr><tr><td class="cr">Cr. Contract asset</td><td></td><td>300,000</td></tr><tr><td class="cr">Cr. Contract liability</td><td></td><td>40,000</td></tr></table><p>契約資産を先に消し、超えた分が契約負債になります。</p></div><div class="j-box"><b>回収した</b><table class="journal en"><tr><td class="">Dr. Cash</td><td>280,000</td><td></td></tr><tr><td class="cr">Cr. Accounts receivable</td><td></td><td>280,000</td></tr></table><p>回収は収益に関係しません。売掛金は $60,000 残ります。</p></div>
+      <p class="text-[13px] text-slate-600 mt-3 leading-relaxed">売掛金は「請求したのに回収していない金額」、契約資産は「進んだのに請求していない金額」です。別々に計算し、相殺しません。</p>
       
     </section>
 
     <section id="points" class="section-card">
-      <h2><span class="sec-no">2</span>差がつく論点</h2>
+      <h2><span class="sec-no">5</span>差がつく論点</h2>
       
-      <div class="point"><div class="point-head"><span class="point-no">論点1</span>一定期間の3要件はどれか1つ</div><div class="rule">顧客が便益を同時に受け取る、履行に伴い顧客が資産を支配、又は代替用途なし＋履行済み分への強制力ある支払請求権、のいずれか。</div><div class="calc">顧客土地上の建物を顧客が形成時から支配するなら一定期間で認識。</div><div class="miss"><b>こう間違える：</b>長期契約だから必ず進捗認識。</div></div>
-      <div class="point"><div class="point-head"><span class="point-no">論点2</span>累積から前年を引く</div><div class="rule">見積り更新後の総原価で最新の累積進捗を算定し、前年までの累積認識を引きます。</div><div class="calc">例のYear 2累積原価360,000、最新総原価600,000：60%×800,000=480,000。当年収益160,000、原価160,000、粗利ゼロ。</div><div class="miss"><b>こう間違える：</b>累積480,000をそのまま当年売上にする。</div></div>
-      <div class="point"><div class="point-head"><span class="point-no">論点3</span>工事損失の全額を早期認識</div><div class="rule">ASC 605-35の損失契約規定の対象なら、見積総原価が契約収益を上回る損失を明らかになった期に全額認識します。</div><div class="calc">例の翌年見積総損失60,000なら累積利益目標は−60,000。前年利益120,000を取り消し、当年損失180,000となるよう必要な損失引当を認識。</div><div class="miss"><b>こう間違える：</b>進捗率を総損失に乗じた額だけ認識。</div></div>
-      <div class="point"><div class="point-head"><span class="point-no">論点4</span>請求額と収益</div><div class="rule">収益は進捗により認識。無条件の支払請求権はreceivable、履行済みだが条件付きならcontract asset、顧客からの先払い等はcontract liability。</div><div class="calc">累積収益320,000、請求280,000なら差40,000。</div><div class="miss"><b>こう間違える：</b>請求280,000をその年の売上にする。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点1</span>見積りが変わっても、前年は直さない</div><div class="rule">進捗度の見直しは、<b>会計上の見積りの変更</b>です。その時点の情報で正しく見積もっていたので、前年の収益はそのままにして、変わった年に影響をまとめて入れます。</div><div class="calc">例の Year 2：1,200,000 × 60% − 300,000 ＝ <b>420,000</b></div><div class="miss"><b>こう間違える：</b>見積総原価を古い $960,000 のまま使うと、進捗度が62.5%になり、Year 2 の収益が $450,000 になります。Year 2 の原価 $360,000 だけで進捗度を出すと、$432,000 になります。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点2</span>赤字になるとわかったら、損失の全額をその年に</div><div class="rule">契約全体で損失が出ると見込まれた年に、進捗度に関係なく<b>損失の全額</b>を認識します。前年までに利益を計上していれば、その取り消しも加わります。</div><div class="calc">例の Year 2 に、完成までの見積原価が $650,000 だったとします。見積総原価は 600,000 ＋ 650,000 ＝ 1,250,000 で、契約全体では $50,000 の損失です。</div></div>
+      <div class="colbars diagram-visual"><p class="cb-title">Year 2 に認識する損失</p><div class="cb-grid"><div class="cb-col"><div class="cb-bar"><b>＋60,000</b><div class="cb-base" style="height:92.7px"></div></div><div class="cb-lab"><b>Year 1 末</b>累計の利益</div></div><div class="cb-col"><div class="cb-bar"><b>110,000</b><div class="cb-ng" style="height:77.3px">50,000</div><div class="cb-base" style="height:92.7px">60,000</div></div><div class="cb-lab"><b>Year 2</b>当期の損失</div></div><div class="cb-col"><div class="cb-bar"><b>−50,000</b><div class="cb-ng" style="height:77.3px"></div></div><div class="cb-lab"><b>Year 2 末</b>累計の損失</div></div></div><div class="cb-legend"><span class="cb-key"><i class="cb-base"></i>Year 1 の利益の取り消し</span><span class="cb-key"><i class="cb-ng"></i>契約全体の損失</span></div></div>
+      <div class="calc mb-2">確かめ方：進捗度は 600 ÷ 1,250 ＝ 48%、Year 2 の収益は 576,000 − 300,000 ＝ 276,000。原価 360,000 を引くと −84,000。残り52%分の損失 50,000 × 52% ＝ 26,000 を加えて、合計 <b>−110,000</b> です。</div><div class="miss mb-4"><b>こう間違える：</b>$50,000 だけを計上し、Year 1 の利益の取り消しを忘れます。または、50,000 × 48% ＝ $24,000 のように、進んだ分だけ損失にします。</div>
+      <div class="point"><div class="point-head"><span class="point-no">論点3</span>進捗を表さない原価は、進捗度から外す</div><div class="rule">見積りに入っていなかった大きなムダ（材料や作業のやり直しなど）は、費用にしますが、進捗度の計算には入れません。<br>外部から買った高額な設備が、据付のかなり前に届いた場合は、一定の条件のもとで、設備の収益を<b>原価と同じ金額</b>にし、利益は残りの工事だけで計算します。</div><div class="calc">別の例：契約価格 1,200,000、総原価 1,000,000（うちエレベーター 300,000）。Year 1 にエレベーターが届いたが据付前で、ほかの原価は 175,000。<br>残りの進捗度 175 ÷ 700 ＝ 25%。収益 ＝（1,200,000 − 300,000）× 25% ＋ 300,000 ＝ <b>525,000</b>、利益 50,000</div><div class="miss"><b>こう間違える：</b>475 ÷ 1,000 ＝ 47.5% として、収益を $570,000 にします。届いただけの設備を、工事の進みに数えています。</div></div>
       
     </section>
 
     <section id="traps" class="section-card">
-      <h2><span class="sec-no">3</span>引っかけ一覧</h2>
+      <h2><span class="sec-no">6</span>引っかけ一覧：この言葉を見たら確認</h2>
       
-      <div class="table-wrap"><table class="traps"><thead><tr><th>問題文の言葉</th><th>確認すること</th><th>よくある誤答</th></tr></thead><tbody><tr><td>over time</td><td>3要件のいずれか</td><td>工期だけで判定</td></tr><tr><td>cost-to-cost</td><td>進捗を忠実に表す原価</td><td>異常な浪費を無条件に含める</td></tr><tr><td>cumulative</td><td>過年収益を差し引く</td><td>累積額を当年売上</td></tr><tr><td>billings</td><td>収益とは別</td><td>請求=収益</td></tr><tr><td>total expected loss</td><td>適用範囲の工事損失は全額認識</td><td>進捗分のみ</td></tr><tr><td>right to payment</td><td>代替用途なしとの組合せ</td><td>片方で十分</td></tr></tbody></table></div>
+      <div class="table-wrap"><table class="traps"><thead><tr><th>問題文の言葉</th><th>確認すること</th><th>よくある誤答</th></tr></thead><tbody><tr><td>estimated costs to complete</td><td>累計の原価を足して、総原価にする</td><td>そのまま分母に使う</td></tr><tr><td>costs incurred during Year 2</td><td>前年までの原価を足して、累計にする</td><td>当期の原価だけで進捗度を出す</td></tr><tr><td>costs incurred to date</td><td>もう累計なので、足さない</td><td>前年の原価をもう一度足す</td></tr><tr><td>revised its estimate</td><td>最新の見積りで累計を計算し直す</td><td>前年の収益を修正する</td></tr><tr><td>billings / collections</td><td>契約資産・契約負債と売掛金だけに使う</td><td>請求額や回収額を収益にする</td></tr><tr><td>expected loss on the contract</td><td>損失の全額と、前年の利益の取り消し</td><td>進捗度を掛けた分だけ計上する</td></tr><tr><td>no alternative use</td><td>支払いを請求できる権利もあるか</td><td>これだけで一定期間と決める</td></tr></tbody></table></div>
       
     </section>
 
     <section id="mc" class="section-card">
-      <h2><span class="sec-no">4</span>確認問題（初見の設定）</h2>
-      
+      <h2><span class="sec-no">7</span>確認問題（初見の数字）</h2>
+      <p class="lead">選択肢を押すと、その答えになる理由が出ます。間違えたら、別の選択肢の理由も読んでみてください。</p>
       <div class="mc-card">
-        <p class="mc-label">問題1｜収益</p>
-        <p class="en-stem">The contract price is $900,000, expected total cost $600,000 and costs incurred to date $180,000. Cost-to-cost faithfully depicts over-time progress. What cumulative revenue is recognized?</p>
-        <div class="choices">A. $180,000<br>B. $270,000<br>C. $300,000<br>D. $720,000</div>
-        <details><summary>和訳を見る</summary><div class="body">契約900,000、総原価600,000、累積原価180,000。累積収益は？</div></details>
-        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：B</b><br>30%×900,000=270,000。Aは原価、Cは総利益、Dは原価と契約額の差。</div></details>
+        <p class="mc-label">問題1｜いつ認識するか</p>
+        <p class="en-stem">Tarn Co. is building specialized equipment for a customer at Tarn's own factory. The customer does not control the equipment during construction, and the equipment has no alternative use to Tarn. Which additional fact would support recognizing revenue over time?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">Tarn社は、自社工場で顧客向けの特注設備を作っています。製作中の設備を顧客は支配しておらず、Tarn社にとって他に転用できません。一定期間にわたって収益を認識する根拠になる、追加の事実はどれですか。<br>A. 製作に1年以上かかる　B. 完了した分について、合理的な利益を含む支払いを法的に請求できる　C. 契約時に、返金されない10%の手付金を受け取った　D. 総見積原価に対する発生原価を記録している</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. Construction will take more than one year.</button><p class="why" hidden>工期の長さは条件ではありません。1年を超えても、3つの要件のどれにも当てはまらなければ一時点で認識します。</p><button type="button" data-ok="1">B. Tarn has an enforceable right to payment, including a reasonable profit, for performance completed to date.</button><p class="why" hidden>正解です。「転用できない」と「完了した分を請求できる」の2つがそろい、3つ目の要件を満たします。</p><button type="button" data-ok="0">C. The customer paid a 10% nonrefundable deposit when the contract was signed.</button><p class="why" hidden>10%の手付金だけでは、完了した分の全体を請求できるとはいえません。</p><button type="button" data-ok="0">D. Tarn tracks costs incurred against total estimated costs.</button><p class="why" hidden>進捗度を測れることと、一定期間で認識する要件を満たすことは別の話です。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：B</b><br>顧客は製作中の設備を支配していないので、2つ目の要件は使えません。3つ目の要件は「転用できない」だけでは足りず、支払いを請求できる権利も必要です。</div></details>
       </div>
       <div class="mc-card">
-        <p class="mc-label">問題2｜当期収益</p>
-        <p class="en-stem">Cumulative revenue at the end of Year 2 is $720,000; Year 1 revenue was $320,000. What revenue is recognized in Year 2?</p>
-        <div class="choices">A. $400,000<br>B. $720,000<br>C. $320,000<br>D. $1,040,000</div>
-        <details><summary>和訳を見る</summary><div class="body">累積720,000、前年320,000。当年収益は？</div></details>
-        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：A</b><br>差400,000。Bは累積、Cは前年、Dは合算。</div></details>
+        <p class="mc-label">問題2｜見積りが変わった年の収益</p>
+        <p class="en-stem">Belden Co. has a construction contract with a fixed price of $1,500,000 and recognizes revenue over time using costs incurred. In Year 1, costs incurred were $300,000, and estimated costs to complete were $900,000. In Year 2, costs incurred were $450,000, and estimated costs to complete were $500,000. What revenue should Belden recognize for Year 2?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">Belden社は、固定価格$1,500,000の工事について、発生原価を使って一定期間にわたり収益を認識しています。Year 1 の発生原価は$300,000、完成までの見積原価は$900,000。Year 2 の発生原価は$450,000、完成までの見積原価は$500,000でした。Year 2 に認識する収益はいくらですか。</div></details>
+        <div class="pick"><button type="button" data-ok="1">A. $525,000</button><p class="why" hidden>正解です。累計の収益 $900,000 から、Year 1 の $375,000 を引いています。</p><button type="button" data-ok="0">B. $540,000</button><p class="why" hidden>Year 2 の原価 $450,000 だけで進捗度を出しています（450 ÷ 1,250 ＝ 36%）。累計の $750,000 を使います。</p><button type="button" data-ok="0">C. $562,500</button><p class="why" hidden>見積総原価を、Year 1 の $1,200,000 のまま使っています。最新は $1,250,000 です。</p><button type="button" data-ok="0">D. $900,000</button><p class="why" hidden>累計の収益です。Year 1 に認識した $375,000 を引きます。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：A</b><br>Year 1：300 ÷ 1,200 ＝ 25%、収益 375,000<br>Year 2：累計の原価 750,000 ÷ 総原価 1,250,000 ＝ 60%<br>1,500,000 × 60% − 375,000 ＝ <b>525,000</b></div></details>
       </div>
       <div class="mc-card">
-        <p class="mc-label">問題3｜損失契約</p>
-        <p class="en-stem">For a contract subject to ASC 605-35 loss provisions, total estimated costs are now $1,060,000 versus revenue of $1,000,000. Previous cumulative profit is $25,000. What loss in the current period brings cumulative profit/loss to the required amount?</p>
-        <div class="choices">A. $60,000<br>B. $35,000<br>C. $85,000<br>D. $25,000</div>
-        <details><summary>和訳を見る</summary><div class="body">総原価1,060,000、収益1,000,000、過年度利益25,000。この期の損失は？</div></details>
-        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：C</b><br>累積損失60,000を達成するには85,000。Aは総損失のみ、Bは誤って過年度利益を引く、Dは前年戻しのみ。</div></details>
+        <p class="mc-label">問題3｜赤字になった年の損失</p>
+        <p class="en-stem">Corbin Co. has a construction contract with a fixed price of $900,000. Through Year 1, Corbin recognized cumulative gross profit of $35,000. At the end of Year 2, costs incurred to date were $570,000, and estimated costs to complete were $380,000. What loss should Corbin recognize for Year 2, including any provision for the expected loss?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">Corbin社は、固定価格$900,000の工事を請け負っています。Year 1 までに認識した利益の累計は$35,000です。Year 2 末の累計の発生原価は$570,000、完成までの見積原価は$380,000でした。見込まれる損失の計上も含めて、Year 2 に認識する損失はいくらですか。</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. $30,000</button><p class="why" hidden>全体の損失 $50,000 に進捗度60%を掛けています。損失は全額を認識します。</p><button type="button" data-ok="0">B. $50,000</button><p class="why" hidden>契約全体の損失です。Year 1 の利益 $35,000 の取り消しも加えます。</p><button type="button" data-ok="0">C. $65,000</button><p class="why" hidden>Year 1 の利益は取り消していますが、損失を進んだ分の $30,000 しか入れていません。</p><button type="button" data-ok="1">D. $85,000</button><p class="why" hidden>正解です。全体の損失 $50,000 と、Year 1 の利益の取り消し $35,000 の合計です。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：D</b><br>見積総原価 570,000 ＋ 380,000 ＝ 950,000。全体の損失 50,000<br>累計を ＋35,000 から −50,000 にするので、Year 2 の損失は <b>85,000</b></div></details>
       </div>
       <div class="mc-card">
-        <p class="mc-label">問題4｜契約残高</p>
-        <p class="en-stem">A contract has cumulative revenue $460,000 and unconditional billings $510,000, with no other adjustments. What net contract position exists, apart from receivables?</p>
-        <div class="choices">A. Contract asset $50,000<br>B. Revenue $510,000<br>C. Accounts payable $50,000<br>D. Contract liability $50,000</div>
-        <details><summary>和訳を見る</summary><div class="body">累積収益460,000、無条件請求510,000。債権を除く契約残高は？</div></details>
-        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：D</b><br>請求が収益を50,000超過するため契約負債。Aは方向逆、Bは請求額、Cは買掛金ではない。</div></details>
+        <p class="mc-label">問題4｜複合：収益を出してから残高を決める</p>
+        <p class="en-stem">In Year 1, Dorset Co. began work on a contract with a fixed price of $2,000,000. Revenue is recognized over time using costs incurred. Costs incurred were $450,000, and estimated costs to complete were $1,050,000. Dorset billed $520,000, to which it had an unconditional right, and collected $400,000. What should Dorset report at the end of Year 1?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">Dorset社は Year 1 に、固定価格$2,000,000の工事を始めました。収益は発生原価を使って一定期間にわたり認識します。発生原価は$450,000、完成までの見積原価は$1,050,000です。$520,000を請求し（無条件の権利あり）、$400,000を回収しました。Year 1 末に計上するものはどれですか。</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. Accounts receivable $120,000; contract liability $80,000</button><p class="why" hidden>差額の $80,000 は合っていますが、向きが逆です。収益のほうが請求より多いので、契約資産です。</p><button type="button" data-ok="0">B. Accounts receivable $200,000; no contract asset or liability</button><p class="why" hidden>収益 $600,000 から回収額 $400,000 を引いています。請求した分と、していない分を分けます。</p><button type="button" data-ok="1">C. Accounts receivable $120,000; contract asset $80,000</button><p class="why" hidden>正解です。請求したのに未回収が $120,000、進んだのに未請求が $80,000 です。</p><button type="button" data-ok="0">D. Accounts receivable $120,000; contract liability $70,000</button><p class="why" hidden>請求額から原価 $450,000 を引いています。比べる相手は、累計の収益 $600,000 です。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：C</b><br>進捗度 450 ÷ 1,500 ＝ 30%。収益 600,000<br>売掛金 520,000 − 400,000 ＝ <b>120,000</b><br>契約資産 600,000 − 520,000 ＝ <b>80,000</b></div></details>
       </div>
-      <div class="mc-card tbs-block" data-tbs="12">
-        <p class="mc-label">問題5｜TBS形式：累積収益の更新</p>
-        <p class="text-[13px] leading-relaxed mb-2">契約価格1,200,000、Year 1累積売上300,000・累積原価200,000。Year 2累積原価450,000、最新総原価900,000、累積請求570,000。一定期間認識・原価比例。（マイナスは「-」を付けて入力）</p>
-        <div class="table-wrap"><table class="tbs"><thead><tr><th>項目</th><th class="text-right">金額</th></tr></thead><tbody><tr><td>Year 2累積収益</td><td class="num"><input inputmode="numeric" data-ans="600000" aria-label="Year 2累積収益"></td></tr><tr><td>Year 2当年収益</td><td class="num"><input inputmode="numeric" data-ans="300000" aria-label="Year 2当年収益"></td></tr><tr><td>Year 2当年原価</td><td class="num"><input inputmode="numeric" data-ans="250000" aria-label="Year 2当年原価"></td></tr><tr><td>Year 2当年利益</td><td class="num"><input inputmode="numeric" data-ans="50000" aria-label="Year 2当年利益"></td></tr><tr><td>契約資産</td><td class="num"><input inputmode="numeric" data-ans="30000" aria-label="契約資産"></td></tr></tbody></table></div>
+      <div class="mc-card tbs-block" data-tbs="28">
+        <p class="mc-label">問題5｜TBS形式：Year 2 の収益と残高</p>
+        <p class="text-[13px] leading-relaxed mb-2">Elgin社の工事です。契約価格 $1,600,000、原価で進捗度を測ります。<br>Year 1：発生原価 $280,000、完成までの見積原価 $1,120,000<br>Year 2：発生原価 $530,000、完成までの見積原価 $690,000<br>Year 2 末の累計の請求額は $900,000（無条件の権利あり）、累計の回収額は $850,000 です。（マイナスは「-」を付けて入力）</p>
+        <div class="table-wrap"><table class="tbs"><thead><tr><th>項目</th><th class="text-right">金額</th></tr></thead><tbody><tr><td>Year 2 末の進捗度（%）</td><td class="num"><input inputmode="numeric" data-ans="54" data-wrong="{&quot;35&quot;: &quot;Year 2 の原価だけを使っています。累計の $810,000 を使います。&quot;, &quot;35.3&quot;: &quot;Year 2 の原価だけを使っています。累計の $810,000 を使います。&quot;, &quot;57.9&quot;: &quot;Year 1 の見積総原価 $1,400,000 を使っています。&quot;, &quot;0.54&quot;: &quot;％で入力してください（54）。&quot;}" aria-label="Year 2 末の進捗度（%）"></td></tr><tr><td>累計の収益</td><td class="num"><input inputmode="numeric" data-ans="864000" data-wrong="{&quot;900000&quot;: &quot;累計の請求額です。収益は進捗度で決まります。&quot;, &quot;850000&quot;: &quot;累計の回収額です。収益は進捗度で決まります。&quot;}" aria-label="累計の収益"></td></tr><tr><td>Year 2 の収益</td><td class="num"><input inputmode="numeric" data-ans="544000" data-wrong="{&quot;864000&quot;: &quot;累計の収益です。Year 1 の $320,000 を引きます。&quot;, &quot;565333&quot;: &quot;Year 2 の原価だけで進捗度を出しています。&quot;, &quot;605714&quot;: &quot;Year 1 の見積総原価 $1,400,000 を使っています。&quot;, &quot;584000&quot;: &quot;Year 1 の原価 $280,000 を引いています。引くのは Year 1 の収益です。&quot;}" aria-label="Year 2 の収益"></td></tr><tr><td>Year 2 の利益</td><td class="num"><input inputmode="numeric" data-ans="14000" data-wrong="{&quot;54000&quot;: &quot;累計の利益です。Year 1 の $40,000 を引きます。&quot;, &quot;100000&quot;: &quot;契約全体の利益です。&quot;, &quot;-266000&quot;: &quot;累計の原価を引いています。引くのは Year 2 の原価だけです。&quot;}" aria-label="Year 2 の利益"></td></tr><tr><td>Year 2 末の契約負債</td><td class="num"><input inputmode="numeric" data-ans="36000" data-wrong="{&quot;50000&quot;: &quot;売掛金です（請求額 − 回収額）。契約負債は、請求額と累計の収益の差です。&quot;, &quot;356000&quot;: &quot;Year 2 だけの収益と比べています。累計どうしで比べます。&quot;, &quot;-36000&quot;: &quot;金額は合っています。契約負債なので、プラスで入力します。&quot;}" aria-label="Year 2 末の契約負債"></td></tr></tbody></table></div>
         <div class="mt-3 flex flex-wrap items-center gap-3">
           <button type="button" class="btn tbs-check"><i data-lucide="check-circle" class="w-4 h-4"></i>答え合わせ</button>
           <span class="tbs-result text-sm font-bold"></span>
-        </div>
-        <details><summary>解説を見る</summary><div class="body">450,000÷900,000=50%、累積600,000。当年300,000−250,000=50,000。契約資産30,000。</div></details>
+        </div><ul class="tbs-msg"></ul>
+        <details><summary>解説を見る</summary><div class="body">累計の原価 280,000 ＋ 530,000 ＝ 810,000。見積総原価 810,000 ＋ 690,000 ＝ 1,500,000。進捗度 <b>54%</b><br>累計の収益 1,600,000 × 54% ＝ <b>864,000</b><br>Year 1 の収益 1,600,000 × 20% ＝ 320,000。Year 2 の収益 <b>544,000</b><br>Year 2 の利益 544,000 − 530,000 ＝ <b>14,000</b><br>契約負債 900,000 − 864,000 ＝ <b>36,000</b><br>契約全体では 100,000 の利益なので、損失の計上は不要です。</div></details>
       </div>
       
     </section>
 
     <section id="check" class="section-card">
-      <h2><span class="sec-no">5</span>見ないで言えるかチェック</h2>
+      <h2><span class="sec-no">8</span>最後に、何も見ずに説明してみてください</h2>
       
-      <ul class="check"><li><input type="checkbox" id="c13-1"><label for="c13-1">一定期間認識の3要件を言える</label></li><li><input type="checkbox" id="c13-2"><label for="c13-2">累積と当期を区別できる</label></li><li><input type="checkbox" id="c13-3"><label for="c13-3">損失契約の累積損失を計算できる</label></li></ul>
+      <p class="whyq">1. 当期の収益を直接計算せず、累計から前年分を引くのはなぜですか。</p><p class="whyq">2. 損失だけは、進んだ分ではなく全額を認識するのはなぜですか。</p><p class="whyq">3. 契約資産と売掛金を分けるのはなぜですか。</p><details><summary>答えの例を見る</summary><div class="body">1. 総原価の見積りが毎年変わるからです。累計で計算し直せば、変わった影響が当期の差額に入ります。<br>2. 損をするとわかっているのに、将来の年まで利益が出ているように見せないためです。<br>3. 売掛金は時間がたてば受け取れますが、契約資産は、受け取るために請求の条件を満たす必要が残っているからです。</div></details>
+      <p class="body-text mt-5"><b>できるようになったこと</b></p>
+      <ul class="check"><li><input type="checkbox" id="c31-1"><label for="c31-1">「完成までの見積原価」から見積総原価を出せる</label></li><li><input type="checkbox" id="c31-2"><label for="c31-2">見積りが変わった年の収益を計算できる</label></li><li><input type="checkbox" id="c31-3"><label for="c31-3">赤字になる年の損失を、前年の利益の取り消しも含めて計算できる</label></li><li><input type="checkbox" id="c31-4"><label for="c31-4">売掛金、契約資産、契約負債を別々に計算できる</label></li><li><input type="checkbox" id="c31-5"><label for="c31-5">一定期間で認識する3つの要件を言える</label></li></ul>
       <p class="text-xs text-slate-500 mt-4">オリジナル教材。第三者問題・商用テキストの転載なし。</p>
     </section>
 
@@ -266,6 +327,27 @@ table.tbs select.ng { border-color: #dc2626; background: #fef2f2; }
           if (hit) ok++;
         });
         box.querySelector('.tbs-result').textContent = `${inputs.length}問中 ${ok}問正解`;
+      });
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.pick button').forEach((btn) => btn.addEventListener('click', () => {
+      btn.classList.add(btn.dataset.ok === '1' ? 'ok' : 'ng');
+      btn.nextElementSibling.hidden = false;
+    }));
+    document.querySelectorAll('.tbs-block').forEach((box) => {
+      const msg = box.querySelector('.tbs-msg');
+      if (!msg) return;
+      box.querySelector('.tbs-check').addEventListener('click', () => {
+        msg.innerHTML = '';
+        box.querySelectorAll('table.tbs input.ng, table.tbs select.ng').forEach((el) => {
+          if (!el.value.trim()) return;
+          const v = el.tagName === 'SELECT' ? el.value : Number(el.value.replace(/[,\s$＄%]/g, '').replace(/[−ー–]/g, '-').replace(/^\((.*)\)$/, '-$1'));
+          const hint = (JSON.parse(el.dataset.wrong || '{}'))[v] || '解説の計算と、どこから違うかを比べてください。';
+          const li = document.createElement('li');
+          li.textContent = `${el.getAttribute('aria-label')}：${hint}`;
+          msg.appendChild(li);
+        });
       });
     });
   </script>
