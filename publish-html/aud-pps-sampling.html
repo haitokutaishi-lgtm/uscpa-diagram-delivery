@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>【復習シート】金額単位サンプリング：抽出と虚偽表示の推定</title>
+  <title>【復習シート】金額単位サンプリング（PPS）：抽出、推定、評価</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -153,93 +153,156 @@ table.tbs select.ng { border-color: #dc2626; background: #fef2f2; }
 .ruler > div { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 480px) { .ruler { font-size: .72rem; } .ruler b { font-size: .78rem; } }
 
+.colbars { border: 1px solid #cbd5e1; border-radius: .75rem; padding: .9rem .6rem .7rem; margin: 1rem 0; background: #fff; }
+.cb-title { font-size: .82rem; font-weight: 700; text-align: center; margin-bottom: .6rem; }
+.cb-grid { display: flex; justify-content: space-around; gap: .5rem; }
+.cb-col { flex: 1 1 0; min-width: 0; max-width: 11rem; display: flex; flex-direction: column; }
+.cb-bar { height: 200px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 2px solid #0f172a; }
+.cb-bar > b { font-size: .82rem; margin-bottom: .2rem; font-variant-numeric: tabular-nums; }
+.cb-bar > div { width: 78%; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow: hidden; }
+.cb-hi { background: #f59e0b; color: #1c1917; } .cb-base { background: #cbd5e1; color: #1e293b; } .cb-ng { background: #dc2626; color: #fff; } .cb-navy { background: #1e3a5f; color: #fff; }
+.cb-lab { text-align: center; font-size: .72rem; line-height: 1.6; margin-top: .4rem; color: #334155; } .cb-lab > b { display: block; font-size: .8rem; color: #0f172a; }
+.cb-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1rem; font-size: .74rem; margin-top: .6rem; }
+.cb-key i { display: inline-block; width: .7rem; height: .7rem; border-radius: .15rem; margin-right: .3rem; vertical-align: -1px; }
+mark { color: inherit; border-radius: .2rem; padding: 0 .15rem; } .k1 { background: #dbeafe; } .k2 { background: #fef3c7; } .k3 { background: #dcfce7; } .k4 { background: #fce7f3; }
+.read-keys { margin-top: .9rem; } .read-keys li { padding: .6rem 0; border-top: 1px solid #e2e8f0; font-size: .82rem; line-height: 1.7; } .read-keys mark { font-family: ui-sans-serif, system-ui; font-size: .8rem; } .read-keys span { display: block; margin-top: .15rem; }
+.pick button { display: block; width: 100%; text-align: left; border: 1px solid #cbd5e1; border-radius: .5rem; background: #fff; padding: .55rem .75rem; margin-top: .5rem; font-size: .86rem; line-height: 1.6; font-family: ui-sans-serif, system-ui; }
+.pick button:hover { border-color: #0f766e; } .pick button.ok { border-color: #16a34a; background: #f0fdf4; font-weight: 700; } .pick button.ng { border-color: #dc2626; background: #fef2f2; }
+.pick .why { font-size: .8rem; line-height: 1.7; padding: .35rem .75rem .1rem; } .pick .why[hidden] { display: none; }
+.tbs-msg li { font-size: .8rem; line-height: 1.7; margin-top: .4rem; padding: .45rem .7rem; background: #fef2f2; border-left: 4px solid #dc2626; }
+.body-text { font-size: .88rem; line-height: 1.9; margin: .7rem 0; }
+table.years { width: 100%; border-collapse: collapse; font-size: .78rem; margin: .8rem 0; } table.years th, table.years td { border: 1px solid #e2e8f0; padding: .45rem .35rem; text-align: right; font-variant-numeric: tabular-nums; }
+table.years th { background: #f1f5f9; } table.years th:first-child, table.years td:first-child { text-align: left; } table.years tr.hi td { background: #fffbeb; font-weight: 700; } table.years tr.sub td { background: #f8fafc; font-weight: 700; }
+table.journal { width: 100%; border-collapse: collapse; font-size: .8rem; margin-bottom: .3rem; } table.journal td { padding: .22rem .3rem; } table.journal td:nth-child(n+2) { text-align: right; width: 4.6rem; font-variant-numeric: tabular-nums; } table.journal td.cr { padding-left: 1.5rem; }
+.j-box { border: 1px solid #e2e8f0; border-radius: .6rem; padding: .7rem .8rem; margin-bottom: .7rem; } .j-box > b { font-size: .84rem; } .j-box > p { font-size: .8rem; line-height: 1.7; color: #475569; margin-top: .3rem; }
+.point-no { white-space: nowrap; flex: none; } h1, .section-card h2, .point-head, .flow-step b { text-wrap: balance; word-break: auto-phrase; }
+.whyq { font-size: .88rem; line-height: 1.7; margin-top: .8rem; font-weight: 500; }
+
   </style>
 </head>
 <body>
   <header class="header-gradient text-white">
     <div class="max-w-4xl mx-auto px-4 py-7">
-      <p class="text-xs font-bold bg-white/20 inline-block rounded px-2 py-1 mb-3">AUD 復習シート｜AU-C 530 / MUS（PPS）</p>
-      <h1 class="text-xl md:text-2xl font-bold leading-snug">金額単位サンプリング：抽出と虚偽表示の推定</h1>
-      <p class="text-sm mt-3 leading-relaxed text-white/90">全体図で判定の軸を確認し、差がつく論点と初見問題を解いて復習します。</p>
+      <p class="text-xs font-bold bg-white/20 inline-block rounded px-2 py-1 mb-3">AUD 復習シート｜AU-C 530 / AS 2315</p>
+      <h1 class="text-xl md:text-2xl font-bold leading-snug">金額単位サンプリング：$1ずつ選び、間隔で推定する</h1>
+      <p class="text-sm mt-3 leading-relaxed text-white/90">売掛金の過大計上を調べる1つの例で、サンプル数の決め方、顧客の選び方、誤りの推定、最後の判断までを復習します。PPSはMUS（monetary unit sampling）とも呼ばれます。</p>
     </div>
   </header>
 
   <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
-    <nav class="toc" aria-label="目次"><a href="#map">1 全体図</a><a href="#points">2 差がつく論点</a><a href="#traps">3 引っかけ</a><a href="#mc">4 確認問題</a><a href="#check">5 チェック</a></nav>
+    <nav class="toc" aria-label="目次"><a href="#map">1 全体図</a><a href="#judge">2 いつ使うか</a><a href="#read">3 問題文の読み方</a><a href="#steps">4 選び方と計算</a><a href="#points">5 差がつく論点</a><a href="#traps">6 引っかけ</a><a href="#mc">7 確認問題</a><a href="#check">8 チェック</a></nav>
 
     <section id="map" class="section-card">
-      <h2><span class="sec-no">1</span>全体図：判断の流れ</h2>
+      <h2><span class="sec-no">1</span>全体図：見つけた誤りから、許容額との比較まで</h2>
       
-      <div class="facts"><p class="font-bold mb-1">例：売掛金母集団の過大計上を検証</p><ul><li>帳簿残高合計 $240,000、サンプル数80、サンプル間隔 $3,000</li><li>抽出項目A：帳簿 $1,500、監査値 $1,200。項目B：帳簿 $6,000、監査値 $5,400。</li></ul></div>
-      <div class="flow diagram-visual"><div class="flow-step "><span class="flow-no">1</span><div><b>間隔を決める</b><p>240,000 ÷ 80 = 3,000。最初のランダムな開始位置から一定金額間隔で抽出。</p></div></div><div class="flow-step "><span class="flow-no">2</span><div><b>間隔未満の項目A</b><p>(1,500−1,200)÷1,500 =20%。3,000×20%=600。</p></div></div><div class="flow-step "><span class="flow-no">3</span><div><b>間隔以上の項目B</b><p>確実に選ばれる項目は実額差600を使う。</p></div></div><div class="flow-step key"><span class="flow-no">4</span><div><b>評価</b><p>推定虚偽表示合計1,200。サンプリングリスクの調整を加えた上限と許容虚偽表示を比較。</p></div></div></div>
+      <p class="body-text">売掛金の過大計上を調べるとき、顧客を1件ずつ同じ確率で選ぶと、残高の大きい顧客が漏れるかもしれません。そこで、<b>母集団を「$1」の集まりと考え、一定の金額ごとに選びます</b>。残高が大きい顧客ほど選ばれやすくなり、大きな過大計上を見つけやすくなります。</p>
+      <div class="facts"><p class="font-bold mb-1">例：Marlow社の売掛金</p><ul><li>帳簿残高の合計 <b>$600,000</b></li><li>許容虚偽表示（tolerable misstatement）<b>$36,000</b>、予想虚偽表示 $6,000</li><li>過誤採択リスク 5%。誤りが0件のときの信頼性係数は <b>3.00</b></li><li>サンプル数は60、サンプル間隔は <b>$10,000</b></li><li>見つかった過大計上は3件：顧客2が $1,000、顧客6が $200、顧客4が $1,500</li></ul></div>
+      <div class="colbars diagram-visual"><p class="cb-title">見つけた誤り → 推定 → 上限 → 許容額</p><div class="cb-grid"><div class="cb-col"><div class="cb-bar"><b>2,700</b><div class="cb-ng" style="height:12.8px"></div></div><div class="cb-lab"><b>発見</b>3件の差額</div></div><div class="cb-col"><div class="cb-bar"><b>4,000</b><div class="cb-hi" style="height:18.9px"></div></div><div class="cb-lab"><b>推定</b>母集団に<br>広げる</div></div><div class="cb-col"><div class="cb-bar"><b>35,775</b><div class="cb-base" style="height:150.0px">31,775</div><div class="cb-hi" style="height:18.9px">4,000</div></div><div class="cb-lab"><b>上限</b>リスク分を<br>足す</div></div><div class="cb-col"><div class="cb-bar"><b>36,000</b><div class="cb-navy" style="height:170.0px"></div></div><div class="cb-lab"><b>許容額</b>上限と<br>比べる</div></div></div><div class="cb-legend"><span class="cb-key"><i class="cb-ng"></i>見つけた誤り</span><span class="cb-key"><i class="cb-hi"></i>推定した誤り</span><span class="cb-key"><i class="cb-base"></i>サンプリングリスクの分</span><span class="cb-key"><i class="cb-navy"></i>許容額</span></div></div>
+      <p class="body-text">比べるのは、推定額の $4,000 ではなく、<b>上限の $35,775</b> です。一部しか見ていないので、「実際の誤りはもっと大きいかもしれない」という分を足します。この例では上限が許容額に収まり、許容額を超える過大計上はない、とリスク5%で判断できます。</p>
+      <div class="mt-4 text-sm leading-relaxed bg-slate-50 border border-slate-200 rounded-lg p-3"><p class="font-bold mb-1">覚える式</p><p class="en text-[13px]">サンプル数 ＝ 信頼性係数 × 帳簿残高 ÷（許容虚偽表示 − 予想虚偽表示）</p><p class="en text-[13px]">サンプル間隔 ＝ 帳簿残高 ÷ サンプル数</p><p class="en text-[13px]">間隔より小さい項目の推定額 ＝ 差額 ÷ その項目の帳簿残高 × 間隔</p><p class="en text-[13px]">間隔以上の項目 ＝ 差額をそのまま使う</p></div>
+      <p class="text-[13px] text-slate-600 mt-3 leading-relaxed">予想虚偽表示に「expansion factor」を掛けてから引く式もあります。問題文にこの係数が示されていたら、その指示に従います。</p>
+      
+    </section>
+
+    <section id="judge" class="section-card">
+      <h2><span class="sec-no">2</span>PPSが向く場面、向かない場面</h2>
+      
+      <p class="body-text">PPSは、帳簿に<b>載っている金額</b>を手がかりに選びます。載っていないものは選べず、金額が小さいものは選ばれにくくなります。向き不向きは、ここから決まります。</p>
+      <div class="matrix diagram-visual" style="grid-template-columns:minmax(4.2rem,.7fr) repeat(2,minmax(0,1fr))"><div class="mx-corner">目的</div><div class="mx-col">PPS</div><div class="mx-col">古典的変数<br>サンプリング</div><div class="mx-row">過大計上</div><div class="mx-cell ok"><b>向く</b>大きい残高ほど選ばれる</div><div class="mx-cell mid">使える<br>層別が必要なことがある</div><div class="mx-row">過小計上</div><div class="mx-cell ng"><b>向かない</b>小さく載った項目は選ばれにくい</div><div class="mx-cell ok">載っている項目の過小計上なら調べやすい</div><div class="mx-row">誤りが多い<br>母集団</div><div class="mx-cell mid">サンプル数が大きく増える</div><div class="mx-cell ok"><b>向く</b>差額が多いほうが推定しやすい</div></div>
+      <div class="grid md:grid-cols-2 gap-3 mt-3 text-sm leading-relaxed"><div class="point mb-0"><p class="font-bold text-teal-800 mb-1">PPSの長所</p><ul class="list-disc ml-5 text-[13px]"><li>標準偏差を見積もらなくてよい</li><li>大きい残高が自動的に選ばれるので、層別しなくてよい</li><li>誤りがほとんどないと予想するとき、サンプル数が少なくて済む</li></ul></div><div class="point mb-0"><p class="font-bold text-red-700 mb-1">PPSの注意点</p><ul class="list-disc ml-5 text-[13px]"><li>残高が0の項目は選ばれない</li><li>マイナス残高は、別に取り出して調べる</li><li>帳簿にない取引は、どちらの方法でも帳簿からは選べない</li></ul></div></div>
+      
+    </section>
+
+    <section id="read" class="section-card">
+      <h2><span class="sec-no">3</span>問題文のどこを使うか</h2>
+      <p class="lead">例の顧客2と顧客4を、英語の問題文にしたものです。帳簿残高と間隔を比べるところで、計算が分かれます。</p>
+      <p class="en-stem">An auditor used probability-proportional-to-size sampling to test Marlow Co.'s accounts receivable, which had <mark class="k1">a book value of $600,000. The sample size was 60.</mark> One selected account had <mark class="k2">a book value of $5,000 and an audit value of $4,000</mark>. Another had <mark class="k3">a book value of $22,000 and an audit value of $20,500</mark>. What is the total <mark class="k4">projected misstatement</mark> for these two accounts?</p><details><summary>和訳を見る</summary><div class="body">監査人は、Marlow社の売掛金（帳簿残高$600,000）を、金額に比例した確率で選ぶサンプリングで調べました。サンプル数は60です。選ばれた顧客の1つは、帳簿残高$5,000、監査で確かめた金額$4,000でした。別の顧客は、帳簿残高$22,000、監査で確かめた金額$20,500でした。この2件の推定虚偽表示の合計はいくらですか。</div></details><ul class="read-keys"><li><mark class="k1">book value of $600,000 / sample size was 60</mark><span>先に間隔を出します。600,000 ÷ 60 ＝ $10,000 です。</span></li><li><mark class="k2">$5,000 and … $4,000</mark><span>残高が間隔より小さいので、割合を使います。1,000 ÷ 5,000 ＝ 20%、20% × 10,000 ＝ $2,000 です。</span></li><li><mark class="k3">$22,000 and … $20,500</mark><span>残高が間隔以上なので、差額 $1,500 をそのまま使います。</span></li><li><mark class="k4">projected misstatement</mark><span>聞かれているのは推定額です。2,000 ＋ 1,500 ＝ <b>$3,500</b>。リスクの分はまだ足しません。</span></li></ul>
+      
+    </section>
+
+    <section id="steps" class="section-card">
+      <h2><span class="sec-no">4</span>顧客の選び方と、3件の推定</h2>
+      
+      <p class="body-text">最初の開始位置は、1から間隔 $10,000 までの間で無作為に決めます。この例では $4,000 でした。顧客の残高を順に足していき、4,000、14,000、24,000…の$1を含む顧客を選びます。</p>
+      <div class="diagram-visual" style="margin:1rem 0"><svg viewBox="0 0 340 150" style="width:100%;height:auto" role="img" aria-label="売掛金を金額の帯に並べ、1万ドルごとに選ぶ図"><g font-size="10" font-family="sans-serif" text-anchor="middle"><rect x="8.0" y="58" width="21.6" height="34" fill="#e2e8f0" stroke="#fff" stroke-width="1.5"/><text x="18.8" y="79" fill="#0f172a" font-weight="700">1</text><rect x="29.6" y="58" width="43.2" height="34" fill="#fde68a" stroke="#fff" stroke-width="1.5"/><text x="51.2" y="79" fill="#0f172a" font-weight="700">2</text><rect x="72.8" y="58" width="25.9" height="34" fill="#e2e8f0" stroke="#fff" stroke-width="1.5"/><text x="85.8" y="79" fill="#0f172a" font-weight="700">3</text><rect x="98.7" y="58" width="190.1" height="34" fill="#fde68a" stroke="#fff" stroke-width="1.5"/><text x="193.8" y="79" fill="#0f172a" font-weight="700">4</text><rect x="288.8" y="58" width="8.6" height="34" fill="#e2e8f0" stroke="#fff" stroke-width="1.5"/><rect x="297.4" y="58" width="34.6" height="34" fill="#fde68a" stroke="#fff" stroke-width="1.5"/><text x="314.7" y="79" fill="#0f172a" font-weight="700">6</text><path d="M42.6 36 V56 M38.6 50 L42.6 57 L46.6 50" fill="none" stroke="#b45309" stroke-width="2"/><text x="42.6" y="30" fill="#92400e" font-weight="700">4,000</text><path d="M129.0 36 V56 M125.0 50 L129.0 57 L133.0 50" fill="none" stroke="#b45309" stroke-width="2"/><text x="129.0" y="30" fill="#92400e" font-weight="700">14,000</text><path d="M215.4 36 V56 M211.4 50 L215.4 57 L219.4 50" fill="none" stroke="#b45309" stroke-width="2"/><text x="215.4" y="30" fill="#92400e" font-weight="700">24,000</text><path d="M301.8 36 V56 M297.8 50 L301.8 57 L305.8 50" fill="none" stroke="#b45309" stroke-width="2"/><text x="301.8" y="30" fill="#92400e" font-weight="700">34,000</text><text x="170" y="12" fill="#334155">選ばれる$1（開始位置 4,000、あとは10,000ごと）</text><text x="8" y="108" text-anchor="start" fill="#475569">累計 0</text><text x="332" y="108" text-anchor="end" fill="#475569">37,500</text><rect x="70" y="124" width="11" height="11" fill="#fde68a"/><text x="86" y="134" text-anchor="start" fill="#334155">選ばれた顧客</text><rect x="180" y="124" width="11" height="11" fill="#e2e8f0"/><text x="196" y="134" text-anchor="start" fill="#334155">選ばれなかった顧客</text></g></svg></div>
+      <div class="table-wrap"><table class="je"><thead><tr><th>顧客</th><th>残高</th><th>累計</th><th>選ばれるか</th></tr></thead><tbody><tr><td>1</td><td class="en">2,500</td><td class="en">2,500</td><td>選ばれない</td></tr><tr><td>2</td><td class="en">5,000</td><td class="en">7,500</td><td><b>4,000</b> を含む</td></tr><tr><td>3</td><td class="en">3,000</td><td class="en">10,500</td><td>選ばれない</td></tr><tr><td>4</td><td class="en">22,000</td><td class="en">32,500</td><td><b>14,000 と 24,000</b> を含む</td></tr><tr><td>5</td><td class="en">1,000</td><td class="en">33,500</td><td>選ばれない</td></tr><tr><td>6</td><td class="en">4,000</td><td class="en">37,500</td><td><b>34,000</b> を含む</td></tr></tbody></table></div>
+      <p class="body-text">顧客4は残高が間隔の2倍を超えるので、開始位置がどこでも必ず選ばれます。2回当たっても、調べる顧客は1件です。そのため、実際に調べる顧客の数は60より少なくなることがあります。</p>
+      <div class="table-wrap"><table class="years"><tr><th></th><th>顧客2</th><th>顧客6</th><th>顧客4</th></tr><tr><td>帳簿残高</td><td>5,000</td><td>4,000</td><td>22,000</td></tr><tr><td>監査で確かめた金額</td><td>4,000</td><td>3,800</td><td>20,500</td></tr><tr class="sub"><td>差額</td><td>1,000</td><td>200</td><td>1,500</td></tr><tr><td>差額の割合（tainting）</td><td>20%</td><td>5%</td><td>—</td></tr><tr><td>間隔を掛ける</td><td>×10,000</td><td>×10,000</td><td>—</td></tr><tr class="hi"><td>推定額</td><td>2,000</td><td>500</td><td>1,500</td></tr></table></div>
       
     </section>
 
     <section id="points" class="section-card">
-      <h2><span class="sec-no">2</span>差がつく論点</h2>
+      <h2><span class="sec-no">5</span>差がつく論点</h2>
       
-      <div class="point"><div class="point-head"><span class="point-no">論点1</span>抽出単位は金額</div><div class="rule">正の帳簿金額が大きいほど選ばれやすい。間隔以上の項目は確実に選ばれます。</div><div class="calc">開始位置1,000、間隔3,000なら累計1,000・4,000・7,000に達する項目を抽出。</div><div class="miss"><b>こう間違える：</b>3件ごとに抽出する。</div></div>
-      <div class="point"><div class="point-head"><span class="point-no">論点2</span>サンプル数を動かす要因</div><div class="rule">許容する過誤採択リスク・許容虚偽表示が小さいほど必要なサンプル数は増えます。予想虚偽表示と母集団金額が大きいほど増えます。</div><div class="calc">教材の簡便式：信頼性係数2.4、母集団240,000、許容9,000、予想1,800なら 2.4×240,000÷7,200＝80。</div><div class="miss"><b>こう間違える：</b>予想虚偽表示が大きいのにサンプル数を減らす。</div></div>
-      <div class="point"><div class="point-head"><span class="point-no">論点3</span>推定と上限は別</div><div class="rule">間隔未満の項目は汚染率×間隔、間隔以上は発見差額を計上します。以下は過大計上のみの簡便例。</div><div class="calc">Aの差300をそのままではなく600と推定。</div><div class="miss"><b>こう間違える：</b>推定額1,200だけを許容額と比較し、サンプリングリスクを無視。</div></div>
-      <div class="point"><div class="point-head"><span class="point-no">論点4</span>ゼロ残高・負残高・未計上</div><div class="rule">正の帳簿残高ベースなのでゼロや未計上取引を直接抽出しにくい。負残高は別層等で検討します。</div><div class="calc">網羅性について期末後支払や元資料を別途テスト。</div><div class="miss"><b>こう間違える：</b>MUSだけで未計上負債を検出できると判断。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点1</span>間隔以上の項目は、広げない</div><div class="rule">間隔より小さい顧客は、<b>$10,000分の代表</b>として選ばれています。だから、見つけた割合を $10,000 に広げます。間隔以上の顧客は必ず選ばれるので、<b>ほかの顧客を代表していません</b>。差額をそのまま使います。</div><div class="calc">顧客2：1,000 ÷ 5,000 × 10,000 ＝ <b>2,000</b><br>顧客4：22,000 − 20,500 ＝ <b>1,500</b></div><div class="miss"><b>こう間違える：</b>顧客4にも割合を使い、1,500 ÷ 22,000 × 10,000 ＝ $682 とします。見つけた誤りより、推定額が小さくなってしまいます。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点2</span>推定額が小さくても、上限で判断する</div><div class="rule">上限（upper misstatement limit）は、推定額にサンプリングリスクの分を足した金額です。足すものは2つあります。<br>①<b>誤りが0件でも足す分</b>（basic precision）：信頼性係数 × 間隔<br>②<b>誤りが見つかったために増える分</b>（incremental allowance）：間隔より小さい項目だけに計算</div><div class="calc">①3.00 × 10,000 ＝ 30,000<br>②割合（tainting）の大きい順に、2,000 × 0.75 ＋ 500 × 0.55 ＝ 1,775<br>上限：30,000 ＋ 4,000 ＋ 1,775 ＝ <b>35,775</b></div></div>
+      <div class="diagram-visual"><div class="split-wrap"><p class="split-title">上限 35,775 の内訳（許容額 36,000 まで残り 225）</p><div class="split"><div class="s-navy" style="width:83.9%">30,000</div><div class="s-amber" style="width:11.2%"></div><div class="s-red" style="width:4.9%"></div></div><div class="split-legend"><span style="--c:#1e3a5f">0件でも足す分 <b class="en">30,000</b></span><span style="--c:#d97706">推定額 <b class="en">4,000</b></span><span style="--c:#dc2626">誤りによる追加分 <b class="en">1,775</b></span></div></div></div>
+      <div class="calc mb-2">②の0.75と0.55は、信頼性係数の増え方から出ます。リスク5%の係数は、誤りが0件で3.00、1件で4.75、2件で6.30です。<br>1件目：4.75 − 3.00 − 1 ＝ 0.75　　2件目：6.30 − 4.75 − 1 ＝ 0.55</div><div class="miss mb-4"><b>こう間違える：</b>推定額 $4,000 と許容額 $36,000 を比べて、「余裕がある」と判断します。もし顧客6の正しい残高が $2,000 だったら、推定額は $8,500 でも、上限は $43,350 になり、許容額を超えます。</div>
+      <div class="point"><div class="point-head"><span class="point-no">論点3</span>サンプル数は、何が変わると増えるか</div><div class="rule">式の分子が大きくなるか、分母（許容額 − 予想額）が小さくなると、サンプル数は増えます。例から<b>1つだけ</b>変えて比べます。</div><div class="calc">もとの例：3.00 × 600,000 ÷（36,000 − 6,000）＝ <b>60</b><br>帳簿残高を $900,000 に増やす：3.00 × 900,000 ÷ 30,000 ＝ <b>90</b></div></div>
+      <div class="colbars diagram-visual"><p class="cb-title">1つだけ変えたときのサンプル数</p><div class="cb-grid"><div class="cb-col"><div class="cb-bar"><b>60</b><div class="cb-navy" style="height:85.0px"></div></div><div class="cb-lab"><b>もとの例</b>リスク5%</div></div><div class="cb-col"><div class="cb-bar"><b>120</b><div class="cb-hi" style="height:170.0px"></div></div><div class="cb-lab"><b>許容額を<br>減らす</b>36,000<br>→ 21,000</div></div><div class="cb-col"><div class="cb-bar"><b>90</b><div class="cb-hi" style="height:127.5px"></div></div><div class="cb-lab"><b>予想額を<br>増やす</b>6,000<br>→ 16,000</div></div><div class="cb-col"><div class="cb-bar"><b>47</b><div class="cb-base" style="height:66.6px"></div></div><div class="cb-lab"><b>リスクを<br>上げる</b>5% → 10%<br>係数2.31</div></div></div><div class="cb-legend"><span class="cb-key"><i class="cb-navy"></i>もとの例</span><span class="cb-key"><i class="cb-hi"></i>増える</span><span class="cb-key"><i class="cb-base"></i>減る</span></div></div>
+      <div class="miss mb-4"><b>こう間違える：</b>「リスクを上げる」を「慎重に調べる」と読み、サンプル数を増やします。過誤採択リスクを高くしてよいとは、間違って受け入れる可能性を多めに認めることなので、サンプル数は<b>減ります</b>。端数は切り上げます（46.2 → 47）。</div>
+      <div class="point"><div class="point-head"><span class="point-no">論点4</span>未計上の負債は、買掛金の帳簿から探せない</div><div class="rule">計上漏れの取引は、帳簿に金額がありません。どれだけサンプル数を増やしても選ばれないので、<b>漏れた取引が含まれる資料</b>から選びます。</div><div class="calc">買掛金の計上漏れ：期末後の支払いから選び、期末の負債だったかを確かめる<br>売上の計上漏れ：出荷書類から選び、売上に計上されたかを確かめる</div><div class="miss"><b>こう間違える：</b>買掛金の帳簿残高を母集団にしてPPSを使い、completeness（網羅性）を確かめたと考えます。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点5</span>上限が許容額を超えたら、次に何をするか</div><div class="rule">上限が超えても、「重要な虚偽表示がある」と決まったわけではありません。このサンプルだけでは受け入れられない、という結果です。そこで、<b>追加の証拠を集めます</b>。</div><div class="calc">・サンプルを増やす、ほかの実証手続を行う<br>・誤りの原因を経営者に調べてもらい、修正を求める<br>・リスク評価を見直す</div><div class="miss"><b>こう間違える：</b>すぐに不適正意見にします。または、上限が許容額に収まったら、見つけた誤りを忘れてしまいます。収まった場合でも、見つけた誤りの修正を求め、不正の兆候がないかを考えます。</div></div>
       
     </section>
 
     <section id="traps" class="section-card">
-      <h2><span class="sec-no">3</span>引っかけ一覧</h2>
+      <h2><span class="sec-no">6</span>引っかけ一覧：この言葉を見たら確認</h2>
       
-      <div class="table-wrap"><table class="traps"><thead><tr><th>問題文の言葉</th><th>確認すること</th><th>よくある誤答</th></tr></thead><tbody><tr><td>sampling interval</td><td>母集団金額÷サンプル数</td><td>件数間隔</td></tr><tr><td>random start</td><td>抽出の開始位置</td><td>必ず先頭</td></tr><tr><td>tainting percentage</td><td>差額÷当該項目帳簿金額</td><td>母集団で割る</td></tr><tr><td>larger than interval</td><td>実額差</td><td>間隔倍率</td></tr><tr><td>upper misstatement limit</td><td>リスク調整後の上限</td><td>単純推定のみ</td></tr><tr><td>zero balances</td><td>別手続</td><td>MUSで十分</td></tr></tbody></table></div>
+      <div class="table-wrap"><table class="traps"><thead><tr><th>問題文の言葉</th><th>確認すること</th><th>よくある誤答</th></tr></thead><tbody><tr><td>sampling interval of $10,000</td><td>金額の間隔。項目の残高と比べる</td><td>1万件ごとに選ぶ</td></tr><tr><td>book value exceeds the interval</td><td>差額をそのまま使う</td><td>割合 × 間隔で計算する</td></tr><tr><td>tainting percentage</td><td>分母は、その項目の帳簿残高</td><td>監査で確かめた金額や間隔で割る</td></tr><tr><td>upper misstatement limit</td><td>許容額と比べるのはこれ</td><td>推定額だけで受け入れる</td></tr><tr><td>increase in tolerable misstatement</td><td>サンプル数は減る</td><td>サンプル数が増える</td></tr><tr><td>risk of incorrect acceptance</td><td>誤った残高を受け入れるリスク。監査の有効性に関わる</td><td>正しい残高を退けるリスクと混同する</td></tr><tr><td>zero or negative balances</td><td>別に取り出して調べる</td><td>PPSで自動的に選ばれる</td></tr><tr><td>unrecorded payables</td><td>期末後の支払いから選ぶ</td><td>買掛金の帳簿から選ぶ</td></tr></tbody></table></div>
       
     </section>
 
     <section id="mc" class="section-card">
-      <h2><span class="sec-no">4</span>確認問題（初見の設定）</h2>
-      
+      <h2><span class="sec-no">7</span>確認問題（初見の数字）</h2>
+      <p class="lead">選択肢を押すと、その答えが合っているか、どこで間違えたかが出ます。</p>
       <div class="mc-card">
-        <p class="mc-label">問題1｜間隔</p>
-        <p class="en-stem">The population book value is $360,000 and sample size is 90. What is the sampling interval?</p>
-        <div class="choices">A. $4,000<br>B. $40<br>C. $3,240<br>D. $90</div>
-        <details><summary>和訳を見る</summary><div class="body">母集団360,000、サンプル90。間隔は？</div></details>
-        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：A</b><br>360,000÷90=4,000。Bは桁違い、Cは別計算、Dは件数。</div></details>
+        <p class="mc-label">問題1｜どの顧客が選ばれるか</p>
+        <p class="en-stem">An auditor uses PPS sampling to select from accounts receivable with a total book value of $840,000. The sample size is 70, and the random start is $5,000. The first four accounts, in order, have balances of $4,000 (Pine), $9,500 (Quill), $2,500 (Reed), and $6,000 (Sable). Which account contains the second dollar selected?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">監査人はPPSサンプリングで、帳簿残高の合計$840,000の売掛金から選びます。サンプル数は70、無作為に決めた開始位置は$5,000です。最初の4件の残高は、順に$4,000（Pine）、$9,500（Quill）、$2,500（Reed）、$6,000（Sable）です。2番目に選ばれる$1を含むのはどの顧客ですか。</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. Pine</button><p class="why" hidden>Pineの累計は $4,000 までです。最初の $5,000 にも届きません。</p><button type="button" data-ok="0">B. Quill</button><p class="why" hidden>Quillは累計 $4,001〜$13,500 です。最初に選ばれる $5,000 を含みますが、2番目ではありません。</p><button type="button" data-ok="0">C. Reed</button><p class="why" hidden>Reedは累計 $16,000 までです。2番目の $17,000 に届きません。</p><button type="button" data-ok="1">D. Sable</button><p class="why" hidden>正解です。Sableは累計 $16,001〜$22,000 で、2番目の $17,000 を含みます。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：D</b><br>間隔は 840,000 ÷ 70 ＝ $12,000。2番目に選ばれるのは 5,000 ＋ 12,000 ＝ <b>$17,000</b> の$1です。累計は 4,000 → 13,500 → 16,000 → 22,000 と増えるので、Sableに入ります。</div></details>
       </div>
       <div class="mc-card">
-        <p class="mc-label">問題2｜推定</p>
-        <p class="en-stem">An item with book value $2,000 is audited at $1,600. The sampling interval is $5,000. What is the projected overstatement?</p>
-        <div class="choices">A. $400<br>B. $1,000<br>C. $5,000<br>D. $2,000</div>
-        <details><summary>和訳を見る</summary><div class="body">帳簿2,000、監査値1,600、間隔5,000。推定過大額は？</div></details>
-        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：B</b><br>400÷2,000×5,000=1,000。Aは実額のみ、Cは率なし、Dは帳簿全額。</div></details>
+        <p class="mc-label">問題2｜推定虚偽表示の合計</p>
+        <p class="en-stem">In a PPS sample with a sampling interval of $15,000, an auditor found two overstatements. Account 1 had a book value of $6,000 and an audit value of $5,100. Account 2 had a book value of $40,000 and an audit value of $37,000. What is the total projected misstatement?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">サンプル間隔$15,000のPPSサンプルで、監査人は過大計上を2件見つけました。顧客1は帳簿残高$6,000、監査で確かめた金額$5,100。顧客2は帳簿残高$40,000、監査で確かめた金額$37,000です。推定虚偽表示の合計はいくらですか。</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. $3,375</button><p class="why" hidden>顧客2にも割合を使っています（3,000 ÷ 40,000 × 15,000 ＝ 1,125）。間隔以上なので、差額 $3,000 をそのまま使います。</p><button type="button" data-ok="0">B. $3,900</button><p class="why" hidden>2件の差額を足しただけです（900 ＋ 3,000）。顧客1は、間隔 $15,000 に広げます。</p><button type="button" data-ok="1">C. $5,250</button><p class="why" hidden>正解です。顧客1は 15% × 15,000 ＝ 2,250、顧客2は差額の 3,000 です。</p><button type="button" data-ok="0">D. $5,647</button><p class="why" hidden>顧客1の割合を、監査で確かめた $5,100 で割っています。分母は帳簿残高の $6,000 です。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：C</b><br>顧客1：900 ÷ 6,000 ＝ 15%、15% × 15,000 ＝ 2,250<br>顧客2：残高 $40,000 は間隔以上なので、差額 3,000<br>合計 <b>$5,250</b></div></details>
       </div>
       <div class="mc-card">
-        <p class="mc-label">問題3｜確実抽出項目</p>
-        <p class="en-stem">An item with book value $14,000 is audited at $12,000. The interval is $7,000. What amount is included as the overstatement for this certainty item?</p>
-        <div class="choices">A. $1,000<br>B. $7,000<br>C. $2,000<br>D. $14,000</div>
-        <details><summary>和訳を見る</summary><div class="body">帳簿14,000、監査値12,000、間隔7,000の確実抽出項目。虚偽表示額は？</div></details>
-        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：C</b><br>14,000−12,000=2,000。Aは間隔×率、Bは間隔、Dは残高。</div></details>
+        <p class="mc-label">問題3｜サンプル数が減る変更</p>
+        <p class="en-stem">An auditor is planning a PPS sample to test inventory for overstatement. Which change, with all other factors held constant, would decrease the required sample size?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">監査人は、棚卸資産の過大計上を調べるPPSサンプルを計画しています。ほかの条件が同じなら、どの変更で必要なサンプル数が減りますか。<br>1つ目：許容虚偽表示が増える　2つ目：予想虚偽表示が増える　3つ目：過誤採択リスクの許容水準を下げる　4つ目：母集団の帳簿残高の合計が増える</div></details>
+        <div class="pick"><button type="button" data-ok="1">A. An increase in tolerable misstatement</button><p class="why" hidden>正解です。式の分母（許容額 − 予想額）が大きくなるので、サンプル数は減ります。</p><button type="button" data-ok="0">B. An increase in expected misstatement</button><p class="why" hidden>分母が小さくなるので、サンプル数は増えます。誤りが多いと予想するほど、多く調べます。</p><button type="button" data-ok="0">C. A decrease in the acceptable risk of incorrect acceptance</button><p class="why" hidden>リスクを下げると信頼性係数が大きくなります。より確実にしたいので、サンプル数は増えます。</p><button type="button" data-ok="0">D. An increase in the total book value of the population</button><p class="why" hidden>式の分子が大きくなるので、サンプル数は増えます。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：A</b><br>サンプル数 ＝ 信頼性係数 × 帳簿残高 ÷（許容額 − 予想額）。大きな誤りまで許せるなら、少ないサンプルで判断できます。</div></details>
       </div>
       <div class="mc-card">
-        <p class="mc-label">問題4｜複合：結果の評価</p>
-        <p class="en-stem">Projected overstatement is $3,000, the calculated upper misstatement limit is $8,000, and tolerable misstatement is $6,000. What is the appropriate conclusion?</p>
-        <div class="choices">A. Accept because projected amount is smaller<br>B. Ignore the allowance for sampling risk<br>C. Conclude fraud occurred automatically<br>D. Consider additional procedures or adjustments because the upper limit exceeds tolerable misstatement</div>
-        <details><summary>和訳を見る</summary><div class="body">推定3,000、上限8,000、許容6,000。結論は？</div></details>
-        <details><summary>正解と解説を見る</summary><div class="body"><b>正解：D</b><br>上限が許容額超過、追加手続等を検討。A/Bはリスクを無視、Cは不正と断定不可。</div></details>
+        <p class="mc-label">問題4｜複合：推定、上限、判断</p>
+        <p class="en-stem">An auditor used PPS sampling with a sampling interval of $8,000. One misstatement was found: an account with a book value of $2,000 had an audit value of $1,200. Basic precision is $24,000, and the incremental allowance for the misstatement is $2,400. Tolerable misstatement is $28,000. Which conclusion is most appropriate?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">監査人は、サンプル間隔$8,000のPPSサンプリングを使いました。見つかった誤りは1件で、帳簿残高$2,000の顧客の、監査で確かめた金額が$1,200でした。誤りが0件でも足す分（basic precision）は$24,000、見つかった誤りによる追加分は$2,400です。許容虚偽表示は$28,000です。最も適切な結論はどれですか。<br>1つ目：推定額$3,200が許容額より小さいので受け入れる　2つ目：上限は$29,600なので、追加の手続を検討する　3つ目：上限は$27,200なので受け入れる　4つ目：上限が許容額を超えるので、不適正意見が必要</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. The projected misstatement of $3,200 is below tolerable misstatement, so the balance can be accepted.</button><p class="why" hidden>推定額 $3,200 の計算は合っています。ただし、サンプリングリスクの分を足さずに比べています。</p><button type="button" data-ok="1">B. The upper misstatement limit is $29,600, so the auditor should consider further procedures.</button><p class="why" hidden>正解です。24,000 ＋ 3,200 ＋ 2,400 ＝ 29,600 で、許容額 $28,000 を超えます。</p><button type="button" data-ok="0">C. The upper misstatement limit is $27,200, so the balance can be accepted.</button><p class="why" hidden>追加分の $2,400 を足し忘れています。足すと許容額を超え、結論が変わります。</p><button type="button" data-ok="0">D. The upper misstatement limit exceeds tolerable misstatement, so an adverse opinion is required.</button><p class="why" hidden>上限が超えることと、財務諸表に重要かつ広範な虚偽表示があることは別です。まず追加の証拠を集めます。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：B</b><br>割合：800 ÷ 2,000 ＝ 40%<br>推定額：40% × 8,000 ＝ 3,200<br>上限：24,000 ＋ 3,200 ＋ 2,400 ＝ <b>$29,600</b> ＞ $28,000</div></details>
       </div>
-      <div class="mc-card tbs-block" data-tbs="12">
-        <p class="mc-label">問題5｜TBS形式：サンプリングの計算</p>
-        <p class="text-[13px] leading-relaxed mb-2">母集団480,000、サンプル数120。Aは帳簿2,000、監査値1,500。Bは帳簿12,000、監査値11,000。どちらも過大計上。（マイナスは「-」を付けて入力）</p>
-        <div class="table-wrap"><table class="tbs"><thead><tr><th>項目</th><th class="text-right">金額</th></tr></thead><tbody><tr><td>間隔</td><td class="num"><input inputmode="numeric" data-ans="4000" aria-label="間隔"></td></tr><tr><td>A：推定過大額</td><td class="num"><input inputmode="numeric" data-ans="1000" aria-label="A：推定過大額"></td></tr><tr><td>B：過大額</td><td class="num"><input inputmode="numeric" data-ans="1000" aria-label="B：過大額"></td></tr><tr><td>推定過大額合計</td><td class="num"><input inputmode="numeric" data-ans="2000" aria-label="推定過大額合計"></td></tr></tbody></table></div>
+      <div class="mc-card tbs-block" data-tbs="30">
+        <p class="mc-label">問題5｜TBS形式：間隔から上限まで</p>
+        <p class="text-[13px] leading-relaxed mb-2">Norden社の売掛金をPPSで調べました。帳簿残高の合計は $720,000、サンプル数は90です。<br>顧客A：帳簿残高 $3,200、監査で確かめた金額 $2,400<br>顧客B：帳簿残高 $20,000、監査で確かめた金額 $18,600<br>誤りが0件のときの信頼性係数は3.00です。誤りによる追加分は、間隔より小さい項目の推定額に0.75を掛けて計算します。（マイナスは「-」を付けて入力）</p>
+        <div class="table-wrap"><table class="tbs"><thead><tr><th>項目</th><th class="text-right">金額</th></tr></thead><tbody><tr><td>サンプル間隔</td><td class="num"><input inputmode="numeric" data-ans="8000" data-wrong="{&quot;90&quot;: &quot;サンプル数です。帳簿残高の合計を、これで割ります。&quot;, &quot;24000&quot;: &quot;信頼性係数3.00を掛けています。間隔は、帳簿残高 ÷ サンプル数だけで求めます。&quot;}" aria-label="サンプル間隔"></td></tr><tr><td>顧客Aの差額の割合（%）</td><td class="num"><input inputmode="numeric" data-ans="25" data-wrong="{&quot;33&quot;: &quot;監査で確かめた $2,400 で割っています。分母は帳簿残高の $3,200 です。&quot;, &quot;33.3&quot;: &quot;監査で確かめた $2,400 で割っています。分母は帳簿残高の $3,200 です。&quot;, &quot;10&quot;: &quot;間隔の $8,000 で割っています。分母は、その顧客の帳簿残高です。&quot;, &quot;0.25&quot;: &quot;％で入力してください（25）。&quot;}" aria-label="顧客Aの差額の割合（%）"></td></tr><tr><td>顧客Aの推定額</td><td class="num"><input inputmode="numeric" data-ans="2000" data-wrong="{&quot;800&quot;: &quot;差額そのままです。残高が間隔より小さいので、割合に間隔を掛けます。&quot;, &quot;2667&quot;: &quot;割合の分母が、監査で確かめた金額になっています。&quot;}" aria-label="顧客Aの推定額"></td></tr><tr><td>顧客Bの推定額</td><td class="num"><input inputmode="numeric" data-ans="1400" data-wrong="{&quot;560&quot;: &quot;割合7%に間隔を掛けています。残高が間隔以上なので、差額をそのまま使います。&quot;, &quot;18600&quot;: &quot;監査で確かめた金額です。帳簿残高との差額を求めます。&quot;}" aria-label="顧客Bの推定額"></td></tr><tr><td>虚偽表示の上限</td><td class="num"><input inputmode="numeric" data-ans="28900" data-wrong="{&quot;3400&quot;: &quot;推定額の合計です。サンプリングリスクの分を足します。&quot;, &quot;27400&quot;: &quot;誤りによる追加分（2,000 × 0.75）を足し忘れています。&quot;, &quot;29950&quot;: &quot;顧客Bにも0.75を掛けています。追加分は、間隔より小さい項目だけに計算します。&quot;}" aria-label="虚偽表示の上限"></td></tr></tbody></table></div>
         <div class="mt-3 flex flex-wrap items-center gap-3">
           <button type="button" class="btn tbs-check"><i data-lucide="check-circle" class="w-4 h-4"></i>答え合わせ</button>
           <span class="tbs-result text-sm font-bold"></span>
-        </div>
-        <details><summary>解説を見る</summary><div class="body">480,000÷120=4,000。A は500÷2,000×4,000=1,000。Bは実額1,000。合計2,000。リスク調整は別途。</div></details>
+        </div><ul class="tbs-msg"></ul>
+        <details><summary>解説を見る</summary><div class="body">間隔：720,000 ÷ 90 ＝ <b>8,000</b><br>顧客A：800 ÷ 3,200 ＝ <b>25%</b>、25% × 8,000 ＝ <b>2,000</b><br>顧客B：間隔以上なので、差額 <b>1,400</b><br>0件でも足す分：3.00 × 8,000 ＝ 24,000<br>誤りによる追加分：2,000 × 0.75 ＝ 1,500<br>上限：24,000 ＋ 2,000 ＋ 1,400 ＋ 1,500 ＝ <b>28,900</b></div></details>
       </div>
       
     </section>
 
     <section id="check" class="section-card">
-      <h2><span class="sec-no">5</span>見ないで言えるかチェック</h2>
+      <h2><span class="sec-no">8</span>最後に、何も見ずに説明してみてください</h2>
       
-      <ul class="check"><li><input type="checkbox" id="c13-1"><label for="c13-1">金額単位と開始位置を説明できる</label></li><li><input type="checkbox" id="c13-2"><label for="c13-2">小さい項目と大きい項目で推定方法を区別できる</label></li><li><input type="checkbox" id="c13-3"><label for="c13-3">推定値と上限を区別できる</label></li><li><input type="checkbox" id="c13-4"><label for="c13-4">MUSの網羅性に対する制約を説明できる</label></li></ul>
+      <p class="whyq">1. 残高が間隔以上の顧客で、差額を間隔に広げないのはなぜですか。</p><p class="whyq">2. 推定額が許容額より小さくても、それだけでは受け入れられないのはなぜですか。</p><p class="whyq">3. PPSで、買掛金の計上漏れを見つけにくいのはなぜですか。</p><details><summary>答えの例を見る</summary><div class="body">1. 必ず選ばれるので、ほかの顧客を代表していないからです。誤りは、見つけた差額の分だけです。<br>2. 一部しか調べていないので、実際の誤りが推定額より大きい可能性があるからです。その分を足した上限で比べます。<br>3. 帳簿に載っている金額から選ぶ方法だからです。載っていない取引は、選ばれることがありません。</div></details>
+      <p class="body-text mt-5"><b>できるようになったこと</b></p>
+      <ul class="check"><li><input type="checkbox" id="c33-1"><label for="c33-1">サンプル数と間隔を計算できる</label></li><li><input type="checkbox" id="c33-2"><label for="c33-2">開始位置と累計から、選ばれる顧客を見つけられる</label></li><li><input type="checkbox" id="c33-3"><label for="c33-3">間隔より小さい項目と、間隔以上の項目で推定を分けられる</label></li><li><input type="checkbox" id="c33-4"><label for="c33-4">推定額、上限、許容額の関係を説明できる</label></li><li><input type="checkbox" id="c33-5"><label for="c33-5">サンプル数が増える変更と減る変更を言える</label></li></ul>
       <p class="text-xs text-slate-500 mt-4">オリジナル教材。第三者問題・商用テキストの転載なし。</p>
     </section>
 
@@ -266,6 +329,27 @@ table.tbs select.ng { border-color: #dc2626; background: #fef2f2; }
           if (hit) ok++;
         });
         box.querySelector('.tbs-result').textContent = `${inputs.length}問中 ${ok}問正解`;
+      });
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.pick button').forEach((btn) => btn.addEventListener('click', () => {
+      btn.classList.add(btn.dataset.ok === '1' ? 'ok' : 'ng');
+      btn.nextElementSibling.hidden = false;
+    }));
+    document.querySelectorAll('.tbs-block').forEach((box) => {
+      const msg = box.querySelector('.tbs-msg');
+      if (!msg) return;
+      box.querySelector('.tbs-check').addEventListener('click', () => {
+        msg.innerHTML = '';
+        box.querySelectorAll('table.tbs input.ng, table.tbs select.ng').forEach((el) => {
+          if (!el.value.trim()) return;
+          const v = el.tagName === 'SELECT' ? el.value : Number(el.value.replace(/[,\s$＄%]/g, '').replace(/[−ー–]/g, '-').replace(/^\((.*)\)$/, '-$1'));
+          const hint = (JSON.parse(el.dataset.wrong || '{}'))[v] || '解説の計算と、どこから違うかを比べてください。';
+          const li = document.createElement('li');
+          li.textContent = `${el.getAttribute('aria-label')}：${hint}`;
+          msg.appendChild(li);
+        });
       });
     });
   </script>

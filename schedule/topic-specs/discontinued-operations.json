@@ -1,271 +1,811 @@
 {
-  "version": 2,
-  "subject": "FAR",
-  "knowledge": {
-    "far_text": "FAR1-3_全範囲サンプル.md 2-4〜2-9",
-    "asc": "ASC 205-20",
-    "updated": "2026-12-20",
-    "sources": [
-      "https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2025/handbook-discontinued-operations.pdf"
-    ]
-  },
-  "post": {
-    "name": "非継続事業：判定と税引後表示",
-    "hook_q": "主要事業の売却損だけを非継続事業に計上しますか？ 売却までの営業損益も含めますか？",
-    "hook_where": "全体図と差がつく論点",
-    "bullets": [
-      "判定・計算の全体図で整理",
-      "誤答の理由と処理の違いを確認",
-      "初見の英語MC4問＋TBS（入力すると自動で答え合わせ）"
-    ]
-  },
-  "meta": {
-    "page_title": "【復習シート】非継続事業：判定と税引後表示",
-    "badge": "FAR 復習シート｜ASC 205-20",
-    "h1_html": "非継続事業：判定と税引後表示",
-    "lead_html": "全体図で判定の軸を確認し、差がつく論点と初見問題を解いて復習します。"
-  },
-  "sections": [
-    {
-      "id": "map",
-      "nav": "全体図",
-      "title_html": "全体図：判断の流れ",
-      "blocks": [
-        {
-          "type": "facts",
-          "title_html": "例：主要事業を売却した企業",
-          "items": [
-            "継続事業の税引前利益 $500,000、売却事業の営業利益 $60,000、処分損 $100,000",
-            "税率25%。売却は事業・財務成績に重大な影響を与える戦略的転換。"
-          ]
-        },
-        {
-          "type": "flow",
-          "steps": [
-            {
-              "head": "分類",
-              "body_html": "処分済み、又は売却目的保有に分類した構成単位。戦略的転換かつ企業全体への重大な影響を確認。"
-            },
-            {
-              "head": "継続事業",
-              "body_html": "500,000 × (1 − 25%) = 375,000"
-            },
-            {
-              "head": "非継続事業",
-              "body_html": "(60,000 − 100,000) × (1 − 25%) = −30,000"
-            },
-            {
-              "head": "当期純利益",
-              "body_html": "375,000 − 30,000 = 345,000",
-              "tone": "key"
-            }
-          ]
-        },
-        {
-          "type": "table",
-          "head": [
-            "Income statement",
-            "Amount"
-          ],
-          "rows": [
-            [
-              "Income from continuing operations",
-              "$375,000"
-            ],
-            [
-              "Loss from discontinued operations, net of tax",
-              "($30,000)"
-            ],
-            [
-              "Net income",
-              "$345,000"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "id": "points",
-      "nav": "差がつく論点",
-      "title_html": "差がつく論点",
-      "blocks": [
-        {
-          "type": "point",
-          "no": "論点1",
-          "title_html": "戦略的転換と重大な影響",
-          "rule_html": "主要な事業部門・地域・主要持分法投資の処分などを検討。単なる固定資産売却は原則該当しません。",
-          "calc_html": "主要事業を丸ごと売却して撤退するのは該当し得る。",
-          "miss_html": "機械を売却予定に分類＝非継続事業と即断。"
-        },
-        {
-          "type": "point",
-          "no": "論点2",
-          "title_html": "処分日までの営業損益も含む",
-          "rule_html": "営業損益、処分損益・売却目的への分類時の評価損を含め、税引後で区分表示します。",
-          "calc_html": "60,000−100,000＝−40,000、税効果10,000、純損失30,000。",
-          "miss_html": "処分損75,000だけを表示。"
-        },
-        {
-          "type": "point",
-          "no": "論点3",
-          "title_html": "翌期売却でも分類時から評価",
-          "rule_html": "売却目的の要件を満たした期に帳簿価額と売却費用控除後公正価値の低い方に測定し、償却を停止します。",
-          "calc_html": "期末まで売れなくても分類基準を満たし戦略的転換なら非継続事業として区分。",
-          "miss_html": "翌期に予想する営業損失を当期に先取りする。"
-        },
-        {
-          "type": "point",
-          "no": "論点4",
-          "title_html": "例外・比較表示",
-          "rule_html": "取得時に売却目的保有の基準を満たす事業・非営利活動も非継続事業です。比較損益計算書の過年度も同事業の損益を区分し、資産・負債を相殺しません。",
-          "calc_html": "売却事業の過年度利益も非継続事業区分へ組替。",
-          "miss_html": "過年度は継続事業のままにする。"
-        }
-      ]
-    },
-    {
-      "id": "traps",
-      "nav": "引っかけ",
-      "title_html": "引っかけ一覧",
-      "blocks": [
-        {
-          "type": "traps",
-          "rows": [
-            [
-              "major line of business",
-              "戦略的転換と重大な影響",
-              "重要な機械を売るだけで該当"
-            ],
-            [
-              "held for sale",
-              "分類時から測定",
-              "売却日にだけ評価"
-            ],
-            [
-              "net of tax",
-              "税引後",
-              "税引前表示"
-            ],
-            [
-              "component operating results",
-              "処分日までの損益も含む",
-              "売却損益のみ"
-            ],
-            [
-              "comparative statements",
-              "過年度も再分類",
-              "当期のみ変更"
-            ],
-            [
-              "assets and liabilities",
-              "個別表示",
-              "相殺"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "id": "mc",
-      "nav": "確認問題",
-      "title_html": "確認問題（初見の設定）",
-      "blocks": [
-        {
-          "type": "mcq",
-          "label": "問題1｜判定",
-          "stem": "Which disposal is most likely to qualify as a discontinued operation under ASC 205-20?",
-          "choices": [
-            "A. Sale of one delivery truck",
-            "B. Disposal of a major geographic operation representing a strategic shift with a major effect",
-            "C. Replacement of an obsolete machine",
-            "D. Sale of excess office furniture"
-          ],
-          "ja_html": "非継続事業に該当する可能性が最も高い処分は？",
-          "answer_html": "<b>正解：B</b><br>Bは戦略的転換かつ重大な影響。A/C/Dは単なる資産処分で条件がない。"
-        },
-        {
-          "type": "mcq",
-          "label": "問題2｜金額",
-          "stem": "A qualifying discontinued component earned $45,000 before tax and incurred a disposal loss of $65,000. Tax rate is 20%. What is the net-of-tax loss?",
-          "choices": [
-            "A. $52,000",
-            "B. $20,000",
-            "C. $16,000",
-            "D. $13,000"
-          ],
-          "ja_html": "営業利益45,000、処分損65,000、税率20%。税引後損失は？",
-          "answer_html": "<b>正解：C</b><br>(65,000−45,000)×80%=16,000。Aは処分損だけ、Bは税引前、Dは処分損の税額。"
-        },
-        {
-          "type": "mcq",
-          "label": "問題3｜売却目的の測定",
-          "stem": "A qualifying component has a long-lived asset carrying amount of $170,000, fair value $150,000, and costs to sell $7,000 when classified as held for sale. What write-down is recognized?",
-          "choices": [
-            "A. $27,000",
-            "B. $20,000",
-            "C. $7,000",
-            "D. $0"
-          ],
-          "ja_html": "分類時、簿価170,000、時価150,000、売却費用7,000。評価損は？",
-          "answer_html": "<b>正解：A</b><br>170,000−(150,000−7,000)=27,000。Bは売却費用なし、Cは費用のみ、Dは認識漏れ。"
-        },
-        {
-          "type": "mcq",
-          "label": "問題4｜比較表示",
-          "stem": "A major business disposal qualifies as a discontinued operation in Year 2. How is Year 1 comparative income presented?",
-          "choices": [
-            "A. Do not change Year 1 presentation",
-            "B. Remove the component results from net income",
-            "C. Offset its results against disposal liabilities",
-            "D. Reclassify the component results to discontinued operations"
-          ],
-          "ja_html": "Year 2に非継続事業となった場合、Year 1の比較損益表示は？",
-          "answer_html": "<b>正解：D</b><br>比較期間も組替表示。Aは未組替、Bは純利益を誤変更、Cは相殺誤り。"
-        },
-        {
-          "type": "tbs",
-          "label": "問題5｜TBS形式：税引後表示",
-          "intro_html": "別の企業：継続事業税引前利益 $640,000、非継続事業の営業損失 $30,000、分類時評価損 $50,000、税率25%。損失は正数で入力。",
-          "rows": [
-            {
-              "label": "継続事業税引後利益",
-              "ans": 480000
-            },
-            {
-              "label": "非継続事業税引前損失",
-              "ans": 80000
-            },
-            {
-              "label": "非継続事業税額軽減",
-              "ans": 20000
-            },
-            {
-              "label": "非継続事業税引後損失",
-              "ans": 60000
-            },
-            {
-              "label": "純利益",
-              "ans": 420000
-            }
-          ],
-          "explain_html": "640,000×75%=480,000。損失80,000、税効果20,000、税引後60,000、純利益420,000。"
-        }
-      ]
-    },
-    {
-      "id": "check",
-      "nav": "チェック",
-      "title_html": "見ないで言えるかチェック",
-      "blocks": [
-        {
-          "type": "checklist",
-          "items": [
-            "戦略的転換と重大な影響を説明できる",
-            "営業損益・処分損益をまとめられる",
-            "税引後表示と比較表示を説明できる"
-          ]
-        }
-      ]
-    }
+ "version": 2,
+ "rich": true,
+ "subject": "FAR",
+ "knowledge": {
+  "far_text": "FAR1-3_全範囲サンプル.md 2-4〜2-9",
+  "asc": "ASC 205-20 / ASC 360-10",
+  "updated": "2026-12-26",
+  "sources": [
+   "ASC 205-20-45-1B・1C（戦略的転換と重大な影響）",
+   "205-20-45-3〜3B（損益の表示、税引後）",
+   "205-20-45-6〜9（利息と本社共通費）",
+   "205-20-45-10〜11（貸借対照表の表示）",
+   "360-10-35-38〜43（売却目的保有の測定、償却の停止、評価損の戻入れの上限）",
+   "360-10-45-9・45-15（売却目的保有の要件、売却以外の処分）",
+   "https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2025/handbook-discontinued-operations.pdf"
+  ],
+  "calc_checks": [
+   [
+    "120000+40000",
+    160000
+   ],
+   [
+    "800000-(780000-30000)",
+    50000
+   ],
+   [
+    "750000-730000",
+    20000
+   ],
+   [
+    "160000+50000+20000",
+    230000
+   ],
+   [
+    "230000*0.25",
+    57500
+   ],
+   [
+    "230000-57500",
+    172500
+   ],
+   [
+    "900000*0.75",
+    675000
+   ],
+   [
+    "675000-172500",
+    502500
+   ],
+   [
+    "765000-25000-730000",
+    10000
+   ],
+   [
+    "(-30000+10000)*0.75",
+    -15000
+   ],
+   [
+    "1000000*0.75-15000",
+    735000
+   ],
+   [
+    "(40000+50000+20000)*0.75",
+    82500
+   ],
+   [
+    "(230000+30000)*0.75",
+    195000
+   ],
+   [
+    "930000-200000",
+    730000
+   ],
+   [
+    "740000+200000-930000",
+    10000
+   ],
+   [
+    "820000-750000",
+    70000
+   ],
+   [
+    "700000*0.75",
+    525000
+   ],
+   [
+    "(700000+80000)*0.75",
+    585000
+   ],
+   [
+    "585000-80000*0.75",
+    525000
+   ],
+   [
+    "90000+35000",
+    125000
+   ],
+   [
+    "500000-(470000-10000)",
+    40000
+   ],
+   [
+    "(125000+40000)*0.8",
+    132000
+   ],
+   [
+    "(35000+40000)*0.8",
+    60000
+   ],
+   [
+    "(125000+30000)*0.8",
+    124000
+   ],
+   [
+    "(165000+25000)*0.8",
+    152000
+   ],
+   [
+    "320000-285000",
+    35000
+   ],
+   [
+    "345000-15000-285000",
+    45000
+   ],
+   [
+    "345000-285000",
+    60000
+   ],
+   [
+    "-((18000+10000)-(430000-(410000-12000)))*0.75",
+    3000
+   ],
+   [
+    "28000*0.75",
+    21000
+   ],
+   [
+    "(28000-20000)*0.75",
+    6000
+   ],
+   [
+    "(18000-32000)*0.75",
+    -10500
+   ],
+   [
+    "1200000*0.75",
+    900000
+   ],
+   [
+    "600000-24000",
+    576000
+   ],
+   [
+    "640000-576000",
+    64000
+   ],
+   [
+    "(48000-64000)*0.75",
+    -12000
+   ],
+   [
+    "900000-12000",
+    888000
+   ]
   ]
+ },
+ "post": {
+  "name": "非継続事業",
+  "headline": "10月にホテル事業の売却を決めた。1〜9月の赤字$120,000はどこに載る？",
+  "story": "Corvin社は、売上の3割を占めるホテル事業から撤退します。決めたのは10月1日、売れるのは翌年の3月です。まだ売れていない年の損益計算書は、どう変わるでしょうか。",
+  "highlights": [
+   "売却を決めた後の$40,000だけでなく、評価損$50,000と$20,000も積み上がる",
+   "「expected operating losses」は、翌年に$30,000出そうでも今年の損失に入れない",
+   "評価額が$820,000まで戻ったとき、利益にしてよいのは$70,000ではない"
+  ],
+  "start": "「全体図」の棒グラフ"
+ },
+ "meta": {
+  "page_title": "【復習シート】非継続事業：判定、測定、税引後の表示",
+  "badge": "FAR 復習シート｜ASC 205-20 / ASC 360-10",
+  "h1_html": "非継続事業：やめる事業の損益を、期首から分ける",
+  "lead_html": "ホテル事業を売却する会社を例に、非継続事業の判定、2年間の損益、過年度の組替えまでを復習します。"
+ },
+ "sections": [
+  {
+   "id": "map",
+   "nav": "全体図",
+   "title_html": "全体図：やめる事業の損益を、1か所に集める",
+   "blocks": [
+    {
+     "type": "html",
+     "html": "<p class=\"body-text\">財務諸表を読む人は、「来年も続く利益はいくらか」を知りたいと考えています。なくなる事業の損益が混ざっていると、それがわかりません。そこで、大きな事業から撤退するときは、<b>その事業の損益を期首の分から抜き出し、税引後の金額で別に示します</b>。</p>"
+    },
+    {
+     "type": "facts",
+     "title_html": "例：レストランとホテルを営むCorvin社（税率25%）",
+     "items": [
+      "Year 1 の10/1：ホテル事業の売却を決め、売却目的保有（held for sale）の要件をすべて満たした",
+      "ホテルは売上の30%を占める主要な事業で、売却後は完全に撤退する",
+      "ホテルの事業損失：1〜9月 <b>$120,000</b>、10〜12月 <b>$40,000</b>",
+      "10/1：帳簿価額 $800,000、公正価値 $780,000、売却費用 $30,000",
+      "12/31：公正価値から売却費用を引いた額が $730,000 に下がった",
+      "継続事業（レストラン）の税引前利益 $900,000"
+     ]
+    },
+    {
+     "type": "ruler",
+     "segments": [
+      {
+       "head": "1/1〜9/30",
+       "body_html": "事業損失<br>120,000",
+       "style": "r2",
+       "width": "minmax(0,1.3fr)"
+      },
+      {
+       "head": "10/1〜12/31",
+       "body_html": "事業損失 40,000<br>評価損 50,000＋20,000",
+       "style": "r1",
+       "width": "minmax(0,1.3fr)"
+      },
+      {
+       "head": "翌年 1/1〜3/31",
+       "body_html": "翌年の<br>損益に入れる",
+       "style": "r3",
+       "width": "minmax(0,1fr)"
+      }
+     ]
+    },
+    {
+     "type": "colbars",
+     "title": "Year 1 の非継続事業の損失",
+     "legend": [
+      [
+       "base",
+       "事業損失"
+      ],
+      [
+       "hi",
+       "10/1 の評価損"
+      ],
+      [
+       "ng",
+       "12/31 の評価損"
+      ],
+      [
+       "navy",
+       "税引後の損失"
+      ]
+     ],
+     "cols": [
+      {
+       "top": "230,000",
+       "parts": [
+        {
+         "v": 160,
+         "text": "160,000"
+        },
+        {
+         "v": 50,
+         "tone": "hi",
+         "text": "50,000"
+        },
+        {
+         "v": 20,
+         "tone": "ng",
+         "text": "20,000"
+        }
+       ],
+       "head": "税引前",
+       "body_html": "1年分の事業損失<br>＋評価損"
+      },
+      {
+       "top": "172,500",
+       "parts": [
+        {
+         "v": 172.5,
+         "tone": "navy",
+         "text": "172,500"
+        }
+       ],
+       "head": "税引後",
+       "body_html": "税の軽減 57,500 を<br>引いた額"
+      }
+     ]
+    },
+    {
+     "type": "html",
+     "html": "<div class=\"table-wrap\"><table class=\"years\"><tr><th>Year 1 の損益計算書</th><th></th></tr><tr class=\"\"><td>継続事業の税引前利益</td><td>900,000</td></tr><tr class=\"\"><td>法人税等（25%）</td><td>(225,000)</td></tr><tr class=\"sub\"><td>継続事業の利益</td><td>675,000</td></tr><tr class=\"\"><td>非継続事業の損失（税引前）</td><td>(230,000)</td></tr><tr class=\"\"><td>税の軽減</td><td>57,500</td></tr><tr class=\"hi\"><td>非継続事業の損失（税引後）</td><td>(172,500)</td></tr><tr class=\"sub\"><td>当期純利益</td><td>502,500</td></tr></table></div>"
+    },
+    {
+     "type": "formulas",
+     "title": "覚える式",
+     "lines": [
+      "評価損 ＝ 帳簿価額 −（公正価値 − 売却費用）",
+      "税引前の損益 ＝ 1年分の事業損益 − 評価損 ＋（売却した年は）売却損益",
+      "非継続事業の損益 ＝ 税引前の損益 ×（1 − 税率）"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "judge",
+   "nav": "判定",
+   "title_html": "非継続事業になるのは、いつか",
+   "blocks": [
+    {
+     "type": "html",
+     "html": "<p class=\"body-text\">必要なのは、<b>①処分が終わったか、売却目的保有になったこと</b>と、<b>②会社の方向が大きく変わること</b>の両方です。②は、戦略的転換（strategic shift）で、事業と業績に重大な影響があることを指します。</p>"
+    },
+    {
+     "type": "matrix",
+     "corner_html": "",
+     "col_heads": [
+      "②大きく変わる",
+      "②変わらない"
+     ],
+     "row_heads": [
+      "①処分済み<br>または売却<br>目的保有",
+      "①まだ"
+     ],
+     "cells": [
+      [
+       {
+        "html": "<b>非継続事業</b>例：主要な事業や地域からの撤退",
+        "tone": "ok"
+       },
+       {
+        "html": "<b>継続事業の中</b>例：40店のうち1店の売却",
+        "tone": "mid"
+       }
+      ],
+      [
+       {
+        "html": "<b>継続事業の中</b>例：来年やめる予定で、まだ営業中",
+        "tone": "mid"
+       },
+       {
+        "html": "通常の営業"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "class": "je",
+     "head": [
+      "売却目的保有の要件（すべて必要）",
+      "例のホテル事業"
+     ],
+     "rows": [
+      [
+       "権限のある経営者が、売却計画を確約した",
+       "10/1 に取締役会が承認"
+      ],
+      [
+       "今の状態で、すぐに売却できる",
+       "営業したまま引き渡せる"
+      ],
+      [
+       "買い手を探し始めた",
+       "仲介会社と契約した"
+      ],
+      [
+       "1年以内に売却が完了する可能性が高い",
+       "3月の売却を見込む"
+      ],
+      [
+       "公正価値に照らして合理的な価格で売り出している",
+       "評価額に近い価格を提示"
+      ],
+      [
+       "計画が大きく変わる、または撤回される可能性が低い",
+       "撤退を公表した"
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "html": "戦略的転換の例は、主要な地域、主要な事業、主要な持分法投資の処分です。このほか、取得したときに売却目的保有の要件を満たす事業や非営利活動は、②を確かめなくても非継続事業になります。"
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "nav": "問題文の読み方",
+   "title_html": "問題文のどこを使うか",
+   "lead_html": "例の Year 1 を、英語の問題文にしたものです。使わない数字も1つ入っています。",
+   "blocks": [
+    {
+     "type": "read",
+     "stem": "On October 1, Year 1, Corvin Co. committed to a plan to sell its hotel division, <mark class=\"k1\">a major line of business, and met all criteria to classify it as held for sale</mark>. The division had operating losses of <mark class=\"k2\">$120,000 from January 1 to September 30 and $40,000 from October 1 to December 31</mark>. Corvin recognized <mark class=\"k3\">write-downs to fair value less costs to sell of $50,000 on October 1 and $20,000 on December 31</mark>. <mark class=\"k4\">It expects the division to lose $30,000 in Year 2 before the sale.</mark> The tax rate is 25%. What loss from discontinued operations, net of tax, should Corvin report for Year 1?",
+     "ja_html": "Year 1 の10月1日、Corvin社は主要な事業であるホテル部門の売却計画を確約し、売却目的保有の要件をすべて満たしました。この部門の事業損失は、1月1日から9月30日までが$120,000、10月1日から12月31日までが$40,000でした。Corvin社は、公正価値から売却費用を引いた額までの評価損を、10月1日に$50,000、12月31日に$20,000認識しました。Year 2 の売却までに、さらに$30,000の損失を見込んでいます。税率は25%です。Year 1 に報告する非継続事業の損失（税引後）はいくらですか。",
+     "keys": [
+      [
+       1,
+       "a major line of business … held for sale",
+       "判定の①と②を両方満たします。まだ売れていなくても、Year 1 から分けて表示します。"
+      ],
+      [
+       2,
+       "$120,000 … and $40,000",
+       "売却を決める前の分も入れます。1年分で $160,000 です。"
+      ],
+      [
+       3,
+       "write-downs … $50,000 … and $20,000",
+       "2回とも Year 1 の損失です。合わせて $70,000 を足します。"
+      ],
+      [
+       4,
+       "expects the division to lose $30,000 in Year 2",
+       "まだ起きていない損失です。使いません。答えは 230,000 × 75% ＝ <b>$172,500</b> です。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "je",
+   "nav": "仕訳と2年目",
+   "title_html": "仕訳と、売却した Year 2",
+   "blocks": [
+    {
+     "type": "html",
+     "html": "<p class=\"body-text\">売却目的保有になった日から、<b>償却を止めます</b>。使って収益を得る資産から、売って回収する資産に変わったからです。その後は、公正価値から売却費用を引いた額が下がるたびに、評価損を計上します。</p>"
+    },
+    {
+     "type": "html",
+     "html": "<div class=\"j-box\"><b>10/1　売却目的保有に分類した</b><table class=\"journal en\"><tr><td class=\"\">Dr. Loss on classification as held for sale</td><td>50,000</td><td></td></tr><tr><td class=\"cr\">Cr. Valuation allowance</td><td></td><td>50,000</td></tr></table><p>800,000 −（780,000 − 30,000）＝ 50,000。帳簿価額は 750,000 になります。</p></div><div class=\"j-box\"><b>12/31　さらに下がった</b><table class=\"journal en\"><tr><td class=\"\">Dr. Loss on held-for-sale disposal group</td><td>20,000</td><td></td></tr><tr><td class=\"cr\">Cr. Valuation allowance</td><td></td><td>20,000</td></tr></table><p>750,000 − 730,000 ＝ 20,000。帳簿価額は 730,000 になります。</p></div><div class=\"j-box\"><b>Year 2 の3/31　$765,000 で売却し、売却費用 $25,000 を払った</b><table class=\"journal en\"><tr><td class=\"\">Dr. Cash（765,000 − 25,000）</td><td>740,000</td><td></td></tr><tr><td class=\"\">Dr. Liabilities held for sale</td><td>200,000</td><td></td></tr><tr><td class=\"cr\">Cr. Assets held for sale, net</td><td></td><td>930,000</td></tr><tr><td class=\"cr\">Cr. Gain on disposal</td><td></td><td>10,000</td></tr></table><p>負債 $200,000 は買い手が引き継ぎました。手取り 740,000 と、帳簿価額 730,000 の差が売却益です。</p></div>"
+    },
+    {
+     "type": "table",
+     "class": "je",
+     "head": [
+      "12/31 の貸借対照表",
+      "金額"
+     ],
+     "en_cols": [
+      1
+     ],
+     "rows": [
+      [
+       "Assets held for sale（資産の部）",
+       "930,000"
+      ],
+      [
+       "Liabilities held for sale（負債の部）",
+       "200,000"
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "html": "差額の $730,000 だけを1行で載せることはできません。1年以内に売却が完了する見込みなので、ここでは流動資産と流動負債に載せます。"
+    },
+    {
+     "type": "html",
+     "html": "<p class=\"body-text\">Year 2 の1〜3月に、ホテルは実際に $30,000 の事業損失を出しました。この損失と売却益は、<b>Year 2</b> の非継続事業に入れます。</p>"
+    },
+    {
+     "type": "html",
+     "html": "<div class=\"table-wrap\"><table class=\"years\"><tr><th></th><th>Year 1</th><th>Year 2</th></tr><tr class=\"\"><td>事業損失</td><td>(160,000)</td><td>(30,000)</td></tr><tr class=\"\"><td>評価損</td><td>(70,000)</td><td>—</td></tr><tr class=\"\"><td>売却益</td><td>—</td><td>10,000</td></tr><tr class=\"sub\"><td>税引前</td><td>(230,000)</td><td>(20,000)</td></tr><tr class=\"\"><td>税の軽減</td><td>57,500</td><td>5,000</td></tr><tr class=\"hi\"><td>非継続事業の損失</td><td>(172,500)</td><td>(15,000)</td></tr></table></div>"
+    }
+   ]
+  },
+  {
+   "id": "points",
+   "nav": "差がつく論点",
+   "title_html": "差がつく論点",
+   "blocks": [
+    {
+     "type": "point",
+     "no": "論点1",
+     "title_html": "売却を決めた日ではなく、期首から分ける",
+     "rule_html": "非継続事業になったら、<b>その年の1月1日から</b>の事業損益を移します。10/1 で区切ると、レストランの成績にホテルの9か月分が残り、来年も続く利益がわからなくなるからです。",
+     "calc_html": "（120,000 ＋ 40,000 ＋ 70,000）× 75% ＝ <b>172,500</b>",
+     "miss_html": "10/1 より後の損失だけを集め、（40,000 ＋ 70,000）× 75% ＝ $82,500 とします。"
+    },
+    {
+     "type": "point",
+     "no": "論点2",
+     "title_html": "来年の赤字は、先に計上しない",
+     "rule_html": "これから見込まれる事業損失は、起きた年に計上します。売却費用にも含めません。売却費用に入るのは、仲介手数料や名義変更の費用のように、<b>売却のために直接かかるもの</b>だけです。",
+     "calc_html": "Year 2 の見込み $30,000 は、Year 1 の計算には入れない",
+     "miss_html": "見込みの損失を足し、（230,000 ＋ 30,000）× 75% ＝ $195,000 とします。"
+    },
+    {
+     "type": "point",
+     "no": "論点3",
+     "title_html": "価値が戻ったら利益にできるが、上限がある",
+     "rule_html": "売却目的保有の間に、公正価値から売却費用を引いた額が上がったら、利益を認識します。ただし、<b>それまでに計上した評価損の合計まで</b>です。もとの帳簿価額より高くはしません。",
+     "calc_html": "別の仮定：10/1 に $750,000 まで下げた後、12/31 に $820,000 まで上がった<br>上昇は 70,000 でも、利益は <b>50,000</b> まで。帳簿価額は $800,000 に戻る"
+    },
+    {
+     "type": "colbars",
+     "title": "12/31 に $820,000 まで上がった場合",
+     "legend": [
+      [
+       "base",
+       "帳簿価額"
+      ],
+      [
+       "hi",
+       "認識できる利益"
+      ],
+      [
+       "ng",
+       "売れるまで認識しない分"
+      ]
+     ],
+     "cols": [
+      {
+       "top": "800,000",
+       "parts": [
+        {
+         "v": 800
+        }
+       ],
+       "head": "9/30",
+       "body_html": "もとの<br>帳簿価額"
+      },
+      {
+       "top": "750,000",
+       "parts": [
+        {
+         "v": 750
+        }
+       ],
+       "head": "10/1",
+       "body_html": "評価損<br>50,000"
+      },
+      {
+       "top": "820,000",
+       "parts": [
+        {
+         "v": 750
+        },
+        {
+         "v": 50,
+         "tone": "hi"
+        },
+        {
+         "v": 20,
+         "tone": "ng"
+        }
+       ],
+       "head": "12/31",
+       "body_html": "利益 50,000<br>対象外 20,000"
+      }
+     ]
+    },
+    {
+     "type": "html",
+     "html": "<div class=\"miss mb-4\"><b>こう間違える：</b>820,000 − 750,000 ＝ $70,000 を利益にします。または、使用を続ける資産の減損と同じだと考えて、利益を0にします。使用を続ける資産では、減損の戻入れは認められません。</div>"
+    },
+    {
+     "type": "point",
+     "no": "論点4",
+     "title_html": "過年度の損益計算書も組み替える",
+     "rule_html": "Year 1 と並べて見せる Year 0 も、ホテルの損益を非継続事業に移します。同じ範囲どうしで比べられるようにするためです。<b>当期純利益は変わりません</b>。",
+     "calc_html": "Year 0：会社全体の税引前利益 700,000（うちホテルは 80,000 の損失）"
+    },
+    {
+     "type": "html",
+     "html": "<div class=\"table-wrap\"><table class=\"years\"><tr><th>Year 0</th><th>組替え前</th><th>組替え後</th></tr><tr class=\"\"><td>継続事業の税引前利益</td><td>700,000</td><td>780,000</td></tr><tr class=\"sub\"><td>継続事業の利益（税引後）</td><td>525,000</td><td>585,000</td></tr><tr class=\"\"><td>非継続事業の損失（税引後）</td><td>—</td><td>(60,000)</td></tr><tr class=\"hi\"><td>当期純利益</td><td>525,000</td><td>525,000</td></tr></table></div>"
+    },
+    {
+     "type": "html",
+     "html": "<div class=\"miss mb-4\"><b>こう間違える：</b>「非継続事業になったのは Year 1 だから」と考えて、Year 0 をそのまま載せます。または、当期純利益まで変わると考えます。</div>"
+    },
+    {
+     "type": "point",
+     "no": "論点5",
+     "title_html": "本社の共通費は、継続事業に残す",
+     "rule_html": "社長の給与や本社の家賃のような共通費（general corporate overhead）は、ホテルを売っても残ります。そのため、<b>非継続事業には配分しません</b>。一方、買い手が引き継ぐ借入金や、売却に伴って返済が必要な借入金の利息は、非継続事業に入れます。",
+     "calc_html": "ホテルの事業損失に本社共通費の配分額が含まれていたら、その分を外してから計算する",
+     "miss_html": "社内の部門別の損益をそのまま使い、配分された共通費まで非継続事業に入れます。"
+    },
+    {
+     "type": "point",
+     "no": "論点6",
+     "title_html": "売らずに閉鎖する事業は、閉鎖が終わってから",
+     "rule_html": "閉鎖やスピンオフのような売却以外の処分では、売却目的保有になりません。<b>実際に処分が終わるまで</b>は使用中の資産として扱い、償却も続けます。",
+     "calc_html": "Year 1 の10月に閉鎖を決め、Year 2 の3月に営業を終えた → 非継続事業として示すのは Year 2 から。そのとき、並べて見せる Year 1 も組み替える",
+     "miss_html": "閉鎖を決めた日に、売却のときと同じように非継続事業へ移します。"
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "nav": "引っかけ",
+   "title_html": "引っかけ一覧：この言葉を見たら確認",
+   "blocks": [
+    {
+     "type": "traps",
+     "rows": [
+      [
+       "strategic shift with a major effect",
+       "主要な事業や地域からの撤退か",
+       "売却目的保有なら必ず非継続事業"
+      ],
+      [
+       "from January 1 to September 30",
+       "決める前の損益も入れる",
+       "決めた日より後だけ集める"
+      ],
+      [
+       "fair value less costs to sell",
+       "売却費用を引いてから帳簿価額と比べる",
+       "公正価値とだけ比べる"
+      ],
+      [
+       "expected operating losses next year",
+       "起きた年に計上する",
+       "今年の評価損に足す"
+      ],
+      [
+       "net of tax",
+       "税率を掛け、利益なら税額、損失なら軽減額を引く",
+       "税引前の金額を答える"
+      ],
+      [
+       "general corporate overhead",
+       "継続事業に残す",
+       "売却する事業に配分する"
+      ],
+      [
+       "to be abandoned",
+       "閉鎖が終わるまで使用中の資産",
+       "決めた日から償却を止める"
+      ],
+      [
+       "comparative income statement",
+       "過年度も組み替える。純利益は同じ",
+       "当期だけ分ける"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mc",
+   "nav": "確認問題",
+   "title_html": "確認問題（初見の数字）",
+   "lead_html": "選択肢を押すと、その答えが合っているか、どこで間違えたかが出ます。",
+   "blocks": [
+    {
+     "type": "mcq",
+     "label": "問題1｜非継続事業の判定",
+     "ok": 1,
+     "stem": "Varro Co. makes toys in the United States and operates 40 retail stores in Europe. The European stores are a major geographical area and generate 30% of revenue. Which event would require Varro to report discontinued operations in its December 31, Year 1, financial statements?",
+     "choices": [
+      "A. One of the European stores was sold in June, Year 1, and Varro continues to operate the others.",
+      "B. All of the European stores met the held-for-sale criteria in November, Year 1, and will be sold in March, Year 2.",
+      "C. Management decided in November, Year 1, to close all of the European stores, which will operate until March, Year 2.",
+      "D. A machine used to make toys met the held-for-sale criteria in November, Year 1."
+     ],
+     "ja_html": "Varro社は米国で玩具を製造し、欧州で40の小売店を運営しています。欧州の店舗は主要な地域で、売上の30%を占めます。Year 1 の12月31日の財務諸表で、非継続事業の報告が必要になるのはどの出来事ですか。<br>1つ目：Year 1 の6月に欧州の1店を売却し、残りの営業を続ける　2つ目：Year 1 の11月に欧州の全店が売却目的保有の要件を満たし、Year 2 の3月に売却する　3つ目：Year 1 の11月に欧州の全店の閉鎖を決め、Year 2 の3月まで営業する　4つ目：Year 1 の11月に、玩具を作る機械1台が売却目的保有の要件を満たした",
+     "why": [
+      "売却は終わっていますが、40店のうち1店です。欧州の事業は続くので、戦略的転換になりません。",
+      "正解です。売却目的保有になり、主要な地域から撤退します。売却が翌年でも、Year 1 から報告します。",
+      "売却ではなく閉鎖です。営業が終わる Year 2 までは、非継続事業になりません。",
+      "機械1台の売却では、事業の方向は変わりません。測定は変わりますが、損益は継続事業に入ります。"
+     ],
+     "answer_html": "<b>正解：B</b><br>必要なのは、①売却目的保有か処分済み、②戦略的転換で重大な影響、の両方です。1店だけの売却と機械1台は②を、閉鎖の予定は①を満たしません。"
+    },
+    {
+     "type": "mcq",
+     "label": "問題2｜売却目的保有になった年の損失",
+     "ok": 2,
+     "stem": "On July 1, Year 1, Pell Co. classified its printing segment as held for sale. The disposal qualifies as a discontinued operation. The segment's operating losses were $90,000 before July 1 and $35,000 from July 1 to December 31. On July 1, its carrying amount was $500,000, its fair value was $470,000, and costs to sell were $10,000. These fair value and cost estimates did not change by year-end. Pell expects a further operating loss of $25,000 before the sale in Year 2. The tax rate is 20%. What loss from discontinued operations, net of tax, should Pell report for Year 1?",
+     "choices": [
+      "A. $60,000",
+      "B. $124,000",
+      "C. $132,000",
+      "D. $152,000"
+     ],
+     "ja_html": "Year 1 の7月1日、Pell社は印刷部門を売却目的保有に分類しました。この処分は非継続事業に該当します。部門の事業損失は、7月1日より前が$90,000、7月1日から12月31日までが$35,000でした。7月1日の帳簿価額は$500,000、公正価値は$470,000、売却費用は$10,000です。公正価値と売却費用の見積りは、期末まで変わりませんでした。Year 2 の売却までに、さらに$25,000の事業損失を見込んでいます。税率は20%です。Year 1 に報告する非継続事業の損失（税引後）はいくらですか。",
+     "why": [
+      "7月1日より前の損失 $90,000 が抜けています。期首からの1年分を集めます。",
+      "評価損を 500,000 − 470,000 ＝ 30,000 としています。売却費用 $10,000 も引いて比べます。",
+      "正解です。（90,000 ＋ 35,000 ＋ 40,000）× 80% です。",
+      "Year 2 に見込まれる損失 $25,000 を足しています。起きた年に計上します。"
+     ],
+     "answer_html": "<b>正解：C</b><br>事業損失：90,000 ＋ 35,000 ＝ 125,000<br>評価損：500,000 −（470,000 − 10,000）＝ 40,000<br>税引後：165,000 ×（1 − 20%）＝ <b>$132,000</b>"
+    },
+    {
+     "type": "mcq",
+     "label": "問題3｜価値が戻ったとき",
+     "ok": 0,
+     "stem": "On May 1, Year 1, Tarn Co. classified a disposal group consisting of long-lived assets as held for sale and wrote it down from $320,000 to $285,000. At December 31, Year 1, the group was still held for sale. Its fair value was $345,000, and costs to sell were $15,000. What gain should Tarn recognize at December 31?",
+     "choices": [
+      "A. $35,000",
+      "B. $45,000",
+      "C. $60,000",
+      "D. $0"
+     ],
+     "ja_html": "Year 1 の5月1日、Tarn社は、固定資産からなる処分グループを売却目的保有に分類し、$320,000から$285,000に評価を下げました。12月31日の時点でも、まだ売却目的保有です。公正価値は$345,000、売却費用は$15,000でした。12月31日に認識する利益はいくらですか。",
+     "why": [
+      "正解です。上昇は 45,000 ですが、先に計上した評価損 35,000 が上限です。",
+      "330,000 − 285,000 の全額です。評価損の合計 $35,000 を超える分は、売れるまで認識しません。",
+      "売却費用を引かず、上限も見ていません（345,000 − 285,000）。",
+      "使用を続ける資産の減損と混同しています。売却目的保有なら、上限までは利益を認識します。"
+     ],
+     "answer_html": "<b>正解：A</b><br>公正価値から売却費用を引いた額：345,000 − 15,000 ＝ 330,000<br>上昇：330,000 − 285,000 ＝ 45,000<br>上限：320,000 − 285,000 ＝ <b>$35,000</b>"
+    },
+    {
+     "type": "mcq",
+     "label": "問題4｜複合：売却した年、共通費、税",
+     "ok": 3,
+     "stem": "Orlin Co. sold its furniture segment on April 30, Year 2. The disposal qualifies as a discontinued operation. From January 1 to April 30, the segment reported operating income of $18,000, after deducting $10,000 of allocated general corporate overhead. The sale price was $410,000, costs to sell were $12,000, and the carrying amount was $430,000. The tax rate is 25%. What amount should Orlin report as discontinued operations, net of tax, for Year 2?",
+     "choices": [
+      "A. Income of $21,000",
+      "B. Income of $6,000",
+      "C. Loss of $10,500",
+      "D. Loss of $3,000"
+     ],
+     "ja_html": "Orlin社は、Year 2 の4月30日に家具部門を売却しました。この処分は非継続事業に該当します。1月1日から4月30日までの部門の事業利益は、配分された本社共通費$10,000を引いた後で$18,000でした。売却価格は$410,000、売却費用は$12,000、帳簿価額は$430,000です。税率は25%です。Year 2 の非継続事業の損益（税引後）はいくらですか。",
+     "why": [
+      "売却損 $32,000 が抜けています（28,000 × 75%）。売却損も非継続事業に入れます。",
+      "売却費用を引かず、売却損を $20,000 としています（8,000 × 75%）。",
+      "本社共通費 $10,000 を引いたままです（−14,000 × 75%）。共通費は継続事業に残します。",
+      "正解です。（28,000 − 32,000）× 75% ＝ −3,000 です。"
+     ],
+     "answer_html": "<b>正解：D</b><br>共通費を外した事業利益：18,000 ＋ 10,000 ＝ 28,000<br>売却損：430,000 −（410,000 − 12,000）＝ 32,000<br>税引後：（28,000 − 32,000）× 75% ＝ <b>−$3,000</b>"
+    },
+    {
+     "type": "tbs",
+     "label": "問題5｜TBS形式：利益の出ている事業を売る",
+     "intro_html": "Sorrel社（税率25%）は、Year 1 の11/1に化粧品部門を売却目的保有に分類しました。非継続事業に該当し、年末の時点では売れていません。<br>継続事業の税引前利益：$1,200,000<br>化粧品部門の1年間の事業利益：$48,000（11/1からは償却を止めている）<br>11/1の帳簿価額 $640,000、公正価値 $600,000、売却費用 $24,000。年末まで変わっていません。<br>非継続事業の行は、損失ならマイナスで入力してください。",
+     "rows": [
+      {
+       "label": "継続事業の利益（税引後）",
+       "ans": 900000,
+       "wrong": {
+        "1200000": "税引前の金額です。25%の税を引きます。",
+        "936000": "化粧品部門の事業利益を足しています。非継続事業に分けます。",
+        "300000": "税額です。税引前利益から、これを引きます。"
+       }
+      },
+      {
+       "label": "11/1の評価損（プラスで入力）",
+       "ans": 64000,
+       "wrong": {
+        "40000": "売却費用 $24,000 を引いていません。",
+        "16000": "公正価値に売却費用を足しています。引いてから帳簿価額と比べます。",
+        "-64000": "金額は合っています。この行はプラスで入力します。"
+       }
+      },
+      {
+       "label": "年末の帳簿価額",
+       "ans": 576000,
+       "wrong": {
+        "600000": "公正価値です。売却費用を引きます。",
+        "640000": "評価を下げる前の帳簿価額です。",
+        "616000": "もとの帳簿価額から売却費用を引いています。公正価値から引きます。"
+       }
+      },
+      {
+       "label": "非継続事業の損益（税引後）",
+       "ans": -12000,
+       "wrong": {
+        "-16000": "税引前の金額です。75%を掛けます。",
+        "36000": "評価損が入っていません（48,000 × 75%）。",
+        "-48000": "事業利益が入っていません（−64,000 × 75%）。",
+        "12000": "金額は合っています。損失なので、マイナスで入力します。"
+       }
+      },
+      {
+       "label": "当期純利益",
+       "ans": 888000,
+       "wrong": {
+        "912000": "非継続事業の損失を足しています。",
+        "884000": "非継続事業の税引前の損失を引いています。",
+        "936000": "評価損が入っていません。"
+       }
+      }
+     ],
+     "explain_html": "継続事業：1,200,000 × 75% ＝ <b>900,000</b><br>公正価値から売却費用を引いた額：600,000 − 24,000 ＝ <b>576,000</b><br>評価損：640,000 − 576,000 ＝ <b>64,000</b><br>非継続事業：（48,000 − 64,000）× 75% ＝ <b>−12,000</b><br>当期純利益：900,000 − 12,000 ＝ <b>888,000</b><br>利益の出ている事業でも、評価損を合わせると損失になることがあります。"
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "nav": "チェック",
+   "title_html": "最後に、何も見ずに説明してみてください",
+   "blocks": [
+    {
+     "type": "html",
+     "html": "<p class=\"whyq\">1. 売却を決めた日より前の損益まで、非継続事業に入れるのはなぜですか。</p><p class=\"whyq\">2. 売却目的保有になると、償却を止めるのはなぜですか。</p><p class=\"whyq\">3. 本社の共通費を、売却する事業に配分しないのはなぜですか。</p><details><summary>答えの例を見る</summary><div class=\"body\">1. 継続事業の行に、来年も続く事業の成績だけを1年分そろえて示すためです。<br>2. 使って回収する資産から、売って回収する資産に変わるからです。その後は、公正価値から売却費用を引いた額と比べます。<br>3. 事業を売っても、共通費は会社に残るからです。配分すると、継続事業の費用が実際より少なく見えます。</div></details>"
+    },
+    {
+     "type": "html",
+     "html": "<p class=\"body-text mt-5\"><b>できるようになったこと</b></p>"
+    },
+    {
+     "type": "checklist",
+     "items": [
+      "非継続事業になる2つの条件を言える",
+      "1年分の事業損益、評価損、売却損益を正しい年に入れられる",
+      "評価損と、戻ったときの上限を計算できる",
+      "税引後の金額で、当期純利益までつなげられる",
+      "過年度の組替えで、変わるものと変わらないものを言える"
+     ]
+    }
+   ]
+  }
+ ]
 }
