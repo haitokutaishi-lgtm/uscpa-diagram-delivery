@@ -504,6 +504,90 @@
         "wrongAnswers": "",
         "memoryTip": "明らかに僅少＝重要性とは別の概念で、はるかに小さく、集計しない水準。"
       }
+    },
+    {
+      "id": "extra-20261227-aud-1",
+      "subject": "AUD",
+      "slug": "extra-engagement-acceptance",
+      "topic": "監査契約の締結｜前任監査人の回答が制限された場合",
+      "text": "A CPA firm is considering whether to accept an initial audit of a nonissuer whose prior-year financial statements were audited by another firm. Management authorizes the predecessor auditor to respond to the CPA firm's inquiries, but instructs the predecessor not to discuss disagreements over accounting policies. Under AICPA standards, what should the CPA firm do?",
+      "choiceA": "Ask management for the reasons for the restriction and consider its implications in deciding whether to accept the engagement",
+      "choiceB": "Obtain the omitted information directly from the predecessor without telling management, because audit firms may share client information",
+      "choiceC": "Accept the engagement and plan to express a qualified opinion because the restriction is a scope limitation",
+      "choiceD": "Accept the engagement first, because inquiries of the predecessor are required only after acceptance",
+      "correctAnswer": "A",
+      "explanation": "正解：A（経営者に制限の理由を尋ね、契約を引き受けるかどうかの判断で考慮します。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "監査契約の締結｜前任監査人の回答が制限された場合",
+        "conceptBody": "【和訳】\nある会計事務所が、非公開会社の初度監査を引き受けるかどうかを検討している。前年度の財務諸表は別の事務所が監査していた。経営者は、前任監査人が質問に答えることを許可したが、会計方針に関する意見の不一致については話さないよう指示した。AICPA基準では、この会計事務所は何をすべきか。",
+        "steps": "① 前任監査人への質問は、契約を引き受ける前に行います。経営者の誠実性や、会計方針をめぐる意見の不一致などが質問の対象です。\n② 前任監査人には守秘義務があるため、回答には依頼人の許可が必要です。\n③ 経営者が回答を制限したときは、理由を尋ね、その影響を引き受けの判断で考慮します。\nB：監査人どうしでも守秘義務はなくなりません。依頼人の許可がない情報を聞き出すことはできません。\nC：まだ契約前で、監査範囲の制限による意見の修正を決める段階ではありません。先に、引き受けるかどうかを判断します。\nD：順序が逆です。前任監査人への質問は引き受ける前に必要です。引き受けた後に行うことが多いのは、前任監査人の監査調書の閲覧です。",
+        "wrongAnswers": "",
+        "memoryTip": "「質問は契約前、調書の閲覧は主に契約後」と分けて覚えます。制限があっても自動的に辞退ではなく、理由を聞いて判断します。"
+      }
+    },
+    {
+      "id": "extra-20261227-aud-2",
+      "subject": "AUD",
+      "slug": "extra-inventory-observation",
+      "topic": "棚卸資産の実証手続｜期末後の実地棚卸からの逆算",
+      "text": "An auditor was engaged after a merchandising client's December 31, Year 1, year-end and observed a complete physical inventory count on January 31, Year 2. The count, priced at cost, totaled $620,000. In January, the client received merchandise purchases costing $180,000 and shipped merchandise costing $230,000 to customers. The auditor tested these January transactions without exception, and there were no other inventory movements. Recorded inventory at December 31, Year 1, was $700,000. Based on this work, recorded year-end inventory appears to be",
+      "choiceA": "Overstated by $80,000",
+      "choiceB": "Overstated by $30,000",
+      "choiceC": "Overstated by $130,000",
+      "choiceD": "Understated by $150,000",
+      "correctAnswer": "B",
+      "explanation": "正解：B（12月31日の在庫は$670,000と逆算され、帳簿の$700,000は$30,000の過大です。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "棚卸資産の実証手続｜期末後の実地棚卸からの逆算",
+        "conceptBody": "【和訳】\n監査人は、商品販売業の依頼人の1年目12月31日の期末日より後に契約し、2年目1月31日に全在庫の実地棚卸に立ち会った。棚卸高は原価で$620,000だった。1月中に、依頼人は原価$180,000の商品を仕入れて受け取り、原価$230,000の商品を得意先に出荷した。監査人がこれらの1月の取引をテストした結果、例外はなく、ほかに在庫の動きはなかった。1年目12月31日の帳簿上の在庫は$700,000だった。この作業によれば、期末の帳簿在庫はどのような状態と考えられるか。",
+        "steps": "① 1月31日の棚卸高から12月31日へさかのぼります。1月に増えた分は引き、1月に減った分は足します。\n② $620,000 − $180,000 + $230,000 = $670,000\n③ 帳簿 $700,000 − 逆算した在庫 $670,000 = $30,000 の過大計上\nA：1月の入出庫を調整せず、$700,000 − $620,000 とした金額です。\nC：足し引きの向きが逆です。$620,000 + $180,000 − $230,000 = $570,000 と比べています。\nD：1月の仕入を引き忘れています。$620,000 + $230,000 = $850,000 と比べています。",
+        "wrongAnswers": "",
+        "memoryTip": "期末後の棚卸から期末へ戻すときは「仕入を引き、出荷を足す」。期末前の棚卸から期末へ進めるときは逆になります。"
+      }
+    },
+    {
+      "id": "extra-20261227-aud-3",
+      "subject": "AUD",
+      "slug": "extra-group-audit",
+      "topic": "グループ監査｜他の監査人に言及する場合の報告書",
+      "text": "A group auditor is reporting on the consolidated financial statements of a nonissuer. Another audit firm audited one subsidiary, which represents 18% of consolidated assets and 22% of consolidated revenues, in accordance with GAAS and issued an unmodified, unrestricted report. The subsidiary uses the same financial reporting framework as the group. The group auditor decides not to assume responsibility for the other firm's work and found no material misstatements. Which report is appropriate?",
+      "choiceA": "A qualified opinion, because the group auditor did not audit the subsidiary",
+      "choiceB": "An unmodified opinion with an emphasis-of-matter paragraph naming the subsidiary, but no other mention of the other auditor",
+      "choiceC": "An unmodified opinion that states that the subsidiary was audited by other auditors and discloses the magnitude of the portion they audited",
+      "choiceD": "An unmodified opinion that does not mention the other auditor",
+      "correctAnswer": "C",
+      "explanation": "正解：C（無修正意見のまま、他の監査人が監査したことと、その部分の規模を報告書に書きます。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "グループ監査｜他の監査人に言及する場合の報告書",
+        "conceptBody": "【和訳】\nグループ監査人が、非公開会社の連結財務諸表について報告しようとしている。連結総資産の18%、連結収益の22%を占める子会社1社は、別の監査事務所がGAASに従って監査し、使用制限のない無修正意見の報告書を発行した。この子会社は、グループと同じ財務報告の枠組みを使っている。グループ監査人は、別の事務所の作業について責任を引き受けないことにした。重要な虚偽表示は見つかっていない。適切な報告書はどれか。",
+        "steps": "① 他の監査人の作業に責任を負わないので、報告書で他の監査人に言及します。\n② 同じ枠組み、GAASに従った監査、使用制限のない報告書という条件がそろっているため、言及できます。\n③ 言及は責任の分担を示すもので、意見の修正ではありません。重要な虚偽表示もないため、無修正意見のままです。意見の区分に、他の監査人が監査したことと、その部分の規模（総資産18%、収益22%など）を書きます。\nA：他の監査人の監査によって証拠を得ているので、自分で監査していないというだけでは監査範囲の制限になりません。\nB：他の監査人への言及は強調事項の区分で行うものではありません。また、他の監査人が監査したことを書いていません。\nD：言及しないのは、グループ監査人が他の監査人の作業にも責任を負う場合です。",
+        "wrongAnswers": "",
+        "memoryTip": "「言及する＝責任を分ける、意見は無修正のまま」「言及しない＝全体の責任を負う」と対で押さえます。"
+      }
+    },
+    {
+      "id": "extra-20261227-aud-4",
+      "subject": "AUD",
+      "slug": "extra-representation-letter",
+      "topic": "経営者確認書｜責任に関する確認を拒否された場合",
+      "text": "Near the end of a nonissuer's audit, the auditor has obtained the planned evidence for all account balances and found no material misstatements. However, management refuses to provide written representations that it has fulfilled its responsibility for the preparation and fair presentation of the financial statements and has given the auditor all relevant information. After discussing the matter, management still refuses. Under AICPA standards, the auditor should",
+      "choiceA": "Express an unmodified opinion, because the other evidence supports all account balances",
+      "choiceB": "Document management's oral representations in the audit documentation and express an unmodified opinion",
+      "choiceC": "Express a qualified opinion, because the refusal affects only one item of audit evidence",
+      "choiceD": "Disclaim an opinion on the financial statements or withdraw from the engagement",
+      "correctAnswer": "D",
+      "explanation": "正解：D（経営者の責任に関する確認書が得られないときは、意見を差し控えるか、契約を解除します。）",
+      "richData": {
+        "questionType": "追加問題",
+        "conceptTitle": "経営者確認書｜責任に関する確認を拒否された場合",
+        "conceptBody": "【和訳】\n非公開会社の監査の終盤で、監査人はすべての勘定残高について予定した証拠を入手し、重要な虚偽表示は見つからなかった。しかし経営者は、財務諸表の作成と適正な表示に対する責任を果たしたこと、および関連する情報をすべて監査人に提供したことについて、書面による確認を拒否している。協議した後も、経営者は拒否を続けている。AICPA基準では、監査人は何をすべきか。",
+        "steps": "① 経営者確認書は、監査で必ず入手する証拠です。\n② 拒否されたのは、財務諸表の作成責任と情報の提供という、監査全体の土台になる確認です。影響は特定の勘定にとどまりません。\n③ このため、限定意見ではなく、意見の差し控えか契約の解除になります。\nA：ほかの証拠が十分に見えても、経営者の責任に関する確認書の代わりにはなりません。\nB：口頭の説明を調書に残しても、必要な書面による確認の代わりにはなりません。\nC：責任に関する確認の拒否は、ほかの証拠の信頼性にも広く影響するため、限定意見では足りません。",
+        "wrongAnswers": "",
+        "memoryTip": "確認書だけでほかの手続の代わりにはならず、ほかの手続だけで確認書の代わりにもなりません。責任に関する確認の拒否は「差し控えか解除」です。"
+      }
     }
   ]
 }
