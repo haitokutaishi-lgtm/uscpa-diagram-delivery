@@ -1,7 +1,7 @@
 <!-- 自動生成（ops/build_knowledge_index.py）。手で編集しない -->
 # 図解ナレッジ索引
 
-全 50 テーマ／v2（復習シート型）32 本。
+全 53 テーマ／v2（復習シート型）36 本。
 
 | slug | 科目 | 型 | タイトル | テキスト | 基準 | 更新日 | ノート |
 |---|---|---|---|---|---|---|---|
@@ -26,7 +26,7 @@
 | [interest-capitalization](https://haitokutaishi-lgtm.github.io/diagram-site/topics/interest-capitalization/) | FAR | v1(spec) | 自己建設の利息—資本化するのは avoidable interest と実際利息の小さい方 |  |  |  | — |
 | [goodwill-impairment](https://haitokutaishi-lgtm.github.io/diagram-site/topics/goodwill-impairment/) | FAR | v1(spec) | のれんの減損—報告単位の公正価値が帳簿価額を下回ったら、その差額（のれんが上限） |  |  |  | — |
 | [eps-basic](https://haitokutaishi-lgtm.github.io/diagram-site/topics/eps-basic/) | FAR | v1(spec) | 基本EPS—分子は当期純利益から優先配当を引き、分母は加重平均した普通株式数 |  |  |  | — |
-| [accounting-changes-error](https://haitokutaishi-lgtm.github.io/diagram-site/topics/accounting-changes-error/) | FAR | v1(spec) | 見積り・原則・誤謬—いつから直すかが3通りに分かれる |  |  |  | — |
+| [accounting-changes-error](https://haitokutaishi-lgtm.github.io/diagram-site/topics/accounting-changes-error/) | FAR | v2 | 会計の変更と誤り：過去を直すか、これから直すか | FAR追加録画ナレッジ詳細版 Ch17（Unit 17-1〜17-6） | ASC 250-10 | 2026-12-27 | [ノート](topics/accounting-changes-error.md) |
 | [stock-dividend-vs-split](https://haitokutaishi-lgtm.github.io/diagram-site/topics/stock-dividend-vs-split/) | FAR | v1(spec) | 株式配当と株式分割—小配当は利益剰余金を時価で振り替え、分割は株数と額面のメモ |  |  |  | — |
 | [revenue-over-time-poc](https://haitokutaishi-lgtm.github.io/diagram-site/topics/revenue-over-time-poc/) | FAR | v2 | 長期工事：毎年、累計を計算し直して前年分を引く | FAR追加録画_20261003 収益認識 | ASC 606 / ASC 605-35 | 2026-12-26 | [ノート](topics/revenue-over-time-poc.md) |
 | [r-and-d-costs](https://haitokutaishi-lgtm.github.io/diagram-site/topics/r-and-d-costs/) | FAR | v1(spec) | 研究開発費—原則は使った期の費用。他社のため・将来の転用設備だけ資産 |  |  |  | — |
@@ -55,3 +55,6 @@
 | [aud-pps-sampling](https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-pps-sampling/) | AUD | v2 | 金額単位サンプリング：$1ずつ選び、間隔で推定する | AUD論点まとめ.md 18-10〜18-15 | AU-C 530 / AS 2315 | 2026-12-26 | [ノート](topics/aud-pps-sampling.md) |
 | [aud-subsequent-events](https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-subsequent-events/) | AUD | v2 | 後発事象：報告書の日付を境に、監査人の義務が変わる | AUD論点まとめ.md 11-10〜11-14 | AU-C 560 / ASC 855 | 2026-12-26 | [ノート](topics/aud-subsequent-events.md) |
 | [aud-fraud-risk](https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-fraud-risk/) | AUD | v2 | 不正リスク：統制が有効でも、経営者は統制を無視できる | AUD論点まとめ.md 2-14〜2-20 | AU-C 240（非公開会社の財務諸表監査） | 2026-12-26 | [ノート](topics/aud-fraud-risk.md) |
+| [consolidation-intercompany](https://haitokutaishi-lgtm.github.io/diagram-site/topics/consolidation-intercompany/) | FAR | v2 | 連結の内部取引：グループの中で生まれた利益を消す | FAR追加録画ナレッジ詳細版 Ch14（Unit 14-6〜14-12） | ASC 810-10-45 | 2026-12-27 | [ノート](topics/consolidation-intercompany.md) |
+| [aud-revenue-purchase-cycles](https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-revenue-purchase-cycles/) | AUD | v2 | 売上と購買の統制：だれが分かれ、どこからテストするか | AUD論点まとめ.md 7-6〜7-14 | AU-C 315・AU-C 330（非公開会社の財務諸表監査） | 2026-12-27 | [ノート](topics/aud-revenue-purchase-cycles.md) |
+| [aud-cash-kiting](https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-cash-kiting/) | AUD | v2 | 現金の実証手続：4つの日付で、二重に数えた現金を見つける | AUD論点まとめ.md 9-1〜9-3 | AU-C 330・AU-C 505（非公開会社の財務諸表監査） | 2026-12-27 | [ノート](topics/aud-cash-kiting.md) |
