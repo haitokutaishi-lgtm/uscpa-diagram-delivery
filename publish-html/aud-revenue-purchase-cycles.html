@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【復習シート】売上・購買サイクルの職務分掌と統制テスト</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+/* 復習シート型（v2）図解の共通スタイル。ops/generate_diagram_v2.py がインラインで埋め込む */
+body { font-family: 'Noto Sans JP', sans-serif; background: #f1f5f9; color: #0f172a; }
+.header-gradient { background: linear-gradient(90deg, hsl(200, 70%, 38%), hsl(168, 55%, 38%)); }
+.section-card { background: #fff; border-radius: 1rem; box-shadow: 0 1px 3px rgba(15,23,42,.08); border: 1px solid #e2e8f0; padding: 1.5rem 1.25rem; }
+@media (min-width: 768px) { .section-card { padding: 1.75rem 2rem; } }
+.section-card h2 { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.sec-no { display: inline-flex; align-items: center; justify-content: center; min-width: 1.9rem; height: 1.9rem; border-radius: .5rem; background: #0f766e; color: #fff; font-size: .85rem; font-weight: 700; }
+.lead { font-size: .875rem; color: #475569; line-height: 1.75; margin-bottom: 1rem; }
+.term-en { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 600; color: #1e3a5f; }
+.en { font-family: ui-sans-serif, system-ui, sans-serif; }
+
+/* 全体図 */
+.map-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .map-grid { grid-template-columns: 1.25fr 1fr; align-items: stretch; } }
+.taccount { border: 2px solid #0f172a; border-radius: .75rem; overflow: hidden; background: #fff; }
+.taccount-title { background: #0f172a; color: #fff; text-align: center; font-weight: 700; font-size: .9rem; padding: .5rem; }
+.taccount-body { display: grid; grid-template-columns: 1fr 1fr; }
+.t-side { padding: .5rem .6rem .75rem; }
+.t-side + .t-side { border-left: 2px solid #0f172a; }
+.t-head { font-size: .7rem; font-weight: 700; color: #64748b; text-align: center; margin-bottom: .4rem; }
+.t-row { border-radius: .5rem; padding: .45rem .5rem; margin-bottom: .4rem; font-size: .78rem; line-height: 1.45; }
+.t-row .amt { display: block; font-family: ui-sans-serif, system-ui; font-weight: 700; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.t-row .tag { display: inline-block; font-size: .65rem; font-weight: 700; border-radius: .25rem; padding: 0 .3rem; margin-top: .2rem; }
+.row-base { background: #f1f5f9; border: 1px solid #cbd5e1; }
+.row-up { background: #ecfdf5; border: 1px solid #6ee7b7; }
+.row-down { background: #fef2f2; border: 1px solid #fca5a5; }
+.row-cash { background: #fffbeb; border: 1px dashed #f59e0b; }
+.tag-pl { background: #0f766e; color: #fff; }
+.tag-nopl { background: #b45309; color: #fff; }
+.t-balance { border-top: 2px solid #0f172a; display: flex; justify-content: space-between; align-items: center; padding: .55rem .75rem; background: #f8fafc; font-weight: 700; font-size: .9rem; }
+.t-balance .amt { font-family: ui-sans-serif, system-ui; font-size: 1.1rem; color: #0f766e; font-variant-numeric: tabular-nums; }
+.pl-box { border: 2px solid #0f766e; border-radius: .75rem; background: #f0fdfa; padding: .9rem 1rem; }
+.pl-box h3, .cash-box h3 { font-size: .85rem; font-weight: 700; margin-bottom: .5rem; }
+.pl-line { display: flex; justify-content: space-between; font-size: .82rem; padding: .2rem 0; font-variant-numeric: tabular-nums; }
+.pl-line.total { border-top: 1px solid #0f766e; margin-top: .3rem; padding-top: .45rem; font-weight: 700; }
+.cash-box { border: 2px dashed #f59e0b; border-radius: .75rem; background: #fffbeb; padding: .9rem 1rem; margin-top: .75rem; }
+.facts { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .75rem; padding: .85rem 1rem; font-size: .8rem; line-height: 1.7; margin-bottom: 1rem; }
+.facts li { margin-left: 1.1rem; list-style: disc; }
+
+/* 影響力のものさし */
+.ruler { display: grid; grid-template-columns: 1fr 1.4fr 1fr; border-radius: .75rem; overflow: hidden; font-size: .78rem; text-align: center; }
+.ruler > div { padding: .7rem .4rem; line-height: 1.5; }
+.ruler .r1 { background: #e2e8f0; }
+.ruler .r2 { background: #0f766e; color: #fff; }
+.ruler .r3 { background: #1e3a5f; color: #fff; }
+.ruler b { display: block; font-size: .85rem; }
+
+/* 表 */
+table.je { width: 100%; border-collapse: collapse; font-size: .8rem; }
+table.je th, table.je td { border: 1px solid #e2e8f0; padding: .5rem .6rem; vertical-align: top; text-align: left; }
+table.je th { background: #f1f5f9; font-size: .75rem; }
+table.je td.en { white-space: nowrap; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* 差がつく論点 */
+.point { border: 1px solid #e2e8f0; border-radius: .9rem; padding: 1rem 1.1rem; margin-bottom: 1rem; background: #fff; }
+.point-head { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .98rem; margin-bottom: .6rem; }
+.point-no { background: #1e3a5f; color: #fff; border-radius: .4rem; font-size: .75rem; padding: .1rem .45rem; }
+.rule { background: #f0fdfa; border-left: 4px solid #0f766e; padding: .6rem .8rem; font-size: .85rem; line-height: 1.75; border-radius: 0 .5rem .5rem 0; }
+.calc { font-size: .82rem; line-height: 1.8; margin-top: .6rem; }
+.calc .en { font-variant-numeric: tabular-nums; }
+.miss { background: #fef2f2; border-left: 4px solid #dc2626; padding: .6rem .8rem; font-size: .82rem; line-height: 1.75; margin-top: .6rem; border-radius: 0 .5rem .5rem 0; }
+.miss b { color: #b91c1c; }
+
+/* 引っかけ表 */
+table.traps { width: 100%; border-collapse: collapse; font-size: .8rem; }
+table.traps th, table.traps td { border: 1px solid #e2e8f0; padding: .55rem .6rem; vertical-align: top; text-align: left; line-height: 1.6; }
+table.traps th { background: #1e3a5f; color: #fff; font-size: .75rem; }
+table.traps td:first-child { font-family: ui-sans-serif, system-ui; font-weight: 600; color: #1e3a5f; }
+
+/* MC */
+.mc-card { border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1.1rem; margin-bottom: 1.1rem; background: #fafafa; }
+.mc-label { font-size: .75rem; font-weight: 700; color: #0f766e; margin-bottom: .4rem; }
+.en-stem { font-family: ui-sans-serif, system-ui, sans-serif; border-left: 3px solid #64748b; padding-left: .9rem; margin: .5rem 0 .75rem; color: #1e293b; font-size: .875rem; line-height: 1.7; }
+.choices { font-family: ui-sans-serif, system-ui; font-size: .875rem; line-height: 1.9; margin-left: .25rem; }
+details { margin-top: .5rem; }
+details summary { cursor: pointer; font-weight: 600; font-size: .85rem; color: #1d4ed8; }
+details .body { font-size: .82rem; line-height: 1.8; padding: .6rem .8rem; background: #fff; border: 1px solid #e2e8f0; border-radius: .5rem; margin-top: .4rem; }
+
+/* TBS */
+table.tbs { width: 100%; border-collapse: collapse; font-size: .82rem; }
+table.tbs th, table.tbs td { border: 1px solid #cbd5e1; padding: .45rem .6rem; }
+table.tbs th { background: #f1f5f9; text-align: left; }
+table.tbs td.num { text-align: right; font-family: ui-sans-serif, system-ui; font-variant-numeric: tabular-nums; }
+table.tbs input { width: 7.5rem; text-align: right; border: 1px solid #94a3b8; border-radius: .35rem; padding: .2rem .4rem; font-family: ui-sans-serif, system-ui; }
+table.tbs input.ok { border-color: #16a34a; background: #f0fdf4; }
+table.tbs input.ng { border-color: #dc2626; background: #fef2f2; }
+.btn { display: inline-flex; align-items: center; gap: .35rem; background: #0f766e; color: #fff; font-weight: 700; font-size: .82rem; border-radius: .5rem; padding: .5rem .9rem; }
+
+.check li { display: flex; gap: .5rem; align-items: flex-start; font-size: .85rem; line-height: 1.7; margin-bottom: .35rem; }
+.check input { margin-top: .4rem; width: 1rem; height: 1rem; accent-color: #0f766e; flex-shrink: 0; }
+nav.toc a { display: inline-block; font-size: .78rem; background: #fff; border: 1px solid #cbd5e1; border-radius: 9999px; padding: .25rem .7rem; margin: 0 .3rem .4rem 0; color: #334155; }
+nav.toc a:hover { background: #f0fdfa; border-color: #0f766e; }
+
+/* 時系列（timeline block） */
+.tl { display: flex; flex-direction: column; gap: .5rem; }
+@media (min-width: 768px) { .tl { flex-direction: row; } .tl-item { flex: 1; } }
+.tl-item { border: 1px solid #cbd5e1; border-top: 4px solid #94a3b8; border-radius: .6rem; padding: .55rem .65rem; background: #fff; font-size: .78rem; line-height: 1.55; }
+.tl-item .tl-date { display: block; font-family: ui-sans-serif, system-ui; font-weight: 700; font-size: .85rem; color: #0f172a; }
+.tl-item.key { border-top-color: #0f766e; background: #f0fdfa; }
+.tl-item.warn { border-top-color: #dc2626; background: #fef2f2; }
+.tl-item.muted { opacity: .75; }
+.tl-window { margin-top: .5rem; background: #0f766e; color: #fff; font-size: .78rem; font-weight: 700; border-radius: .5rem; padding: .4rem .7rem; text-align: center; }
+
+/* 内訳バー（splitbar block） */
+.split-wrap { margin: .6rem 0; }
+.split-title { font-size: .8rem; font-weight: 700; margin-bottom: .3rem; }
+.split { display: flex; height: 2.6rem; border-radius: .5rem; overflow: hidden; border: 1px solid #cbd5e1; }
+.split > div { display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; padding: 0 .25rem; }
+.split .s-teal { background: #0f766e; } .split .s-navy { background: #1e3a5f; } .split .s-sky { background: #0284c7; }
+.split .s-amber { background: #d97706; } .split .s-red { background: #dc2626; } .split .s-gray { background: #94a3b8; }
+.split-legend { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .76rem; margin-top: .35rem; }
+.split-legend span::before { content: ""; display: inline-block; width: .65rem; height: .65rem; border-radius: .15rem; margin-right: .3rem; vertical-align: middle; background: var(--c); }
+
+/* flow：手順・判定の流れ */
+.flow { display: flex; flex-direction: column; gap: .9rem; margin-bottom: .8rem; }
+.flow-step { position: relative; display: flex; gap: .7rem; align-items: flex-start; border: 1px solid #cbd5e1; border-left: 5px solid #1e3a5f; border-radius: .6rem; padding: .6rem .8rem; background: #fff; }
+.flow-step + .flow-step::before { content: "▼"; position: absolute; top: -1rem; left: 1.1rem; font-size: .6rem; color: #94a3b8; }
+.flow-step.key { border-left-color: #0f766e; background: #f0fdfa; }
+.flow-step.warn { border-left-color: #dc2626; background: #fef2f2; }
+.flow-no { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: #1e3a5f; color: #fff; font-size: .8rem; font-weight: 700; }
+.flow-step.key .flow-no { background: #0f766e; }
+.flow-step b { font-size: .88rem; }
+.flow-step p { font-size: .8rem; line-height: 1.65; color: #334155; margin-top: .15rem; }
+/* matrix：2軸の判定表 */
+.matrix { display: grid; gap: 3px; background: #0f172a; border: 2px solid #0f172a; border-radius: .7rem; overflow: hidden; margin-bottom: .8rem; font-size: .8rem; }
+.matrix > div { background: #fff; padding: .55rem .5rem; line-height: 1.5; }
+.matrix .mx-corner { background: #f1f5f9; font-size: .7rem; color: #475569; }
+.matrix .mx-col, .matrix .mx-row { background: #1e3a5f; color: #fff; font-weight: 700; text-align: center; }
+.matrix .mx-row { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.matrix > div { overflow-wrap: anywhere; min-width: 0; }
+.matrix .en { display: block; font-size: .68rem; font-weight: 500; opacity: .85; }
+@media (max-width: 480px) { .matrix { font-size: .72rem; } .matrix > div { padding: .45rem .3rem; } .matrix .mx-cell b { font-size: .8rem; } }
+.matrix .mx-cell { text-align: center; }
+.matrix .mx-cell.ok { background: #ecfdf5; }
+.matrix .mx-cell.mid { background: #fffbeb; }
+.matrix .mx-cell.ng { background: #fef2f2; }
+.matrix .mx-cell b { display: block; font-size: .92rem; }
+table.tbs select { border: 1px solid #94a3b8; border-radius: .35rem; padding: .25rem .3rem; font-size: .8rem; max-width: 100%; }
+table.tbs select.ok { border-color: #059669; background: #ecfdf5; }
+table.tbs select.ng { border-color: #dc2626; background: #fef2f2; }
+
+.ruler > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .ruler { font-size: .72rem; } .ruler b { font-size: .78rem; } }
+
+.colbars { border: 1px solid #cbd5e1; border-radius: .75rem; padding: .9rem .6rem .7rem; margin: 1rem 0; background: #fff; }
+.cb-title { font-size: .82rem; font-weight: 700; text-align: center; margin-bottom: .6rem; }
+.cb-grid { display: flex; justify-content: space-around; gap: .5rem; }
+.cb-col { flex: 1 1 0; min-width: 0; max-width: 11rem; display: flex; flex-direction: column; }
+.cb-bar { height: 200px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 2px solid #0f172a; }
+.cb-bar > b { font-size: .82rem; margin-bottom: .2rem; font-variant-numeric: tabular-nums; }
+.cb-bar > div { width: 78%; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow: hidden; }
+.cb-hi { background: #f59e0b; color: #1c1917; } .cb-base { background: #cbd5e1; color: #1e293b; } .cb-ng { background: #dc2626; color: #fff; } .cb-navy { background: #1e3a5f; color: #fff; }
+.cb-lab { text-align: center; font-size: .72rem; line-height: 1.6; margin-top: .4rem; color: #334155; } .cb-lab > b { display: block; font-size: .8rem; color: #0f172a; }
+.cb-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1rem; font-size: .74rem; margin-top: .6rem; }
+.cb-key i { display: inline-block; width: .7rem; height: .7rem; border-radius: .15rem; margin-right: .3rem; vertical-align: -1px; }
+mark { color: inherit; border-radius: .2rem; padding: 0 .15rem; } .k1 { background: #dbeafe; } .k2 { background: #fef3c7; } .k3 { background: #dcfce7; } .k4 { background: #fce7f3; }
+.read-keys { margin-top: .9rem; } .read-keys li { padding: .6rem 0; border-top: 1px solid #e2e8f0; font-size: .82rem; line-height: 1.7; } .read-keys mark { font-family: ui-sans-serif, system-ui; font-size: .8rem; } .read-keys span { display: block; margin-top: .15rem; }
+.pick button { display: block; width: 100%; text-align: left; border: 1px solid #cbd5e1; border-radius: .5rem; background: #fff; padding: .55rem .75rem; margin-top: .5rem; font-size: .86rem; line-height: 1.6; font-family: ui-sans-serif, system-ui; }
+.pick button:hover { border-color: #0f766e; } .pick button.ok { border-color: #16a34a; background: #f0fdf4; font-weight: 700; } .pick button.ng { border-color: #dc2626; background: #fef2f2; }
+.pick .why { font-size: .8rem; line-height: 1.7; padding: .35rem .75rem .1rem; } .pick .why[hidden] { display: none; }
+.tbs-msg li { font-size: .8rem; line-height: 1.7; margin-top: .4rem; padding: .45rem .7rem; background: #fef2f2; border-left: 4px solid #dc2626; }
+.body-text { font-size: .88rem; line-height: 1.9; margin: .7rem 0; }
+table.years { width: 100%; border-collapse: collapse; font-size: .78rem; margin: .8rem 0; } table.years th, table.years td { border: 1px solid #e2e8f0; padding: .45rem .35rem; text-align: right; font-variant-numeric: tabular-nums; }
+table.years th { background: #f1f5f9; } table.years th:first-child, table.years td:first-child { text-align: left; } table.years tr.hi td { background: #fffbeb; font-weight: 700; } table.years tr.sub td { background: #f8fafc; font-weight: 700; }
+table.journal { width: 100%; border-collapse: collapse; font-size: .8rem; margin-bottom: .3rem; } table.journal td { padding: .22rem .3rem; } table.journal td:nth-child(n+2) { text-align: right; width: 4.6rem; font-variant-numeric: tabular-nums; } table.journal td.cr { padding-left: 1.5rem; }
+.j-box { border: 1px solid #e2e8f0; border-radius: .6rem; padding: .7rem .8rem; margin-bottom: .7rem; } .j-box > b { font-size: .84rem; } .j-box > p { font-size: .8rem; line-height: 1.7; color: #475569; margin-top: .3rem; }
+.point-no { white-space: nowrap; flex: none; } h1, .section-card h2, .point-head, .flow-step b { text-wrap: balance; word-break: auto-phrase; }
+.whyq { font-size: .88rem; line-height: 1.7; margin-top: .8rem; font-weight: 500; }
+
+  </style>
+</head>
+<body>
+  <header class="header-gradient text-white">
+    <div class="max-w-4xl mx-auto px-4 py-7">
+      <p class="text-xs font-bold bg-white/20 inline-block rounded px-2 py-1 mb-3">AUD 復習シート｜AU-C 315・330（非公開会社の財務諸表監査）</p>
+      <h1 class="text-xl md:text-2xl font-bold leading-snug">売上と購買の統制：だれが分かれ、どこからテストするか</h1>
+      <p class="text-sm mt-3 leading-relaxed text-white/90">ある卸売会社の書類と担当者を追いながら、職務分掌の弱点と、それを確かめるテストを復習します。</p>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+    <nav class="toc" aria-label="目次"><a href="#map">1 全体図</a><a href="#judge">2 職務分掌</a><a href="#read">3 問題文の読み方</a><a href="#je">4 テスト一覧</a><a href="#points">5 差がつく論点</a><a href="#traps">6 引っかけ</a><a href="#mc">7 確認問題</a><a href="#check">8 チェック</a></nav>
+
+    <section id="map" class="section-card">
+      <h2><span class="sec-no">1</span>全体図：書類の流れと、テストの向き</h2>
+      
+      <p class="body-text">内部統制は、間違いや不正を<b>防いだり、早く見つけたり</b>する仕組みです。監査人がその仕組みに頼って実証手続を減らすなら、統制が実際に働いていたかをテストします。テストの前に押さえるのは2つです。書類がどの順番で作られるか、そして、1人が何を兼ねているかです。</p>
+      <div class="facts"><p class="font-bold mb-1">例：卸売業のRowan社</p><ul><li>掛けで販売し、代金は小切手が郵送されてくる</li><li>監査人が出荷書類を60件選んで調べると、57件は請求書があり、<b>3件は請求書がなかった</b></li><li>別に売上仕訳帳の記録を60件選ぶと、58件は出荷書類があり、<b>2件は出荷書類がなかった</b></li><li>経理の売掛金担当者が、郵送された小切手も受け取って銀行に預けている</li></ul></div>
+      <svg class="diagram-visual" viewBox="0 0 360 330" style="width:100%;max-width:32rem;display:block;margin:1rem auto" role="img" aria-label="売上の書類の流れと、テストを始める書類の向き" font-family="sans-serif">
+<g fill="#1e3a5f"><rect x="90" y="6" width="180" height="42" rx="8"/><rect x="90" y="96" width="180" height="42" rx="8"/><rect x="90" y="186" width="180" height="42" rx="8"/><rect x="90" y="276" width="180" height="42" rx="8"/></g>
+<g fill="#fff" text-anchor="middle" font-size="13" font-weight="700"><text x="180" y="25">受注伝票</text><text x="180" y="41" font-size="10" font-weight="400">sales order</text><text x="180" y="115">出荷書類</text><text x="180" y="131" font-size="10" font-weight="400">shipping document</text><text x="180" y="205">請求書</text><text x="180" y="221" font-size="10" font-weight="400">sales invoice</text><text x="180" y="295">売上仕訳帳・元帳</text><text x="180" y="311" font-size="10" font-weight="400">sales journal</text></g>
+<g stroke="#94a3b8" stroke-width="2.5" fill="#94a3b8"><line x1="180" y1="52" x2="180" y2="86"/><path d="M180 92l-5-9h10z"/><line x1="180" y1="142" x2="180" y2="176"/><path d="M180 182l-5-9h10z"/><line x1="180" y1="232" x2="180" y2="266"/><path d="M180 272l-5-9h10z"/></g>
+<line x1="56" y1="117" x2="56" y2="290" stroke="#0f766e" stroke-width="4"/><path d="M56 300l-9-14h18z" fill="#0f766e"/><line x1="56" y1="117" x2="88" y2="117" stroke="#0f766e" stroke-width="4"/>
+<line x1="304" y1="297" x2="304" y2="126" stroke="#d97706" stroke-width="4"/><path d="M304 117l-9 14h18z" fill="#d97706"/><line x1="272" y1="297" x2="304" y2="297" stroke="#d97706" stroke-width="4"/>
+<g font-size="12" font-weight="700" text-anchor="middle"><text x="44" y="70" fill="#0f766e">漏れ</text><text x="44" y="88" fill="#0f766e">を探す</text><text x="316" y="70" fill="#b45309">架空</text><text x="316" y="88" fill="#b45309">を探す</text></g>
+<g font-size="10" fill="#475569" text-anchor="middle"><text x="34" y="190">書類</text><text x="34" y="204">から</text><text x="34" y="218">帳簿へ</text><text x="330" y="190">帳簿</text><text x="330" y="204">から</text><text x="330" y="218">書類へ</text></g>
+</svg>
+      <div class="colbars diagram-visual"><p class="cb-title">Rowan社の2つのテスト結果（各60件）</p><div class="cb-grid"><div class="cb-col"><div class="cb-bar"><b>例外 3件</b><div class="cb-ng" style="height:8.5px"></div><div class="cb-base" style="height:161.5px">57件</div></div><div class="cb-lab"><b>出荷書類から</b>請求書がない</div></div><div class="cb-col"><div class="cb-bar"><b>例外 2件</b><div class="cb-ng" style="height:5.7px"></div><div class="cb-base" style="height:164.3px">58件</div></div><div class="cb-lab"><b>仕訳帳から</b>出荷書類がない</div></div></div><div class="cb-legend"><span class="cb-key"><i class="cb-base"></i>書類がそろっていた</span><span class="cb-key"><i class="cb-ng"></i>例外</span></div></div>
+      <p class="body-text">同じ60件でも、始める場所で見つかるものが違います。出荷書類から進むと<b>請求漏れ</b>（completeness）が、仕訳帳から戻ると<b>架空の計上</b>（occurrence）が見つかります。例外が出たら、原因と、想定した逸脱率への影響を評価し、実証手続を増やすかを決めます。</p>
+      
+    </section>
+
+    <section id="judge" class="section-card">
+      <h2><span class="sec-no">2</span>職務分掌：承認・記録・保管を分ける</h2>
+      
+      <p class="body-text">1人が資産に触れ、その記録もできると、盗んだあとに帳簿を合わせられます。そこで、<b>承認</b>（authorization）、<b>記録</b>（recordkeeping）、<b>資産の保管</b>（custody）を別の人にします。照合（reconciliation）も、記録や保管をしていない人が行います。</p>
+      <div class="matrix diagram-visual" style="grid-template-columns:minmax(4.2rem,.7fr) repeat(3,minmax(0,1fr))"><div class="mx-corner">業務</div><div class="mx-col">承認する人</div><div class="mx-col">資産を扱う人</div><div class="mx-col">記録する人</div><div class="mx-row">掛け販売</div><div class="mx-cell ok">与信部門<br>（営業と別）</div><div class="mx-cell mid">倉庫・出荷部門</div><div class="mx-cell ">請求・売掛金の担当</div><div class="mx-row">代金回収</div><div class="mx-cell ok">貸倒処理は財務部長など</div><div class="mx-cell mid">郵便室・出納担当</div><div class="mx-cell ">売掛金の担当<br>（小切手に触れない）</div><div class="mx-row">仕入・支払</div><div class="mx-cell ok">購買部門が発注<br>財務部長が支払</div><div class="mx-cell mid">受領部門・倉庫</div><div class="mx-cell ">買掛金の担当</div></div>
+      <p class="text-[13px] text-slate-600 mt-3 leading-relaxed">小切手は、郵便室で2人が開封して一覧を作り、出納担当へ小切手を、売掛金の担当へは送金通知書（remittance advice）と一覧を回します。顧客が銀行の私書箱へ直接送る lockbox を使うと、従業員は小切手に触れません。</p>
+      
+    </section>
+
+    <section id="read" class="section-card">
+      <h2><span class="sec-no">3</span>問題文のどこを使うか</h2>
+      <p class="lead">Rowan社の請求漏れを、英語の問題文にしたものです。</p>
+      <p class="en-stem">An auditor is concerned that <mark class="k1">goods were shipped to customers</mark> <mark class="k2">but were not billed</mark>. The auditor plans to <mark class="k3">test the operating effectiveness of controls</mark>. Which procedure would <mark class="k4">most likely detect this deviation</mark>?</p><details><summary>和訳を見る</summary><div class="body">監査人は、顧客に出荷した商品が請求されていないことを心配しています。監査人は、統制の運用状況の有効性をテストする予定です。この逸脱を最も見つけやすい手続はどれですか。</div></details><ul class="read-keys"><li><mark class="k1">goods were shipped to customers</mark><span>起きた事実は出荷です。サンプルを取る母集団は<b>出荷書類</b>になります。</span></li><li><mark class="k2">but were not billed</mark><span>欠けているかもしれないのは請求書です。出荷書類から請求書へ進みます（completeness の向き）。</span></li><li><mark class="k3">test the operating effectiveness of controls</mark><span>残高の金額を確かめる手続ではなく、統制が働いた跡を調べる手続を選びます。</span></li><li><mark class="k4">most likely detect</mark><span>請求書から選ぶ選択肢は、請求されなかった出荷が母集団に入らないので外します。</span></li></ul>
+      
+    </section>
+
+    <section id="je" class="section-card">
+      <h2><span class="sec-no">4</span>心配ごと別のテスト一覧</h2>
+      
+      <div class="table-wrap"><table class="je"><thead><tr><th>心配ごと</th><th>選ぶ書類</th><th>突き合わせる相手</th></tr></thead><tbody><tr><td>受けた注文が出荷されていない<br><span class='en'>completeness</span></td><td>承認済みの受注伝票</td><td>出荷書類</td></tr><tr><td>出荷したのに請求していない<br><span class='en'>completeness</span></td><td>出荷書類</td><td>請求書</td></tr><tr><td>出荷していないのに請求した<br><span class='en'>occurrence</span></td><td>請求書</td><td>出荷書類</td></tr><tr><td>請求したのに帳簿にない<br><span class='en'>completeness</span></td><td>請求書</td><td>仕訳帳・補助元帳</td></tr><tr><td>架空の売上がある<br><span class='en'>occurrence</span></td><td>売上仕訳帳</td><td>請求書と出荷書類</td></tr><tr><td>受け取った商品の負債が漏れている<br><span class='en'>completeness</span></td><td>受領報告書</td><td>買掛金の記録</td></tr><tr><td>受け取っていない商品を払った<br><span class='en'>occurrence</span></td><td>支払済みの小切手</td><td>受領報告書などの書類一式</td></tr></tbody></table></div>
+      <div class="grid md:grid-cols-2 gap-3 mt-3 text-sm leading-relaxed"><div class="point mb-0"><p class="font-bold text-teal-800 mb-1">掛け販売の主な統制</p><ul class="list-disc ml-5 text-[13px]"><li>受注伝票・出荷書類・請求書に連番を付け、抜けを調べる</li><li>与信部門が、出荷の前に与信限度を確認する</li><li>売掛金の担当以外が、月次の明細の相違を調べる</li></ul></div><div class="point mb-0"><p class="font-bold text-slate-800 mb-1">仕入・支払の主な統制</p><ul class="list-disc ml-5 text-[13px]"><li>受領部門に渡る注文書は、数量欄を空欄にする（blind copy）</li><li>請求書・注文書・受領書を照合してから記帳する（voucher package）</li><li>支払う人が、支払済みの書類に PAID の印を付ける</li></ul></div></div>
+      
+    </section>
+
+    <section id="points" class="section-card">
+      <h2><span class="sec-no">5</span>差がつく論点</h2>
+      
+      <div class="point"><div class="point-head"><span class="point-no">論点1</span>漏れを探すときは、帳簿の外から始める</div><div class="rule">記録されなかった取引は、帳簿から選んでも出てきません。<b>取引が起きた証拠の書類</b>から選び、帳簿の方向へ進みます。架空を探すときは反対に、帳簿から書類へ戻ります。</div><div class="calc">Rowan社の請求漏れ3件：出荷書類60件 → 請求書を確認<br>出荷書類のない2件：仕訳帳60件 → 出荷書類を確認</div><div class="miss"><b>こう間違える：</b>請求漏れを調べるのに請求書からサンプルを取ります。請求書がある取引しか選ばれないので、3件は出てきません。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点2</span>入金を扱う人が記帳もすると、ラッピングが隠せる</div><div class="rule">ある顧客の入金を着服し、次の顧客の入金で穴を埋めるのが<b>lapping</b>です。小切手の受け取りと、売掛金の消し込みを分けると防ぎやすくなります。</div><div class="calc">テスト：送金通知書の顧客・金額・日付と、預金の明細（deposit slip）、補助元帳の消し込みを突き合わせる<br>記帳の顧客と、実際に払った顧客がずれていれば調べる</div><div class="miss"><b>こう間違える：</b>売掛金の合計と総勘定元帳が合っているので問題ないと考えます。lappingは合計を合わせたまま、顧客ごとの消し込みをずらします。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点3</span>分掌のテストは、書類だけでなく観察も使う</div><div class="rule">「だれが実際にやっているか」は、署名のような跡が残らないことがあります。<b>観察</b>と<b>質問</b>を組み合わせます。承認のように跡が残る統制は、書類の閲覧や再実施で確かめます。<b>質問だけ</b>では、運用状況の有効性の証拠として足りません。</div><div class="calc">分掌：郵便室の開封や、出納と記帳の担当を観察し、担当者に質問する<br>与信承認：受注伝票を選び、承認の署名と限度額を確認する</div><div class="miss"><b>こう間違える：</b>担当者に「分けています」と聞いて終わりにします。または、観察した日の様子だけで、1年中そうだったと結論づけます。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点4</span>受領書の数量は、数えた人の数量でなければ意味がない</div><div class="rule">受領部門に発注数量を見せると、数えずに同じ数を書けてしまいます。数量欄を空欄にした注文書の写しを渡すと、<b>自分で数える</b>しかなくなります。</div><div class="calc">注文100個、実際の納品90個 → 受領書は90個 → 請求書100個との差が照合で出る</div><div class="miss"><b>こう間違える：</b>受領部門に注文書を渡さないことが統制だと考えます。何の納品かを確認できるように写しは渡し、数量だけを隠します。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点5</span>支払う人が書類を消し込み、二重払いを防ぐ</div><div class="rule">小切手に署名する人（treasurer など）が、署名の前に書類一式を確認し、署名後に<b>支払済みの印</b>を付けて、自分で小切手を発送します。書類を作った人に小切手を戻すと、差し替える機会ができます。</div><div class="calc">買掛金の担当：書類一式を作る → 財務部長：確認、署名、PAID の印、発送</div><div class="miss"><b>こう間違える：</b>署名済みの小切手を、買掛金の担当に返して郵送してもらいます。記録する人が資産を扱うことになります。</div></div>
+      
+    </section>
+
+    <section id="traps" class="section-card">
+      <h2><span class="sec-no">6</span>引っかけ一覧：この言葉を見たら確認</h2>
+      
+      <div class="table-wrap"><table class="traps"><thead><tr><th>問題文の言葉</th><th>確認すること</th><th>よくある誤答</th></tr></thead><tbody><tr><td>shipped but not billed</td><td>出荷書類から請求書へ</td><td>請求書から出荷書類へ</td></tr><tr><td>billed but not shipped</td><td>請求書から出荷書類へ</td><td>出荷書類から請求書へ</td></tr><tr><td>recorded sales did not occur</td><td>仕訳帳から書類へ戻る</td><td>書類から仕訳帳へ進む</td></tr><tr><td>receives checks and posts to A/R</td><td>custody と記録の兼務。lapping</td><td>合計が合うので問題なし</td></tr><tr><td>approves credit / sales department</td><td>営業が与信も承認していないか</td><td>売上が増えるので営業が承認</td></tr><tr><td>blind copy of the purchase order</td><td>数量を自分で数えさせる</td><td>受領部門への情報を全部遮断する</td></tr><tr><td>duplicate payment</td><td>支払者が書類に PAID の印</td><td>小切手の連番だけで防げる</td></tr><tr><td>inquiry only</td><td>観察・閲覧・再実施を足す</td><td>回答があれば有効と判断する</td></tr></tbody></table></div>
+      
+    </section>
+
+    <section id="mc" class="section-card">
+      <h2><span class="sec-no">7</span>確認問題（初見の場面）</h2>
+      <p class="lead">選択肢を押すと、その答えが合っているか、どこで間違えたかが出ます。</p>
+      <div class="mc-card">
+        <p class="mc-label">問題1｜職務分掌</p>
+        <p class="en-stem">Tilden Co. sells on credit and receives customer checks by mail. To strengthen internal control, which of the following duties should NOT be performed by the accounts receivable clerk who posts payments to the subsidiary ledger?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">Tilden社は掛けで販売し、顧客の小切手は郵送で受け取ります。内部統制を強くするため、入金を補助元帳に記帳する売掛金担当者が行うべきでない業務はどれですか。</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. Comparing remittance advices with the posted amounts</button><p class="why" hidden>送金通知書との照合は記録の作業の一部です。小切手には触れません。</p><button type="button" data-ok="0">B. Posting sales invoices to the customers' accounts</button><p class="why" hidden>請求書から顧客の勘定へ記帳するのは、担当者の記録の仕事です。</p><button type="button" data-ok="1">C. Depositing the customers' checks at the bank</button><p class="why" hidden>正解です。小切手を預けると資産の保管を兼ね、着服を記帳で隠せます。</p><button type="button" data-ok="0">D. Updating customer balances for approved sales returns</button><p class="why" hidden>承認された返品の記帳は記録の仕事です。承認は別の部門が行っています。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：C</b><br>記録する人が現金や小切手を扱うと、custody と recordkeeping の兼務になります。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題2｜架空の売上</p>
+        <p class="en-stem">An auditor of Upton Co. suspects that some sales recorded in the sales journal never took place. Which of the following tests of controls would be most effective in addressing this concern?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">Upton社の監査人は、売上仕訳帳に記録された売上の一部が実際には起きていないのではないかと疑っています。この心配に対応する統制テストとして最も有効なのはどれですか。</div></details>
+        <div class="pick"><button type="button" data-ok="1">A. Select entries from the sales journal and vouch them to shipping documents and customer orders.</button><p class="why" hidden>正解です。帳簿に載った売上を母集団にして、裏づけの書類があるかを戻って確かめます。</p><button type="button" data-ok="0">B. Select shipping documents and trace them to entries in the sales journal.</button><p class="why" hidden>出荷書類から始めると、書類のない架空の売上は選ばれません。漏れを探す向きです。</p><button type="button" data-ok="0">C. Select approved sales orders and trace them to the related shipping documents.</button><p class="why" hidden>受けた注文が出荷されたかを確かめる手続で、架空の記録は調べられません。</p><button type="button" data-ok="0">D. Account for the numerical sequence of prenumbered shipping documents.</button><p class="why" hidden>連番の抜けは、記録されていない出荷を探す手がかりです。架空の記録の裏づけにはなりません。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：A</b><br>occurrence の心配は、仕訳帳から書類へ戻ります。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題3｜二重払い</p>
+        <p class="en-stem">Vernon Co. wants to reduce the risk that the same vendor invoice is paid twice. Which of the following controls would be most effective for this purpose?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">Vernon社は、同じ仕入先の請求書を2回支払うリスクを減らしたいと考えています。この目的に最も有効な統制はどれですか。</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. The purchasing department issues prenumbered purchase orders.</button><p class="why" hidden>注文の抜けや無断の発注を管理する統制です。同じ書類の使い回しは止められません。</p><button type="button" data-ok="0">B. The receiving department receives a copy of the purchase order without quantities.</button><p class="why" hidden>納品数量を正しく数えるための統制で、支払の重複は防げません。</p><button type="button" data-ok="0">C. The accounts payable clerk mails the signed checks to vendors.</button><p class="why" hidden>記録する人が小切手を扱うことになり、むしろ弱点です。</p><button type="button" data-ok="1">D. The check signer cancels the supporting documents when the check is signed.</button><p class="why" hidden>正解です。支払済みと分かる印が付けば、同じ書類を再び支払に回せません。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：D</b><br>署名する人が、書類一式に PAID の印を付けます。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題4｜複合：受領と照合</p>
+        <p class="en-stem">At Walden Co., the receiving department's copy of the purchase order shows the quantities ordered, and accounts payable records vendor invoices without comparing them with receiving reports. Which combination of risk and test of controls is most appropriate?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">Walden社では、受領部門に渡る注文書の写しに発注数量が書かれ、買掛金担当は受領報告書と比べずに仕入先の請求書を記帳しています。リスクと統制テストの組み合わせとして最も適切なのはどれですか。</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. Goods received may go unrecorded; vouch recorded payables to purchase orders.</button><p class="why" hidden>心配なのは受け取っていない分の支払いです。注文書は、商品が届いた証拠になりません。</p><button type="button" data-ok="1">B. Walden may pay for goods not received; inspect voucher packages for evidence of matching with receiving reports.</button><p class="why" hidden>正解です。数えない可能性と照合がないことが重なるので、照合した跡を調べます。</p><button type="button" data-ok="0">C. Purchases may be made without approval; trace receiving reports to the purchase journal.</button><p class="why" hidden>承認の有無は注文書の承認を調べます。受領書から仕訳帳への追跡は漏れのテストです。</p><button type="button" data-ok="0">D. Walden may pay an invoice twice; observe the receiving department counting goods.</button><p class="why" hidden>二重払いの統制は書類の消し込みです。数える様子の観察では確かめられません。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：B</b><br>受領数量が当てにならず、照合もないので、届いていない商品を支払うおそれがあります。</div></details>
+      </div>
+      <div class="mc-card tbs-block" data-tbs="22">
+        <p class="mc-label">問題5｜TBS形式：どこからサンプルを取るか</p>
+        <p class="text-[13px] leading-relaxed mb-2">Xavier社の監査で、次の心配ごとを統制テストで確かめます。サンプルを取る母集団を選んでください。</p>
+        <div class="table-wrap"><table class="tbs"><thead><tr><th>項目</th><th class="text-right">選ぶ母集団</th></tr></thead><tbody><tr><td>出荷した商品が請求されていない</td><td class="num"><select data-ans="出荷書類" data-wrong="{&quot;請求書&quot;: &quot;請求されなかった出荷は、請求書の束に入っていません。&quot;, &quot;売上仕訳帳&quot;: &quot;帳簿にない取引は、帳簿から選べません。&quot;}" aria-label="出荷した商品が請求されていない"><option value="">選ぶ</option><option value="出荷書類">出荷書類</option><option value="請求書">請求書</option><option value="売上仕訳帳">売上仕訳帳</option></select></td></tr><tr><td>請求書は出したが出荷していない</td><td class="num"><select data-ans="請求書" data-wrong="{&quot;出荷書類&quot;: &quot;出荷した取引しか選ばれないので、出荷していない請求は出てきません。&quot;, &quot;受注伝票&quot;: &quot;注文があるかではなく、請求に出荷の裏づけがあるかを調べます。&quot;}" aria-label="請求書は出したが出荷していない"><option value="">選ぶ</option><option value="出荷書類">出荷書類</option><option value="請求書">請求書</option><option value="受注伝票">受注伝票</option></select></td></tr><tr><td>注文を受けたのに出荷されていない</td><td class="num"><select data-ans="承認済みの受注伝票" data-wrong="{&quot;出荷書類&quot;: &quot;出荷されなかった注文は、出荷書類がありません。&quot;, &quot;請求書&quot;: &quot;請求の段階まで進んでいない注文が漏れます。&quot;}" aria-label="注文を受けたのに出荷されていない"><option value="">選ぶ</option><option value="承認済みの受注伝票">承認済みの受注伝票</option><option value="出荷書類">出荷書類</option><option value="請求書">請求書</option></select></td></tr><tr><td>受け取った商品の買掛金が漏れている</td><td class="num"><select data-ans="受領報告書" data-wrong="{&quot;買掛金の補助元帳&quot;: &quot;記録されていない負債は、補助元帳にありません。&quot;, &quot;支払済みの小切手&quot;: &quot;まだ支払っていない負債が母集団に入りません。&quot;}" aria-label="受け取った商品の買掛金が漏れている"><option value="">選ぶ</option><option value="受領報告書">受領報告書</option><option value="買掛金の補助元帳">買掛金の補助元帳</option><option value="支払済みの小切手">支払済みの小切手</option></select></td></tr><tr><td>承認のない支払いがある</td><td class="num"><select data-ans="支払済みの小切手" data-wrong="{&quot;注文書&quot;: &quot;注文書のない支払いは、注文書の束から選べません。&quot;, &quot;受領報告書&quot;: &quot;受領の記録から始めると、受領のない支払いが漏れます。&quot;}" aria-label="承認のない支払いがある"><option value="">選ぶ</option><option value="支払済みの小切手">支払済みの小切手</option><option value="注文書">注文書</option><option value="受領報告書">受領報告書</option></select></td></tr></tbody></table></div>
+        <div class="mt-3 flex flex-wrap items-center gap-3">
+          <button type="button" class="btn tbs-check"><i data-lucide="check-circle" class="w-4 h-4"></i>答え合わせ</button>
+          <span class="tbs-result text-sm font-bold"></span>
+        </div><ul class="tbs-msg"></ul>
+        <details><summary>解説を見る</summary><div class="body">母集団は、<b>問題の取引が必ず含まれる束</b>です。漏れは取引の発生を示す書類から、架空や無承認は記録や支払いから選びます。</div></details>
+      </div>
+      
+    </section>
+
+    <section id="check" class="section-card">
+      <h2><span class="sec-no">8</span>最後に、何も見ずに説明してみてください</h2>
+      
+      <p class="whyq">1. 請求漏れを調べるとき、請求書からサンプルを取ってはいけないのはなぜですか。</p><p class="whyq">2. 小切手を受け取る人と売掛金を記帳する人を分けるのはなぜですか。</p><p class="whyq">3. 受領部門に渡す注文書の数量欄を空欄にするのはなぜですか。</p><details><summary>答えの例を見る</summary><div class="body">1. 請求されなかった出荷は請求書がないので、母集団に入らないからです。<br>2. 1人が兼ねると、入金を着服して記帳をずらし、隠せるからです。<br>3. 受け取った数量を自分で数えさせ、発注どおりと書き写すのを防ぐためです。</div></details>
+      <p class="body-text mt-5"><b>できるようになったこと</b></p>
+      <ul class="check"><li><input type="checkbox" id="c25-1"><label for="c25-1">心配ごとから、サンプルを取る母集団を決められる</label></li><li><input type="checkbox" id="c25-2"><label for="c25-2">承認・記録・保管の兼務を見つけられる</label></li><li><input type="checkbox" id="c25-3"><label for="c25-3">lappingが起きる条件と、突き合わせる書類を言える</label></li><li><input type="checkbox" id="c25-4"><label for="c25-4">仕入・支払の3点照合と支払済みの印の目的を説明できる</label></li><li><input type="checkbox" id="c25-5"><label for="c25-5">質問だけでは足りない理由を言える</label></li></ul>
+      <p class="text-xs text-slate-500 mt-4">オリジナル教材。第三者問題・商用テキストの転載なし。</p>
+    </section>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+    document.querySelectorAll('.tbs-block').forEach((box) => {
+      box.querySelector('.tbs-check').addEventListener('click', () => {
+        const inputs = box.querySelectorAll('table.tbs input, table.tbs select');
+        let ok = 0;
+        inputs.forEach((el) => {
+          if (el.tagName === 'SELECT') {
+            const hitSel = el.value !== '' && el.value === el.dataset.ans;
+            el.classList.toggle('ok', hitSel);
+            el.classList.toggle('ng', !hitSel);
+            if (hitSel) ok++;
+            return;
+          }
+          const v = Number(String(el.value).replace(/[,\s$＄]/g, '').replace(/[−ー–]/g, '-').replace(/^\((.*)\)$/, '-$1'));
+          const hit = el.value.trim() !== '' && v === Number(el.dataset.ans);
+          el.classList.toggle('ok', hit);
+          el.classList.toggle('ng', !hit);
+          if (hit) ok++;
+        });
+        box.querySelector('.tbs-result').textContent = `${inputs.length}問中 ${ok}問正解`;
+      });
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.pick button').forEach((btn) => btn.addEventListener('click', () => {
+      btn.classList.add(btn.dataset.ok === '1' ? 'ok' : 'ng');
+      btn.nextElementSibling.hidden = false;
+    }));
+    document.querySelectorAll('.tbs-block').forEach((box) => {
+      const msg = box.querySelector('.tbs-msg');
+      if (!msg) return;
+      box.querySelector('.tbs-check').addEventListener('click', () => {
+        msg.innerHTML = '';
+        box.querySelectorAll('table.tbs input.ng, table.tbs select.ng').forEach((el) => {
+          if (!el.value.trim()) return;
+          const v = el.tagName === 'SELECT' ? el.value : Number(el.value.replace(/[,\s$＄%]/g, '').replace(/[−ー–]/g, '-').replace(/^\((.*)\)$/, '-$1'));
+          const hint = (JSON.parse(el.dataset.wrong || '{}'))[v] || '解説の計算と、どこから違うかを比べてください。';
+          const li = document.createElement('li');
+          li.textContent = `${el.getAttribute('aria-label')}：${hint}`;
+          msg.appendChild(li);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

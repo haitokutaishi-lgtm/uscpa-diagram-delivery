@@ -3,371 +3,346 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>【図解】会計上の変更と誤謬—見積りは将来、原則は遡及、誤謬は修正再表示</title>
+  <title>【復習シート】会計方針の変更・見積りの変更・誤謬の訂正</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Noto Sans JP', sans-serif; }
-    .header-gradient { background: linear-gradient(90deg, hsl(200, 70%, 38%), hsl(168, 55%, 38%)); }
-    .student-bubble { background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 2px solid #ea580c; border-radius: 1rem; padding: 1.25rem 1.5rem; margin: 1rem 0; }
-    .coach-bubble { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid #2563eb; border-radius: 1rem; padding: 1.25rem 1.5rem; margin: 1rem 0; }
-    .mc-card { border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 1.25rem; margin-bottom: 1.25rem; background: #fafafa; }
-    details summary { cursor: pointer; font-weight: 600; color: #1d4ed8; }
-    .en-stem { font-family: ui-sans-serif, system-ui, sans-serif; border-left: 3px solid #64748b; padding-left: 1rem; margin: 0.75rem 0; color: #334155; font-size: 0.875rem; line-height: 1.65; }
-    .worries-box { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 2px solid #d97706; border-radius: 1rem; padding: 1.25rem 1.5rem; margin: 1rem 0; }
-    .dlg-row { display: grid; grid-template-columns: 4.25rem 1fr; gap: 0.85rem; align-items: start; margin: 1rem 0; }
-    .avatar-frame { border-radius: 0.75rem; width: 56px; height: 56px; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
-    .role-line { font-size: 0.7rem; font-weight: 700; margin-bottom: 0.35rem; }
-    .student-bubble .role-line { color: #c2410c; }
-    .coach-bubble .role-line { color: #1d4ed8; }
-    .persona-strip { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.75rem 1rem; font-size: 0.8rem; color: #475569; margin-bottom: 1rem; line-height: 1.5; }
-    .persona-strip strong { color: #0f172a; }
-    .mistake-label { display: block; font-size: 0.75rem; font-weight: 700; color: #9a3412; margin-bottom: 0.35rem; }
-    .part-lead { font-size: 0.8rem; color: #64748b; border-left: 3px solid #94a3b8; padding-left: 0.75rem; margin-bottom: 1rem; line-height: 1.6; }
-    .section-card { background: #fff; border-radius: 1rem; box-shadow: 0 1px 3px rgba(15,23,42,.08); border: 1px solid #e2e8f0; padding: 1.5rem 2rem; }
-    .diagram-visual--flow { padding: 0.75rem 1rem; margin: 0.75rem 0; }
-    .diagram-visual--flow svg { display: block; width: 100%; max-width: 32rem; margin: 0 auto; }
-    table.calc { width: 100%; font-size: 0.875rem; border-collapse: collapse; margin-top: 0.75rem; }
-    table.calc th, table.calc td { border: 1px solid #e2e8f0; padding: 0.5rem 0.75rem; text-align: left; }
-    table.calc th { background: #f1f5f9; }
-    table.calc td.num { text-align: right; font-variant-numeric: tabular-nums; }
-    .step-pill { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 9999px; background: #1d4ed8; color: #fff; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
-    .mc-preview-box { background: rgba(255,255,255,.92); border: 2px solid #b45309; border-radius: 0.75rem; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
-    .mc-preview-box h3 { font-size: 0.95rem; font-weight: 700; color: #92400e; margin-bottom: 0.75rem; }
-    .term-en { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 600; color: #1e3a5f; }
-    .theory-block { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1rem 0; }
-    .theory-block h3 { font-size: 0.9rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.35rem; }
-    .je-line { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; padding: 0.4rem 0.65rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 0.375rem; margin: 0.35rem 0; color: #1e293b; }
-    .timeline-mini { font-size: 0.8rem; color: #475569; border-left: 3px solid #6366f1; padding-left: 0.75rem; margin: 0.75rem 0; line-height: 1.65; }
-    .badge-essential { display: inline-flex; align-items: center; justify-content: center; min-width: 1.75rem; height: 1.75rem; background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%); color: #fff; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; }
-    .glossary-card { background: #ecfdf5; border-left: 4px solid #10b981; border-radius: 0 0.75rem 0.75rem 0; padding: 1rem 1.25rem; }
-    .glossary-term { font-weight: 700; color: #065f46; margin-bottom: 0.35rem; font-size: 0.9rem; }
-    .crossmap-item { background: #f1f5f9; border-radius: 0.75rem; padding: 1rem 1.25rem; }
-    .crossmap-title { font-size: 0.85rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.35rem; }
-    .pattern-card { background: #f5f3ff; border: 2px solid #ddd6fe; border-radius: 0.75rem; padding: 1.25rem; }
-    .focus-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.5rem; padding: 0.75rem 1rem; margin-bottom: 0.75rem; }
-    .focus-title { font-size: 0.8rem; font-weight: 700; color: #1d4ed8; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.35rem; }
-    .distractor-list { list-style: disc; list-style-position: inside; font-size: 0.85rem; color: #475569; line-height: 1.7; }
-    .one-minute { background: #f8fafc; border-left: 4px solid #64748b; border-radius: 0.5rem; padding: 1rem 1.25rem; }
-    .checklist-box { background: #ecfdf5; border-radius: 0.75rem; padding: 1.25rem 1.5rem; }
+/* 復習シート型（v2）図解の共通スタイル。ops/generate_diagram_v2.py がインラインで埋め込む */
+body { font-family: 'Noto Sans JP', sans-serif; background: #f1f5f9; color: #0f172a; }
+.header-gradient { background: linear-gradient(90deg, hsl(200, 70%, 38%), hsl(168, 55%, 38%)); }
+.section-card { background: #fff; border-radius: 1rem; box-shadow: 0 1px 3px rgba(15,23,42,.08); border: 1px solid #e2e8f0; padding: 1.5rem 1.25rem; }
+@media (min-width: 768px) { .section-card { padding: 1.75rem 2rem; } }
+.section-card h2 { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.sec-no { display: inline-flex; align-items: center; justify-content: center; min-width: 1.9rem; height: 1.9rem; border-radius: .5rem; background: #0f766e; color: #fff; font-size: .85rem; font-weight: 700; }
+.lead { font-size: .875rem; color: #475569; line-height: 1.75; margin-bottom: 1rem; }
+.term-en { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 600; color: #1e3a5f; }
+.en { font-family: ui-sans-serif, system-ui, sans-serif; }
+
+/* 全体図 */
+.map-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .map-grid { grid-template-columns: 1.25fr 1fr; align-items: stretch; } }
+.taccount { border: 2px solid #0f172a; border-radius: .75rem; overflow: hidden; background: #fff; }
+.taccount-title { background: #0f172a; color: #fff; text-align: center; font-weight: 700; font-size: .9rem; padding: .5rem; }
+.taccount-body { display: grid; grid-template-columns: 1fr 1fr; }
+.t-side { padding: .5rem .6rem .75rem; }
+.t-side + .t-side { border-left: 2px solid #0f172a; }
+.t-head { font-size: .7rem; font-weight: 700; color: #64748b; text-align: center; margin-bottom: .4rem; }
+.t-row { border-radius: .5rem; padding: .45rem .5rem; margin-bottom: .4rem; font-size: .78rem; line-height: 1.45; }
+.t-row .amt { display: block; font-family: ui-sans-serif, system-ui; font-weight: 700; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.t-row .tag { display: inline-block; font-size: .65rem; font-weight: 700; border-radius: .25rem; padding: 0 .3rem; margin-top: .2rem; }
+.row-base { background: #f1f5f9; border: 1px solid #cbd5e1; }
+.row-up { background: #ecfdf5; border: 1px solid #6ee7b7; }
+.row-down { background: #fef2f2; border: 1px solid #fca5a5; }
+.row-cash { background: #fffbeb; border: 1px dashed #f59e0b; }
+.tag-pl { background: #0f766e; color: #fff; }
+.tag-nopl { background: #b45309; color: #fff; }
+.t-balance { border-top: 2px solid #0f172a; display: flex; justify-content: space-between; align-items: center; padding: .55rem .75rem; background: #f8fafc; font-weight: 700; font-size: .9rem; }
+.t-balance .amt { font-family: ui-sans-serif, system-ui; font-size: 1.1rem; color: #0f766e; font-variant-numeric: tabular-nums; }
+.pl-box { border: 2px solid #0f766e; border-radius: .75rem; background: #f0fdfa; padding: .9rem 1rem; }
+.pl-box h3, .cash-box h3 { font-size: .85rem; font-weight: 700; margin-bottom: .5rem; }
+.pl-line { display: flex; justify-content: space-between; font-size: .82rem; padding: .2rem 0; font-variant-numeric: tabular-nums; }
+.pl-line.total { border-top: 1px solid #0f766e; margin-top: .3rem; padding-top: .45rem; font-weight: 700; }
+.cash-box { border: 2px dashed #f59e0b; border-radius: .75rem; background: #fffbeb; padding: .9rem 1rem; margin-top: .75rem; }
+.facts { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .75rem; padding: .85rem 1rem; font-size: .8rem; line-height: 1.7; margin-bottom: 1rem; }
+.facts li { margin-left: 1.1rem; list-style: disc; }
+
+/* 影響力のものさし */
+.ruler { display: grid; grid-template-columns: 1fr 1.4fr 1fr; border-radius: .75rem; overflow: hidden; font-size: .78rem; text-align: center; }
+.ruler > div { padding: .7rem .4rem; line-height: 1.5; }
+.ruler .r1 { background: #e2e8f0; }
+.ruler .r2 { background: #0f766e; color: #fff; }
+.ruler .r3 { background: #1e3a5f; color: #fff; }
+.ruler b { display: block; font-size: .85rem; }
+
+/* 表 */
+table.je { width: 100%; border-collapse: collapse; font-size: .8rem; }
+table.je th, table.je td { border: 1px solid #e2e8f0; padding: .5rem .6rem; vertical-align: top; text-align: left; }
+table.je th { background: #f1f5f9; font-size: .75rem; }
+table.je td.en { white-space: nowrap; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* 差がつく論点 */
+.point { border: 1px solid #e2e8f0; border-radius: .9rem; padding: 1rem 1.1rem; margin-bottom: 1rem; background: #fff; }
+.point-head { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .98rem; margin-bottom: .6rem; }
+.point-no { background: #1e3a5f; color: #fff; border-radius: .4rem; font-size: .75rem; padding: .1rem .45rem; }
+.rule { background: #f0fdfa; border-left: 4px solid #0f766e; padding: .6rem .8rem; font-size: .85rem; line-height: 1.75; border-radius: 0 .5rem .5rem 0; }
+.calc { font-size: .82rem; line-height: 1.8; margin-top: .6rem; }
+.calc .en { font-variant-numeric: tabular-nums; }
+.miss { background: #fef2f2; border-left: 4px solid #dc2626; padding: .6rem .8rem; font-size: .82rem; line-height: 1.75; margin-top: .6rem; border-radius: 0 .5rem .5rem 0; }
+.miss b { color: #b91c1c; }
+
+/* 引っかけ表 */
+table.traps { width: 100%; border-collapse: collapse; font-size: .8rem; }
+table.traps th, table.traps td { border: 1px solid #e2e8f0; padding: .55rem .6rem; vertical-align: top; text-align: left; line-height: 1.6; }
+table.traps th { background: #1e3a5f; color: #fff; font-size: .75rem; }
+table.traps td:first-child { font-family: ui-sans-serif, system-ui; font-weight: 600; color: #1e3a5f; }
+
+/* MC */
+.mc-card { border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1.1rem; margin-bottom: 1.1rem; background: #fafafa; }
+.mc-label { font-size: .75rem; font-weight: 700; color: #0f766e; margin-bottom: .4rem; }
+.en-stem { font-family: ui-sans-serif, system-ui, sans-serif; border-left: 3px solid #64748b; padding-left: .9rem; margin: .5rem 0 .75rem; color: #1e293b; font-size: .875rem; line-height: 1.7; }
+.choices { font-family: ui-sans-serif, system-ui; font-size: .875rem; line-height: 1.9; margin-left: .25rem; }
+details { margin-top: .5rem; }
+details summary { cursor: pointer; font-weight: 600; font-size: .85rem; color: #1d4ed8; }
+details .body { font-size: .82rem; line-height: 1.8; padding: .6rem .8rem; background: #fff; border: 1px solid #e2e8f0; border-radius: .5rem; margin-top: .4rem; }
+
+/* TBS */
+table.tbs { width: 100%; border-collapse: collapse; font-size: .82rem; }
+table.tbs th, table.tbs td { border: 1px solid #cbd5e1; padding: .45rem .6rem; }
+table.tbs th { background: #f1f5f9; text-align: left; }
+table.tbs td.num { text-align: right; font-family: ui-sans-serif, system-ui; font-variant-numeric: tabular-nums; }
+table.tbs input { width: 7.5rem; text-align: right; border: 1px solid #94a3b8; border-radius: .35rem; padding: .2rem .4rem; font-family: ui-sans-serif, system-ui; }
+table.tbs input.ok { border-color: #16a34a; background: #f0fdf4; }
+table.tbs input.ng { border-color: #dc2626; background: #fef2f2; }
+.btn { display: inline-flex; align-items: center; gap: .35rem; background: #0f766e; color: #fff; font-weight: 700; font-size: .82rem; border-radius: .5rem; padding: .5rem .9rem; }
+
+.check li { display: flex; gap: .5rem; align-items: flex-start; font-size: .85rem; line-height: 1.7; margin-bottom: .35rem; }
+.check input { margin-top: .4rem; width: 1rem; height: 1rem; accent-color: #0f766e; flex-shrink: 0; }
+nav.toc a { display: inline-block; font-size: .78rem; background: #fff; border: 1px solid #cbd5e1; border-radius: 9999px; padding: .25rem .7rem; margin: 0 .3rem .4rem 0; color: #334155; }
+nav.toc a:hover { background: #f0fdfa; border-color: #0f766e; }
+
+/* 時系列（timeline block） */
+.tl { display: flex; flex-direction: column; gap: .5rem; }
+@media (min-width: 768px) { .tl { flex-direction: row; } .tl-item { flex: 1; } }
+.tl-item { border: 1px solid #cbd5e1; border-top: 4px solid #94a3b8; border-radius: .6rem; padding: .55rem .65rem; background: #fff; font-size: .78rem; line-height: 1.55; }
+.tl-item .tl-date { display: block; font-family: ui-sans-serif, system-ui; font-weight: 700; font-size: .85rem; color: #0f172a; }
+.tl-item.key { border-top-color: #0f766e; background: #f0fdfa; }
+.tl-item.warn { border-top-color: #dc2626; background: #fef2f2; }
+.tl-item.muted { opacity: .75; }
+.tl-window { margin-top: .5rem; background: #0f766e; color: #fff; font-size: .78rem; font-weight: 700; border-radius: .5rem; padding: .4rem .7rem; text-align: center; }
+
+/* 内訳バー（splitbar block） */
+.split-wrap { margin: .6rem 0; }
+.split-title { font-size: .8rem; font-weight: 700; margin-bottom: .3rem; }
+.split { display: flex; height: 2.6rem; border-radius: .5rem; overflow: hidden; border: 1px solid #cbd5e1; }
+.split > div { display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; padding: 0 .25rem; }
+.split .s-teal { background: #0f766e; } .split .s-navy { background: #1e3a5f; } .split .s-sky { background: #0284c7; }
+.split .s-amber { background: #d97706; } .split .s-red { background: #dc2626; } .split .s-gray { background: #94a3b8; }
+.split-legend { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .76rem; margin-top: .35rem; }
+.split-legend span::before { content: ""; display: inline-block; width: .65rem; height: .65rem; border-radius: .15rem; margin-right: .3rem; vertical-align: middle; background: var(--c); }
+
+/* flow：手順・判定の流れ */
+.flow { display: flex; flex-direction: column; gap: .9rem; margin-bottom: .8rem; }
+.flow-step { position: relative; display: flex; gap: .7rem; align-items: flex-start; border: 1px solid #cbd5e1; border-left: 5px solid #1e3a5f; border-radius: .6rem; padding: .6rem .8rem; background: #fff; }
+.flow-step + .flow-step::before { content: "▼"; position: absolute; top: -1rem; left: 1.1rem; font-size: .6rem; color: #94a3b8; }
+.flow-step.key { border-left-color: #0f766e; background: #f0fdfa; }
+.flow-step.warn { border-left-color: #dc2626; background: #fef2f2; }
+.flow-no { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: #1e3a5f; color: #fff; font-size: .8rem; font-weight: 700; }
+.flow-step.key .flow-no { background: #0f766e; }
+.flow-step b { font-size: .88rem; }
+.flow-step p { font-size: .8rem; line-height: 1.65; color: #334155; margin-top: .15rem; }
+/* matrix：2軸の判定表 */
+.matrix { display: grid; gap: 3px; background: #0f172a; border: 2px solid #0f172a; border-radius: .7rem; overflow: hidden; margin-bottom: .8rem; font-size: .8rem; }
+.matrix > div { background: #fff; padding: .55rem .5rem; line-height: 1.5; }
+.matrix .mx-corner { background: #f1f5f9; font-size: .7rem; color: #475569; }
+.matrix .mx-col, .matrix .mx-row { background: #1e3a5f; color: #fff; font-weight: 700; text-align: center; }
+.matrix .mx-row { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.matrix > div { overflow-wrap: anywhere; min-width: 0; }
+.matrix .en { display: block; font-size: .68rem; font-weight: 500; opacity: .85; }
+@media (max-width: 480px) { .matrix { font-size: .72rem; } .matrix > div { padding: .45rem .3rem; } .matrix .mx-cell b { font-size: .8rem; } }
+.matrix .mx-cell { text-align: center; }
+.matrix .mx-cell.ok { background: #ecfdf5; }
+.matrix .mx-cell.mid { background: #fffbeb; }
+.matrix .mx-cell.ng { background: #fef2f2; }
+.matrix .mx-cell b { display: block; font-size: .92rem; }
+table.tbs select { border: 1px solid #94a3b8; border-radius: .35rem; padding: .25rem .3rem; font-size: .8rem; max-width: 100%; }
+table.tbs select.ok { border-color: #059669; background: #ecfdf5; }
+table.tbs select.ng { border-color: #dc2626; background: #fef2f2; }
+
+.ruler > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .ruler { font-size: .72rem; } .ruler b { font-size: .78rem; } }
+
+.colbars { border: 1px solid #cbd5e1; border-radius: .75rem; padding: .9rem .6rem .7rem; margin: 1rem 0; background: #fff; }
+.cb-title { font-size: .82rem; font-weight: 700; text-align: center; margin-bottom: .6rem; }
+.cb-grid { display: flex; justify-content: space-around; gap: .5rem; }
+.cb-col { flex: 1 1 0; min-width: 0; max-width: 11rem; display: flex; flex-direction: column; }
+.cb-bar { height: 200px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 2px solid #0f172a; }
+.cb-bar > b { font-size: .82rem; margin-bottom: .2rem; font-variant-numeric: tabular-nums; }
+.cb-bar > div { width: 78%; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow: hidden; }
+.cb-hi { background: #f59e0b; color: #1c1917; } .cb-base { background: #cbd5e1; color: #1e293b; } .cb-ng { background: #dc2626; color: #fff; } .cb-navy { background: #1e3a5f; color: #fff; }
+.cb-lab { text-align: center; font-size: .72rem; line-height: 1.6; margin-top: .4rem; color: #334155; } .cb-lab > b { display: block; font-size: .8rem; color: #0f172a; }
+.cb-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1rem; font-size: .74rem; margin-top: .6rem; }
+.cb-key i { display: inline-block; width: .7rem; height: .7rem; border-radius: .15rem; margin-right: .3rem; vertical-align: -1px; }
+mark { color: inherit; border-radius: .2rem; padding: 0 .15rem; } .k1 { background: #dbeafe; } .k2 { background: #fef3c7; } .k3 { background: #dcfce7; } .k4 { background: #fce7f3; }
+.read-keys { margin-top: .9rem; } .read-keys li { padding: .6rem 0; border-top: 1px solid #e2e8f0; font-size: .82rem; line-height: 1.7; } .read-keys mark { font-family: ui-sans-serif, system-ui; font-size: .8rem; } .read-keys span { display: block; margin-top: .15rem; }
+.pick button { display: block; width: 100%; text-align: left; border: 1px solid #cbd5e1; border-radius: .5rem; background: #fff; padding: .55rem .75rem; margin-top: .5rem; font-size: .86rem; line-height: 1.6; font-family: ui-sans-serif, system-ui; }
+.pick button:hover { border-color: #0f766e; } .pick button.ok { border-color: #16a34a; background: #f0fdf4; font-weight: 700; } .pick button.ng { border-color: #dc2626; background: #fef2f2; }
+.pick .why { font-size: .8rem; line-height: 1.7; padding: .35rem .75rem .1rem; } .pick .why[hidden] { display: none; }
+.tbs-msg li { font-size: .8rem; line-height: 1.7; margin-top: .4rem; padding: .45rem .7rem; background: #fef2f2; border-left: 4px solid #dc2626; }
+.body-text { font-size: .88rem; line-height: 1.9; margin: .7rem 0; }
+table.years { width: 100%; border-collapse: collapse; font-size: .78rem; margin: .8rem 0; } table.years th, table.years td { border: 1px solid #e2e8f0; padding: .45rem .35rem; text-align: right; font-variant-numeric: tabular-nums; }
+table.years th { background: #f1f5f9; } table.years th:first-child, table.years td:first-child { text-align: left; } table.years tr.hi td { background: #fffbeb; font-weight: 700; } table.years tr.sub td { background: #f8fafc; font-weight: 700; }
+table.journal { width: 100%; border-collapse: collapse; font-size: .8rem; margin-bottom: .3rem; } table.journal td { padding: .22rem .3rem; } table.journal td:nth-child(n+2) { text-align: right; width: 4.6rem; font-variant-numeric: tabular-nums; } table.journal td.cr { padding-left: 1.5rem; }
+.j-box { border: 1px solid #e2e8f0; border-radius: .6rem; padding: .7rem .8rem; margin-bottom: .7rem; } .j-box > b { font-size: .84rem; } .j-box > p { font-size: .8rem; line-height: 1.7; color: #475569; margin-top: .3rem; }
+.point-no { white-space: nowrap; flex: none; } h1, .section-card h2, .point-head, .flow-step b { text-wrap: balance; word-break: auto-phrase; }
+.whyq { font-size: .88rem; line-height: 1.7; margin-top: .8rem; font-weight: 500; }
 
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
-  <header class="header-gradient text-white py-10 px-4">
-    <div class="max-w-3xl mx-auto">
-      <p class="text-xs font-semibold tracking-wide uppercase opacity-95 mb-3 py-2 px-3 rounded-lg bg-white/15 border border-white/20 inline-block">今回のテーマ：Accounting changes — <span class="font-bold normal-case">estimate / principle / error（ASC 250）</span></p>
-      <p class="text-sm opacity-90 mb-2 flex items-center gap-2"><i data-lucide="book-marked" class="w-5 h-5"></i> USCPA FAR / Accounting Changes and Error Corrections（ASC 250）</p>
-      <h1 class="text-2xl md:text-3xl font-bold leading-snug"><strong>見積り・原則・誤謬</strong>—いつから直すかが3通りに分かれる</h1>
-      <p class="mt-3 text-sm opacity-95 max-w-2xl leading-relaxed">試験では、<span class="term-en">change in estimate</span> は将来に向けて、<span class="term-en">change in principle</span> は遡及、<span class="term-en">error</span> は修正再表示です。耐用年数の変更は見積りです。</p>
+<body>
+  <header class="header-gradient text-white">
+    <div class="max-w-4xl mx-auto px-4 py-7">
+      <p class="text-xs font-bold bg-white/20 inline-block rounded px-2 py-1 mb-3">FAR 復習シート｜ASC 250</p>
+      <h1 class="text-xl md:text-2xl font-bold leading-snug">会計の変更と誤り：過去を直すか、これから直すか</h1>
+      <p class="text-sm mt-3 leading-relaxed text-white/90">1つの会社の3つの出来事で、遡及適用、将来適用、修正再表示を比べます。</p>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 py-10 space-y-10">
-    <nav class="rounded-xl bg-white border border-slate-200 p-4 text-sm">
-      <ul class="list-disc list-inside space-y-1 text-slate-600">
-        <li><a href="#summary30" class="text-blue-700 hover:underline">① 30秒でわかるこのページ</a></li>
-        <li><a href="#glossary" class="text-blue-700 hover:underline">② 先に言葉をそろえる（3語だけ）</a></li>
-        <li><a href="#worries" class="text-blue-700 hover:underline">③ よくある悩み</a></li>
-        <li><a href="#theory" class="text-blue-700 hover:underline">④ 会計の背景と仕訳</a></li>
-        <li><a href="#reading" class="text-blue-700 hover:underline">⑤ 計算の型</a></li>
-        <li><a href="#process" class="text-blue-700 hover:underline">⑥ 対話で整理</a></li>
-        <li><a href="#crossmap" class="text-blue-700 hover:underline">⑦ 横串マップ（他の論点とのつながり）</a></li>
-        <li><a href="#patterns" class="text-blue-700 hover:underline">⑧ 出題パターンの引き出し</a></li>
-        <li><a href="#mc" class="text-blue-700 hover:underline">⑨ 理解確認MC</a></li>
-        <li><a href="#summary" class="text-blue-700 hover:underline">⑩ まとめ：1分で人に説明できる形</a></li>
-      </ul>
-    </nav>
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+    <nav class="toc" aria-label="目次"><a href="#map">1 全体図</a><a href="#judge">2 分類</a><a href="#read">3 問題文の読み方</a><a href="#je">4 仕訳</a><a href="#points">5 差がつく論点</a><a href="#traps">6 引っかけ</a><a href="#mc">7 確認問題</a><a href="#check">8 チェック</a></nav>
 
-    <section id="summary30" class="section-card border-2 border-blue-200">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="zap" class="w-6 h-6 text-blue-600"></i> ① 30秒でわかるこのページ</h2>
-      <p class="text-sm text-slate-700 leading-relaxed mb-4">ASC 250 の分岐は、この3つです。</p>
-      <div class="space-y-3">
-        <div class="flex items-start gap-4 bg-red-50 rounded-xl p-4">
-          <span class="badge-essential flex-shrink-0">1</span>
-          <p class="text-sm text-slate-700 leading-relaxed"><strong>見積り変更 ＝ 将来だけ</strong>　耐用年数・残存価額・貸倒率など。残った額をこれから配分します。</p>
-        </div>
-        <div class="flex items-start gap-4 bg-red-50 rounded-xl p-4">
-          <span class="badge-essential flex-shrink-0">2</span>
-          <p class="text-sm text-slate-700 leading-relaxed"><strong>原則変更 ＝ 遡及が原則</strong>　在庫の評価方法など。比較年度を直します。実行不能なら将来。</p>
-        </div>
-        <div class="flex items-start gap-4 bg-red-50 rounded-xl p-4">
-          <span class="badge-essential flex-shrink-0">3</span>
-          <p class="text-sm text-slate-700 leading-relaxed"><strong>誤謬 ＝ 修正再表示</strong>　計算間違い・原則の誤適用。利益剰余金の期首を直します。</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="glossary" class="section-card">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="book-open" class="w-6 h-6 text-emerald-600"></i> ② 先に言葉をそろえる（3語だけ）</h2>
-      <p class="part-lead">本文の前に、この3語だけ意味を固定します。</p>
-      <div class="grid md:grid-cols-3 gap-4">
-        <div class="glossary-card">
-          <p class="glossary-term"><span class="term-en">Prospective</span>（将来に向けて）</p>
-          <p class="text-sm text-slate-700 leading-relaxed">過去の損益は触らない。残存簿価を、新しい前提でこれから配分する。</p>
-        </div>
-        <div class="glossary-card">
-          <p class="glossary-term"><span class="term-en">Retrospective</span>（遡及）</p>
-          <p class="text-sm text-slate-700 leading-relaxed">比較年度の数字を、最初からその方法だったかのように直す。期首利益剰余金も動かす。</p>
-        </div>
-        <div class="glossary-card">
-          <p class="glossary-term"><span class="term-en">Restatement</span>（修正再表示）</p>
-          <p class="text-sm text-slate-700 leading-relaxed">誤謬の直し方。過去の誤りを訂正し、利益剰余金の期首を調整する。</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="worries" class="section-card worries-box border-amber-300">
-      <h2 class="text-lg font-bold text-amber-950 mb-3 flex items-center gap-2"><i data-lucide="coffee" class="w-6 h-6"></i> ③ よくある悩み</h2>
-      <div class="mc-preview-box">
-        <h3><i data-lucide="file-question" class="w-4 h-4"></i> 試験でよく出る問題文の例</h3>
-        <div class="en-stem mb-3">On January 1, Year 5, Pike Co. changed the useful life of a machine. Cost <strong>$90,000</strong>, salvage <strong>$10,000</strong>, original life 10 years, straight-line. After 4 years, remaining life is now estimated at 4 years (salvage unchanged). Year 5 depreciation?</div>
-        <ul class="text-sm space-y-1.5">
-          <li><strong>A..</strong> $8,000</li>
-          <li><strong>B..</strong> $12,000</li>
-          <li><strong>C..</strong> $16,000</li>
-          <li><strong>D..</strong> $20,000</li>
-        </ul>
-      </div>
-      <p class="text-sm text-amber-950/90 mb-4 leading-relaxed">このあと、たくまがつまずきやすい<strong>3つの考え方の誤り</strong>を対話で整理します。<strong>誤解①〜③</strong>は、試験でよく見かける間違いの番号です（選択肢 A〜D の記号とは別です）。</p>
-
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-sky-100 bg-sky-50 p-0" aria-hidden="true"><img src="avatars/takuma-dialog.png" alt="たくま" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="student-bubble mb-0">
-          <p class="role-line">たくま（受講生）</p>
-          <span class="mistake-label">誤解①　過去4年分を遡って直す</span>
-          <p class="text-sm leading-relaxed">最初から8年で償却していたことにして、過年度を直すのでしょうか？</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-slate-200 bg-slate-100 p-0" aria-hidden="true"><img src="avatars/aoi-dialog.png" alt="あおい先生" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="coach-bubble mb-0">
-          <p class="role-line">あおい先生（コーチ）</p>
-          <p class="text-sm leading-relaxed">耐用年数の変更は<strong>見積りの変更</strong>です。過去は触らず、残った簿価をこれから4年で配分します。</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-sky-100 bg-sky-50 p-0" aria-hidden="true"><img src="avatars/takuma-dialog.png" alt="たくま" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="student-bubble mb-0">
-          <p class="role-line">たくま（受講生）</p>
-          <span class="mistake-label">誤解②　取得原価を新しい年数で割る</span>
-          <p class="text-sm leading-relaxed">（$90,000−$10,000）÷ 8年 ＝ $10,000、または ÷ 4年 ＝ $20,000 にしたくなります。</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-slate-200 bg-slate-100 p-0" aria-hidden="true"><img src="avatars/aoi-dialog.png" alt="あおい先生" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="coach-bubble mb-0">
-          <p class="role-line">あおい先生（コーチ）</p>
-          <p class="text-sm leading-relaxed">割る相手は取得原価ではなく、<strong>変更時点の帳簿価額 − 残存価額</strong>です。</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-sky-100 bg-sky-50 p-0" aria-hidden="true"><img src="avatars/takuma-dialog.png" alt="たくま" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="student-bubble mb-0">
-          <p class="role-line">たくま（受講生）</p>
-          <span class="mistake-label">誤解③　減価償却方法の変更を誤謬にする</span>
-          <p class="text-sm leading-relaxed">定額法から定率法への変更は、誤りを直すのだと思ってしまいます。</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-slate-200 bg-slate-100 p-0" aria-hidden="true"><img src="avatars/aoi-dialog.png" alt="あおい先生" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="coach-bubble mb-0">
-          <p class="role-line">あおい先生（コーチ）</p>
-          <p class="text-sm leading-relaxed">減価償却方法の変更は、US GAAP では<strong>見積りと区別できない原則変更</strong>として、将来に向けて処理します。</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="theory" class="section-card border-indigo-100">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="landmark" class="w-6 h-6 text-indigo-600"></i> ④ 会計の背景と仕訳</h2>
-      <p class="part-lead">①の3つは、ここでの<strong>いつ仕訳するか</strong>に対応します。見積り変更に「過年度修正」の仕訳はありません。</p>
-
-      <div class="theory-block">
-        <h3><i data-lucide="help-circle" class="w-4 h-4 text-indigo-600"></i> なぜこの処理か（会計の背景）</h3>
-        <p class="text-sm text-slate-700 leading-relaxed">見積りは、新しい情報で将来の見込みを更新する行為です。当時の情報で正しく計算していれば、過去は「誤り」ではありません。だから過去の損益は触らず、これからを直します（ASC 250）。</p>
-        
-      </div>
-      <div class="theory-block">
-        <h3><i data-lucide="book-open" class="w-4 h-4 text-indigo-600"></i> 典型仕訳（Pike・Year 5）</h3>
-        <p class="text-sm text-slate-700 leading-relaxed">変更時の帳簿価額 $58,000。残存 $10,000、残り4年。年額 $12,000。</p>
-        <p class="je-line">Dr. Depreciation expense &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 12,000</p><p class="je-line">&nbsp;&nbsp;&nbsp;&nbsp;Cr. Accumulated depreciation &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 12,000</p>
-      </div>
-      <p class="timeline-mini"><strong>処理の順序：</strong> ①何の変更／誤りかを判定 → ②見積りなら残存簿価を再計算 → ③原則なら比較年度を遡及 → ④誤謬なら利益剰余金の期首を修正</p>
-      <p class="text-sm text-slate-700 leading-relaxed mt-4">次の<strong>計算の型</strong>は、Pike の Year 5 減価償却 $12,000 を求める手順です。</p>
-    </section>
-
-    <section id="reading" class="section-card">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="calculator" class="w-6 h-6 text-indigo-600"></i> ⑤ 計算の型</h2>
-      <p class="text-sm text-slate-700 mb-4 leading-relaxed">Pike の Year 5 減価償却を、残存簿価から求めます。</p>
-      <ol class="space-y-3 text-sm text-slate-800 mb-6 leading-relaxed">
-        <li class="flex gap-2 items-start"><span class="step-pill">1</span><span><strong>Step 1</strong> これまでの年額：（$90,000−$10,000）÷10 ＝ $8,000。4年で累計 $32,000。</span></li>
-        <li class="flex gap-2 items-start"><span class="step-pill">2</span><span><strong>Step 2</strong> 変更時の帳簿価額：$90,000 − $32,000 ＝ <strong>$58,000</strong>。</span></li>
-        <li class="flex gap-2 items-start"><span class="step-pill">3</span><span><strong>Step 3</strong> これから償却する額：$58,000 − $10,000 ＝ $48,000。</span></li>
-        <li class="flex gap-2 items-start"><span class="step-pill">4</span><span><strong>Step 4</strong> 新しい残り年数 4 で割る：$48,000 ÷ 4 ＝ <strong>$12,000</strong>。</span></li>
-      </ol>
+    <section id="map" class="section-card">
+      <h2><span class="sec-no">1</span>全体図：過去の数字を直すのはどれか</h2>
       
-      <table class="calc">
-        <thead><tr><th>項目</th><th class="num">金額</th></tr></thead>
-        <tbody>
-          <tr><td>取得原価</td><td class="num">$90,000</td></tr>
-          <tr><td>4年分の償却（$8,000×4）</td><td class="num">$32,000</td></tr>
-          <tr><td>変更時帳簿価額</td><td class="num">$58,000</td></tr>
-          <tr><td>− 残存価額</td><td class="num">$10,000</td></tr>
-          <tr><td>÷ 残り4年</td><td class="num"><strong>$12,000</strong></td></tr>
-        </tbody>
-      </table>
+      <p class="body-text">財務諸表の利用者は、何年分かを並べて比べます。<b>ルールや方法を変えた</b>なら、過去も同じ方法に直さないと比べられません。一方、<b>見積り</b>は、その時点の情報では正しかったので、過去は直さず、これからに反映します。<b>誤り</b>は、当時から間違っていたので直します。</p>
+      <div class="facts"><p class="font-bold mb-1">例：Linton社のYear 3（税率25%。Year 2とYear 3の2年分を表示）</p><ul><li>① 在庫：Year 3の期首に、FIFOから加重平均法へ変更。加重平均法なら、期末在庫はYear 1末で $40,000、Year 2末で $60,000 少なかった</li><li>② 設備：Year 1の期首に $500,000 で取得（残存価額 $50,000、10年、定額法）。Year 3の期首に、残り4年、残存価額 $20,000 に見直した</li><li>③ 誤り：Year 2の給料 $24,000 の計上漏れを、Year 3に発見した（Year 3に支払い、費用にしていた）</li><li>以前に報告したYear 2末の利益剰余金は $800,000</li></ul></div>
+      <div class="matrix diagram-visual" style="grid-template-columns:minmax(4.2rem,.7fr) repeat(2,minmax(0,1fr))"><div class="mx-corner">種類</div><div class="mx-col">適用のしかた</div><div class="mx-col">過去の財務諸表</div><div class="mx-row">原則の変更</div><div class="mx-cell ng"><b>遡及適用</b><br>retrospective</div><div class="mx-cell ">新しい方法に直す</div><div class="mx-row">見積りの変更</div><div class="mx-cell ok"><b>将来適用</b><br>prospective</div><div class="mx-cell ">直さない</div><div class="mx-row">報告主体の変更</div><div class="mx-cell ng"><b>遡及適用</b></div><div class="mx-cell ">新しい範囲で作り直す</div><div class="mx-row">誤謬の訂正</div><div class="mx-cell mid"><b>修正再表示</b><br>restatement</div><div class="mx-cell ">正しい数字に直す</div></div>
+      <div class="colbars diagram-visual"><p class="cb-title">Year 3の期首の利益剰余金（単位：千ドル）</p><div class="cb-grid"><div class="cb-col"><div class="cb-bar"><b>800</b><div class="cb-navy" style="height:170.0px"></div></div><div class="cb-lab"><b>報告済み</b>Year 2末</div></div><div class="cb-col"><div class="cb-bar"><b>755</b><div class="cb-ng" style="height:9.6px"></div><div class="cb-navy" style="height:160.4px"></div></div><div class="cb-lab"><b>① 在庫</b>−45</div></div><div class="cb-col"><div class="cb-bar"><b>737</b><div class="cb-ng" style="height:3.8px"></div><div class="cb-navy" style="height:156.6px"></div></div><div class="cb-lab"><b>③ 誤り</b>−18</div></div><div class="cb-col"><div class="cb-bar"><b>737</b><div class="cb-navy" style="height:156.6px"></div></div><div class="cb-lab"><b>修正後</b>期首残高</div></div></div><div class="cb-legend"><span class="cb-key"><i class="cb-navy"></i>残る金額</span><span class="cb-key"><i class="cb-ng"></i>今回減らす金額</span></div></div>
+      <p class="body-text">① 60,000 ×（1 − 25%）＝ 45,000、③ 24,000 ×（1 − 25%）＝ 18,000 を引いて、800,000 − 45,000 − 18,000 ＝ <b>$737,000</b> です。② の見直しは、期首の利益剰余金を動かしません。Year 3の償却費が <b>$97,500</b> に変わるだけです。</p>
+      
     </section>
 
-    <section id="process" class="section-card">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="message-circle" class="w-6 h-6 text-rose-500"></i> ⑥ 対話で整理</h2>
-      <div class="persona-strip">
-        <span><strong>たくま</strong>：原則変更と誤謬の仕分けがまだ曖昧です。</span>
-        <span><strong>あおい先生</strong>：当時正しく選んで今変えるのが原則変更。当時から間違いなのが誤謬です。</span>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-sky-100 bg-sky-50 p-0" aria-hidden="true"><img src="avatars/takuma-dialog.png" alt="たくま" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="student-bubble mb-0">
-          <p class="role-line">たくま（受講生）</p>
-          <p class="text-sm leading-relaxed">FIFO から加重平均への変更は、見積りですか？</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-slate-200 bg-slate-100 p-0" aria-hidden="true"><img src="avatars/aoi-dialog.png" alt="あおい先生" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="coach-bubble mb-0">
-          <p class="role-line">あおい先生（コーチ）</p>
-          <p class="text-sm leading-relaxed">在庫の評価方法は<strong>原則変更</strong>です。比較年度を遡及して直します。</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-sky-100 bg-sky-50 p-0" aria-hidden="true"><img src="avatars/takuma-dialog.png" alt="たくま" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="student-bubble mb-0">
-          <p class="role-line">たくま（受講生）</p>
-          <p class="text-sm leading-relaxed">減価償却を誤って資産計上していなかった場合は？</p>
-        </div>
-      </div>
-      <div class="dlg-row">
-        <div class="avatar-col"><div class="avatar-frame overflow-hidden border border-slate-200 bg-slate-100 p-0" aria-hidden="true"><img src="avatars/aoi-dialog.png" alt="あおい先生" width="56" height="56" class="h-full w-full object-contain object-center"></div></div>
-        <div class="coach-bubble mb-0">
-          <p class="role-line">あおい先生（コーチ）</p>
-          <p class="text-sm leading-relaxed">それは見積りではなく<strong>誤謬</strong>です。過年度の損益を直し、利益剰余金の期首を修正します。</p>
-        </div>
-      </div>
+    <section id="judge" class="section-card">
+      <h2><span class="sec-no">2</span>どの種類かを決める順番</h2>
+      
+      <div class="flow diagram-visual"><div class="flow-step "><span class="flow-no">1</span><div><b>以前の処理は、当時GAAPに合っていたか</b><p>合っていなければ<b>誤謬の訂正</b>。計算ミス、事実の見落とし、GAAPでない方法（例：現金主義）からの変更が含まれます。</p></div></div><div class="flow-step "><span class="flow-no">2</span><div><b>変わったのは、金額の予想か</b><p>耐用年数、残存価額、貸倒率、保証の見積りなどは<b>見積りの変更</b>。減価償却の方法の変更も、ここに入ります。</p></div></div><div class="flow-step key"><span class="flow-no">3</span><div><b>GAAPで認められた別の方法に変えたか</b><p>在庫の評価方法の変更などは<b>原則の変更</b>。新しい基準で求められる場合か、新しい方法のほうが望ましい（preferable）と説明できる場合だけ変えられます。</p></div></div><div class="flow-step "><span class="flow-no">4</span><div><b>財務諸表を作る範囲が変わったか</b><p>個別から連結への変更、連結する子会社の入れ替えなどは<b>報告主体の変更</b>。企業結合で会社を買ったことは、これに当たりません。</p></div></div></div>
+      <p class="text-[13px] text-slate-600 mt-3 leading-relaxed">原則の変更か見積りの変更か区別できないときは、見積りの変更として扱います。新しい基準を初めて適用するときは、その基準に書かれた移行方法に従います。</p>
+      
     </section>
 
-    <section id="crossmap" class="section-card border-2 border-amber-200">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="network" class="w-6 h-6 text-amber-600"></i> ⑦ 横串マップ（他の論点とのつながり）</h2>
-      <p class="part-lead">「いつから直すか」は、後発事象や減損の見積りとも隣り合います。</p>
-      <div class="space-y-3">
-        <div class="crossmap-item">
-          <p class="crossmap-title"><i data-lucide="link" class="w-4 h-4"></i> 後発事象（ASC 855）</p>
-          <p class="text-sm text-slate-700 leading-relaxed">決算日時点の見積りを、発行前の新しい情報で確認するのは recognized subsequent event。見積りの「将来処理」とは別で、当年度の帳簿を直します。</p>
-        </div>
-        <div class="crossmap-item">
-          <p class="crossmap-title"><i data-lucide="link" class="w-4 h-4"></i> 貸倒引当の率変更</p>
-          <p class="text-sm text-slate-700 leading-relaxed">回収率の見込みを変えるのは見積り変更。過去の費用は触らず、期末の必要額を新しい率で決めます。</p>
-        </div>
-      </div>
+    <section id="read" class="section-card">
+      <h2><span class="sec-no">3</span>問題文のどこを使うか</h2>
+      <p class="lead">例の在庫の変更を、英語の問題文にしたものです。</p>
+      <p class="en-stem"><mark class="k1">On January 1, Year 3</mark>, Linton Co. <mark class="k2">changed from the FIFO method to the weighted-average method</mark>. Inventory at December 31, Year 2, would have been <mark class="k3">$60,000 lower</mark> under the new method. The tax rate is 25%. By what amount should <mark class="k4">retained earnings at January 1, Year 3</mark>, be adjusted?</p><details><summary>和訳を見る</summary><div class="body">Year 3の1月1日、Linton社はFIFOから加重平均法へ変更しました。新しい方法なら、Year 2の12月31日の在庫は$60,000少なくなります。税率は25%です。Year 3の1月1日の利益剰余金を、いくら調整しますか。</div></details><ul class="read-keys"><li><mark class="k1">On January 1, Year 3</mark><span>変更した年の<b>期首まで</b>の影響を数えます。Year 3の利益は関係ありません。</span></li><li><mark class="k2">changed from the FIFO method to the weighted-average method</mark><span>認められた方法どうしの変更なので、原則の変更。遡及適用します。</span></li><li><mark class="k3">$60,000 lower</mark><span>期首までの累積の差です。在庫が少なければ、過去の利益の合計も少なかったことになります。</span></li><li><mark class="k4">retained earnings at January 1, Year 3</mark><span>税引後で調整します。60,000 × 75% ＝ <b>45,000 の減少</b>です。</span></li></ul>
+      
     </section>
 
-    <section id="patterns" class="section-card border-2 border-violet-200">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="file-question" class="w-6 h-6 text-violet-600"></i> ⑧ 出題パターンの引き出し</h2>
-      <p class="part-lead">MC は「遡及してしまう数字」と「取得原価÷新年数」を誤答に置きます。</p>
-      <div class="grid md:grid-cols-2 gap-4">
-        <div class="pattern-card">
-          <p class="font-bold text-violet-900 mb-3">MC の出方</p>
-          <ul class="text-sm text-slate-700 space-y-2 leading-relaxed">
-          <li class="flex items-start gap-2"><i data-lucide="circle-dot" class="w-4 h-4 text-violet-600 mt-0.5 flex-shrink-0"></i><span><strong>耐用年数変更後の減価償却</strong>：（帳簿価額−残存）÷残り年数</span></li>
-          <li class="flex items-start gap-2"><i data-lucide="circle-dot" class="w-4 h-4 text-violet-600 mt-0.5 flex-shrink-0"></i><span><strong>どれを遡及するか</strong>：原則と誤謬は過去、見積りは将来</span></li>
-          <li class="flex items-start gap-2"><i data-lucide="circle-dot" class="w-4 h-4 text-violet-600 mt-0.5 flex-shrink-0"></i><span><strong>減価償却方法の変更</strong>：将来処理</span></li>
-          </ul>
-        </div>
-        <div class="pattern-card">
-          <p class="font-bold text-violet-900 mb-3">解く手順は毎回同じ4ステップ</p>
-          <ol class="text-sm text-slate-700 space-y-2 list-decimal list-inside leading-relaxed">
-            <li>見積り／原則／誤謬のどれかを判定する</li>
-            <li>見積りなら変更時点の帳簿価額を出す</li>
-            <li>残存価額を引き、新しい残り期間で割る</li>
-            <li>過去年度の損益は触らない</li>
-          </ol>
-        </div>
-      </div>
+    <section id="je" class="section-card">
+      <h2><span class="sec-no">4</span>Year 3に入れる仕訳</h2>
+      
+      <div class="j-box"><b>① 原則の変更：期首の残高を直す</b><table class="journal en"><tr><td class="">Dr. Retained earnings</td><td>45,000</td><td></td></tr><tr><td class="">Dr. Deferred tax asset</td><td>15,000</td><td></td></tr><tr><td class="cr">Cr. Inventory</td><td></td><td>60,000</td></tr></table><p>税の勘定は、ここでは一時差異が生じる前提で deferred tax asset にしています。</p></div><div class="j-box"><b>② 見積りの変更：Year 3の償却費</b><table class="journal en"><tr><td class="">Dr. Depreciation expense</td><td>97,500</td><td></td></tr><tr><td class="cr">Cr. Accumulated depreciation</td><td></td><td>97,500</td></tr></table><p>（簿価 410,000 − 新しい残存価額 20,000）÷ 残り4年。過年度の修正仕訳はありません。</p></div><div class="j-box"><b>③ 誤謬：前年分を利益剰余金へ移す（給料はYear 3に支払い、費用にしていた）</b><table class="journal en"><tr><td class="">Dr. Retained earnings</td><td>18,000</td><td></td></tr><tr><td class="">Dr. Income taxes receivable</td><td>6,000</td><td></td></tr><tr><td class="cr">Cr. Wages expense</td><td></td><td>24,000</td></tr></table><p>Year 3の帳簿は締め切る前です。Year 3の費用から、前年の分を取り除きます。税は還付を受ける前提です。</p></div>
+      
+    </section>
+
+    <section id="points" class="section-card">
+      <h2><span class="sec-no">5</span>差がつく論点</h2>
+      
+      <div class="point"><div class="point-head"><span class="point-no">論点1</span>原則の変更は、表示する最初の年の期首から直す</div><div class="rule">表示する各年の数字を新しい方法に直し、それより前の累積の影響は、<b>表示する最初の年の期首残高</b>に入れます。当期の利益に、累積の影響をまとめて入れません。</div><div class="calc">Year 2の期首の利益剰余金：40,000 × 75% ＝ 30,000 減<br>Year 2の純利益：(60,000 − 40,000) × 75% ＝ 15,000 減<br>合計の 45,000 が、Year 3の期首の調整と一致します。</div><div class="miss"><b>こう間違える：</b>Year 3の損益計算書に、累積の影響 45,000 を損失として載せます。</div></div>
+      <div class="diagram-visual mb-3"><div class="tl"><div class="tl-item "><span class="tl-date">Year 2 期首</span>剰余金 −30,000</div><div class="tl-item "><span class="tl-date">Year 2 の利益</span>−15,000</div><div class="tl-item "><span class="tl-date">Year 3 期首</span>累計 −45,000</div></div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点2</span>直すのは直接の影響だけ</div><div class="rule">遡及するのは、在庫とその税のような<b>直接の影響</b>です。利益に連動する賞与のような<b>間接の影響</b>は、過去を直さず、実際に発生する期に認識します。過去への適用が実務上できないときは、できる最も早い時点から適用します。LIFOへの変更は、過去の層を作れないため、変更年度の期首から将来に向けて適用するのが代表例です。</div><div class="calc">利益が下がって過年度の賞与が変わる計算でも、払い直さないなら過年度は直さない</div><div class="miss"><b>こう間違える：</b>間接の影響も含めて、過年度の利益を作り直します。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点3</span>減価償却の方法の変更は、将来適用</div><div class="rule">定率法から定額法への変更は、資産の使われ方の予想が変わったことと切り離せないため、<b>見積りの変更</b>として扱います。変更時点の簿価を、残りの期間で償却します。</div><div class="calc">Linton社の耐用年数の見直し：簿価 500,000 − 45,000 × 2 ＝ 410,000<br>（410,000 − 20,000）÷ 4 ＝ 97,500</div><div class="miss"><b>こう間違える：</b>取得日にさかのぼって新しい条件で計算し直し、差額を利益剰余金に入れます。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点4</span>誤りは、期首の利益剰余金で直し、比較年度は作り直す</div><div class="rule">重要性のある過年度の誤りは<b>prior period adjustment</b>として、税引後の金額で期首の利益剰余金を直します。比較財務諸表を表示するときは、該当する年の数字を直します。内容と影響額は注記します。</div><div class="calc">給料の漏れ：24,000 × 75% ＝ 18,000 を期首残高から減らす<br>Year 2の損益計算書も給料を 24,000 増やして表示</div><div class="miss"><b>こう間違える：</b>発見したYear 3の費用や、その他の収益・費用に入れます。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点5</span>在庫の誤りは、翌年に自然に打ち消される</div><div class="rule">期末在庫の誤りは、翌年の期首在庫として利益に<b>逆向き</b>に効きます。2年分が締め切られていれば、剰余金のずれは残らないので仕訳は不要です。比較表示する数字は直します。</div><div class="calc">Year 1の期末在庫が 10,000 過大<br>Year 1の利益は 10,000 過大、Year 2の利益は 10,000 過少<br>Year 2末の剰余金のずれは 0</div><div class="miss"><b>こう間違える：</b>Year 2を締め切った後にも、10,000 の修正仕訳を入れます。</div></div>
+      
+    </section>
+
+    <section id="traps" class="section-card">
+      <h2><span class="sec-no">6</span>引っかけ一覧：この言葉を見たら確認</h2>
+      
+      <div class="table-wrap"><table class="traps"><thead><tr><th>問題文の言葉</th><th>確認すること</th><th>よくある誤答</th></tr></thead><tbody><tr><td>changed depreciation method</td><td>見積りの変更。将来適用</td><td>過年度を遡及する</td></tr><tr><td>changed from FIFO to average</td><td>遡及適用。期首残高を税引後で調整</td><td>当期の損益に累積の影響を入れる</td></tr><tr><td>changed to LIFO</td><td>過去の影響が出せるか。出せなければ将来適用</td><td>必ず遡及する</td></tr><tr><td>from cash basis to accrual basis</td><td>GAAPでない方法からの変更は誤謬</td><td>原則の変更にする</td></tr><tr><td>revised estimated useful life</td><td>現在の簿価を残りの年数で割る</td><td>取得原価を新しい総年数で割る</td></tr><tr><td>total life / remaining life</td><td>経過年数を引いて残りを出す</td><td>総年数で割る</td></tr><tr><td>discovered after the books were closed</td><td>損益ではなく期首の利益剰余金</td><td>当期の費用にする</td></tr><tr><td>net of tax</td><td>税引後の金額を選ぶ</td><td>税引前のまま調整する</td></tr></tbody></table></div>
+      
     </section>
 
     <section id="mc" class="section-card">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="clipboard-check" class="w-6 h-6 text-teal-600"></i> ⑨ 理解確認MC</h2>
-      <p class="text-sm text-slate-600 mb-6 leading-relaxed">オリジナル問題です。<strong>ASC 250</strong> に沿って作成しています。</p>
-
+      <h2><span class="sec-no">7</span>確認問題（初見の数字）</h2>
+      <p class="lead">選択肢を押すと、その答えが合っているか、どこで間違えたかが出ます。</p>
       <div class="mc-card">
-        <p class="font-bold text-slate-900 mb-2">問題 1（計算 — 見積り変更後の減価償却）</p>
-        <div class="focus-box">
-          <p class="focus-title"><i data-lucide="target" class="w-4 h-4"></i> ここで見るポイント（読む前に）</p>
-          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
-            <li>過去4年は触らない</li>
-            <li>割るのは変更時の帳簿価額から残存を引いた額</li>
-          </ul>
-        </div>
-        <div class="en-stem mb-4">Pike's machine: cost <strong>$90,000</strong>, salvage <strong>$10,000</strong>, 10-year SL. After 4 years, remaining life is changed to 4 years. Year 5 depreciation?</div>
-        <ul class="text-sm space-y-2 mb-4">          <li>A. $8,000</li>
-          <li>B. $12,000</li>
-          <li>C. $16,000</li>
-          <li>D. $20,000</li></ul>
-        <details>
-          <summary>解説を開く</summary>
-          <div class="mt-3 text-sm text-slate-700 border-t pt-3 space-y-2 leading-relaxed"><p>帳簿価額 $58,000 − $10,000 ＝ $48,000。÷4 ＝ <strong>$12,000</strong>。正解 <strong>B</strong>。</p>
-            <p class="font-bold text-slate-900 mt-3 mb-1">誤答の作られ方</p>
-            <ul class="distractor-list">
-              <li><strong>A（$8,000）</strong>＝変更前の年額のまま</li>
-              <li><strong>C（$16,000）</strong>＝$58,000 を残存なしで 4 年割り（残存を忘れた）</li>
-              <li><strong>D（$20,000）</strong>＝（$90,000−$10,000）÷4（取得原価を新しい残り年数で割った）</li>
-            </ul></div>
-        </details>
+        <p class="mc-label">問題1｜耐用年数の見直し</p>
+        <p class="en-stem">Parker Co. bought a machine for $120,000 and depreciated it by the straight-line method over 10 years with no salvage value. After four full years, Parker determined that the machine had only three years of useful life remaining. What is the depreciation expense for the fifth year?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">Parker社は機械を$120,000で購入し、残存価額0、10年の定額法で償却していました。4年が経過した後、残りの耐用年数は3年しかないと判断しました。5年目の減価償却費はいくらですか。</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. $12,000</button><p class="why" hidden>見直し前の償却費のままです。残りの年数が変われば、償却費も変わります。</p><button type="button" data-ok="1">B. $24,000</button><p class="why" hidden>正解です。簿価 $72,000 を、残りの3年で割ります。</p><button type="button" data-ok="0">C. $17,143</button><p class="why" hidden>取得原価 $120,000 を総年数7年で割っています。過年度は作り直しません。</p><button type="button" data-ok="0">D. $40,000</button><p class="why" hidden>取得原価 $120,000 を残り3年で割っています。すでに償却した $48,000 を引いていません。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：B</b><br>簿価：120,000 − 48,000 ＝ 72,000<br>72,000 ÷ 3 ＝ <b>24,000</b></div></details>
       </div>
       <div class="mc-card">
-        <p class="font-bold text-slate-900 mb-2">問題 2（概念 — どの処理か）</p>
-        <div class="focus-box">
-          <p class="focus-title"><i data-lucide="target" class="w-4 h-4"></i> ここで見るポイント（読む前に）</p>
-          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
-            <li>耐用年数は見積り、在庫方法は原則、計算ミスは誤謬</li>
-          </ul>
-        </div>
-        <div class="en-stem mb-4">Which of the following is accounted for prospectively?</div>
-        <ul class="text-sm space-y-2 mb-4">          <li>A. Change from FIFO to weighted-average inventory</li>
-          <li>B. Correction of an error in depreciating a building</li>
-          <li>C. Change in the estimated useful life of equipment</li>
-          <li>D. Change in reporting entity</li></ul>
-        <details>
-          <summary>解説を開く</summary>
-          <div class="mt-3 text-sm text-slate-700 border-t pt-3 space-y-2 leading-relaxed"><p>耐用年数の変更は見積り変更なので将来処理。正解 <strong>C</strong>。</p>
-            <p class="font-bold text-slate-900 mt-3 mb-1">誤答の作られ方</p>
-            <ul class="distractor-list">
-              <li><strong>A</strong>＝原則変更。遡及が原則</li>
-              <li><strong>B</strong>＝誤謬。修正再表示</li>
-              <li><strong>D</strong>＝報告主体の変更。遡及</li>
-            </ul></div>
-        </details>
+        <p class="mc-label">問題2｜比較表示の期首残高</p>
+        <p class="en-stem">On January 1, Year 3, Quincy Co. changed from the weighted-average method to FIFO. FIFO inventory would have been higher by $50,000 at December 31, Year 1, and by $80,000 at December 31, Year 2. The tax rate is 20%. Quincy presents Year 2 and Year 3 statements. What adjustment should be made to retained earnings at January 1, Year 2?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">Year 3の1月1日、Quincy社は加重平均法からFIFOへ変更しました。FIFOなら、在庫はYear 1末で$50,000、Year 2末で$80,000多くなります。税率は20%です。Year 2とYear 3の財務諸表を表示します。Year 2の1月1日の利益剰余金を、いくら調整しますか。</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. $64,000 increase</button><p class="why" hidden>Year 2末の差の税引後です。これはYear 3の期首の調整額です。</p><button type="button" data-ok="0">B. $24,000 increase</button><p class="why" hidden>Year 2の利益の増加分 $30,000 の税引後です。聞かれているのはYear 2の期首残高です。</p><button type="button" data-ok="1">C. $40,000 increase</button><p class="why" hidden>正解です。表示する最初の年の期首なので、Year 1末の差の税引後です。</p><button type="button" data-ok="0">D. $50,000 increase</button><p class="why" hidden>税効果を引いていません。利益剰余金は税引後で調整します。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：C</b><br>50,000 × (1 − 20%) ＝ <b>40,000 の増加</b></div></details>
       </div>
+      <div class="mc-card">
+        <p class="mc-label">問題3｜償却の計上漏れ</p>
+        <p class="en-stem">In Year 3, after the Year 2 books were closed, Reeve Co. discovered that depreciation of $30,000 had been omitted in Year 1 and again in Year 2. The tax rate is 30%, and Reeve presents only Year 3 financial statements. What adjustment should be made to beginning retained earnings for Year 3?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">Year 2の帳簿を締め切った後のYear 3に、Reeve社はYear 1とYear 2のそれぞれで$30,000の減価償却が漏れていたことを発見しました。税率は30%で、Year 3の財務諸表だけを表示します。Year 3の期首の利益剰余金を、どう調整しますか。</div></details>
+        <div class="pick"><button type="button" data-ok="1">A. $42,000 decrease</button><p class="why" hidden>正解です。2年分の $60,000 の税引後を、期首残高から減らします。</p><button type="button" data-ok="0">B. $21,000 decrease</button><p class="why" hidden>1年分だけです。Year 1とYear 2の両方が漏れています。</p><button type="button" data-ok="0">C. $60,000 decrease</button><p class="why" hidden>税効果を引いていません。税引後の金額で調整します。</p><button type="button" data-ok="0">D. No adjustment to retained earnings</button><p class="why" hidden>当期の費用にする処理です。締め切った年の誤りは、期首残高で直します。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：A</b><br>(30,000 × 2) × (1 − 30%) ＝ <b>42,000 の減少</b></div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題4｜複合：在庫の誤りが2年続く</p>
+        <p class="en-stem">Sutton Co.'s ending inventory was overstated by $15,000 at December 31, Year 1, and understated by $10,000 at December 31, Year 2. Ignoring income taxes, what is the effect of these errors on Year 2 net income and on retained earnings at December 31, Year 2, respectively?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">Sutton社の期末在庫は、Year 1末で$15,000過大、Year 2末で$10,000過少でした。税金を無視すると、Year 2の純利益と、Year 2末の利益剰余金への影響はそれぞれいくらですか。</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. $5,000 understated; $5,000 understated</button><p class="why" hidden>2つの誤りを相殺しています。Year 2の利益には、同じ向きに効きます。</p><button type="button" data-ok="0">B. $10,000 understated; $25,000 understated</button><p class="why" hidden>2つの金額が逆です。剰余金に残るのはYear 2末の誤りだけです。</p><button type="button" data-ok="0">C. $25,000 overstated; $10,000 overstated</button><p class="why" hidden>向きが逆です。期首在庫の過大と期末在庫の過少は、どちらも売上原価を増やします。</p><button type="button" data-ok="1">D. $25,000 understated; $10,000 understated</button><p class="why" hidden>正解です。利益は15,000と10,000の合計だけ過少で、剰余金にはYear 2の分だけが残ります。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：D</b><br>Year 2の利益：15,000 ＋ 10,000 ＝ <b>25,000 過少</b><br>剰余金：Year 1の分は打ち消し済みなので <b>10,000 過少</b></div></details>
+      </div>
+      <div class="mc-card tbs-block" data-tbs="21">
+        <p class="mc-label">問題5｜TBS形式：Year 4の期首と当期</p>
+        <p class="text-[13px] leading-relaxed mb-2">Morley社のYear 4（税率25%、Year 4の財務諸表だけを表示）。以前に報告したYear 3末の利益剰余金は $500,000 です。<br>取引1：建物（取得原価 $900,000、残存価額 $100,000、20年の定額法）を5年使った後、残りを10年に見直した。残存価額は同じ<br>取引2：Year 4の期首にFIFOから加重平均法へ変更。加重平均法ならYear 3末の在庫は $32,000 少なかった<br>取引3：Year 3の支払利息 $12,000 の未払計上漏れを発見した<br>利益剰余金の調整は、減らす場合はマイナスで入力してください。（マイナスは「-」を付けて入力）</p>
+        <div class="table-wrap"><table class="tbs"><thead><tr><th>項目</th><th class="text-right">金額</th></tr></thead><tbody><tr><td>Year 4の減価償却費</td><td class="num"><input inputmode="numeric" data-ans="60000" data-wrong="{&quot;40000&quot;: &quot;見直し前の償却費です。&quot;, &quot;70000&quot;: &quot;残存価額を引かずに、簿価 700,000 を10年で割っています。&quot;, &quot;80000&quot;: &quot;取得原価 900,000 − 100,000 を10年で割っています。償却済みの 200,000 を引きます。&quot;}" aria-label="Year 4の減価償却費"></td></tr><tr><td>原則の変更による期首の調整</td><td class="num"><input inputmode="numeric" data-ans="-24000" data-wrong="{&quot;24000&quot;: &quot;向きが逆です。在庫が少なくなるので、剰余金は減ります。&quot;, &quot;-32000&quot;: &quot;税引前の金額です。&quot;, &quot;-8000&quot;: &quot;税額だけです。税引後は 32,000 × 75% です。&quot;}" aria-label="原則の変更による期首の調整"></td></tr><tr><td>誤謬による期首の調整</td><td class="num"><input inputmode="numeric" data-ans="-9000" data-wrong="{&quot;9000&quot;: &quot;向きが逆です。費用の漏れは、剰余金を過大にしています。&quot;, &quot;-12000&quot;: &quot;税引前の金額です。&quot;, &quot;0&quot;: &quot;締め切った年の誤りは、期首残高で直します。&quot;}" aria-label="誤謬による期首の調整"></td></tr><tr><td>修正後のYear 4期首の利益剰余金</td><td class="num"><input inputmode="numeric" data-ans="467000" data-wrong="{&quot;476000&quot;: &quot;誤謬の調整が入っていません。&quot;, &quot;491000&quot;: &quot;原則の変更の調整が入っていません。&quot;, &quot;456000&quot;: &quot;税引前の金額 44,000 を引いています。&quot;, &quot;533000&quot;: &quot;調整を足しています。どちらも減らします。&quot;}" aria-label="修正後のYear 4期首の利益剰余金"></td></tr></tbody></table></div>
+        <div class="mt-3 flex flex-wrap items-center gap-3">
+          <button type="button" class="btn tbs-check"><i data-lucide="check-circle" class="w-4 h-4"></i>答え合わせ</button>
+          <span class="tbs-result text-sm font-bold"></span>
+        </div><ul class="tbs-msg"></ul>
+        <details><summary>解説を見る</summary><div class="body">償却費：(900,000 − 200,000 − 100,000) ÷ 10 ＝ <b>60,000</b><br>原則の変更：32,000 × 75% ＝ <b>−24,000</b><br>誤謬：12,000 × 75% ＝ <b>−9,000</b><br>期首残高：500,000 − 24,000 − 9,000 ＝ <b>467,000</b>（見直した償却費は期首残高を動かしません）</div></details>
+      </div>
+      
     </section>
 
-    <section id="summary" class="section-card border-2 border-emerald-300">
-      <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="award" class="w-6 h-6 text-emerald-600"></i> ⑩ まとめ：1分で人に説明できる形</h2>
-      <p class="text-sm font-bold text-slate-700 mb-2">1分で人に説明できる形</p>
-      <div class="one-minute mb-6">
-        <p class="text-sm text-slate-700 leading-relaxed">見積りの変更（耐用年数など）は過去を触らず、残った簿価をこれから配分する。原則の変更は比較年度を遡及し、誤謬は修正再表示で利益剰余金の期首を直す。減価償却方法の変更は、見積りと区別できない原則変更として将来処理。</p>
-      </div>
-      <div class="checklist-box">
-        <p class="font-bold text-emerald-900 mb-3 flex items-center gap-2"><i data-lucide="check-circle" class="w-5 h-5"></i> 今日のチェックリスト</p>
-        <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
-          <li class="flex items-start gap-2"><i data-lucide="square" class="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0"></i><span>見積り＝将来、原則＝遡及、誤謬＝再表示、を見ずに言える</span></li>
-          <li class="flex items-start gap-2"><i data-lucide="square" class="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0"></i><span>Pike の $12,000 を10秒で再現できる</span></li>
-          <li class="flex items-start gap-2"><i data-lucide="square" class="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0"></i><span>変更時帳簿価額の出し方を説明できる</span></li>
-          <li class="flex items-start gap-2"><i data-lucide="square" class="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0"></i><span>FIFO 変更と耐用年数変更の処理の違いを1文で言える</span></li>
-        </ul>
-      </div>
+    <section id="check" class="section-card">
+      <h2><span class="sec-no">8</span>最後に、何も見ずに説明してみてください</h2>
+      
+      <p class="whyq">1. 原則の変更では過去を直し、見積りの変更では直さないのはなぜですか。</p><p class="whyq">2. 減価償却の方法の変更が、遡及適用にならないのはなぜですか。</p><p class="whyq">3. 在庫の誤りが2年たつと仕訳不要になるのはなぜですか。</p><details><summary>答えの例を見る</summary><div class="body">1. 方法をそろえないと年どうしを比べられませんが、見積りは当時の情報では適切だったからです。<br>2. 方法の変更が、資産の使われ方の予想の変更と切り離せないからです。<br>3. 翌年の利益に逆向きの影響が出て、利益剰余金の累計では打ち消されるからです。</div></details>
+      <p class="body-text mt-5"><b>できるようになったこと</b></p>
+      <ul class="check"><li><input type="checkbox" id="c24-1"><label for="c24-1">4つの種類と適用のしかたを言える</label></li><li><input type="checkbox" id="c24-2"><label for="c24-2">表示する最初の年の期首に入れる金額を計算できる</label></li><li><input type="checkbox" id="c24-3"><label for="c24-3">耐用年数を見直した後の償却費を計算できる</label></li><li><input type="checkbox" id="c24-4"><label for="c24-4">誤謬の修正を税引後で期首残高に反映できる</label></li><li><input type="checkbox" id="c24-5"><label for="c24-5">在庫の誤りが2年の利益と剰余金に与える影響を出せる</label></li></ul>
+      <p class="text-xs text-slate-500 mt-4">オリジナル教材。第三者問題・商用テキストの転載なし。</p>
     </section>
 
-    <footer class="text-center text-xs text-slate-500 pb-12"><p>オリジナル教材。第三者問題・商用テキストの転載なし。</p></footer>
   </main>
-  <script>lucide.createIcons();</script>
+
+  <script>
+    lucide.createIcons();
+    document.querySelectorAll('.tbs-block').forEach((box) => {
+      box.querySelector('.tbs-check').addEventListener('click', () => {
+        const inputs = box.querySelectorAll('table.tbs input, table.tbs select');
+        let ok = 0;
+        inputs.forEach((el) => {
+          if (el.tagName === 'SELECT') {
+            const hitSel = el.value !== '' && el.value === el.dataset.ans;
+            el.classList.toggle('ok', hitSel);
+            el.classList.toggle('ng', !hitSel);
+            if (hitSel) ok++;
+            return;
+          }
+          const v = Number(String(el.value).replace(/[,\s$＄]/g, '').replace(/[−ー–]/g, '-').replace(/^\((.*)\)$/, '-$1'));
+          const hit = el.value.trim() !== '' && v === Number(el.dataset.ans);
+          el.classList.toggle('ok', hit);
+          el.classList.toggle('ng', !hit);
+          if (hit) ok++;
+        });
+        box.querySelector('.tbs-result').textContent = `${inputs.length}問中 ${ok}問正解`;
+      });
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.pick button').forEach((btn) => btn.addEventListener('click', () => {
+      btn.classList.add(btn.dataset.ok === '1' ? 'ok' : 'ng');
+      btn.nextElementSibling.hidden = false;
+    }));
+    document.querySelectorAll('.tbs-block').forEach((box) => {
+      const msg = box.querySelector('.tbs-msg');
+      if (!msg) return;
+      box.querySelector('.tbs-check').addEventListener('click', () => {
+        msg.innerHTML = '';
+        box.querySelectorAll('table.tbs input.ng, table.tbs select.ng').forEach((el) => {
+          if (!el.value.trim()) return;
+          const v = el.tagName === 'SELECT' ? el.value : Number(el.value.replace(/[,\s$＄%]/g, '').replace(/[−ー–]/g, '-').replace(/^\((.*)\)$/, '-$1'));
+          const hint = (JSON.parse(el.dataset.wrong || '{}'))[v] || '解説の計算と、どこから違うかを比べてください。';
+          const li = document.createElement('li');
+          li.textContent = `${el.getAttribute('aria-label')}：${hint}`;
+          msg.appendChild(li);
+        });
+      });
+    });
+  </script>
 </body>
 </html>

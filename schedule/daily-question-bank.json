@@ -1,10 +1,94 @@
 {
  "_comment": "自動生成（ops/build_daily_bank.py）。手で直さない。追加の問題は daily-extra-questions.json へ。",
  "counts": {
-  "FAR": 82,
-  "AUD": 58
+  "FAR": 90,
+  "AUD": 66
  },
  "questions": [
+  {
+   "id": "accounting-changes-error#1",
+   "subject": "FAR",
+   "slug": "accounting-changes-error",
+   "topic": "会計変更と誤謬の訂正｜耐用年数の見直し",
+   "text": "Parker Co. bought a machine for $120,000 and depreciated it by the straight-line method over 10 years with no salvage value. After four full years, Parker determined that the machine had only three years of useful life remaining. What is the depreciation expense for the fifth year?",
+   "choiceA": "$40,000",
+   "choiceB": "$12,000",
+   "choiceC": "$24,000",
+   "choiceD": "$17,143",
+   "correctAnswer": "C",
+   "explanation": "正解：C",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "会計変更と誤謬の訂正｜耐用年数の見直し",
+    "conceptBody": "【和訳】\nParker社は機械を$120,000で購入し、残存価額0、10年の定額法で償却していました。4年が経過した後、残りの耐用年数は3年しかないと判断しました。5年目の減価償却費はいくらですか。",
+    "steps": "簿価：120,000 − 48,000 ＝ 72,000\n72,000 ÷ 3 ＝ 24,000\nA：取得原価 $120,000 を残り3年で割っています。すでに償却した $48,000 を引いていません。\nB：見直し前の償却費のままです。残りの年数が変われば、償却費も変わります。\nD：取得原価 $120,000 を総年数7年で割っています。過年度は作り直しません。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/accounting-changes-error/"
+   }
+  },
+  {
+   "id": "accounting-changes-error#2",
+   "subject": "FAR",
+   "slug": "accounting-changes-error",
+   "topic": "会計変更と誤謬の訂正｜比較表示の期首残高",
+   "text": "On January 1, Year 3, Quincy Co. changed from the weighted-average method to FIFO. FIFO inventory would have been higher by $50,000 at December 31, Year 1, and by $80,000 at December 31, Year 2. The tax rate is 20%. Quincy presents Year 2 and Year 3 statements. What adjustment should be made to retained earnings at January 1, Year 2?",
+   "choiceA": "$64,000 increase",
+   "choiceB": "$40,000 increase",
+   "choiceC": "$24,000 increase",
+   "choiceD": "$50,000 increase",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "会計変更と誤謬の訂正｜比較表示の期首残高",
+    "conceptBody": "【和訳】\nYear 3の1月1日、Quincy社は加重平均法からFIFOへ変更しました。FIFOなら、在庫はYear 1末で$50,000、Year 2末で$80,000多くなります。税率は20%です。Year 2とYear 3の財務諸表を表示します。Year 2の1月1日の利益剰余金を、いくら調整しますか。",
+    "steps": "50,000 × (1 − 20%) ＝ 40,000 の増加\nA：Year 2末の差の税引後です。これはYear 3の期首の調整額です。\nC：Year 2の利益の増加分 $30,000 の税引後です。聞かれているのはYear 2の期首残高です。\nD：税効果を引いていません。利益剰余金は税引後で調整します。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/accounting-changes-error/"
+   }
+  },
+  {
+   "id": "accounting-changes-error#3",
+   "subject": "FAR",
+   "slug": "accounting-changes-error",
+   "topic": "会計変更と誤謬の訂正｜償却の計上漏れ",
+   "text": "In Year 3, after the Year 2 books were closed, Reeve Co. discovered that depreciation of $30,000 had been omitted in Year 1 and again in Year 2. The tax rate is 30%, and Reeve presents only Year 3 financial statements. What adjustment should be made to beginning retained earnings for Year 3?",
+   "choiceA": "$21,000 decrease",
+   "choiceB": "$42,000 decrease",
+   "choiceC": "$60,000 decrease",
+   "choiceD": "No adjustment to retained earnings",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "会計変更と誤謬の訂正｜償却の計上漏れ",
+    "conceptBody": "【和訳】\nYear 2の帳簿を締め切った後のYear 3に、Reeve社はYear 1とYear 2のそれぞれで$30,000の減価償却が漏れていたことを発見しました。税率は30%で、Year 3の財務諸表だけを表示します。Year 3の期首の利益剰余金を、どう調整しますか。",
+    "steps": "(30,000 × 2) × (1 − 30%) ＝ 42,000 の減少\nA：1年分だけです。Year 1とYear 2の両方が漏れています。\nC：税効果を引いていません。税引後の金額で調整します。\nD：当期の費用にする処理です。締め切った年の誤りは、期首残高で直します。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/accounting-changes-error/"
+   }
+  },
+  {
+   "id": "accounting-changes-error#4",
+   "subject": "FAR",
+   "slug": "accounting-changes-error",
+   "topic": "会計変更と誤謬の訂正｜複合：在庫の誤りが2年続く",
+   "text": "Sutton Co.'s ending inventory was overstated by $15,000 at December 31, Year 1, and understated by $10,000 at December 31, Year 2. Ignoring income taxes, what is the effect of these errors on Year 2 net income and on retained earnings at December 31, Year 2, respectively?",
+   "choiceA": "$25,000 overstated; $10,000 overstated",
+   "choiceB": "$5,000 understated; $5,000 understated",
+   "choiceC": "$10,000 understated; $25,000 understated",
+   "choiceD": "$25,000 understated; $10,000 understated",
+   "correctAnswer": "D",
+   "explanation": "正解：D",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "会計変更と誤謬の訂正｜複合：在庫の誤りが2年続く",
+    "conceptBody": "【和訳】\nSutton社の期末在庫は、Year 1末で$15,000過大、Year 2末で$10,000過少でした。税金を無視すると、Year 2の純利益と、Year 2末の利益剰余金への影響はそれぞれいくらですか。",
+    "steps": "Year 2の利益：15,000 ＋ 10,000 ＝ 25,000 過少\n剰余金：Year 1の分は打ち消し済みなので 10,000 過少\nA：向きが逆です。期首在庫の過大と期末在庫の過少は、どちらも売上原価を増やします。\nB：2つの誤りを相殺しています。Year 2の利益には、同じ向きに効きます。\nC：2つの金額が逆です。剰余金に残るのはYear 2末の誤りだけです。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/accounting-changes-error/"
+   }
+  },
   {
    "id": "asset-group-relative-sales-value#1",
    "subject": "FAR",
@@ -297,6 +381,90 @@
     "steps": "統制を過信したので、統制リスクの過小評価です。\nA：実証手続で、重要な虚偽表示があると誤って判断するリスクです。\nB：統制を過小評価する逆の誤りです。\nD：実証手続で、重要な虚偽表示を見落とす側のリスクです。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-attribute-sampling/"
+   }
+  },
+  {
+   "id": "aud-cash-kiting#1",
+   "subject": "AUD",
+   "slug": "aud-cash-kiting",
+   "topic": "カイティングと現金の実証手続｜振替の判定",
+   "text": "Tyler Co.'s year-end is December 31. The auditor listed four transfers between Tyler's bank accounts. In each choice the dates are: disbursed per books / per bank; received per books / per bank. Which transfer most likely indicates kiting?",
+   "choiceA": "Jan. 3 / Jan. 4; Dec. 31 / Dec. 31",
+   "choiceB": "Dec. 31 / Jan. 2; Dec. 31 / Jan. 2",
+   "choiceC": "Jan. 2 / Jan. 4; Jan. 2 / Jan. 3",
+   "choiceD": "Dec. 30 / Jan. 3; Dec. 30 / Dec. 30",
+   "correctAnswer": "A",
+   "explanation": "正解：A",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "カイティングと現金の実証手続｜振替の判定",
+    "conceptBody": "【和訳】\nTyler社の決算日は12月31日です。監査人は、口座間の4件の振替を一覧にしました。各選択肢の日付は、帳簿の出金日／銀行の出金日、帳簿の入金日／銀行の入金日の順です。カイティングを示している可能性が最も高い振替はどれですか。",
+    "steps": "入金だけが当期に記録され、出金が翌期です。\nB：帳簿は両方12月、銀行は両方1月です。調整表に未達預金と未取付小切手が載れば適切です。\nC：出金も入金も翌年で、期末の残高に影響しません。\nD：帳簿は両方12月です。銀行の出金が翌年の分は、未取付小切手として調整します。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-cash-kiting/"
+   }
+  },
+  {
+   "id": "aud-cash-kiting#2",
+   "subject": "AUD",
+   "slug": "aud-cash-kiting",
+   "topic": "カイティングと現金の実証手続｜翌期の銀行明細",
+   "text": "An auditor asks the client's bank to send a statement covering the first eight business days after year-end directly to the auditor. What is the primary purpose of this procedure?",
+   "choiceA": "To verify reconciling items on the year-end bank reconciliation",
+   "choiceB": "To determine that the year-end cash balance is presented as a current asset",
+   "choiceC": "To confirm the client's loan balances and contingent liabilities with the bank",
+   "choiceD": "To test the operating effectiveness of controls over cash disbursements",
+   "correctAnswer": "A",
+   "explanation": "正解：A",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "カイティングと現金の実証手続｜翌期の銀行明細",
+    "conceptBody": "【和訳】\n監査人は、依頼人の銀行に、期末後の最初の8営業日分の明細を監査人へ直接送るよう依頼しました。この手続の主な目的は何ですか。",
+    "steps": "調整表の項目の裏づけです。\nB：表示区分は、契約条件や引き出しの制限を調べて判断します。\nC：借入などの情報は、銀行への確認状で照会します。期末後の明細の目的ではありません。\nD：統制の運用を確かめる手続ではなく、期末の残高を確かめる実証手続です。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-cash-kiting/"
+   }
+  },
+  {
+   "id": "aud-cash-kiting#3",
+   "subject": "AUD",
+   "slug": "aud-cash-kiting",
+   "topic": "カイティングと現金の実証手続｜未取付小切手の漏れ",
+   "text": "An auditor wants to detect checks that were written before year-end but omitted from the client's list of outstanding checks. Which of the following procedures would be most effective?",
+   "choiceA": "Compare checks dated on or before year-end that cleared with the cutoff statement to the list.",
+   "choiceB": "Send a confirmation to the bank asking for the balance at year-end.",
+   "choiceC": "Add the list of outstanding checks and agree the total to the bank reconciliation.",
+   "choiceD": "Trace each check on the list of outstanding checks to the cutoff bank statement.",
+   "correctAnswer": "A",
+   "explanation": "正解：A",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "カイティングと現金の実証手続｜未取付小切手の漏れ",
+    "conceptBody": "【和訳】\n監査人は、期末前に振り出したのに、依頼人の未取付小切手の一覧から漏れている小切手を見つけたいと考えています。最も有効な手続はどれですか。",
+    "steps": "漏れは、一覧の外（翌期の明細）から始めて探します。\nB：確認の残高には、まだ落ちていない小切手は反映されません。\nC：一覧の計算が合うかを見るだけで、漏れは分かりません。\nD：一覧にある小切手の実在性を確かめる向きです。漏れた小切手は選ばれません。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-cash-kiting/"
+   }
+  },
+  {
+   "id": "aud-cash-kiting#4",
+   "subject": "AUD",
+   "slug": "aud-cash-kiting",
+   "topic": "カイティングと現金の実証手続｜複合：調整表を直す",
+   "text": "Umber Co.'s year-end reconciliation shows a bank statement balance of $80,000, deposits in transit of $12,000, and outstanding checks of $20,000, agreeing to the book balance of $72,000. The cutoff statement shows an additional $5,000 check dated December 29 that was not on the list. What is the correct adjusted bank balance, and what does it indicate?",
+   "choiceA": "$67,000; recorded cash is overstated by $5,000",
+   "choiceB": "$77,000; cash is understated by $5,000",
+   "choiceC": "$72,000; no adjustment is needed",
+   "choiceD": "$62,000; recorded cash is overstated by $10,000",
+   "correctAnswer": "A",
+   "explanation": "正解：A",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "カイティングと現金の実証手続｜複合：調整表を直す",
+    "conceptBody": "【和訳】\nUmber社の期末の調整表は、銀行残高$80,000、未達預金$12,000、未取付小切手$20,000で、帳簿残高$72,000と一致しています。翌期の明細には、一覧にない12月29日付の$5,000の小切手がありました。正しい調整後の銀行残高と、それが示すことは何ですか。",
+    "steps": "80,000 ＋ 12,000 − (20,000 ＋ 5,000) ＝ 67,000。帳簿の 72,000 との差は 5,000 です。帳簿も一致していたので、支払いの記録漏れなど原因を調べます。\nB：漏れた小切手を足しています。未取付小切手は銀行残高から引きます。\nC：一覧にない小切手も、期末には未取付でした。反映が必要です。\nD：漏れた小切手を2回引いています。引くのは1回です。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-cash-kiting/"
    }
   },
   {
@@ -804,6 +972,90 @@
    }
   },
   {
+   "id": "aud-revenue-purchase-cycles#1",
+   "subject": "AUD",
+   "slug": "aud-revenue-purchase-cycles",
+   "topic": "売上・購買サイクルの統制｜職務分掌",
+   "text": "Tilden Co. sells on credit and receives customer checks by mail. To strengthen internal control, which of the following duties should NOT be performed by the accounts receivable clerk who posts payments to the subsidiary ledger?",
+   "choiceA": "Posting sales invoices to the customers' accounts",
+   "choiceB": "Updating customer balances for approved sales returns",
+   "choiceC": "Comparing remittance advices with the posted amounts",
+   "choiceD": "Depositing the customers' checks at the bank",
+   "correctAnswer": "D",
+   "explanation": "正解：D",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "売上・購買サイクルの統制｜職務分掌",
+    "conceptBody": "【和訳】\nTilden社は掛けで販売し、顧客の小切手は郵送で受け取ります。内部統制を強くするため、入金を補助元帳に記帳する売掛金担当者が行うべきでない業務はどれですか。",
+    "steps": "記録する人が現金や小切手を扱うと、custody と recordkeeping の兼務になります。\nA：請求書から顧客の勘定へ記帳するのは、担当者の記録の仕事です。\nB：承認された返品の記帳は記録の仕事です。承認は別の部門が行っています。\nC：送金通知書との照合は記録の作業の一部です。小切手には触れません。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-revenue-purchase-cycles/"
+   }
+  },
+  {
+   "id": "aud-revenue-purchase-cycles#2",
+   "subject": "AUD",
+   "slug": "aud-revenue-purchase-cycles",
+   "topic": "売上・購買サイクルの統制｜架空の売上",
+   "text": "An auditor of Upton Co. suspects that some sales recorded in the sales journal never took place. Which of the following tests of controls would be most effective in addressing this concern?",
+   "choiceA": "Select shipping documents and trace them to entries in the sales journal.",
+   "choiceB": "Select approved sales orders and trace them to the related shipping documents.",
+   "choiceC": "Account for the numerical sequence of prenumbered shipping documents.",
+   "choiceD": "Select entries from the sales journal and vouch them to shipping documents and customer orders.",
+   "correctAnswer": "D",
+   "explanation": "正解：D",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "売上・購買サイクルの統制｜架空の売上",
+    "conceptBody": "【和訳】\nUpton社の監査人は、売上仕訳帳に記録された売上の一部が実際には起きていないのではないかと疑っています。この心配に対応する統制テストとして最も有効なのはどれですか。",
+    "steps": "occurrence の心配は、仕訳帳から書類へ戻ります。\nA：出荷書類から始めると、書類のない架空の売上は選ばれません。漏れを探す向きです。\nB：受けた注文が出荷されたかを確かめる手続で、架空の記録は調べられません。\nC：連番の抜けは、記録されていない出荷を探す手がかりです。架空の記録の裏づけにはなりません。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-revenue-purchase-cycles/"
+   }
+  },
+  {
+   "id": "aud-revenue-purchase-cycles#3",
+   "subject": "AUD",
+   "slug": "aud-revenue-purchase-cycles",
+   "topic": "売上・購買サイクルの統制｜二重払い",
+   "text": "Vernon Co. wants to reduce the risk that the same vendor invoice is paid twice. Which of the following controls would be most effective for this purpose?",
+   "choiceA": "The purchasing department issues prenumbered purchase orders.",
+   "choiceB": "The receiving department receives a copy of the purchase order without quantities.",
+   "choiceC": "The check signer cancels the supporting documents when the check is signed.",
+   "choiceD": "The accounts payable clerk mails the signed checks to vendors.",
+   "correctAnswer": "C",
+   "explanation": "正解：C",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "売上・購買サイクルの統制｜二重払い",
+    "conceptBody": "【和訳】\nVernon社は、同じ仕入先の請求書を2回支払うリスクを減らしたいと考えています。この目的に最も有効な統制はどれですか。",
+    "steps": "署名する人が、書類一式に PAID の印を付けます。\nA：注文の抜けや無断の発注を管理する統制です。同じ書類の使い回しは止められません。\nB：納品数量を正しく数えるための統制で、支払の重複は防げません。\nD：記録する人が小切手を扱うことになり、むしろ弱点です。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-revenue-purchase-cycles/"
+   }
+  },
+  {
+   "id": "aud-revenue-purchase-cycles#4",
+   "subject": "AUD",
+   "slug": "aud-revenue-purchase-cycles",
+   "topic": "売上・購買サイクルの統制｜複合：受領と照合",
+   "text": "At Walden Co., the receiving department's copy of the purchase order shows the quantities ordered, and accounts payable records vendor invoices without comparing them with receiving reports. Which combination of risk and test of controls is most appropriate?",
+   "choiceA": "Walden may pay an invoice twice; observe the receiving department counting goods.",
+   "choiceB": "Goods received may go unrecorded; vouch recorded payables to purchase orders.",
+   "choiceC": "Walden may pay for goods not received; inspect voucher packages for evidence of matching with receiving reports.",
+   "choiceD": "Purchases may be made without approval; trace receiving reports to the purchase journal.",
+   "correctAnswer": "C",
+   "explanation": "正解：C",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "売上・購買サイクルの統制｜複合：受領と照合",
+    "conceptBody": "【和訳】\nWalden社では、受領部門に渡る注文書の写しに発注数量が書かれ、買掛金担当は受領報告書と比べずに仕入先の請求書を記帳しています。リスクと統制テストの組み合わせとして最も適切なのはどれですか。",
+    "steps": "受領数量が当てにならず、照合もないので、届いていない商品を支払うおそれがあります。\nA：二重払いの統制は書類の消し込みです。数える様子の観察では確かめられません。\nB：心配なのは受け取っていない分の支払いです。注文書は、商品が届いた証拠になりません。\nD：承認の有無は注文書の承認を調べます。受領書から仕訳帳への追跡は漏れのテストです。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-revenue-purchase-cycles/"
+   }
+  },
+  {
    "id": "aud-review-compilation#1",
    "subject": "AUD",
    "slug": "aud-review-compilation",
@@ -1284,6 +1536,90 @@
     "steps": "100,000 ＋ 20,000 − 2,000 − 9,000 ＋ 3,000 ＝ 112,000（論点3）\nA：プレミアムと持分法を調整していない\nC：受け取った配当を足していない\nD：プレミアムの償却を足している",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/cash-flow-indirect/"
+   }
+  },
+  {
+   "id": "consolidation-intercompany#1",
+   "subject": "FAR",
+   "slug": "consolidation-intercompany",
+   "topic": "連結の内部取引消去｜原価に対する利益率",
+   "text": "During Year 1, Ames Co. sold merchandise to its wholly owned subsidiary for $150,000 at a markup of 25% on cost. At year-end, the subsidiary's inventory included $40,000 of this merchandise. In the consolidation worksheet, by what amounts should cost of goods sold and inventory be reduced?",
+   "choiceA": "COGS $142,000; inventory $8,000",
+   "choiceB": "COGS $150,000; inventory $8,000",
+   "choiceC": "COGS $140,000; inventory $10,000",
+   "choiceD": "COGS $158,000; inventory $8,000",
+   "correctAnswer": "A",
+   "explanation": "正解：A",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "連結の内部取引消去｜原価に対する利益率",
+    "conceptBody": "【和訳】\nYear 1 に Ames社は、100%子会社に商品を原価の25%増しで$150,000販売しました。期末の子会社の在庫には、この商品が$40,000含まれています。連結精算表で、売上原価と在庫をいくら減らしますか。",
+    "steps": "利益：40,000 × 25 ÷ 125 ＝ 8,000\n売上原価の減少：150,000 − 8,000 ＝ 142,000\nB：在庫の利益は合っていますが、内部売上の消去で入れた $150,000 から、残った利益 $8,000 を戻していません。\nC：$40,000 に原価に対する25%をそのまま掛けて、利益を $10,000 にしています。\nD：残った利益 $8,000 を足しています。2本目の仕訳は売上原価を増やすので、引きます。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/consolidation-intercompany/"
+   }
+  },
+  {
+   "id": "consolidation-intercompany#2",
+   "subject": "FAR",
+   "slug": "consolidation-intercompany",
+   "topic": "連結の内部取引消去｜2年目の固定資産",
+   "text": "On January 1, Year 1, Boyd Co. sold equipment with a carrying amount of $80,000 to its wholly owned subsidiary for $104,000. The equipment had a remaining life of four years with no salvage value, and straight-line depreciation is used. In the Year 2 consolidation worksheet, by what amount should beginning retained earnings be reduced?",
+   "choiceA": "$24,000",
+   "choiceB": "$18,000",
+   "choiceC": "$12,000",
+   "choiceD": "$6,000",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "連結の内部取引消去｜2年目の固定資産",
+    "conceptBody": "【和訳】\nYear 1 の1月1日、Boyd社は帳簿価額$80,000の設備を、100%子会社に$104,000で売却しました。残りの耐用年数は4年、残存価額0、定額法です。Year 2 の連結精算表で、期首の利益剰余金をいくら減らしますか。",
+    "steps": "売却益：104,000 − 80,000 ＝ 24,000\n超過償却費：24,000 ÷ 4 ＝ 6,000\n期首の調整：24,000 − 6,000 ＝ 18,000\nA：当初の売却益の全額です。Year 1 の超過償却費 $6,000 の分は、すでに実現しています。\nC：Year 2 の末に残る未実現利益です。聞かれているのは期首の調整です。\nD：1年分の超過償却費です。期首の剰余金の調整額ではありません。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/consolidation-intercompany/"
+   }
+  },
+  {
+   "id": "consolidation-intercompany#3",
+   "subject": "FAR",
+   "slug": "consolidation-intercompany",
+   "topic": "連結の内部取引消去｜社債の取得",
+   "text": "Crane Co.'s wholly owned subsidiary has bonds payable with a face amount of $500,000 and a carrying amount of $490,000. On December 31, Crane purchased all of these bonds from unrelated investors for $515,000. What gain or loss on extinguishment should be reported in the consolidated income statement?",
+   "choiceA": "$25,000 loss",
+   "choiceB": "$15,000 loss",
+   "choiceC": "$25,000 gain",
+   "choiceD": "$10,000 loss",
+   "correctAnswer": "A",
+   "explanation": "正解：A",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "連結の内部取引消去｜社債の取得",
+    "conceptBody": "【和訳】\nCrane社の100%子会社には、額面$500,000、帳簿価額$490,000の社債があります。12月31日、Crane社はこの社債のすべてを、関係のない投資家から$515,000で取得しました。連結損益計算書に計上する償還損益はいくらですか。",
+    "steps": "515,000 − 490,000 ＝ 25,000 の損失\nB：取得価格を額面 $500,000 と比べています。比べるのは帳簿価額です。\nC：金額は合っていますが、負債の帳簿価額より高く払ったので、利益ではなく損失です。\nD：額面と帳簿価額の差（未償却の割引）だけです。取得価格を使っていません。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/consolidation-intercompany/"
+   }
+  },
+  {
+   "id": "consolidation-intercompany#4",
+   "subject": "FAR",
+   "slug": "consolidation-intercompany",
+   "topic": "連結の内部取引消去｜複合：upstreamと非支配持分",
+   "text": "Doyle Co. owns 75% of a subsidiary. During the year, the subsidiary sold merchandise to Doyle for $60,000 at a gross profit of 30% on sales, and Doyle still holds $20,000 of it at year-end. The subsidiary's reported net income is $100,000. If the elimination is allocated proportionately and there are no other adjustments, what is the net income attributable to the noncontrolling interest?",
+   "choiceA": "$23,500",
+   "choiceB": "$26,500",
+   "choiceC": "$25,000",
+   "choiceD": "$20,500",
+   "correctAnswer": "A",
+   "explanation": "正解：A",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "連結の内部取引消去｜複合：upstreamと非支配持分",
+    "conceptBody": "【和訳】\nDoyle社は子会社の75%を保有しています。当年、子会社はDoyle社に商品を$60,000（売上に対する総利益率30%）で販売し、期末にDoyle社は$20,000分を保有しています。子会社の当期純利益は$100,000です。消去額を持分比率で配分し、ほかに調整がない場合、非支配持分に帰属する当期純利益はいくらですか。",
+    "steps": "未実現利益：20,000 × 30% ＝ 6,000\n非支配持分の利益：(100,000 − 6,000) × 25% ＝ 23,500\nB：未実現利益の25%を足しています。実現していない利益は引きます。\nC：子会社の利益に25%を掛けただけです。upstreamの未実現利益を引いていません。\nD：内部販売の利益の全額 $18,000 を引いています。引くのは在庫に残る $6,000 だけです。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/consolidation-intercompany/"
    }
   },
   {

@@ -1,0 +1,550 @@
+{
+  "version": 2,
+  "rich": true,
+  "subject": "AUD",
+  "knowledge": {
+    "aud_text": "AUD論点まとめ.md 9-1〜9-3",
+    "asc": "AU-C 330・AU-C 505（非公開会社の財務諸表監査）",
+    "updated": "2026-12-27",
+    "sources": [
+      "AICPA AU-C 330 Performing Audit Procedures in Response to Assessed Risks",
+      "AICPA AU-C 505 External Confirmations",
+      "AICPA Standard Form to Confirm Account Balance Information with Financial Institutions",
+      "https://www.thomsonreuters.com/en-us/help/checkpoint-tools/nonpublic-companies/interbank_transfer_cutoff"
+    ],
+    "calc_checks": [
+      [
+        "200000+100000",
+        300000
+      ],
+      [
+        "300000-60000",
+        240000
+      ],
+      [
+        "80000+12000-20000",
+        72000
+      ],
+      [
+        "80000+12000-20000-5000",
+        67000
+      ],
+      [
+        "72000-67000",
+        5000
+      ]
+    ]
+  },
+  "post": {
+    "name": "カイティングと現金の実証手続",
+    "headline": "2つの銀行の残高は帳簿とぴったり一致。それでも$60,000足りないのはなぜ？",
+    "story": "Sloan社の担当者は、12月31日に自社のB銀行からA銀行へ小切手を1枚入れました。調整表も残高確認も合っています。4つの日付を並べると、隠した跡が見えます。",
+    "highlights": [
+      "棒グラフで、銀行の合計$300,000と実際の$240,000の差を見る",
+      "帳簿の出金・銀行の出金・帳簿の入金・銀行の入金のうち、年をまたいで食い違うのは？",
+      "翌期の銀行明細が、会社を通さず監査人へ直接届く必要がある理由"
+    ],
+    "start": "「全体図」の棒グラフ"
+  },
+  "meta": {
+    "page_title": "【復習シート】現金の実証手続：銀行間振替表とカイティング",
+    "badge": "AUD 復習シート｜AU-C 330・505（非公開会社の財務諸表監査）",
+    "h1_html": "現金の実証手続：4つの日付で、二重に数えた現金を見つける",
+    "lead_html": "着服を隠した会社の例で、銀行勘定調整表、残高確認、翌期の銀行明細、銀行間振替表の役割を復習します。"
+  },
+  "sections": [
+    {
+      "id": "map",
+      "nav": "全体図",
+      "title_html": "全体図：同じお金が、2つの銀行に数えられる",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">銀行間で小切手を移すと、入金した銀行の残高はすぐ増え、支払う銀行の残高は小切手が回ってくるまで減りません。この時間差（float）の間は、<b>同じお金が2つの口座にあるように見えます</b>。<b>kiting</b> は、これを使って現金の不足を隠したり、残高を多く見せたりする不正です。</p>"
+        },
+        {
+          "type": "facts",
+          "title_html": "例：Sloan社（決算日は12/31）",
+          "items": [
+            "帳簿の残高は、A銀行 $200,000、B銀行 $100,000",
+            "担当者がA銀行から $60,000 を着服し、帳簿には出金を記録していない（A銀行の実際の残高は $140,000）",
+            "12/31、担当者はB銀行の小切手 $60,000 をA銀行に入金した",
+            "帳簿への記録は1/4、B銀行で小切手が落ちたのは1/5"
+          ]
+        },
+        {
+          "type": "colbars",
+          "title": "12/31の現金は、いくらに見えるか",
+          "legend": [
+            [
+              "navy",
+              "本当にある現金"
+            ],
+            [
+              "ng",
+              "二重に数えた金額"
+            ]
+          ],
+          "cols": [
+            {
+              "top": "300,000",
+              "parts": [
+                {
+                  "v": 300,
+                  "tone": "navy"
+                }
+              ],
+              "head": "帳簿",
+              "body_html": "A 200,000<br>B 100,000"
+            },
+            {
+              "top": "300,000",
+              "parts": [
+                {
+                  "v": 240,
+                  "tone": "navy",
+                  "text": "240,000"
+                },
+                {
+                  "v": 60,
+                  "tone": "ng",
+                  "text": "60,000"
+                }
+              ],
+              "head": "銀行の残高",
+              "body_html": "A 200,000<br>B 100,000"
+            },
+            {
+              "top": "240,000",
+              "parts": [
+                {
+                  "v": 240,
+                  "tone": "navy",
+                  "text": "240,000"
+                }
+              ],
+              "head": "本当の現金",
+              "body_html": "小切手が落ちた後"
+            }
+          ]
+        },
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">A銀行は入金を反映して200,000、B銀行は支払いがまだなので100,000です。どちらも帳簿と一致するので、銀行勘定調整表にも残高確認にも差が出ません。本当の現金は 300,000 − 60,000 ＝ <b>$240,000</b> です。</p>"
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "date": "12/31",
+              "label_html": "A銀行に入金される<br>（帳簿の記録なし）",
+              "tone": "ng"
+            },
+            {
+              "date": "1/4",
+              "label_html": "帳簿に振替を記録"
+            },
+            {
+              "date": "1/5",
+              "label_html": "B銀行から出金される"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "judge",
+      "nav": "4つの資料",
+      "title_html": "現金の実証手続で使う4つの資料",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">現金は盗まれやすいので、主に<b>実在性</b>（existence）を確かめます。資料ごとに、分かることと分からないことが違います。</p>"
+        },
+        {
+          "type": "table",
+          "head": [
+            "資料",
+            "だれが作り、どう届くか",
+            "分かること"
+          ],
+          "rows": [
+            [
+              "銀行残高確認<br><span class='en'>bank confirmation</span>",
+              "銀行が回答し、監査人へ直接届く",
+              "期末の預金残高、借入などの情報"
+            ],
+            [
+              "銀行勘定調整表<br><span class='en'>bank reconciliation</span>",
+              "会社が作り、監査人が検証する",
+              "銀行と帳簿の差の内訳"
+            ],
+            [
+              "翌期の銀行明細<br><span class='en'>cutoff bank statement</span>",
+              "期末後の数営業日分が、銀行から監査人へ直接届く",
+              "未取付小切手と未達預金が本当か"
+            ],
+            [
+              "銀行間振替表<br><span class='en'>bank transfer schedule</span>",
+              "監査人が、期末前後の振替を一覧にする",
+              "振替の4つの日付が、同じ期にそろっているか"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "html": "残高確認には、監査人が回答の送り返し先を自分にして送ります。会社の担当者を経由すると、内容を書き換えられる可能性があります。"
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "nav": "問題文の読み方",
+      "title_html": "問題文のどこを使うか",
+      "lead_html": "振替の心配を、英語の問題文にしたものです。",
+      "blocks": [
+        {
+          "type": "read",
+          "stem": "<mark class=\"k1\">To detect kiting</mark>, an auditor would most likely prepare <mark class=\"k2\">a schedule of transfers between the client's bank accounts</mark> for <mark class=\"k3\">a few days before and after year-end</mark> and compare <mark class=\"k4\">the dates recorded in the books with the dates on the bank statements</mark>.",
+          "ja_html": "カイティングを見つけるため、監査人は、期末の前後数日間について、会社の銀行口座間の振替の一覧を作り、帳簿に記録された日と銀行明細の日を比べる可能性が最も高いです。",
+          "keys": [
+            [
+              1,
+              "To detect kiting",
+              "心配しているのは現金の二重計上です。振替表を選ぶ合図です。"
+            ],
+            [
+              2,
+              "a schedule of transfers between the client's bank accounts",
+              "bank transfer schedule のことです。1社の中の口座間の移動を調べます。"
+            ],
+            [
+              3,
+              "a few days before and after year-end",
+              "時間差が残高に影響するのは、期末をまたぐ振替です。"
+            ],
+            [
+              4,
+              "the dates recorded in the books with the dates on the bank statements",
+              "出金と入金の2つを、帳簿と銀行の2つで見るので、日付は4つです。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "je",
+      "nav": "振替表",
+      "title_html": "銀行間振替表の読み方",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">判定の基準は1つです。<b>お金が、期末の時点でちょうど1回数えられているか</b>。まず帳簿の出金と入金の年度がそろっているかを見て、次に銀行の日付を見ます。</p>"
+        },
+        {
+          "type": "html",
+          "html": "<table class=\"years\"><thead><tr><th>振替</th><th>帳簿の<br>出金</th><th>銀行の<br>出金</th><th>帳簿の<br>入金</th><th>銀行の<br>入金</th></tr></thead><tbody><tr><td>① 30,000</td><td>12/29</td><td>1/3</td><td>12/29</td><td>12/31</td></tr><tr class=hi><td>② 60,000</td><td>1/4</td><td>1/5</td><td>1/4</td><td>12/31</td></tr><tr class=hi><td>③ 45,000</td><td>1/2</td><td>1/5</td><td>12/31</td><td>1/2</td></tr><tr><td>④ 20,000</td><td>12/30</td><td>1/4</td><td>1/3</td><td>1/4</td></tr></tbody></table>"
+        },
+        {
+          "type": "table",
+          "head": [
+            "振替",
+            "判定"
+          ],
+          "rows": [
+            [
+              "①",
+              "適切です。帳簿は両方とも12月。銀行で出金が翌年なので、調整表に未取付小切手として載れば合います。"
+            ],
+            [
+              "②",
+              "銀行の入金だけが12月です。帳簿はまだ振替がないのに、A銀行の残高には含まれます。Sloan社の隠し方です。"
+            ],
+            [
+              "③",
+              "帳簿の入金が12月、出金が1月です。帳簿の現金が二重になり、残高を多く見せています。"
+            ],
+            [
+              "④",
+              "帳簿の出金が12月、入金が1月です。現金がどちらの帳簿にもなく、少なく表示されます。入金を12月に記録して調整表に未達預金として載せます。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "points",
+      "nav": "差がつく論点",
+      "title_html": "差がつく論点",
+      "blocks": [
+        {
+          "type": "point",
+          "no": "論点1",
+          "title_html": "出金と入金の「帳簿の日付」を先にそろえる",
+          "rule_html": "同じ振替の帳簿上の出金と入金が、<b>同じ期</b>に記録されていなければ、残高がずれます。入金だけが当期なら過大、出金だけが当期なら過小です。",
+          "calc_html": "③：入金12/31、出金1/2 → 45,000 が過大<br>④：出金12/30、入金1/3 → 20,000 が過小",
+          "miss_html": "銀行の日付だけを見て、どれも時間差だから問題ないと判断します。"
+        },
+        {
+          "type": "point",
+          "no": "論点2",
+          "title_html": "帳簿が合っていても、銀行の日付が早ければ疑う",
+          "rule_html": "帳簿の出金と入金がどちらも翌年でも、<b>銀行の入金が年内</b>なら、その入金は期末の銀行残高に含まれています。帳簿と一致していても、別の不足を埋めている可能性があります。",
+          "calc_html": "②：銀行入金12/31、帳簿は1/4 → 銀行残高は 60,000 多い",
+          "miss_html": "帳簿の2つの日付がそろっているので、適切だと判断します。"
+        },
+        {
+          "type": "point",
+          "no": "論点3",
+          "title_html": "翌期の明細は、調整表の項目を裏づける",
+          "rule_html": "調整表の<b>未取付小切手</b>と<b>未達預金</b>は会社の申告です。期末後の明細で、小切手がいつ付けで振り出され、いつ落ちたか、預金がすぐ反映されたかを確かめます。明細に含まれる<b>期末以前の日付の小切手</b>が一覧になければ、記載漏れです。",
+          "calc_html": "12/29付の小切手が翌期の明細にあるのに、未取付の一覧にない → 現金が過大",
+          "miss_html": "会社が作った翌期の一覧や、後で会社が取り寄せた明細を見て済ませます。監査人に直接届くことが大切です。"
+        },
+        {
+          "type": "point",
+          "no": "論点4",
+          "title_html": "残高確認だけでは kiting は見つからない",
+          "rule_html": "残高確認が確かめるのは、<b>その日の銀行の残高</b>です。時間差で二重になった残高は、銀行から見れば正しいので、回答は一致します。振替表と翌期の明細を合わせて見ます。",
+          "calc_html": "Sloan社の回答：A 200,000、B 100,000 → どちらも帳簿と一致",
+          "miss_html": "確認状が一致したので、現金の実在性は確かめられたと結論づけます。"
+        },
+        {
+          "type": "point",
+          "no": "論点5",
+          "title_html": "期中の記録漏れは proof of cash で調べる",
+          "rule_html": "<b>proof of cash</b> は、期首残高、期中の入金、出金、期末残高の4つについて、帳簿と銀行を合わせる表です。統制が弱いときに、残高だけでは見えない入出金の差を調べます。帳簿にも銀行にも現れない着服（受け取った現金を預けずに持ち去るなど）は、これでも見つかりません。",
+          "calc_html": "帳簿の入金合計と、銀行の預金合計が、未達預金を調整しても合わない → 原因を調べる",
+          "miss_html": "期末残高が合っていれば、期中の入出金も正しいと考えます。"
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "nav": "引っかけ",
+      "title_html": "引っかけ一覧：この言葉を見たら確認",
+      "blocks": [
+        {
+          "type": "traps",
+          "rows": [
+            [
+              "kiting",
+              "銀行間振替表を選ぶ",
+              "残高確認だけを選ぶ"
+            ],
+            [
+              "lapping",
+              "売掛金の消し込みの話",
+              "kitingと同じ手続にする"
+            ],
+            [
+              "cutoff bank statement",
+              "銀行から監査人へ直接届く",
+              "会社経由で受け取る"
+            ],
+            [
+              "outstanding checks",
+              "翌期の明細で振出日と決済日を確認",
+              "会社の一覧の合計だけ確認"
+            ],
+            [
+              "deposits in transit",
+              "翌期の早い日に入金されているか",
+              "調整表に載っていれば足りる"
+            ],
+            [
+              "receipt recorded Dec. 31, disbursement Jan. 2",
+              "現金が二重。過大表示",
+              "時間差なので適切"
+            ],
+            [
+              "agrees with the bank confirmation",
+              "時間差の二重計上は残る",
+              "現金は正しいと結論"
+            ],
+            [
+              "completeness of cash receipts",
+              "送金通知書から帳簿へ",
+              "帳簿から送金通知書へ"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc",
+      "nav": "確認問題",
+      "title_html": "確認問題（初見の場面）",
+      "lead_html": "選択肢を押すと、その答えが合っているか、どこで間違えたかが出ます。",
+      "blocks": [
+        {
+          "type": "mcq",
+          "label": "問題1｜振替の判定",
+          "ok": 1,
+          "stem": "Tyler Co.'s year-end is December 31. The auditor listed four transfers between Tyler's bank accounts. In each choice the dates are: disbursed per books / per bank; received per books / per bank. Which transfer most likely indicates kiting?",
+          "choices": [
+            "A. Dec. 31 / Jan. 2; Dec. 31 / Jan. 2",
+            "B. Jan. 3 / Jan. 4; Dec. 31 / Dec. 31",
+            "C. Dec. 30 / Jan. 3; Dec. 30 / Dec. 30",
+            "D. Jan. 2 / Jan. 4; Jan. 2 / Jan. 3"
+          ],
+          "ja_html": "Tyler社の決算日は12月31日です。監査人は、口座間の4件の振替を一覧にしました。各選択肢の日付は、帳簿の出金日／銀行の出金日、帳簿の入金日／銀行の入金日の順です。カイティングを示している可能性が最も高い振替はどれですか。",
+          "why": [
+            "帳簿は両方12月、銀行は両方1月です。調整表に未達預金と未取付小切手が載れば適切です。",
+            "正解です。入金は帳簿も銀行も12月なのに、出金はどちらも1月です。現金が二重に数えられます。",
+            "帳簿は両方12月です。銀行の出金が翌年の分は、未取付小切手として調整します。",
+            "出金も入金も翌年で、期末の残高に影響しません。"
+          ],
+          "answer_html": "<b>正解：B</b><br>入金だけが当期に記録され、出金が翌期です。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題2｜翌期の銀行明細",
+          "ok": 3,
+          "stem": "An auditor asks the client's bank to send a statement covering the first eight business days after year-end directly to the auditor. What is the primary purpose of this procedure?",
+          "choices": [
+            "A. To confirm the client's loan balances and contingent liabilities with the bank",
+            "B. To test the operating effectiveness of controls over cash disbursements",
+            "C. To determine that the year-end cash balance is presented as a current asset",
+            "D. To verify reconciling items on the year-end bank reconciliation"
+          ],
+          "ja_html": "監査人は、依頼人の銀行に、期末後の最初の8営業日分の明細を監査人へ直接送るよう依頼しました。この手続の主な目的は何ですか。",
+          "why": [
+            "借入などの情報は、銀行への確認状で照会します。期末後の明細の目的ではありません。",
+            "統制の運用を確かめる手続ではなく、期末の残高を確かめる実証手続です。",
+            "表示区分は、契約条件や引き出しの制限を調べて判断します。",
+            "正解です。未取付小切手や未達預金が本当にあったかを確かめます。"
+          ],
+          "answer_html": "<b>正解：D</b><br>調整表の項目の裏づけです。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題3｜未取付小切手の漏れ",
+          "ok": 0,
+          "stem": "An auditor wants to detect checks that were written before year-end but omitted from the client's list of outstanding checks. Which of the following procedures would be most effective?",
+          "choices": [
+            "A. Compare checks dated on or before year-end that cleared with the cutoff statement to the list.",
+            "B. Trace each check on the list of outstanding checks to the cutoff bank statement.",
+            "C. Send a confirmation to the bank asking for the balance at year-end.",
+            "D. Add the list of outstanding checks and agree the total to the bank reconciliation."
+          ],
+          "ja_html": "監査人は、期末前に振り出したのに、依頼人の未取付小切手の一覧から漏れている小切手を見つけたいと考えています。最も有効な手続はどれですか。",
+          "why": [
+            "正解です。翌期の明細で落ちた期末以前の小切手から、一覧へ突き合わせます。",
+            "一覧にある小切手の実在性を確かめる向きです。漏れた小切手は選ばれません。",
+            "確認の残高には、まだ落ちていない小切手は反映されません。",
+            "一覧の計算が合うかを見るだけで、漏れは分かりません。"
+          ],
+          "answer_html": "<b>正解：A</b><br>漏れは、一覧の外（翌期の明細）から始めて探します。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題4｜複合：調整表を直す",
+          "ok": 2,
+          "stem": "Umber Co.'s year-end reconciliation shows a bank statement balance of $80,000, deposits in transit of $12,000, and outstanding checks of $20,000, agreeing to the book balance of $72,000. The cutoff statement shows an additional $5,000 check dated December 29 that was not on the list. What is the correct adjusted bank balance, and what does it indicate?",
+          "choices": [
+            "A. $77,000; cash is understated by $5,000",
+            "B. $72,000; no adjustment is needed",
+            "C. $67,000; recorded cash is overstated by $5,000",
+            "D. $62,000; recorded cash is overstated by $10,000"
+          ],
+          "ja_html": "Umber社の期末の調整表は、銀行残高$80,000、未達預金$12,000、未取付小切手$20,000で、帳簿残高$72,000と一致しています。翌期の明細には、一覧にない12月29日付の$5,000の小切手がありました。正しい調整後の銀行残高と、それが示すことは何ですか。",
+          "why": [
+            "漏れた小切手を足しています。未取付小切手は銀行残高から引きます。",
+            "一覧にない小切手も、期末には未取付でした。反映が必要です。",
+            "正解です。80,000 ＋ 12,000 − 25,000 で、帳簿は 5,000 多くなっています。",
+            "漏れた小切手を2回引いています。引くのは1回です。"
+          ],
+          "answer_html": "<b>正解：C</b><br>80,000 ＋ 12,000 − (20,000 ＋ 5,000) ＝ <b>67,000</b>。帳簿の 72,000 との差は 5,000 です。帳簿も一致していたので、支払いの記録漏れなど原因を調べます。"
+        },
+        {
+          "type": "tbs",
+          "label": "問題5｜TBS形式：振替表の判定",
+          "select": true,
+          "value_head": "判定",
+          "intro_html": "Vance社の決算日は12/31です。日付の順は、帳簿の出金／銀行の出金、帳簿の入金／銀行の入金です。12/31時点の判定を選んでください。<br>振替101：12/30／1/4、12/30／1/3<br>振替102：1/3／1/5、12/31／1/2<br>振替103：12/31／1/4、1/2／1/2<br>振替104：1/4／1/5、1/4／12/31",
+          "rows": [
+            {
+              "label": "振替101",
+              "options": [
+                "適切な振替",
+                "現金が過大",
+                "現金が過小"
+              ],
+              "ans": "適切な振替",
+              "wrong": {
+                "現金が過大": "帳簿は両方とも12月です。銀行の日付の遅れは、調整表で説明できます。",
+                "現金が過小": "入金も12月に帳簿へ記録されています。"
+              }
+            },
+            {
+              "label": "振替102",
+              "options": [
+                "適切な振替",
+                "現金が過大",
+                "現金が過小"
+              ],
+              "ans": "現金が過大",
+              "wrong": {
+                "適切な振替": "帳簿の入金が12月、出金が1月で、同じお金が両方の帳簿にあります。",
+                "現金が過小": "逆です。支払う口座からはまだ引かれていません。"
+              }
+            },
+            {
+              "label": "振替103",
+              "options": [
+                "適切な振替",
+                "現金が過大",
+                "現金が過小"
+              ],
+              "ans": "現金が過小",
+              "wrong": {
+                "適切な振替": "出金は12月に記録したのに、入金が1月です。",
+                "現金が過大": "逆です。出金だけが先に記録されています。"
+              }
+            },
+            {
+              "label": "振替104",
+              "options": [
+                "適切な振替",
+                "現金が過大",
+                "現金が過小"
+              ],
+              "ans": "現金が過大",
+              "wrong": {
+                "適切な振替": "帳簿がそろっていても、銀行の入金が年内なので、銀行残高に含まれます。",
+                "現金が過小": "銀行の残高には、入金が含まれ、出金はまだ引かれていません。"
+              }
+            }
+          ],
+          "explain_html": "101：帳簿は両方12月で<b>適切</b><br>102：帳簿の入金だけが当期で<b>過大</b><br>103：帳簿の出金だけが当期で<b>過小</b><br>104：銀行の入金だけが当期で、銀行残高が<b>過大</b>"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "nav": "チェック",
+      "title_html": "最後に、何も見ずに説明してみてください",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"whyq\">1. 残高確認が一致しても、kiting が隠れていることがあるのはなぜですか。</p><p class=\"whyq\">2. 翌期の銀行明細を、銀行から監査人へ直接送ってもらうのはなぜですか。</p><p class=\"whyq\">3. 振替表で、出金と入金の日付を帳簿と銀行の両方で見るのはなぜですか。</p><details><summary>答えの例を見る</summary><div class=\"body\">1. 時間差の間は、銀行の残高そのものが二重になっていて、回答は銀行の記録どおりだからです。<br>2. 会社の担当者が書き換えたり、都合の悪い小切手を抜いたりするのを防ぐためです。<br>3. 帳簿の日付のずれは帳簿の残高に、銀行の日付の早さは銀行の残高に、別々に影響するからです。</div></details>"
+        },
+        {
+          "type": "html",
+          "html": "<p class=\"body-text mt-5\"><b>できるようになったこと</b></p>"
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "kitingの仕組みを時間差で説明できる",
+            "4つの日付から過大・過小・適切を判定できる",
+            "4つの資料の届き方と分かることを言える",
+            "未取付小切手の漏れを探す向きを選べる",
+            "lappingとkitingを区別できる"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,684 @@
+{
+  "version": 2,
+  "rich": true,
+  "subject": "FAR",
+  "knowledge": {
+    "far_text": "FAR追加録画ナレッジ詳細版 Ch14（Unit 14-6〜14-12）",
+    "asc": "ASC 810-10-45",
+    "updated": "2026-12-27",
+    "sources": [
+      "ASC 810-10-45-1（グループ内の残高・取引・利益の消去）",
+      "ASC 810-10-45-18（消去額は非支配持分の有無で変わらない。親と非支配持分への配分は可）",
+      "ASC 470-50-40-2（社債の償還損益＝取得価格と帳簿価額の差）",
+      "https://dart.deloitte.com/USDART/home/codification/broad-transactions/asc810-10/roadmap-noncontrolling-interests/chapter-6-attribution-income-other-comprehensive/6-4-attribution-eliminated-income-or",
+      "https://viewpoint.pwc.com/dt/us/en/pwc/accounting_guides/consolidation_and_eq/consolidation_and_eq_US/chapter_8_intercomp_US/82_intercomp_tran_US.html"
+    ],
+    "calc_checks": [
+      [
+        "120000-90000",
+        30000
+      ],
+      [
+        "120000*0.3",
+        36000
+      ],
+      [
+        "36000*30000/120000",
+        9000
+      ],
+      [
+        "120000-9000",
+        111000
+      ],
+      [
+        "150000-90000",
+        60000
+      ],
+      [
+        "90000-60000",
+        30000
+      ],
+      [
+        "90000/5",
+        18000
+      ],
+      [
+        "60000/5",
+        12000
+      ],
+      [
+        "18000-12000",
+        6000
+      ],
+      [
+        "30000-6000",
+        24000
+      ],
+      [
+        "90000-6000",
+        84000
+      ],
+      [
+        "100000-96000",
+        4000
+      ],
+      [
+        "200000-9000-30000+6000+4000",
+        171000
+      ],
+      [
+        "10000*0.8",
+        8000
+      ],
+      [
+        "10000*0.2",
+        2000
+      ],
+      [
+        "40000*25/125",
+        8000
+      ],
+      [
+        "150000-8000",
+        142000
+      ],
+      [
+        "104000-80000",
+        24000
+      ],
+      [
+        "24000/4",
+        6000
+      ],
+      [
+        "24000-6000",
+        18000
+      ],
+      [
+        "515000-490000",
+        25000
+      ],
+      [
+        "20000*0.3",
+        6000
+      ],
+      [
+        "(100000-6000)*0.25",
+        23500
+      ],
+      [
+        "200000*0.25",
+        50000
+      ],
+      [
+        "50000*0.3",
+        15000
+      ],
+      [
+        "200000-15000",
+        185000
+      ],
+      [
+        "95000-70000",
+        25000
+      ],
+      [
+        "12000*1",
+        12000
+      ],
+      [
+        "200000*1",
+        200000
+      ],
+      [
+        "15000*1",
+        15000
+      ],
+      [
+        "25000*1",
+        25000
+      ]
+    ]
+  },
+  "post": {
+    "name": "連結の内部取引消去",
+    "headline": "親が子に設備を売って利益$30,000。消すのは利益だけで足りる？",
+    "story": "Harbor社と子会社Dale社の間で、商品・設備・社債の取引が起きました。2社の帳簿を足すと利益は$200,000。1つの会社として見ると、いくらになるでしょうか。",
+    "highlights": [
+      "設備の売買では、利益のほかに「取得原価」と「減価償却累計額」も元に戻す",
+      "親会社が子会社の社債を外で買うと、帳簿にない償還益が連結にだけ現れる",
+      "問題文の resold 70% を見たら、利益を消すのは残りの何%か"
+    ],
+    "start": "「全体図」の棒グラフ"
+  },
+  "meta": {
+    "page_title": "【復習シート】連結：内部取引（棚卸・固定資産・社債）の消去",
+    "badge": "FAR 復習シート｜ASC 810",
+    "h1_html": "連結の内部取引：グループの中で生まれた利益を消す",
+    "lead_html": "商品・設備・社債の3つの取引を、同じ親子会社の例でたどります。"
+  },
+  "sections": [
+    {
+      "id": "map",
+      "nav": "全体図",
+      "title_html": "全体図：2社の帳簿を、1つの会社の数字に直す",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">連結財務諸表は、親会社と子会社を<b>1つの会社</b>として見せます。自分の部署から自分の部署へ物を移しても、売上や利益は生まれません。利益が出るのは、グループの外の相手と取引したときです。そこで、2社の帳簿を足したあと、グループの中だけで生まれた数字を連結精算表で消します。</p>"
+        },
+        {
+          "type": "facts",
+          "title_html": "例：Harbor社はDale社の80%を保有（すべてYear 1。税金は考えない）",
+          "items": [
+            "① 商品：Harborは原価 $90,000 の商品を $120,000 でDaleに販売。Daleは期末までに70%を外部へ販売。代金のうち $20,000 は未払い",
+            "② 設備：1月1日、Harborは取得原価 $150,000・減価償却累計額 $90,000 の設備を $90,000 でDaleに売却。残りの耐用年数は5年、残存価額0、定額法",
+            "③ 社債：12月31日、HarborはDaleが発行した社債（帳簿価額 $100,000）を、外部の投資家から $96,000 で取得",
+            "2社の個別の利益を単純に足すと $200,000（子会社からの受取配当は除いた金額）"
+          ]
+        },
+        {
+          "type": "html",
+          "html": "<svg class=\"diagram-visual\" viewBox=\"0 0 360 250\" style=\"width:100%;max-width:34rem;display:block;margin:1rem auto\" role=\"img\" aria-label=\"連結グループの中の3つの取引と、グループの外との関係\" font-family=\"sans-serif\">\n<rect x=\"4\" y=\"28\" width=\"352\" height=\"164\" rx=\"14\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n<text x=\"180\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f766e\">連結グループ（1つの会社とみなす）</text>\n<rect x=\"14\" y=\"44\" width=\"76\" height=\"110\" rx=\"8\" fill=\"#1e3a5f\"/><text x=\"52\" y=\"96\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\">Harbor社</text><text x=\"52\" y=\"114\" text-anchor=\"middle\" font-size=\"10\" fill=\"#fff\">親会社</text>\n<rect x=\"270\" y=\"44\" width=\"76\" height=\"110\" rx=\"8\" fill=\"#1e3a5f\"/><text x=\"308\" y=\"96\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\">Dale社</text><text x=\"308\" y=\"114\" text-anchor=\"middle\" font-size=\"10\" fill=\"#fff\">子会社80%</text>\n<g stroke=\"#d97706\" stroke-width=\"2.5\" fill=\"#d97706\"><line x1=\"94\" y1=\"66\" x2=\"262\" y2=\"66\"/><path d=\"M268 66l-10-5v10z\"/><line x1=\"94\" y1=\"104\" x2=\"262\" y2=\"104\"/><path d=\"M268 104l-10-5v10z\"/><line x1=\"94\" y1=\"142\" x2=\"262\" y2=\"142\"/><path d=\"M268 142l-10-5v10z\"/></g>\n<g font-size=\"11\" text-anchor=\"middle\" fill=\"#0f172a\"><text x=\"180\" y=\"58\">① 商品を販売 $120,000</text><text x=\"180\" y=\"96\">② 設備を売却 $90,000</text><text x=\"180\" y=\"134\">③ 社債に投資 $96,000</text></g>\n<text x=\"180\" y=\"176\" text-anchor=\"middle\" fill=\"#475569\" font-size=\"10\">③はDaleの社債を、Harborが外部の投資家から取得</text>\n<line x1=\"308\" y1=\"154\" x2=\"308\" y2=\"222\" stroke=\"#0f766e\" stroke-width=\"2.5\"/><path d=\"M308 228l-5-10h10z\" fill=\"#0f766e\"/>\n<text x=\"298\" y=\"214\" text-anchor=\"end\" font-size=\"11\" fill=\"#0f172a\">①の70%はグループの外へ販売</text>\n<text x=\"308\" y=\"244\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">外部の顧客</text>\n</svg>"
+        },
+        {
+          "type": "colbars",
+          "title": "期末の残高：2社を足した金額のうち、どこまでが残るか",
+          "legend": [
+            [
+              "base",
+              "連結に残る"
+            ],
+            [
+              "ng",
+              "消す"
+            ]
+          ],
+          "cols": [
+            {
+              "top": "36,000",
+              "parts": [
+                {
+                  "v": 27,
+                  "text": "27,000"
+                },
+                {
+                  "v": 9,
+                  "tone": "ng",
+                  "text": "9,000"
+                }
+              ],
+              "head": "商品の在庫",
+              "body_html": "含まれる利益を消す"
+            },
+            {
+              "top": "72,000",
+              "parts": [
+                {
+                  "v": 48,
+                  "text": "48,000"
+                },
+                {
+                  "v": 24,
+                  "tone": "ng",
+                  "text": "24,000"
+                }
+              ],
+              "head": "設備の簿価",
+              "body_html": "残っている利益を消す"
+            },
+            {
+              "top": "100,000",
+              "parts": [
+                {
+                  "v": 100,
+                  "tone": "ng",
+                  "text": "100,000"
+                }
+              ],
+              "head": "社債（負債）",
+              "body_html": "グループ内<br>全額消す"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "利益の調整",
+            "金額"
+          ],
+          "rows": [
+            [
+              "2社の利益の合計",
+              "200,000"
+            ],
+            [
+              "① 期末在庫に残る利益を消す",
+              "(9,000)"
+            ],
+            [
+              "② 設備の売却益を消す",
+              "(30,000)"
+            ],
+            [
+              "② 多すぎる減価償却費を戻す",
+              "+6,000"
+            ],
+            [
+              "③ 社債の償還益を認識する",
+              "+4,000"
+            ],
+            [
+              "<b>連結の利益</b>",
+              "<b>171,000</b>"
+            ]
+          ]
+        },
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">200,000 − 9,000 − 30,000 ＋ 6,000 ＋ 4,000 ＝ <b>$171,000</b> です。①の内部売上 $120,000 は、売上と売上原価から同じ額を消すので、それだけでは利益は変わりません。利益を動かすのは、外に売れずに残った分です。</p>"
+        }
+      ]
+    },
+    {
+      "id": "judge",
+      "nav": "判定",
+      "title_html": "何を全額消し、何を一部だけ消すか",
+      "blocks": [
+        {
+          "type": "matrix",
+          "corner_html": "取引",
+          "col_heads": [
+            "取引そのもの・残高",
+            "利益"
+          ],
+          "row_heads": [
+            "商品",
+            "固定資産",
+            "社債",
+            "配当"
+          ],
+          "cells": [
+            [
+              {
+                "html": "内部の売上と売上原価、AR・APを<b>全額</b>消す",
+                "tone": "ok"
+              },
+              {
+                "html": "<b>期末在庫に残る分</b>だけ消す",
+                "tone": "mid"
+              }
+            ],
+            [
+              {
+                "html": "取得原価と累計額を<b>売る前の金額</b>に戻す",
+                "tone": "ok"
+              },
+              {
+                "html": "<b>まだ償却で実現していない分</b>を消す",
+                "tone": "mid"
+              }
+            ],
+            [
+              {
+                "html": "社債と投資、利息の収益と費用を<b>全額</b>消す",
+                "tone": "ok"
+              },
+              {
+                "html": "外部から取得した時点で<b>償還損益を認識</b>",
+                "tone": "ng"
+              }
+            ],
+            [
+              {
+                "html": "親会社が受け取った分を消す<br>非支配株主への支払いは残る",
+                "tone": "ok"
+              },
+              {
+                "html": "受取配当は連結の<b>利益に含めない</b>",
+                "tone": "ok"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "html": "持株比率が100%でなくても、グループ内の残高・取引・利益は全額を消します。持分%を掛けて消すのは持分法の処理です。"
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "nav": "問題文の読み方",
+      "title_html": "問題文のどこを使うか",
+      "lead_html": "例の設備の取引を、英語の問題文にしたものです。",
+      "blocks": [
+        {
+          "type": "read",
+          "stem": "On January 1, Year 1, Harbor sold equipment to its subsidiary for $90,000. The equipment had <mark class=\"k1\">a cost of $150,000 and accumulated depreciation of $90,000</mark>. The subsidiary depreciates it <mark class=\"k2\">on a straight-line basis over its remaining five-year life</mark> with no salvage value, and <mark class=\"k3\">still holds it at December 31, Year 1</mark>. In the <mark class=\"k4\">consolidated financial statements</mark>, what carrying amount should be reported for the equipment?",
+          "ja_html": "Year 1 の1月1日、Harbor社は子会社に設備を$90,000で売却しました。設備の取得原価は$150,000、減価償却累計額は$90,000でした。子会社は残りの耐用年数5年で定額法により償却し（残存価額0）、Year 1 の12月31日も保有しています。連結財務諸表で、この設備の帳簿価額はいくらですか。",
+          "keys": [
+            [
+              1,
+              "a cost of $150,000 and accumulated depreciation of $90,000",
+              "売る前の簿価は 150,000 − 90,000 ＝ <b>60,000</b>。売却益は 90,000 − 60,000 ＝ 30,000 です。"
+            ],
+            [
+              2,
+              "over its remaining five-year life",
+              "償却費は、子会社の帳簿が 90,000 ÷ 5 ＝ 18,000、グループとして正しい金額が 60,000 ÷ 5 ＝ 12,000 です。"
+            ],
+            [
+              3,
+              "still holds it at December 31",
+              "グループの外に出ていないので、残った利益を消します。"
+            ],
+            [
+              4,
+              "consolidated financial statements",
+              "売らなかった場合の金額を答えます。60,000 − 12,000 ＝ <b>48,000</b> です。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "je",
+      "nav": "仕訳",
+      "title_html": "連結精算表の消去仕訳（Year 1の期末）",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">消去仕訳は連結精算表だけに入れます。HarborとDaleの帳簿は直しません。</p>"
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"j-box\"><b>① 商品：内部の売上・債権債務・在庫の利益</b><table class=\"journal en\"><tr><td class=\"\">Dr. Sales</td><td>120,000</td><td></td></tr><tr><td class=\"cr\">Cr. Cost of goods sold</td><td></td><td>120,000</td></tr><tr><td class=\"\">Dr. Cost of goods sold</td><td>9,000</td><td></td></tr><tr><td class=\"cr\">Cr. Inventory</td><td></td><td>9,000</td></tr><tr><td class=\"\">Dr. Accounts payable</td><td>20,000</td><td></td></tr><tr><td class=\"cr\">Cr. Accounts receivable</td><td></td><td>20,000</td></tr></table><p>在庫の利益は 36,000 × 25%（30,000 ÷ 120,000）＝ 9,000 です。</p></div><div class=\"j-box\"><b>② 設備：売却益を消し、取得原価と累計額を戻す</b><table class=\"journal en\"><tr><td class=\"\">Dr. Gain on sale of equipment</td><td>30,000</td><td></td></tr><tr><td class=\"\">Dr. Equipment</td><td>60,000</td><td></td></tr><tr><td class=\"cr\">Cr. Accumulated depreciation</td><td></td><td>90,000</td></tr></table><p>設備は 90,000 ＋ 60,000 ＝ 150,000、累計額は元の 90,000 に戻ります。</p></div><div class=\"j-box\"><b>② 設備：多すぎる減価償却費を戻す</b><table class=\"journal en\"><tr><td class=\"\">Dr. Accumulated depreciation</td><td>6,000</td><td></td></tr><tr><td class=\"cr\">Cr. Depreciation expense</td><td></td><td>6,000</td></tr></table><p>18,000 − 12,000 ＝ 6,000。2本を合わせると、累計額は 90,000 − 6,000 ＝ 84,000 の増加です。</p></div><div class=\"j-box\"><b>③ 社債：グループとしては12月31日に償還した</b><table class=\"journal en\"><tr><td class=\"\">Dr. Bonds payable</td><td>100,000</td><td></td></tr><tr><td class=\"cr\">Cr. Investment in bonds</td><td></td><td>96,000</td></tr><tr><td class=\"cr\">Cr. Gain on extinguishment of debt</td><td></td><td>4,000</td></tr></table><p>帳簿価額 100,000 の負債を 96,000 で消したので、利益は 4,000 です。</p></div>"
+        }
+      ]
+    },
+    {
+      "id": "points",
+      "nav": "差がつく論点",
+      "title_html": "差がつく論点",
+      "blocks": [
+        {
+          "type": "point",
+          "no": "論点1",
+          "title_html": "商品：売上は全額、利益は残った分だけ",
+          "rule_html": "内部の売上と売上原価は<b>全額</b>消します。利益は<b>期末在庫に残る分</b>だけを消します。利益率が原価に対する率（markup on cost）なら、在庫金額には「率 ÷（1＋率）」を掛けます。",
+          "calc_html": "残り30%の在庫 36,000 × 25% ＝ 9,000<br>（原価に対する率は 30,000 ÷ 90,000 ＝ 33.3%。36,000 × 33.3/133.3 ＝ 9,000 で同じ）",
+          "miss_html": "利益の全額 30,000 を消すか、売れた70%分の 21,000 を消してしまいます。原価に対する率をそのまま掛けると 12,000 になります。"
+        },
+        {
+          "type": "point",
+          "no": "論点2",
+          "title_html": "設備：利益は、毎年の減価償却で少しずつ実現する",
+          "rule_html": "売った年は売却益を全額消し、<b>超過した償却費</b>を戻します。消えずに残る利益は、耐用年数にわたって小さくなります。土地は償却しないので、外部に売るまで利益は残り続けます。",
+          "calc_html": "1年目の末：30,000 − 6,000 ＝ 24,000 が未実現<br>5年目の末：30,000 − 6,000 × 5 ＝ 0",
+          "miss_html": "売却益 30,000 だけを消して、償却費の 6,000 を戻し忘れます。簿価が 42,000 になり、正しい 48,000 と合いません。"
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "date": "Year 1 期首",
+              "label_html": "売却益 30,000"
+            },
+            {
+              "date": "Year 1 末",
+              "label_html": "残り 24,000"
+            },
+            {
+              "date": "Year 2 末",
+              "label_html": "残り 18,000"
+            },
+            {
+              "date": "Year 5 末",
+              "label_html": "残り 0"
+            }
+          ]
+        },
+        {
+          "type": "point",
+          "no": "論点3",
+          "title_html": "2年目は、前の年の利益を利益剰余金で直す",
+          "rule_html": "消去仕訳は帳簿に残らないので、翌年の連結でも入れ直します。前の年の損益は締め切られているため、<b>期首の retained earnings</b> を使います。",
+          "calc_html": "Year 2 の設備：Dr. Retained earnings 24,000 ／ Dr. Equipment 60,000 ／ Cr. Accumulated depreciation 84,000<br>続けて Dr. Accumulated depreciation 6,000 ／ Cr. Depreciation expense 6,000<br>Year 1 の在庫を Year 2 に外部へ売った場合：Dr. Retained earnings 9,000 ／ Cr. Cost of goods sold 9,000",
+          "miss_html": "2年目にも Gain on sale を消そうとします。売却益は1年目の損益なので、2年目の帳簿にはありません。"
+        },
+        {
+          "type": "point",
+          "no": "論点4",
+          "title_html": "子会社が親会社に売るとき（upstream）は、非支配持分にも影響する",
+          "rule_html": "消す金額は、売る向きや持株比率で変わりません。違うのは<b>だれの利益が減るか</b>です。親が売る downstream は、通常は親会社側だけに影響させます。子が売る upstream は、消去額を親会社と非支配持分に配分できます。問題では、持分比率で配分する指示が一般的です。",
+          "calc_html": "仮に①の向きが逆（Daleが売り手）で比例配分するなら<br>非支配持分の取り分の減少：9,000 × 20% ＝ 1,800<br>親会社の取り分の減少：9,000 × 80% ＝ 7,200",
+          "miss_html": "upstreamで消去額そのものを 9,000 × 80% ＝ 7,200 にしてしまいます。在庫と利益から消すのは 9,000 の全額です。"
+        },
+        {
+          "type": "point",
+          "no": "論点5",
+          "title_html": "社債：帳簿にない損益が、連結にだけ現れる",
+          "rule_html": "グループの会社が、別のグループ会社の社債を<b>外部から</b>取得すると、連結上は償還です。損益は、社債の帳簿価額と取得価格の差で、取得した期に認識します。",
+          "calc_html": "帳簿価額 100,000 − 取得価格 96,000 ＝ 4,000 の利益<br>帳簿価額より高く買えば損失です<br>翌年以降も社債が残っていれば、利息の収益と費用を消し、前の年の償還損益は retained earnings で調整します",
+          "miss_html": "差額を社債の満期まで償却するか、額面と取得価格だけを比べます。比べる相手は帳簿価額（割引・プレミアムを反映した金額）です。"
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "nav": "引っかけ",
+      "title_html": "引っかけ一覧：この言葉を見たら確認",
+      "blocks": [
+        {
+          "type": "traps",
+          "rows": [
+            [
+              "resold 70% to outsiders",
+              "利益を消すのは残りの30%",
+              "70%分を消す"
+            ],
+            [
+              "markup on cost",
+              "率 ÷（1＋率）で売価の率に直す",
+              "原価の率を在庫の売価に掛ける"
+            ],
+            [
+              "gross profit on sales",
+              "在庫金額にそのまま掛ける",
+              "1＋率で割ってから掛ける"
+            ],
+            [
+              "remaining useful life",
+              "超過した償却費を戻す",
+              "売却益を消すだけで終える"
+            ],
+            [
+              "sold land to subsidiary",
+              "外部に売るまで利益を消し続ける",
+              "年数で償却して実現させる"
+            ],
+            [
+              "subsidiary sold to parent",
+              "全額消去し、非支配持分への配分を確認",
+              "親の持分%分だけ消す"
+            ],
+            [
+              "purchased from an outside investor",
+              "帳簿価額との差を当期の損益にする",
+              "差額を繰り延べる"
+            ],
+            [
+              "subsidiary declared dividends of $10,000",
+              "親の受取 8,000 を消し、非支配分 2,000 は非支配持分の減少",
+              "10,000 全額を親の収益にする"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc",
+      "nav": "確認問題",
+      "title_html": "確認問題（初見の数字）",
+      "lead_html": "選択肢を押すと、その答えが合っているか、どこで間違えたかが出ます。",
+      "blocks": [
+        {
+          "type": "mcq",
+          "label": "問題1｜原価に対する利益率",
+          "ok": 2,
+          "stem": "During Year 1, Ames Co. sold merchandise to its wholly owned subsidiary for $150,000 at a markup of 25% on cost. At year-end, the subsidiary's inventory included $40,000 of this merchandise. In the consolidation worksheet, by what amounts should cost of goods sold and inventory be reduced?",
+          "choices": [
+            "A. COGS $150,000; inventory $8,000",
+            "B. COGS $140,000; inventory $10,000",
+            "C. COGS $142,000; inventory $8,000",
+            "D. COGS $158,000; inventory $8,000"
+          ],
+          "ja_html": "Year 1 に Ames社は、100%子会社に商品を原価の25%増しで$150,000販売しました。期末の子会社の在庫には、この商品が$40,000含まれています。連結精算表で、売上原価と在庫をいくら減らしますか。",
+          "why": [
+            "在庫の利益は合っていますが、内部売上の消去で入れた $150,000 から、残った利益 $8,000 を戻していません。",
+            "$40,000 に原価に対する25%をそのまま掛けて、利益を $10,000 にしています。",
+            "正解です。利益は $40,000 × 25/125 ＝ $8,000、売上原価の減少は $150,000 − $8,000 です。",
+            "残った利益 $8,000 を足しています。2本目の仕訳は売上原価を増やすので、引きます。"
+          ],
+          "answer_html": "<b>正解：C</b><br>利益：40,000 × 25 ÷ 125 ＝ 8,000<br>売上原価の減少：150,000 − 8,000 ＝ <b>142,000</b>"
+        },
+        {
+          "type": "mcq",
+          "label": "問題2｜2年目の固定資産",
+          "ok": 1,
+          "stem": "On January 1, Year 1, Boyd Co. sold equipment with a carrying amount of $80,000 to its wholly owned subsidiary for $104,000. The equipment had a remaining life of four years with no salvage value, and straight-line depreciation is used. In the Year 2 consolidation worksheet, by what amount should beginning retained earnings be reduced?",
+          "choices": [
+            "A. $24,000",
+            "B. $18,000",
+            "C. $12,000",
+            "D. $6,000"
+          ],
+          "ja_html": "Year 1 の1月1日、Boyd社は帳簿価額$80,000の設備を、100%子会社に$104,000で売却しました。残りの耐用年数は4年、残存価額0、定額法です。Year 2 の連結精算表で、期首の利益剰余金をいくら減らしますか。",
+          "why": [
+            "当初の売却益の全額です。Year 1 の超過償却費 $6,000 の分は、すでに実現しています。",
+            "正解です。売却益 $24,000 から、Year 1 の超過償却 $6,000 を引きます。",
+            "Year 2 の末に残る未実現利益です。聞かれているのは期首の調整です。",
+            "1年分の超過償却費です。期首の剰余金の調整額ではありません。"
+          ],
+          "answer_html": "<b>正解：B</b><br>売却益：104,000 − 80,000 ＝ 24,000<br>超過償却費：24,000 ÷ 4 ＝ 6,000<br>期首の調整：24,000 − 6,000 ＝ <b>18,000</b>"
+        },
+        {
+          "type": "mcq",
+          "label": "問題3｜社債の取得",
+          "ok": 0,
+          "stem": "Crane Co.'s wholly owned subsidiary has bonds payable with a face amount of $500,000 and a carrying amount of $490,000. On December 31, Crane purchased all of these bonds from unrelated investors for $515,000. What gain or loss on extinguishment should be reported in the consolidated income statement?",
+          "choices": [
+            "A. $25,000 loss",
+            "B. $15,000 loss",
+            "C. $10,000 loss",
+            "D. $25,000 gain"
+          ],
+          "ja_html": "Crane社の100%子会社には、額面$500,000、帳簿価額$490,000の社債があります。12月31日、Crane社はこの社債のすべてを、関係のない投資家から$515,000で取得しました。連結損益計算書に計上する償還損益はいくらですか。",
+          "why": [
+            "正解です。帳簿価額 $490,000 の負債を消すのに $515,000 を払ったので、損失です。",
+            "取得価格を額面 $500,000 と比べています。比べるのは帳簿価額です。",
+            "額面と帳簿価額の差（未償却の割引）だけです。取得価格を使っていません。",
+            "金額は合っていますが、負債の帳簿価額より高く払ったので、利益ではなく損失です。"
+          ],
+          "answer_html": "<b>正解：A</b><br>515,000 − 490,000 ＝ <b>25,000 の損失</b>"
+        },
+        {
+          "type": "mcq",
+          "label": "問題4｜複合：upstreamと非支配持分",
+          "ok": 3,
+          "stem": "Doyle Co. owns 75% of a subsidiary. During the year, the subsidiary sold merchandise to Doyle for $60,000 at a gross profit of 30% on sales, and Doyle still holds $20,000 of it at year-end. The subsidiary's reported net income is $100,000. If the elimination is allocated proportionately and there are no other adjustments, what is the net income attributable to the noncontrolling interest?",
+          "choices": [
+            "A. $25,000",
+            "B. $20,500",
+            "C. $26,500",
+            "D. $23,500"
+          ],
+          "ja_html": "Doyle社は子会社の75%を保有しています。当年、子会社はDoyle社に商品を$60,000（売上に対する総利益率30%）で販売し、期末にDoyle社は$20,000分を保有しています。子会社の当期純利益は$100,000です。消去額を持分比率で配分し、ほかに調整がない場合、非支配持分に帰属する当期純利益はいくらですか。",
+          "why": [
+            "子会社の利益に25%を掛けただけです。upstreamの未実現利益を引いていません。",
+            "内部販売の利益の全額 $18,000 を引いています。引くのは在庫に残る $6,000 だけです。",
+            "未実現利益の25%を足しています。実現していない利益は引きます。",
+            "正解です。（$100,000 − $6,000）× 25% です。"
+          ],
+          "answer_html": "<b>正解：D</b><br>未実現利益：20,000 × 30% ＝ 6,000<br>非支配持分の利益：(100,000 − 6,000) × 25% ＝ <b>23,500</b>"
+        },
+        {
+          "type": "tbs",
+          "label": "問題5｜TBS形式：消去仕訳の金額",
+          "value_head": "減らす金額",
+          "intro_html": "Ellis社は子会社の100%を保有しています。当年の次の取引について、連結精算表で各勘定を減らす金額を入力してください。<br>取引1：Ellisは商品を $200,000 で子会社に販売（売上に対する総利益率30%）。期末に25%が子会社の在庫に残る<br>取引2：Ellisは取得原価 $70,000 の土地を $95,000 で子会社に売却。子会社は期末も保有<br>取引3：子会社は当年に $12,000 の配当を支払い、Ellisは収益に計上",
+          "rows": [
+            {
+              "label": "Sales",
+              "ans": 200000,
+              "wrong": {
+                "50000": "在庫に残る25%分だけです。内部売上は全額を消します。",
+                "150000": "外部に売れた割合の75%を掛けています。内部売上は全額を消します。"
+              }
+            },
+            {
+              "label": "Cost of goods sold",
+              "ans": 185000,
+              "wrong": {
+                "200000": "残った利益 15,000 を戻していません。",
+                "140000": "内部販売の原価 140,000 だけです。200,000 から残った利益 15,000 を引きます。",
+                "215000": "残った利益を足しています。引きます。"
+              }
+            },
+            {
+              "label": "Inventory",
+              "ans": 15000,
+              "wrong": {
+                "60000": "利益の全額です。在庫に残る25%分だけを消します。",
+                "45000": "外に売れた75%分の利益です。消すのは残った分です。",
+                "50000": "残っている在庫の金額そのものです。含まれる利益だけを消します。"
+              }
+            },
+            {
+              "label": "Land",
+              "ans": 25000,
+              "wrong": {
+                "95000": "子会社の帳簿の金額全体です。グループの原価 70,000 は残します。",
+                "0": "土地はグループの中にあるので、売却益の分を減らします。"
+              }
+            },
+            {
+              "label": "Dividend income",
+              "ans": 12000,
+              "wrong": {
+                "0": "親子間の配当はグループ内の移動なので、収益から消します。"
+              }
+            }
+          ],
+          "explain_html": "Sales：内部売上の全額 <b>200,000</b><br>在庫の利益：200,000 × 25% ＝ 50,000、50,000 × 30% ＝ <b>15,000</b><br>Cost of goods sold：200,000 − 15,000 ＝ <b>185,000</b><br>Land：95,000 − 70,000 ＝ <b>25,000</b><br>Dividend income：<b>12,000</b>"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "nav": "チェック",
+      "title_html": "最後に、何も見ずに説明してみてください",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"whyq\">1. 持株比率が80%でも、内部売上を全額消すのはなぜですか。</p><p class=\"whyq\">2. 設備の売却益が、減価償却をするたびに実現していくと考えるのはなぜですか。</p><p class=\"whyq\">3. 2社の帳簿にない社債の償還益が、連結にだけ出るのはなぜですか。</p><details><summary>答えの例を見る</summary><div class=\"body\">1. 連結は子会社の資産や収益を100%合算するので、グループ内の取引も100%消す必要があるからです。外部の株主の分は、非支配持分への配分で表します。<br>2. 買った会社は内部の値段で償却し、その差の分だけ費用が多くなります。資産を使うことで、利益の分が費用として取り戻されるからです。<br>3. 個別の会社では「負債」と「投資」が別々に残りますが、1つの会社として見ると、自社の社債を買い戻したのと同じだからです。</div></details>"
+        },
+        {
+          "type": "html",
+          "html": "<p class=\"body-text mt-5\"><b>できるようになったこと</b></p>"
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "内部の売上・債権債務は全額、利益は残った分だけ消すと言える",
+            "原価に対する利益率を、売価に対する率に直せる",
+            "固定資産の消去仕訳を、1年目と2年目で書き分けられる",
+            "downstreamとupstreamで、非支配持分への影響を区別できる",
+            "社債の償還損益を帳簿価額から計算できる"
+          ]
+        }
+      ]
+    }
+  ]
+}

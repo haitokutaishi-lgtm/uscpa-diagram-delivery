@@ -1,0 +1,585 @@
+{
+  "version": 2,
+  "rich": true,
+  "subject": "AUD",
+  "knowledge": {
+    "aud_text": "AUD論点まとめ.md 7-6〜7-14",
+    "asc": "AU-C 315・AU-C 330（非公開会社の財務諸表監査）",
+    "updated": "2026-12-27",
+    "sources": [
+      "AICPA AU-C 315 Understanding the Entity and Its Environment and Assessing the Risks of Material Misstatement",
+      "AICPA AU-C 330 Performing Audit Procedures in Response to Assessed Risks and Evaluating the Audit Evidence Obtained（質問だけでは運用状況の有効性の証拠として足りない）",
+      "https://www.journalofaccountancy.com/issues/2019/jul/evaluating-internal-control/"
+    ],
+    "calc_checks": [
+      [
+        "60-57",
+        3
+      ],
+      [
+        "60-58",
+        2
+      ]
+    ]
+  },
+  "post": {
+    "name": "売上・購買サイクルの統制",
+    "headline": "出荷した60件のうち3件に請求書がない。帳簿を調べて見つかる？",
+    "story": "卸売業のRowan社では、商品は出ていったのに請求されていない取引がありました。帳簿に載っていない取引は、帳簿をいくら調べても出てきません。どの書類の束から始めるかを図にしました。",
+    "highlights": [
+      "小切手を受け取る人と、売掛金を消し込む人が同じだと何が隠せる？",
+      "受領部門に渡る注文書で、数量の欄をわざと空欄にする理由",
+      "問題文の were shipped but not billed から、サンプルを取る場所を決める"
+    ],
+    "start": "「全体図」の矢印2本の図"
+  },
+  "meta": {
+    "page_title": "【復習シート】売上・購買サイクルの職務分掌と統制テスト",
+    "badge": "AUD 復習シート｜AU-C 315・330（非公開会社の財務諸表監査）",
+    "h1_html": "売上と購買の統制：だれが分かれ、どこからテストするか",
+    "lead_html": "ある卸売会社の書類と担当者を追いながら、職務分掌の弱点と、それを確かめるテストを復習します。"
+  },
+  "sections": [
+    {
+      "id": "map",
+      "nav": "全体図",
+      "title_html": "全体図：書類の流れと、テストの向き",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">内部統制は、間違いや不正を<b>防いだり、早く見つけたり</b>する仕組みです。監査人がその仕組みに頼って実証手続を減らすなら、統制が実際に働いていたかをテストします。テストの前に押さえるのは2つです。書類がどの順番で作られるか、そして、1人が何を兼ねているかです。</p>"
+        },
+        {
+          "type": "facts",
+          "title_html": "例：卸売業のRowan社",
+          "items": [
+            "掛けで販売し、代金は小切手が郵送されてくる",
+            "監査人が出荷書類を60件選んで調べると、57件は請求書があり、<b>3件は請求書がなかった</b>",
+            "別に売上仕訳帳の記録を60件選ぶと、58件は出荷書類があり、<b>2件は出荷書類がなかった</b>",
+            "経理の売掛金担当者が、郵送された小切手も受け取って銀行に預けている"
+          ]
+        },
+        {
+          "type": "html",
+          "html": "<svg class=\"diagram-visual\" viewBox=\"0 0 360 330\" style=\"width:100%;max-width:32rem;display:block;margin:1rem auto\" role=\"img\" aria-label=\"売上の書類の流れと、テストを始める書類の向き\" font-family=\"sans-serif\">\n<g fill=\"#1e3a5f\"><rect x=\"90\" y=\"6\" width=\"180\" height=\"42\" rx=\"8\"/><rect x=\"90\" y=\"96\" width=\"180\" height=\"42\" rx=\"8\"/><rect x=\"90\" y=\"186\" width=\"180\" height=\"42\" rx=\"8\"/><rect x=\"90\" y=\"276\" width=\"180\" height=\"42\" rx=\"8\"/></g>\n<g fill=\"#fff\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\"><text x=\"180\" y=\"25\">受注伝票</text><text x=\"180\" y=\"41\" font-size=\"10\" font-weight=\"400\">sales order</text><text x=\"180\" y=\"115\">出荷書類</text><text x=\"180\" y=\"131\" font-size=\"10\" font-weight=\"400\">shipping document</text><text x=\"180\" y=\"205\">請求書</text><text x=\"180\" y=\"221\" font-size=\"10\" font-weight=\"400\">sales invoice</text><text x=\"180\" y=\"295\">売上仕訳帳・元帳</text><text x=\"180\" y=\"311\" font-size=\"10\" font-weight=\"400\">sales journal</text></g>\n<g stroke=\"#94a3b8\" stroke-width=\"2.5\" fill=\"#94a3b8\"><line x1=\"180\" y1=\"52\" x2=\"180\" y2=\"86\"/><path d=\"M180 92l-5-9h10z\"/><line x1=\"180\" y1=\"142\" x2=\"180\" y2=\"176\"/><path d=\"M180 182l-5-9h10z\"/><line x1=\"180\" y1=\"232\" x2=\"180\" y2=\"266\"/><path d=\"M180 272l-5-9h10z\"/></g>\n<line x1=\"56\" y1=\"117\" x2=\"56\" y2=\"290\" stroke=\"#0f766e\" stroke-width=\"4\"/><path d=\"M56 300l-9-14h18z\" fill=\"#0f766e\"/><line x1=\"56\" y1=\"117\" x2=\"88\" y2=\"117\" stroke=\"#0f766e\" stroke-width=\"4\"/>\n<line x1=\"304\" y1=\"297\" x2=\"304\" y2=\"126\" stroke=\"#d97706\" stroke-width=\"4\"/><path d=\"M304 117l-9 14h18z\" fill=\"#d97706\"/><line x1=\"272\" y1=\"297\" x2=\"304\" y2=\"297\" stroke=\"#d97706\" stroke-width=\"4\"/>\n<g font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\"><text x=\"44\" y=\"70\" fill=\"#0f766e\">漏れ</text><text x=\"44\" y=\"88\" fill=\"#0f766e\">を探す</text><text x=\"316\" y=\"70\" fill=\"#b45309\">架空</text><text x=\"316\" y=\"88\" fill=\"#b45309\">を探す</text></g>\n<g font-size=\"10\" fill=\"#475569\" text-anchor=\"middle\"><text x=\"34\" y=\"190\">書類</text><text x=\"34\" y=\"204\">から</text><text x=\"34\" y=\"218\">帳簿へ</text><text x=\"330\" y=\"190\">帳簿</text><text x=\"330\" y=\"204\">から</text><text x=\"330\" y=\"218\">書類へ</text></g>\n</svg>"
+        },
+        {
+          "type": "colbars",
+          "title": "Rowan社の2つのテスト結果（各60件）",
+          "legend": [
+            [
+              "base",
+              "書類がそろっていた"
+            ],
+            [
+              "ng",
+              "例外"
+            ]
+          ],
+          "cols": [
+            {
+              "top": "例外 3件",
+              "parts": [
+                {
+                  "v": 57,
+                  "text": "57件"
+                },
+                {
+                  "v": 3,
+                  "tone": "ng"
+                }
+              ],
+              "head": "出荷書類から",
+              "body_html": "請求書がない"
+            },
+            {
+              "top": "例外 2件",
+              "parts": [
+                {
+                  "v": 58,
+                  "text": "58件"
+                },
+                {
+                  "v": 2,
+                  "tone": "ng"
+                }
+              ],
+              "head": "仕訳帳から",
+              "body_html": "出荷書類がない"
+            }
+          ]
+        },
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">同じ60件でも、始める場所で見つかるものが違います。出荷書類から進むと<b>請求漏れ</b>（completeness）が、仕訳帳から戻ると<b>架空の計上</b>（occurrence）が見つかります。例外が出たら、原因と、想定した逸脱率への影響を評価し、実証手続を増やすかを決めます。</p>"
+        }
+      ]
+    },
+    {
+      "id": "judge",
+      "nav": "職務分掌",
+      "title_html": "職務分掌：承認・記録・保管を分ける",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">1人が資産に触れ、その記録もできると、盗んだあとに帳簿を合わせられます。そこで、<b>承認</b>（authorization）、<b>記録</b>（recordkeeping）、<b>資産の保管</b>（custody）を別の人にします。照合（reconciliation）も、記録や保管をしていない人が行います。</p>"
+        },
+        {
+          "type": "matrix",
+          "corner_html": "業務",
+          "col_heads": [
+            "承認する人",
+            "資産を扱う人",
+            "記録する人"
+          ],
+          "row_heads": [
+            "掛け販売",
+            "代金回収",
+            "仕入・支払"
+          ],
+          "cells": [
+            [
+              {
+                "html": "与信部門<br>（営業と別）",
+                "tone": "ok"
+              },
+              {
+                "html": "倉庫・出荷部門",
+                "tone": "mid"
+              },
+              {
+                "html": "請求・売掛金の担当"
+              }
+            ],
+            [
+              {
+                "html": "貸倒処理は財務部長など",
+                "tone": "ok"
+              },
+              {
+                "html": "郵便室・出納担当",
+                "tone": "mid"
+              },
+              {
+                "html": "売掛金の担当<br>（小切手に触れない）"
+              }
+            ],
+            [
+              {
+                "html": "購買部門が発注<br>財務部長が支払",
+                "tone": "ok"
+              },
+              {
+                "html": "受領部門・倉庫",
+                "tone": "mid"
+              },
+              {
+                "html": "買掛金の担当"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "html": "小切手は、郵便室で2人が開封して一覧を作り、出納担当へ小切手を、売掛金の担当へは送金通知書（remittance advice）と一覧を回します。顧客が銀行の私書箱へ直接送る lockbox を使うと、従業員は小切手に触れません。"
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "nav": "問題文の読み方",
+      "title_html": "問題文のどこを使うか",
+      "lead_html": "Rowan社の請求漏れを、英語の問題文にしたものです。",
+      "blocks": [
+        {
+          "type": "read",
+          "stem": "An auditor is concerned that <mark class=\"k1\">goods were shipped to customers</mark> <mark class=\"k2\">but were not billed</mark>. The auditor plans to <mark class=\"k3\">test the operating effectiveness of controls</mark>. Which procedure would <mark class=\"k4\">most likely detect this deviation</mark>?",
+          "ja_html": "監査人は、顧客に出荷した商品が請求されていないことを心配しています。監査人は、統制の運用状況の有効性をテストする予定です。この逸脱を最も見つけやすい手続はどれですか。",
+          "keys": [
+            [
+              1,
+              "goods were shipped to customers",
+              "起きた事実は出荷です。サンプルを取る母集団は<b>出荷書類</b>になります。"
+            ],
+            [
+              2,
+              "but were not billed",
+              "欠けているかもしれないのは請求書です。出荷書類から請求書へ進みます（completeness の向き）。"
+            ],
+            [
+              3,
+              "test the operating effectiveness of controls",
+              "残高の金額を確かめる手続ではなく、統制が働いた跡を調べる手続を選びます。"
+            ],
+            [
+              4,
+              "most likely detect",
+              "請求書から選ぶ選択肢は、請求されなかった出荷が母集団に入らないので外します。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "je",
+      "nav": "テスト一覧",
+      "title_html": "心配ごと別のテスト一覧",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "心配ごと",
+            "選ぶ書類",
+            "突き合わせる相手"
+          ],
+          "rows": [
+            [
+              "受けた注文が出荷されていない<br><span class='en'>completeness</span>",
+              "承認済みの受注伝票",
+              "出荷書類"
+            ],
+            [
+              "出荷したのに請求していない<br><span class='en'>completeness</span>",
+              "出荷書類",
+              "請求書"
+            ],
+            [
+              "出荷していないのに請求した<br><span class='en'>occurrence</span>",
+              "請求書",
+              "出荷書類"
+            ],
+            [
+              "請求したのに帳簿にない<br><span class='en'>completeness</span>",
+              "請求書",
+              "仕訳帳・補助元帳"
+            ],
+            [
+              "架空の売上がある<br><span class='en'>occurrence</span>",
+              "売上仕訳帳",
+              "請求書と出荷書類"
+            ],
+            [
+              "受け取った商品の負債が漏れている<br><span class='en'>completeness</span>",
+              "受領報告書",
+              "買掛金の記録"
+            ],
+            [
+              "受け取っていない商品を払った<br><span class='en'>occurrence</span>",
+              "支払済みの小切手",
+              "受領報告書などの書類一式"
+            ]
+          ]
+        },
+        {
+          "type": "cards2",
+          "cards": [
+            {
+              "title": "掛け販売の主な統制",
+              "items": [
+                "受注伝票・出荷書類・請求書に連番を付け、抜けを調べる",
+                "与信部門が、出荷の前に与信限度を確認する",
+                "売掛金の担当以外が、月次の明細の相違を調べる"
+              ]
+            },
+            {
+              "title": "仕入・支払の主な統制",
+              "tone": "navy",
+              "items": [
+                "受領部門に渡る注文書は、数量欄を空欄にする（blind copy）",
+                "請求書・注文書・受領書を照合してから記帳する（voucher package）",
+                "支払う人が、支払済みの書類に PAID の印を付ける"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "points",
+      "nav": "差がつく論点",
+      "title_html": "差がつく論点",
+      "blocks": [
+        {
+          "type": "point",
+          "no": "論点1",
+          "title_html": "漏れを探すときは、帳簿の外から始める",
+          "rule_html": "記録されなかった取引は、帳簿から選んでも出てきません。<b>取引が起きた証拠の書類</b>から選び、帳簿の方向へ進みます。架空を探すときは反対に、帳簿から書類へ戻ります。",
+          "calc_html": "Rowan社の請求漏れ3件：出荷書類60件 → 請求書を確認<br>出荷書類のない2件：仕訳帳60件 → 出荷書類を確認",
+          "miss_html": "請求漏れを調べるのに請求書からサンプルを取ります。請求書がある取引しか選ばれないので、3件は出てきません。"
+        },
+        {
+          "type": "point",
+          "no": "論点2",
+          "title_html": "入金を扱う人が記帳もすると、ラッピングが隠せる",
+          "rule_html": "ある顧客の入金を着服し、次の顧客の入金で穴を埋めるのが<b>lapping</b>です。小切手の受け取りと、売掛金の消し込みを分けると防ぎやすくなります。",
+          "calc_html": "テスト：送金通知書の顧客・金額・日付と、預金の明細（deposit slip）、補助元帳の消し込みを突き合わせる<br>記帳の顧客と、実際に払った顧客がずれていれば調べる",
+          "miss_html": "売掛金の合計と総勘定元帳が合っているので問題ないと考えます。lappingは合計を合わせたまま、顧客ごとの消し込みをずらします。"
+        },
+        {
+          "type": "point",
+          "no": "論点3",
+          "title_html": "分掌のテストは、書類だけでなく観察も使う",
+          "rule_html": "「だれが実際にやっているか」は、署名のような跡が残らないことがあります。<b>観察</b>と<b>質問</b>を組み合わせます。承認のように跡が残る統制は、書類の閲覧や再実施で確かめます。<b>質問だけ</b>では、運用状況の有効性の証拠として足りません。",
+          "calc_html": "分掌：郵便室の開封や、出納と記帳の担当を観察し、担当者に質問する<br>与信承認：受注伝票を選び、承認の署名と限度額を確認する",
+          "miss_html": "担当者に「分けています」と聞いて終わりにします。または、観察した日の様子だけで、1年中そうだったと結論づけます。"
+        },
+        {
+          "type": "point",
+          "no": "論点4",
+          "title_html": "受領書の数量は、数えた人の数量でなければ意味がない",
+          "rule_html": "受領部門に発注数量を見せると、数えずに同じ数を書けてしまいます。数量欄を空欄にした注文書の写しを渡すと、<b>自分で数える</b>しかなくなります。",
+          "calc_html": "注文100個、実際の納品90個 → 受領書は90個 → 請求書100個との差が照合で出る",
+          "miss_html": "受領部門に注文書を渡さないことが統制だと考えます。何の納品かを確認できるように写しは渡し、数量だけを隠します。"
+        },
+        {
+          "type": "point",
+          "no": "論点5",
+          "title_html": "支払う人が書類を消し込み、二重払いを防ぐ",
+          "rule_html": "小切手に署名する人（treasurer など）が、署名の前に書類一式を確認し、署名後に<b>支払済みの印</b>を付けて、自分で小切手を発送します。書類を作った人に小切手を戻すと、差し替える機会ができます。",
+          "calc_html": "買掛金の担当：書類一式を作る → 財務部長：確認、署名、PAID の印、発送",
+          "miss_html": "署名済みの小切手を、買掛金の担当に返して郵送してもらいます。記録する人が資産を扱うことになります。"
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "nav": "引っかけ",
+      "title_html": "引っかけ一覧：この言葉を見たら確認",
+      "blocks": [
+        {
+          "type": "traps",
+          "rows": [
+            [
+              "shipped but not billed",
+              "出荷書類から請求書へ",
+              "請求書から出荷書類へ"
+            ],
+            [
+              "billed but not shipped",
+              "請求書から出荷書類へ",
+              "出荷書類から請求書へ"
+            ],
+            [
+              "recorded sales did not occur",
+              "仕訳帳から書類へ戻る",
+              "書類から仕訳帳へ進む"
+            ],
+            [
+              "receives checks and posts to A/R",
+              "custody と記録の兼務。lapping",
+              "合計が合うので問題なし"
+            ],
+            [
+              "approves credit / sales department",
+              "営業が与信も承認していないか",
+              "売上が増えるので営業が承認"
+            ],
+            [
+              "blind copy of the purchase order",
+              "数量を自分で数えさせる",
+              "受領部門への情報を全部遮断する"
+            ],
+            [
+              "duplicate payment",
+              "支払者が書類に PAID の印",
+              "小切手の連番だけで防げる"
+            ],
+            [
+              "inquiry only",
+              "観察・閲覧・再実施を足す",
+              "回答があれば有効と判断する"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc",
+      "nav": "確認問題",
+      "title_html": "確認問題（初見の場面）",
+      "lead_html": "選択肢を押すと、その答えが合っているか、どこで間違えたかが出ます。",
+      "blocks": [
+        {
+          "type": "mcq",
+          "label": "問題1｜職務分掌",
+          "ok": 2,
+          "stem": "Tilden Co. sells on credit and receives customer checks by mail. To strengthen internal control, which of the following duties should NOT be performed by the accounts receivable clerk who posts payments to the subsidiary ledger?",
+          "choices": [
+            "A. Comparing remittance advices with the posted amounts",
+            "B. Posting sales invoices to the customers' accounts",
+            "C. Depositing the customers' checks at the bank",
+            "D. Updating customer balances for approved sales returns"
+          ],
+          "ja_html": "Tilden社は掛けで販売し、顧客の小切手は郵送で受け取ります。内部統制を強くするため、入金を補助元帳に記帳する売掛金担当者が行うべきでない業務はどれですか。",
+          "why": [
+            "送金通知書との照合は記録の作業の一部です。小切手には触れません。",
+            "請求書から顧客の勘定へ記帳するのは、担当者の記録の仕事です。",
+            "正解です。小切手を預けると資産の保管を兼ね、着服を記帳で隠せます。",
+            "承認された返品の記帳は記録の仕事です。承認は別の部門が行っています。"
+          ],
+          "answer_html": "<b>正解：C</b><br>記録する人が現金や小切手を扱うと、custody と recordkeeping の兼務になります。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題2｜架空の売上",
+          "ok": 0,
+          "stem": "An auditor of Upton Co. suspects that some sales recorded in the sales journal never took place. Which of the following tests of controls would be most effective in addressing this concern?",
+          "choices": [
+            "A. Select entries from the sales journal and vouch them to shipping documents and customer orders.",
+            "B. Select shipping documents and trace them to entries in the sales journal.",
+            "C. Select approved sales orders and trace them to the related shipping documents.",
+            "D. Account for the numerical sequence of prenumbered shipping documents."
+          ],
+          "ja_html": "Upton社の監査人は、売上仕訳帳に記録された売上の一部が実際には起きていないのではないかと疑っています。この心配に対応する統制テストとして最も有効なのはどれですか。",
+          "why": [
+            "正解です。帳簿に載った売上を母集団にして、裏づけの書類があるかを戻って確かめます。",
+            "出荷書類から始めると、書類のない架空の売上は選ばれません。漏れを探す向きです。",
+            "受けた注文が出荷されたかを確かめる手続で、架空の記録は調べられません。",
+            "連番の抜けは、記録されていない出荷を探す手がかりです。架空の記録の裏づけにはなりません。"
+          ],
+          "answer_html": "<b>正解：A</b><br>occurrence の心配は、仕訳帳から書類へ戻ります。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題3｜二重払い",
+          "ok": 3,
+          "stem": "Vernon Co. wants to reduce the risk that the same vendor invoice is paid twice. Which of the following controls would be most effective for this purpose?",
+          "choices": [
+            "A. The purchasing department issues prenumbered purchase orders.",
+            "B. The receiving department receives a copy of the purchase order without quantities.",
+            "C. The accounts payable clerk mails the signed checks to vendors.",
+            "D. The check signer cancels the supporting documents when the check is signed."
+          ],
+          "ja_html": "Vernon社は、同じ仕入先の請求書を2回支払うリスクを減らしたいと考えています。この目的に最も有効な統制はどれですか。",
+          "why": [
+            "注文の抜けや無断の発注を管理する統制です。同じ書類の使い回しは止められません。",
+            "納品数量を正しく数えるための統制で、支払の重複は防げません。",
+            "記録する人が小切手を扱うことになり、むしろ弱点です。",
+            "正解です。支払済みと分かる印が付けば、同じ書類を再び支払に回せません。"
+          ],
+          "answer_html": "<b>正解：D</b><br>署名する人が、書類一式に PAID の印を付けます。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題4｜複合：受領と照合",
+          "ok": 1,
+          "stem": "At Walden Co., the receiving department's copy of the purchase order shows the quantities ordered, and accounts payable records vendor invoices without comparing them with receiving reports. Which combination of risk and test of controls is most appropriate?",
+          "choices": [
+            "A. Goods received may go unrecorded; vouch recorded payables to purchase orders.",
+            "B. Walden may pay for goods not received; inspect voucher packages for evidence of matching with receiving reports.",
+            "C. Purchases may be made without approval; trace receiving reports to the purchase journal.",
+            "D. Walden may pay an invoice twice; observe the receiving department counting goods."
+          ],
+          "ja_html": "Walden社では、受領部門に渡る注文書の写しに発注数量が書かれ、買掛金担当は受領報告書と比べずに仕入先の請求書を記帳しています。リスクと統制テストの組み合わせとして最も適切なのはどれですか。",
+          "why": [
+            "心配なのは受け取っていない分の支払いです。注文書は、商品が届いた証拠になりません。",
+            "正解です。数えない可能性と照合がないことが重なるので、照合した跡を調べます。",
+            "承認の有無は注文書の承認を調べます。受領書から仕訳帳への追跡は漏れのテストです。",
+            "二重払いの統制は書類の消し込みです。数える様子の観察では確かめられません。"
+          ],
+          "answer_html": "<b>正解：B</b><br>受領数量が当てにならず、照合もないので、届いていない商品を支払うおそれがあります。"
+        },
+        {
+          "type": "tbs",
+          "label": "問題5｜TBS形式：どこからサンプルを取るか",
+          "select": true,
+          "value_head": "選ぶ母集団",
+          "intro_html": "Xavier社の監査で、次の心配ごとを統制テストで確かめます。サンプルを取る母集団を選んでください。",
+          "rows": [
+            {
+              "label": "出荷した商品が請求されていない",
+              "options": [
+                "出荷書類",
+                "請求書",
+                "売上仕訳帳"
+              ],
+              "ans": "出荷書類",
+              "wrong": {
+                "請求書": "請求されなかった出荷は、請求書の束に入っていません。",
+                "売上仕訳帳": "帳簿にない取引は、帳簿から選べません。"
+              }
+            },
+            {
+              "label": "請求書は出したが出荷していない",
+              "options": [
+                "出荷書類",
+                "請求書",
+                "受注伝票"
+              ],
+              "ans": "請求書",
+              "wrong": {
+                "出荷書類": "出荷した取引しか選ばれないので、出荷していない請求は出てきません。",
+                "受注伝票": "注文があるかではなく、請求に出荷の裏づけがあるかを調べます。"
+              }
+            },
+            {
+              "label": "注文を受けたのに出荷されていない",
+              "options": [
+                "承認済みの受注伝票",
+                "出荷書類",
+                "請求書"
+              ],
+              "ans": "承認済みの受注伝票",
+              "wrong": {
+                "出荷書類": "出荷されなかった注文は、出荷書類がありません。",
+                "請求書": "請求の段階まで進んでいない注文が漏れます。"
+              }
+            },
+            {
+              "label": "受け取った商品の買掛金が漏れている",
+              "options": [
+                "受領報告書",
+                "買掛金の補助元帳",
+                "支払済みの小切手"
+              ],
+              "ans": "受領報告書",
+              "wrong": {
+                "買掛金の補助元帳": "記録されていない負債は、補助元帳にありません。",
+                "支払済みの小切手": "まだ支払っていない負債が母集団に入りません。"
+              }
+            },
+            {
+              "label": "承認のない支払いがある",
+              "options": [
+                "支払済みの小切手",
+                "注文書",
+                "受領報告書"
+              ],
+              "ans": "支払済みの小切手",
+              "wrong": {
+                "注文書": "注文書のない支払いは、注文書の束から選べません。",
+                "受領報告書": "受領の記録から始めると、受領のない支払いが漏れます。"
+              }
+            }
+          ],
+          "explain_html": "母集団は、<b>問題の取引が必ず含まれる束</b>です。漏れは取引の発生を示す書類から、架空や無承認は記録や支払いから選びます。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "nav": "チェック",
+      "title_html": "最後に、何も見ずに説明してみてください",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"whyq\">1. 請求漏れを調べるとき、請求書からサンプルを取ってはいけないのはなぜですか。</p><p class=\"whyq\">2. 小切手を受け取る人と売掛金を記帳する人を分けるのはなぜですか。</p><p class=\"whyq\">3. 受領部門に渡す注文書の数量欄を空欄にするのはなぜですか。</p><details><summary>答えの例を見る</summary><div class=\"body\">1. 請求されなかった出荷は請求書がないので、母集団に入らないからです。<br>2. 1人が兼ねると、入金を着服して記帳をずらし、隠せるからです。<br>3. 受け取った数量を自分で数えさせ、発注どおりと書き写すのを防ぐためです。</div></details>"
+        },
+        {
+          "type": "html",
+          "html": "<p class=\"body-text mt-5\"><b>できるようになったこと</b></p>"
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "心配ごとから、サンプルを取る母集団を決められる",
+            "承認・記録・保管の兼務を見つけられる",
+            "lappingが起きる条件と、突き合わせる書類を言える",
+            "仕入・支払の3点照合と支払済みの印の目的を説明できる",
+            "質問だけでは足りない理由を言える"
+          ]
+        }
+      ]
+    }
+  ]
+}

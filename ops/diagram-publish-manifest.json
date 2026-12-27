@@ -366,5 +366,17 @@
   {
     "slug": "tokikata-nfp-net-assets-review",
     "source": "publish-html/tokikata-nfp-net-assets-review.html"
+  },
+  {
+    "slug": "consolidation-intercompany",
+    "source": "publish-html/consolidation-intercompany.html"
+  },
+  {
+    "slug": "aud-revenue-purchase-cycles",
+    "source": "publish-html/aud-revenue-purchase-cycles.html"
+  },
+  {
+    "slug": "aud-cash-kiting",
+    "source": "publish-html/aud-cash-kiting.html"
   }
 ]

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【復習シート】現金の実証手続：銀行間振替表とカイティング</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+/* 復習シート型（v2）図解の共通スタイル。ops/generate_diagram_v2.py がインラインで埋め込む */
+body { font-family: 'Noto Sans JP', sans-serif; background: #f1f5f9; color: #0f172a; }
+.header-gradient { background: linear-gradient(90deg, hsl(200, 70%, 38%), hsl(168, 55%, 38%)); }
+.section-card { background: #fff; border-radius: 1rem; box-shadow: 0 1px 3px rgba(15,23,42,.08); border: 1px solid #e2e8f0; padding: 1.5rem 1.25rem; }
+@media (min-width: 768px) { .section-card { padding: 1.75rem 2rem; } }
+.section-card h2 { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.sec-no { display: inline-flex; align-items: center; justify-content: center; min-width: 1.9rem; height: 1.9rem; border-radius: .5rem; background: #0f766e; color: #fff; font-size: .85rem; font-weight: 700; }
+.lead { font-size: .875rem; color: #475569; line-height: 1.75; margin-bottom: 1rem; }
+.term-en { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 600; color: #1e3a5f; }
+.en { font-family: ui-sans-serif, system-ui, sans-serif; }
+
+/* 全体図 */
+.map-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .map-grid { grid-template-columns: 1.25fr 1fr; align-items: stretch; } }
+.taccount { border: 2px solid #0f172a; border-radius: .75rem; overflow: hidden; background: #fff; }
+.taccount-title { background: #0f172a; color: #fff; text-align: center; font-weight: 700; font-size: .9rem; padding: .5rem; }
+.taccount-body { display: grid; grid-template-columns: 1fr 1fr; }
+.t-side { padding: .5rem .6rem .75rem; }
+.t-side + .t-side { border-left: 2px solid #0f172a; }
+.t-head { font-size: .7rem; font-weight: 700; color: #64748b; text-align: center; margin-bottom: .4rem; }
+.t-row { border-radius: .5rem; padding: .45rem .5rem; margin-bottom: .4rem; font-size: .78rem; line-height: 1.45; }
+.t-row .amt { display: block; font-family: ui-sans-serif, system-ui; font-weight: 700; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.t-row .tag { display: inline-block; font-size: .65rem; font-weight: 700; border-radius: .25rem; padding: 0 .3rem; margin-top: .2rem; }
+.row-base { background: #f1f5f9; border: 1px solid #cbd5e1; }
+.row-up { background: #ecfdf5; border: 1px solid #6ee7b7; }
+.row-down { background: #fef2f2; border: 1px solid #fca5a5; }
+.row-cash { background: #fffbeb; border: 1px dashed #f59e0b; }
+.tag-pl { background: #0f766e; color: #fff; }
+.tag-nopl { background: #b45309; color: #fff; }
+.t-balance { border-top: 2px solid #0f172a; display: flex; justify-content: space-between; align-items: center; padding: .55rem .75rem; background: #f8fafc; font-weight: 700; font-size: .9rem; }
+.t-balance .amt { font-family: ui-sans-serif, system-ui; font-size: 1.1rem; color: #0f766e; font-variant-numeric: tabular-nums; }
+.pl-box { border: 2px solid #0f766e; border-radius: .75rem; background: #f0fdfa; padding: .9rem 1rem; }
+.pl-box h3, .cash-box h3 { font-size: .85rem; font-weight: 700; margin-bottom: .5rem; }
+.pl-line { display: flex; justify-content: space-between; font-size: .82rem; padding: .2rem 0; font-variant-numeric: tabular-nums; }
+.pl-line.total { border-top: 1px solid #0f766e; margin-top: .3rem; padding-top: .45rem; font-weight: 700; }
+.cash-box { border: 2px dashed #f59e0b; border-radius: .75rem; background: #fffbeb; padding: .9rem 1rem; margin-top: .75rem; }
+.facts { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .75rem; padding: .85rem 1rem; font-size: .8rem; line-height: 1.7; margin-bottom: 1rem; }
+.facts li { margin-left: 1.1rem; list-style: disc; }
+
+/* 影響力のものさし */
+.ruler { display: grid; grid-template-columns: 1fr 1.4fr 1fr; border-radius: .75rem; overflow: hidden; font-size: .78rem; text-align: center; }
+.ruler > div { padding: .7rem .4rem; line-height: 1.5; }
+.ruler .r1 { background: #e2e8f0; }
+.ruler .r2 { background: #0f766e; color: #fff; }
+.ruler .r3 { background: #1e3a5f; color: #fff; }
+.ruler b { display: block; font-size: .85rem; }
+
+/* 表 */
+table.je { width: 100%; border-collapse: collapse; font-size: .8rem; }
+table.je th, table.je td { border: 1px solid #e2e8f0; padding: .5rem .6rem; vertical-align: top; text-align: left; }
+table.je th { background: #f1f5f9; font-size: .75rem; }
+table.je td.en { white-space: nowrap; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* 差がつく論点 */
+.point { border: 1px solid #e2e8f0; border-radius: .9rem; padding: 1rem 1.1rem; margin-bottom: 1rem; background: #fff; }
+.point-head { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .98rem; margin-bottom: .6rem; }
+.point-no { background: #1e3a5f; color: #fff; border-radius: .4rem; font-size: .75rem; padding: .1rem .45rem; }
+.rule { background: #f0fdfa; border-left: 4px solid #0f766e; padding: .6rem .8rem; font-size: .85rem; line-height: 1.75; border-radius: 0 .5rem .5rem 0; }
+.calc { font-size: .82rem; line-height: 1.8; margin-top: .6rem; }
+.calc .en { font-variant-numeric: tabular-nums; }
+.miss { background: #fef2f2; border-left: 4px solid #dc2626; padding: .6rem .8rem; font-size: .82rem; line-height: 1.75; margin-top: .6rem; border-radius: 0 .5rem .5rem 0; }
+.miss b { color: #b91c1c; }
+
+/* 引っかけ表 */
+table.traps { width: 100%; border-collapse: collapse; font-size: .8rem; }
+table.traps th, table.traps td { border: 1px solid #e2e8f0; padding: .55rem .6rem; vertical-align: top; text-align: left; line-height: 1.6; }
+table.traps th { background: #1e3a5f; color: #fff; font-size: .75rem; }
+table.traps td:first-child { font-family: ui-sans-serif, system-ui; font-weight: 600; color: #1e3a5f; }
+
+/* MC */
+.mc-card { border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1.1rem; margin-bottom: 1.1rem; background: #fafafa; }
+.mc-label { font-size: .75rem; font-weight: 700; color: #0f766e; margin-bottom: .4rem; }
+.en-stem { font-family: ui-sans-serif, system-ui, sans-serif; border-left: 3px solid #64748b; padding-left: .9rem; margin: .5rem 0 .75rem; color: #1e293b; font-size: .875rem; line-height: 1.7; }
+.choices { font-family: ui-sans-serif, system-ui; font-size: .875rem; line-height: 1.9; margin-left: .25rem; }
+details { margin-top: .5rem; }
+details summary { cursor: pointer; font-weight: 600; font-size: .85rem; color: #1d4ed8; }
+details .body { font-size: .82rem; line-height: 1.8; padding: .6rem .8rem; background: #fff; border: 1px solid #e2e8f0; border-radius: .5rem; margin-top: .4rem; }
+
+/* TBS */
+table.tbs { width: 100%; border-collapse: collapse; font-size: .82rem; }
+table.tbs th, table.tbs td { border: 1px solid #cbd5e1; padding: .45rem .6rem; }
+table.tbs th { background: #f1f5f9; text-align: left; }
+table.tbs td.num { text-align: right; font-family: ui-sans-serif, system-ui; font-variant-numeric: tabular-nums; }
+table.tbs input { width: 7.5rem; text-align: right; border: 1px solid #94a3b8; border-radius: .35rem; padding: .2rem .4rem; font-family: ui-sans-serif, system-ui; }
+table.tbs input.ok { border-color: #16a34a; background: #f0fdf4; }
+table.tbs input.ng { border-color: #dc2626; background: #fef2f2; }
+.btn { display: inline-flex; align-items: center; gap: .35rem; background: #0f766e; color: #fff; font-weight: 700; font-size: .82rem; border-radius: .5rem; padding: .5rem .9rem; }
+
+.check li { display: flex; gap: .5rem; align-items: flex-start; font-size: .85rem; line-height: 1.7; margin-bottom: .35rem; }
+.check input { margin-top: .4rem; width: 1rem; height: 1rem; accent-color: #0f766e; flex-shrink: 0; }
+nav.toc a { display: inline-block; font-size: .78rem; background: #fff; border: 1px solid #cbd5e1; border-radius: 9999px; padding: .25rem .7rem; margin: 0 .3rem .4rem 0; color: #334155; }
+nav.toc a:hover { background: #f0fdfa; border-color: #0f766e; }
+
+/* 時系列（timeline block） */
+.tl { display: flex; flex-direction: column; gap: .5rem; }
+@media (min-width: 768px) { .tl { flex-direction: row; } .tl-item { flex: 1; } }
+.tl-item { border: 1px solid #cbd5e1; border-top: 4px solid #94a3b8; border-radius: .6rem; padding: .55rem .65rem; background: #fff; font-size: .78rem; line-height: 1.55; }
+.tl-item .tl-date { display: block; font-family: ui-sans-serif, system-ui; font-weight: 700; font-size: .85rem; color: #0f172a; }
+.tl-item.key { border-top-color: #0f766e; background: #f0fdfa; }
+.tl-item.warn { border-top-color: #dc2626; background: #fef2f2; }
+.tl-item.muted { opacity: .75; }
+.tl-window { margin-top: .5rem; background: #0f766e; color: #fff; font-size: .78rem; font-weight: 700; border-radius: .5rem; padding: .4rem .7rem; text-align: center; }
+
+/* 内訳バー（splitbar block） */
+.split-wrap { margin: .6rem 0; }
+.split-title { font-size: .8rem; font-weight: 700; margin-bottom: .3rem; }
+.split { display: flex; height: 2.6rem; border-radius: .5rem; overflow: hidden; border: 1px solid #cbd5e1; }
+.split > div { display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; padding: 0 .25rem; }
+.split .s-teal { background: #0f766e; } .split .s-navy { background: #1e3a5f; } .split .s-sky { background: #0284c7; }
+.split .s-amber { background: #d97706; } .split .s-red { background: #dc2626; } .split .s-gray { background: #94a3b8; }
+.split-legend { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .76rem; margin-top: .35rem; }
+.split-legend span::before { content: ""; display: inline-block; width: .65rem; height: .65rem; border-radius: .15rem; margin-right: .3rem; vertical-align: middle; background: var(--c); }
+
+/* flow：手順・判定の流れ */
+.flow { display: flex; flex-direction: column; gap: .9rem; margin-bottom: .8rem; }
+.flow-step { position: relative; display: flex; gap: .7rem; align-items: flex-start; border: 1px solid #cbd5e1; border-left: 5px solid #1e3a5f; border-radius: .6rem; padding: .6rem .8rem; background: #fff; }
+.flow-step + .flow-step::before { content: "▼"; position: absolute; top: -1rem; left: 1.1rem; font-size: .6rem; color: #94a3b8; }
+.flow-step.key { border-left-color: #0f766e; background: #f0fdfa; }
+.flow-step.warn { border-left-color: #dc2626; background: #fef2f2; }
+.flow-no { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: #1e3a5f; color: #fff; font-size: .8rem; font-weight: 700; }
+.flow-step.key .flow-no { background: #0f766e; }
+.flow-step b { font-size: .88rem; }
+.flow-step p { font-size: .8rem; line-height: 1.65; color: #334155; margin-top: .15rem; }
+/* matrix：2軸の判定表 */
+.matrix { display: grid; gap: 3px; background: #0f172a; border: 2px solid #0f172a; border-radius: .7rem; overflow: hidden; margin-bottom: .8rem; font-size: .8rem; }
+.matrix > div { background: #fff; padding: .55rem .5rem; line-height: 1.5; }
+.matrix .mx-corner { background: #f1f5f9; font-size: .7rem; color: #475569; }
+.matrix .mx-col, .matrix .mx-row { background: #1e3a5f; color: #fff; font-weight: 700; text-align: center; }
+.matrix .mx-row { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.matrix > div { overflow-wrap: anywhere; min-width: 0; }
+.matrix .en { display: block; font-size: .68rem; font-weight: 500; opacity: .85; }
+@media (max-width: 480px) { .matrix { font-size: .72rem; } .matrix > div { padding: .45rem .3rem; } .matrix .mx-cell b { font-size: .8rem; } }
+.matrix .mx-cell { text-align: center; }
+.matrix .mx-cell.ok { background: #ecfdf5; }
+.matrix .mx-cell.mid { background: #fffbeb; }
+.matrix .mx-cell.ng { background: #fef2f2; }
+.matrix .mx-cell b { display: block; font-size: .92rem; }
+table.tbs select { border: 1px solid #94a3b8; border-radius: .35rem; padding: .25rem .3rem; font-size: .8rem; max-width: 100%; }
+table.tbs select.ok { border-color: #059669; background: #ecfdf5; }
+table.tbs select.ng { border-color: #dc2626; background: #fef2f2; }
+
+.ruler > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .ruler { font-size: .72rem; } .ruler b { font-size: .78rem; } }
+
+.colbars { border: 1px solid #cbd5e1; border-radius: .75rem; padding: .9rem .6rem .7rem; margin: 1rem 0; background: #fff; }
+.cb-title { font-size: .82rem; font-weight: 700; text-align: center; margin-bottom: .6rem; }
+.cb-grid { display: flex; justify-content: space-around; gap: .5rem; }
+.cb-col { flex: 1 1 0; min-width: 0; max-width: 11rem; display: flex; flex-direction: column; }
+.cb-bar { height: 200px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 2px solid #0f172a; }
+.cb-bar > b { font-size: .82rem; margin-bottom: .2rem; font-variant-numeric: tabular-nums; }
+.cb-bar > div { width: 78%; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow: hidden; }
+.cb-hi { background: #f59e0b; color: #1c1917; } .cb-base { background: #cbd5e1; color: #1e293b; } .cb-ng { background: #dc2626; color: #fff; } .cb-navy { background: #1e3a5f; color: #fff; }
+.cb-lab { text-align: center; font-size: .72rem; line-height: 1.6; margin-top: .4rem; color: #334155; } .cb-lab > b { display: block; font-size: .8rem; color: #0f172a; }
+.cb-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1rem; font-size: .74rem; margin-top: .6rem; }
+.cb-key i { display: inline-block; width: .7rem; height: .7rem; border-radius: .15rem; margin-right: .3rem; vertical-align: -1px; }
+mark { color: inherit; border-radius: .2rem; padding: 0 .15rem; } .k1 { background: #dbeafe; } .k2 { background: #fef3c7; } .k3 { background: #dcfce7; } .k4 { background: #fce7f3; }
+.read-keys { margin-top: .9rem; } .read-keys li { padding: .6rem 0; border-top: 1px solid #e2e8f0; font-size: .82rem; line-height: 1.7; } .read-keys mark { font-family: ui-sans-serif, system-ui; font-size: .8rem; } .read-keys span { display: block; margin-top: .15rem; }
+.pick button { display: block; width: 100%; text-align: left; border: 1px solid #cbd5e1; border-radius: .5rem; background: #fff; padding: .55rem .75rem; margin-top: .5rem; font-size: .86rem; line-height: 1.6; font-family: ui-sans-serif, system-ui; }
+.pick button:hover { border-color: #0f766e; } .pick button.ok { border-color: #16a34a; background: #f0fdf4; font-weight: 700; } .pick button.ng { border-color: #dc2626; background: #fef2f2; }
+.pick .why { font-size: .8rem; line-height: 1.7; padding: .35rem .75rem .1rem; } .pick .why[hidden] { display: none; }
+.tbs-msg li { font-size: .8rem; line-height: 1.7; margin-top: .4rem; padding: .45rem .7rem; background: #fef2f2; border-left: 4px solid #dc2626; }
+.body-text { font-size: .88rem; line-height: 1.9; margin: .7rem 0; }
+table.years { width: 100%; border-collapse: collapse; font-size: .78rem; margin: .8rem 0; } table.years th, table.years td { border: 1px solid #e2e8f0; padding: .45rem .35rem; text-align: right; font-variant-numeric: tabular-nums; }
+table.years th { background: #f1f5f9; } table.years th:first-child, table.years td:first-child { text-align: left; } table.years tr.hi td { background: #fffbeb; font-weight: 700; } table.years tr.sub td { background: #f8fafc; font-weight: 700; }
+table.journal { width: 100%; border-collapse: collapse; font-size: .8rem; margin-bottom: .3rem; } table.journal td { padding: .22rem .3rem; } table.journal td:nth-child(n+2) { text-align: right; width: 4.6rem; font-variant-numeric: tabular-nums; } table.journal td.cr { padding-left: 1.5rem; }
+.j-box { border: 1px solid #e2e8f0; border-radius: .6rem; padding: .7rem .8rem; margin-bottom: .7rem; } .j-box > b { font-size: .84rem; } .j-box > p { font-size: .8rem; line-height: 1.7; color: #475569; margin-top: .3rem; }
+.point-no { white-space: nowrap; flex: none; } h1, .section-card h2, .point-head, .flow-step b { text-wrap: balance; word-break: auto-phrase; }
+.whyq { font-size: .88rem; line-height: 1.7; margin-top: .8rem; font-weight: 500; }
+
+  </style>
+</head>
+<body>
+  <header class="header-gradient text-white">
+    <div class="max-w-4xl mx-auto px-4 py-7">
+      <p class="text-xs font-bold bg-white/20 inline-block rounded px-2 py-1 mb-3">AUD 復習シート｜AU-C 330・505（非公開会社の財務諸表監査）</p>
+      <h1 class="text-xl md:text-2xl font-bold leading-snug">現金の実証手続：4つの日付で、二重に数えた現金を見つける</h1>
+      <p class="text-sm mt-3 leading-relaxed text-white/90">着服を隠した会社の例で、銀行勘定調整表、残高確認、翌期の銀行明細、銀行間振替表の役割を復習します。</p>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+    <nav class="toc" aria-label="目次"><a href="#map">1 全体図</a><a href="#judge">2 4つの資料</a><a href="#read">3 問題文の読み方</a><a href="#je">4 振替表</a><a href="#points">5 差がつく論点</a><a href="#traps">6 引っかけ</a><a href="#mc">7 確認問題</a><a href="#check">8 チェック</a></nav>
+
+    <section id="map" class="section-card">
+      <h2><span class="sec-no">1</span>全体図：同じお金が、2つの銀行に数えられる</h2>
+      
+      <p class="body-text">銀行間で小切手を移すと、入金した銀行の残高はすぐ増え、支払う銀行の残高は小切手が回ってくるまで減りません。この時間差（float）の間は、<b>同じお金が2つの口座にあるように見えます</b>。<b>kiting</b> は、これを使って現金の不足を隠したり、残高を多く見せたりする不正です。</p>
+      <div class="facts"><p class="font-bold mb-1">例：Sloan社（決算日は12/31）</p><ul><li>帳簿の残高は、A銀行 $200,000、B銀行 $100,000</li><li>担当者がA銀行から $60,000 を着服し、帳簿には出金を記録していない（A銀行の実際の残高は $140,000）</li><li>12/31、担当者はB銀行の小切手 $60,000 をA銀行に入金した</li><li>帳簿への記録は1/4、B銀行で小切手が落ちたのは1/5</li></ul></div>
+      <div class="colbars diagram-visual"><p class="cb-title">12/31の現金は、いくらに見えるか</p><div class="cb-grid"><div class="cb-col"><div class="cb-bar"><b>300,000</b><div class="cb-navy" style="height:170.0px"></div></div><div class="cb-lab"><b>帳簿</b>A 200,000<br>B 100,000</div></div><div class="cb-col"><div class="cb-bar"><b>300,000</b><div class="cb-ng" style="height:34.0px">60,000</div><div class="cb-navy" style="height:136.0px">240,000</div></div><div class="cb-lab"><b>銀行の残高</b>A 200,000<br>B 100,000</div></div><div class="cb-col"><div class="cb-bar"><b>240,000</b><div class="cb-navy" style="height:136.0px">240,000</div></div><div class="cb-lab"><b>本当の現金</b>小切手が落ちた後</div></div></div><div class="cb-legend"><span class="cb-key"><i class="cb-navy"></i>本当にある現金</span><span class="cb-key"><i class="cb-ng"></i>二重に数えた金額</span></div></div>
+      <p class="body-text">A銀行は入金を反映して200,000、B銀行は支払いがまだなので100,000です。どちらも帳簿と一致するので、銀行勘定調整表にも残高確認にも差が出ません。本当の現金は 300,000 − 60,000 ＝ <b>$240,000</b> です。</p>
+      <div class="diagram-visual mb-3"><div class="tl"><div class="tl-item ng"><span class="tl-date">12/31</span>A銀行に入金される<br>（帳簿の記録なし）</div><div class="tl-item "><span class="tl-date">1/4</span>帳簿に振替を記録</div><div class="tl-item "><span class="tl-date">1/5</span>B銀行から出金される</div></div></div>
+      
+    </section>
+
+    <section id="judge" class="section-card">
+      <h2><span class="sec-no">2</span>現金の実証手続で使う4つの資料</h2>
+      
+      <p class="body-text">現金は盗まれやすいので、主に<b>実在性</b>（existence）を確かめます。資料ごとに、分かることと分からないことが違います。</p>
+      <div class="table-wrap"><table class="je"><thead><tr><th>資料</th><th>だれが作り、どう届くか</th><th>分かること</th></tr></thead><tbody><tr><td>銀行残高確認<br><span class='en'>bank confirmation</span></td><td>銀行が回答し、監査人へ直接届く</td><td>期末の預金残高、借入などの情報</td></tr><tr><td>銀行勘定調整表<br><span class='en'>bank reconciliation</span></td><td>会社が作り、監査人が検証する</td><td>銀行と帳簿の差の内訳</td></tr><tr><td>翌期の銀行明細<br><span class='en'>cutoff bank statement</span></td><td>期末後の数営業日分が、銀行から監査人へ直接届く</td><td>未取付小切手と未達預金が本当か</td></tr><tr><td>銀行間振替表<br><span class='en'>bank transfer schedule</span></td><td>監査人が、期末前後の振替を一覧にする</td><td>振替の4つの日付が、同じ期にそろっているか</td></tr></tbody></table></div>
+      <p class="text-[13px] text-slate-600 mt-3 leading-relaxed">残高確認には、監査人が回答の送り返し先を自分にして送ります。会社の担当者を経由すると、内容を書き換えられる可能性があります。</p>
+      
+    </section>
+
+    <section id="read" class="section-card">
+      <h2><span class="sec-no">3</span>問題文のどこを使うか</h2>
+      <p class="lead">振替の心配を、英語の問題文にしたものです。</p>
+      <p class="en-stem"><mark class="k1">To detect kiting</mark>, an auditor would most likely prepare <mark class="k2">a schedule of transfers between the client's bank accounts</mark> for <mark class="k3">a few days before and after year-end</mark> and compare <mark class="k4">the dates recorded in the books with the dates on the bank statements</mark>.</p><details><summary>和訳を見る</summary><div class="body">カイティングを見つけるため、監査人は、期末の前後数日間について、会社の銀行口座間の振替の一覧を作り、帳簿に記録された日と銀行明細の日を比べる可能性が最も高いです。</div></details><ul class="read-keys"><li><mark class="k1">To detect kiting</mark><span>心配しているのは現金の二重計上です。振替表を選ぶ合図です。</span></li><li><mark class="k2">a schedule of transfers between the client's bank accounts</mark><span>bank transfer schedule のことです。1社の中の口座間の移動を調べます。</span></li><li><mark class="k3">a few days before and after year-end</mark><span>時間差が残高に影響するのは、期末をまたぐ振替です。</span></li><li><mark class="k4">the dates recorded in the books with the dates on the bank statements</mark><span>出金と入金の2つを、帳簿と銀行の2つで見るので、日付は4つです。</span></li></ul>
+      
+    </section>
+
+    <section id="je" class="section-card">
+      <h2><span class="sec-no">4</span>銀行間振替表の読み方</h2>
+      
+      <p class="body-text">判定の基準は1つです。<b>お金が、期末の時点でちょうど1回数えられているか</b>。まず帳簿の出金と入金の年度がそろっているかを見て、次に銀行の日付を見ます。</p>
+      <table class="years"><thead><tr><th>振替</th><th>帳簿の<br>出金</th><th>銀行の<br>出金</th><th>帳簿の<br>入金</th><th>銀行の<br>入金</th></tr></thead><tbody><tr><td>① 30,000</td><td>12/29</td><td>1/3</td><td>12/29</td><td>12/31</td></tr><tr class=hi><td>② 60,000</td><td>1/4</td><td>1/5</td><td>1/4</td><td>12/31</td></tr><tr class=hi><td>③ 45,000</td><td>1/2</td><td>1/5</td><td>12/31</td><td>1/2</td></tr><tr><td>④ 20,000</td><td>12/30</td><td>1/4</td><td>1/3</td><td>1/4</td></tr></tbody></table>
+      <div class="table-wrap"><table class="je"><thead><tr><th>振替</th><th>判定</th></tr></thead><tbody><tr><td>①</td><td>適切です。帳簿は両方とも12月。銀行で出金が翌年なので、調整表に未取付小切手として載れば合います。</td></tr><tr><td>②</td><td>銀行の入金だけが12月です。帳簿はまだ振替がないのに、A銀行の残高には含まれます。Sloan社の隠し方です。</td></tr><tr><td>③</td><td>帳簿の入金が12月、出金が1月です。帳簿の現金が二重になり、残高を多く見せています。</td></tr><tr><td>④</td><td>帳簿の出金が12月、入金が1月です。現金がどちらの帳簿にもなく、少なく表示されます。入金を12月に記録して調整表に未達預金として載せます。</td></tr></tbody></table></div>
+      
+    </section>
+
+    <section id="points" class="section-card">
+      <h2><span class="sec-no">5</span>差がつく論点</h2>
+      
+      <div class="point"><div class="point-head"><span class="point-no">論点1</span>出金と入金の「帳簿の日付」を先にそろえる</div><div class="rule">同じ振替の帳簿上の出金と入金が、<b>同じ期</b>に記録されていなければ、残高がずれます。入金だけが当期なら過大、出金だけが当期なら過小です。</div><div class="calc">③：入金12/31、出金1/2 → 45,000 が過大<br>④：出金12/30、入金1/3 → 20,000 が過小</div><div class="miss"><b>こう間違える：</b>銀行の日付だけを見て、どれも時間差だから問題ないと判断します。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点2</span>帳簿が合っていても、銀行の日付が早ければ疑う</div><div class="rule">帳簿の出金と入金がどちらも翌年でも、<b>銀行の入金が年内</b>なら、その入金は期末の銀行残高に含まれています。帳簿と一致していても、別の不足を埋めている可能性があります。</div><div class="calc">②：銀行入金12/31、帳簿は1/4 → 銀行残高は 60,000 多い</div><div class="miss"><b>こう間違える：</b>帳簿の2つの日付がそろっているので、適切だと判断します。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点3</span>翌期の明細は、調整表の項目を裏づける</div><div class="rule">調整表の<b>未取付小切手</b>と<b>未達預金</b>は会社の申告です。期末後の明細で、小切手がいつ付けで振り出され、いつ落ちたか、預金がすぐ反映されたかを確かめます。明細に含まれる<b>期末以前の日付の小切手</b>が一覧になければ、記載漏れです。</div><div class="calc">12/29付の小切手が翌期の明細にあるのに、未取付の一覧にない → 現金が過大</div><div class="miss"><b>こう間違える：</b>会社が作った翌期の一覧や、後で会社が取り寄せた明細を見て済ませます。監査人に直接届くことが大切です。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点4</span>残高確認だけでは kiting は見つからない</div><div class="rule">残高確認が確かめるのは、<b>その日の銀行の残高</b>です。時間差で二重になった残高は、銀行から見れば正しいので、回答は一致します。振替表と翌期の明細を合わせて見ます。</div><div class="calc">Sloan社の回答：A 200,000、B 100,000 → どちらも帳簿と一致</div><div class="miss"><b>こう間違える：</b>確認状が一致したので、現金の実在性は確かめられたと結論づけます。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点5</span>期中の記録漏れは proof of cash で調べる</div><div class="rule"><b>proof of cash</b> は、期首残高、期中の入金、出金、期末残高の4つについて、帳簿と銀行を合わせる表です。統制が弱いときに、残高だけでは見えない入出金の差を調べます。帳簿にも銀行にも現れない着服（受け取った現金を預けずに持ち去るなど）は、これでも見つかりません。</div><div class="calc">帳簿の入金合計と、銀行の預金合計が、未達預金を調整しても合わない → 原因を調べる</div><div class="miss"><b>こう間違える：</b>期末残高が合っていれば、期中の入出金も正しいと考えます。</div></div>
+      
+    </section>
+
+    <section id="traps" class="section-card">
+      <h2><span class="sec-no">6</span>引っかけ一覧：この言葉を見たら確認</h2>
+      
+      <div class="table-wrap"><table class="traps"><thead><tr><th>問題文の言葉</th><th>確認すること</th><th>よくある誤答</th></tr></thead><tbody><tr><td>kiting</td><td>銀行間振替表を選ぶ</td><td>残高確認だけを選ぶ</td></tr><tr><td>lapping</td><td>売掛金の消し込みの話</td><td>kitingと同じ手続にする</td></tr><tr><td>cutoff bank statement</td><td>銀行から監査人へ直接届く</td><td>会社経由で受け取る</td></tr><tr><td>outstanding checks</td><td>翌期の明細で振出日と決済日を確認</td><td>会社の一覧の合計だけ確認</td></tr><tr><td>deposits in transit</td><td>翌期の早い日に入金されているか</td><td>調整表に載っていれば足りる</td></tr><tr><td>receipt recorded Dec. 31, disbursement Jan. 2</td><td>現金が二重。過大表示</td><td>時間差なので適切</td></tr><tr><td>agrees with the bank confirmation</td><td>時間差の二重計上は残る</td><td>現金は正しいと結論</td></tr><tr><td>completeness of cash receipts</td><td>送金通知書から帳簿へ</td><td>帳簿から送金通知書へ</td></tr></tbody></table></div>
+      
+    </section>
+
+    <section id="mc" class="section-card">
+      <h2><span class="sec-no">7</span>確認問題（初見の場面）</h2>
+      <p class="lead">選択肢を押すと、その答えが合っているか、どこで間違えたかが出ます。</p>
+      <div class="mc-card">
+        <p class="mc-label">問題1｜振替の判定</p>
+        <p class="en-stem">Tyler Co.'s year-end is December 31. The auditor listed four transfers between Tyler's bank accounts. In each choice the dates are: disbursed per books / per bank; received per books / per bank. Which transfer most likely indicates kiting?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">Tyler社の決算日は12月31日です。監査人は、口座間の4件の振替を一覧にしました。各選択肢の日付は、帳簿の出金日／銀行の出金日、帳簿の入金日／銀行の入金日の順です。カイティングを示している可能性が最も高い振替はどれですか。</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. Dec. 31 / Jan. 2; Dec. 31 / Jan. 2</button><p class="why" hidden>帳簿は両方12月、銀行は両方1月です。調整表に未達預金と未取付小切手が載れば適切です。</p><button type="button" data-ok="1">B. Jan. 3 / Jan. 4; Dec. 31 / Dec. 31</button><p class="why" hidden>正解です。入金は帳簿も銀行も12月なのに、出金はどちらも1月です。現金が二重に数えられます。</p><button type="button" data-ok="0">C. Dec. 30 / Jan. 3; Dec. 30 / Dec. 30</button><p class="why" hidden>帳簿は両方12月です。銀行の出金が翌年の分は、未取付小切手として調整します。</p><button type="button" data-ok="0">D. Jan. 2 / Jan. 4; Jan. 2 / Jan. 3</button><p class="why" hidden>出金も入金も翌年で、期末の残高に影響しません。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：B</b><br>入金だけが当期に記録され、出金が翌期です。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題2｜翌期の銀行明細</p>
+        <p class="en-stem">An auditor asks the client's bank to send a statement covering the first eight business days after year-end directly to the auditor. What is the primary purpose of this procedure?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">監査人は、依頼人の銀行に、期末後の最初の8営業日分の明細を監査人へ直接送るよう依頼しました。この手続の主な目的は何ですか。</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. To confirm the client's loan balances and contingent liabilities with the bank</button><p class="why" hidden>借入などの情報は、銀行への確認状で照会します。期末後の明細の目的ではありません。</p><button type="button" data-ok="0">B. To test the operating effectiveness of controls over cash disbursements</button><p class="why" hidden>統制の運用を確かめる手続ではなく、期末の残高を確かめる実証手続です。</p><button type="button" data-ok="0">C. To determine that the year-end cash balance is presented as a current asset</button><p class="why" hidden>表示区分は、契約条件や引き出しの制限を調べて判断します。</p><button type="button" data-ok="1">D. To verify reconciling items on the year-end bank reconciliation</button><p class="why" hidden>正解です。未取付小切手や未達預金が本当にあったかを確かめます。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：D</b><br>調整表の項目の裏づけです。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題3｜未取付小切手の漏れ</p>
+        <p class="en-stem">An auditor wants to detect checks that were written before year-end but omitted from the client's list of outstanding checks. Which of the following procedures would be most effective?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">監査人は、期末前に振り出したのに、依頼人の未取付小切手の一覧から漏れている小切手を見つけたいと考えています。最も有効な手続はどれですか。</div></details>
+        <div class="pick"><button type="button" data-ok="1">A. Compare checks dated on or before year-end that cleared with the cutoff statement to the list.</button><p class="why" hidden>正解です。翌期の明細で落ちた期末以前の小切手から、一覧へ突き合わせます。</p><button type="button" data-ok="0">B. Trace each check on the list of outstanding checks to the cutoff bank statement.</button><p class="why" hidden>一覧にある小切手の実在性を確かめる向きです。漏れた小切手は選ばれません。</p><button type="button" data-ok="0">C. Send a confirmation to the bank asking for the balance at year-end.</button><p class="why" hidden>確認の残高には、まだ落ちていない小切手は反映されません。</p><button type="button" data-ok="0">D. Add the list of outstanding checks and agree the total to the bank reconciliation.</button><p class="why" hidden>一覧の計算が合うかを見るだけで、漏れは分かりません。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：A</b><br>漏れは、一覧の外（翌期の明細）から始めて探します。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題4｜複合：調整表を直す</p>
+        <p class="en-stem">Umber Co.'s year-end reconciliation shows a bank statement balance of $80,000, deposits in transit of $12,000, and outstanding checks of $20,000, agreeing to the book balance of $72,000. The cutoff statement shows an additional $5,000 check dated December 29 that was not on the list. What is the correct adjusted bank balance, and what does it indicate?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">Umber社の期末の調整表は、銀行残高$80,000、未達預金$12,000、未取付小切手$20,000で、帳簿残高$72,000と一致しています。翌期の明細には、一覧にない12月29日付の$5,000の小切手がありました。正しい調整後の銀行残高と、それが示すことは何ですか。</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. $77,000; cash is understated by $5,000</button><p class="why" hidden>漏れた小切手を足しています。未取付小切手は銀行残高から引きます。</p><button type="button" data-ok="0">B. $72,000; no adjustment is needed</button><p class="why" hidden>一覧にない小切手も、期末には未取付でした。反映が必要です。</p><button type="button" data-ok="1">C. $67,000; recorded cash is overstated by $5,000</button><p class="why" hidden>正解です。80,000 ＋ 12,000 − 25,000 で、帳簿は 5,000 多くなっています。</p><button type="button" data-ok="0">D. $62,000; recorded cash is overstated by $10,000</button><p class="why" hidden>漏れた小切手を2回引いています。引くのは1回です。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：C</b><br>80,000 ＋ 12,000 − (20,000 ＋ 5,000) ＝ <b>67,000</b>。帳簿の 72,000 との差は 5,000 です。帳簿も一致していたので、支払いの記録漏れなど原因を調べます。</div></details>
+      </div>
+      <div class="mc-card tbs-block" data-tbs="23">
+        <p class="mc-label">問題5｜TBS形式：振替表の判定</p>
+        <p class="text-[13px] leading-relaxed mb-2">Vance社の決算日は12/31です。日付の順は、帳簿の出金／銀行の出金、帳簿の入金／銀行の入金です。12/31時点の判定を選んでください。<br>振替101：12/30／1/4、12/30／1/3<br>振替102：1/3／1/5、12/31／1/2<br>振替103：12/31／1/4、1/2／1/2<br>振替104：1/4／1/5、1/4／12/31</p>
+        <div class="table-wrap"><table class="tbs"><thead><tr><th>項目</th><th class="text-right">判定</th></tr></thead><tbody><tr><td>振替101</td><td class="num"><select data-ans="適切な振替" data-wrong="{&quot;現金が過大&quot;: &quot;帳簿は両方とも12月です。銀行の日付の遅れは、調整表で説明できます。&quot;, &quot;現金が過小&quot;: &quot;入金も12月に帳簿へ記録されています。&quot;}" aria-label="振替101"><option value="">選ぶ</option><option value="適切な振替">適切な振替</option><option value="現金が過大">現金が過大</option><option value="現金が過小">現金が過小</option></select></td></tr><tr><td>振替102</td><td class="num"><select data-ans="現金が過大" data-wrong="{&quot;適切な振替&quot;: &quot;帳簿の入金が12月、出金が1月で、同じお金が両方の帳簿にあります。&quot;, &quot;現金が過小&quot;: &quot;逆です。支払う口座からはまだ引かれていません。&quot;}" aria-label="振替102"><option value="">選ぶ</option><option value="適切な振替">適切な振替</option><option value="現金が過大">現金が過大</option><option value="現金が過小">現金が過小</option></select></td></tr><tr><td>振替103</td><td class="num"><select data-ans="現金が過小" data-wrong="{&quot;適切な振替&quot;: &quot;出金は12月に記録したのに、入金が1月です。&quot;, &quot;現金が過大&quot;: &quot;逆です。出金だけが先に記録されています。&quot;}" aria-label="振替103"><option value="">選ぶ</option><option value="適切な振替">適切な振替</option><option value="現金が過大">現金が過大</option><option value="現金が過小">現金が過小</option></select></td></tr><tr><td>振替104</td><td class="num"><select data-ans="現金が過大" data-wrong="{&quot;適切な振替&quot;: &quot;帳簿がそろっていても、銀行の入金が年内なので、銀行残高に含まれます。&quot;, &quot;現金が過小&quot;: &quot;銀行の残高には、入金が含まれ、出金はまだ引かれていません。&quot;}" aria-label="振替104"><option value="">選ぶ</option><option value="適切な振替">適切な振替</option><option value="現金が過大">現金が過大</option><option value="現金が過小">現金が過小</option></select></td></tr></tbody></table></div>
+        <div class="mt-3 flex flex-wrap items-center gap-3">
+          <button type="button" class="btn tbs-check"><i data-lucide="check-circle" class="w-4 h-4"></i>答え合わせ</button>
+          <span class="tbs-result text-sm font-bold"></span>
+        </div><ul class="tbs-msg"></ul>
+        <details><summary>解説を見る</summary><div class="body">101：帳簿は両方12月で<b>適切</b><br>102：帳簿の入金だけが当期で<b>過大</b><br>103：帳簿の出金だけが当期で<b>過小</b><br>104：銀行の入金だけが当期で、銀行残高が<b>過大</b></div></details>
+      </div>
+      
+    </section>
+
+    <section id="check" class="section-card">
+      <h2><span class="sec-no">8</span>最後に、何も見ずに説明してみてください</h2>
+      
+      <p class="whyq">1. 残高確認が一致しても、kiting が隠れていることがあるのはなぜですか。</p><p class="whyq">2. 翌期の銀行明細を、銀行から監査人へ直接送ってもらうのはなぜですか。</p><p class="whyq">3. 振替表で、出金と入金の日付を帳簿と銀行の両方で見るのはなぜですか。</p><details><summary>答えの例を見る</summary><div class="body">1. 時間差の間は、銀行の残高そのものが二重になっていて、回答は銀行の記録どおりだからです。<br>2. 会社の担当者が書き換えたり、都合の悪い小切手を抜いたりするのを防ぐためです。<br>3. 帳簿の日付のずれは帳簿の残高に、銀行の日付の早さは銀行の残高に、別々に影響するからです。</div></details>
+      <p class="body-text mt-5"><b>できるようになったこと</b></p>
+      <ul class="check"><li><input type="checkbox" id="c26-1"><label for="c26-1">kitingの仕組みを時間差で説明できる</label></li><li><input type="checkbox" id="c26-2"><label for="c26-2">4つの日付から過大・過小・適切を判定できる</label></li><li><input type="checkbox" id="c26-3"><label for="c26-3">4つの資料の届き方と分かることを言える</label></li><li><input type="checkbox" id="c26-4"><label for="c26-4">未取付小切手の漏れを探す向きを選べる</label></li><li><input type="checkbox" id="c26-5"><label for="c26-5">lappingとkitingを区別できる</label></li></ul>
+      <p class="text-xs text-slate-500 mt-4">オリジナル教材。第三者問題・商用テキストの転載なし。</p>
+    </section>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+    document.querySelectorAll('.tbs-block').forEach((box) => {
+      box.querySelector('.tbs-check').addEventListener('click', () => {
+        const inputs = box.querySelectorAll('table.tbs input, table.tbs select');
+        let ok = 0;
+        inputs.forEach((el) => {
+          if (el.tagName === 'SELECT') {
+            const hitSel = el.value !== '' && el.value === el.dataset.ans;
+            el.classList.toggle('ok', hitSel);
+            el.classList.toggle('ng', !hitSel);
+            if (hitSel) ok++;
+            return;
+          }
+          const v = Number(String(el.value).replace(/[,\s$＄]/g, '').replace(/[−ー–]/g, '-').replace(/^\((.*)\)$/, '-$1'));
+          const hit = el.value.trim() !== '' && v === Number(el.dataset.ans);
+          el.classList.toggle('ok', hit);
+          el.classList.toggle('ng', !hit);
+          if (hit) ok++;
+        });
+        box.querySelector('.tbs-result').textContent = `${inputs.length}問中 ${ok}問正解`;
+      });
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.pick button').forEach((btn) => btn.addEventListener('click', () => {
+      btn.classList.add(btn.dataset.ok === '1' ? 'ok' : 'ng');
+      btn.nextElementSibling.hidden = false;
+    }));
+    document.querySelectorAll('.tbs-block').forEach((box) => {
+      const msg = box.querySelector('.tbs-msg');
+      if (!msg) return;
+      box.querySelector('.tbs-check').addEventListener('click', () => {
+        msg.innerHTML = '';
+        box.querySelectorAll('table.tbs input.ng, table.tbs select.ng').forEach((el) => {
+          if (!el.value.trim()) return;
+          const v = el.tagName === 'SELECT' ? el.value : Number(el.value.replace(/[,\s$＄%]/g, '').replace(/[−ー–]/g, '-').replace(/^\((.*)\)$/, '-$1'));
+          const hint = (JSON.parse(el.dataset.wrong || '{}'))[v] || '解説の計算と、どこから違うかを比べてください。';
+          const li = document.createElement('li');
+          li.textContent = `${el.getAttribute('aria-label')}：${hint}`;
+          msg.appendChild(li);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
