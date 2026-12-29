@@ -695,5 +695,41 @@
     "queue_id": "loss-contingency-accrual-v2",
     "subject": "FAR",
     "_auto": true
+  },
+  "2027-01-05": {
+    "title": "【AUD図解】売上・購買サイクルの職務分掌と統制テスト",
+    "description": "",
+    "url": "https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-revenue-purchase-cycles/",
+    "slug": "aud-revenue-purchase-cycles",
+    "queue_id": "aud-revenue-purchase-cycles-v2",
+    "subject": "AUD",
+    "_auto": true
+  },
+  "2027-01-06": {
+    "title": "【図解】連結—内部取引（棚卸・固定資産・社債）の消去",
+    "description": "",
+    "url": "https://haitokutaishi-lgtm.github.io/diagram-site/topics/consolidation-intercompany/",
+    "slug": "consolidation-intercompany",
+    "queue_id": "consolidation-intercompany-v2",
+    "subject": "FAR",
+    "_auto": true
+  },
+  "2027-01-08": {
+    "title": "【AUD図解】現金の実証手続—銀行間振替表・カイティング・銀行確認",
+    "description": "",
+    "url": "https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-cash-kiting/",
+    "slug": "aud-cash-kiting",
+    "queue_id": "aud-cash-kiting-v2",
+    "subject": "AUD",
+    "_auto": true
+  },
+  "2027-01-09": {
+    "title": "【図解】会計方針の変更・見積りの変更・誤謬の訂正",
+    "description": "",
+    "url": "https://haitokutaishi-lgtm.github.io/diagram-site/topics/accounting-changes-error/",
+    "slug": "accounting-changes-error",
+    "queue_id": "accounting-changes-error-v2",
+    "subject": "FAR",
+    "_auto": true
   }
 }
