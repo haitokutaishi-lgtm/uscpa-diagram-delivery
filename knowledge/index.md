@@ -1,13 +1,13 @@
 <!-- 自動生成（ops/build_knowledge_index.py）。手で編集しない -->
 # 図解ナレッジ索引
 
-全 53 テーマ／v2（復習シート型）36 本。
+全 55 テーマ／v2（復習シート型）40 本。
 
 | slug | 科目 | 型 | タイトル | テキスト | 基準 | 更新日 | ノート |
 |---|---|---|---|---|---|---|---|
 | [refinancing-current-liabilities](https://haitokutaishi-lgtm.github.io/diagram-site/topics/refinancing-current-liabilities/) | FAR | v2 | 短期債務の借換え：固定負債にできるのは「意思＋能力」が示せた金額だけ | FAR1-3 4-7 短期債務の借換え | ASC 470-10 | 2026-10-02 | [ノート](topics/refinancing-current-liabilities.md) |
 | [current-liabilities-classification](https://haitokutaishi-lgtm.github.io/diagram-site/topics/current-liabilities-classification/) | FAR | v1 | current-liabilities-classification |  |  |  | — |
-| [treasury-stock-par-value](https://haitokutaishi-lgtm.github.io/diagram-site/topics/treasury-stock-par-value/) | FAR | v1 | treasury-stock-par-value |  |  |  | — |
+| [treasury-stock-par-value](https://haitokutaishi-lgtm.github.io/diagram-site/topics/treasury-stock-par-value/) | FAR | v2 | 自己株式：自社の株を売り買いしても、損益は出ない | FAR追加録画ナレッジ詳細版 Unit 12-5〜12-7 | ASC 505-30 | 2026-12-31 | [ノート](topics/treasury-stock-par-value.md) |
 | [notes-payable-accrued-interest](https://haitokutaishi-lgtm.github.io/diagram-site/topics/notes-payable-accrued-interest/) | FAR | v1 | notes-payable-accrued-interest |  |  |  | — |
 | [warranty-liability](https://haitokutaishi-lgtm.github.io/diagram-site/topics/warranty-liability/) | FAR | v2 | 製品保証：費用は「売った年」に見積もり、実際の支出は負債を減らすだけ | FAR1-3 4-10 製品保証の会計処理／FAR4 Ch9 製品保証債務 | ASC 460 / ASC 606 | 2026-10-02 | [ノート](topics/warranty-liability.md) |
 | [asset-group-relative-sales-value](https://haitokutaishi-lgtm.github.io/diagram-site/topics/asset-group-relative-sales-value/) | FAR | v2 | 一括購入の按分：払った総額を「時価の比率」で各資産に配る | FAR1-3 5-1 取得原価の構成要素・5-2 資産グループの購入 | ASC 360 / ASC 805-50 | 2026-10-02 | [ノート](topics/asset-group-relative-sales-value.md) |
@@ -22,7 +22,7 @@
 | [equity-method-basic](https://haitokutaishi-lgtm.github.io/diagram-site/topics/equity-method-basic/) | FAR | v2 | 持分法：投資勘定を動かす5つの要素と、差がつく論点 | 未収録（Unit 13-10〜13-13。録画待ち） | ASC 323 | 2026-10-02 | [ノート](topics/equity-method-basic.md) |
 | [cash-flow-classification](https://haitokutaishi-lgtm.github.io/diagram-site/topics/cash-flow-classification/) | FAR | v1(spec) | キャッシュ・フローの区分—設備の購入は投資、借入の返済は財務、利息の支払は原則営業 |  |  |  | — |
 | [bank-reconciliation](https://haitokutaishi-lgtm.github.io/diagram-site/topics/bank-reconciliation/) | FAR | v1(spec) | 銀行勘定調整—帳簿の現金と銀行残高を、同じ「本当の現金」に合わせる |  |  |  | — |
-| [allowance-aging-method](https://haitokutaishi-lgtm.github.io/diagram-site/topics/allowance-aging-method/) | FAR | v1(spec) | 売掛金の貸倒引当—年齢表で「期末にいくら残すか」を先に決める |  |  |  | — |
+| [allowance-aging-method](https://haitokutaishi-lgtm.github.io/diagram-site/topics/allowance-aging-method/) | FAR | v2 | 貸倒引当金：見積もった金額は、費用なのか、残高なのか | FAR1-3_全範囲サンプル.md 3-6〜3-8 | ASC 326-20 | 2026-12-31 | [ノート](topics/allowance-aging-method.md) |
 | [interest-capitalization](https://haitokutaishi-lgtm.github.io/diagram-site/topics/interest-capitalization/) | FAR | v1(spec) | 自己建設の利息—資本化するのは avoidable interest と実際利息の小さい方 |  |  |  | — |
 | [goodwill-impairment](https://haitokutaishi-lgtm.github.io/diagram-site/topics/goodwill-impairment/) | FAR | v1(spec) | のれんの減損—報告単位の公正価値が帳簿価額を下回ったら、その差額（のれんが上限） |  |  |  | — |
 | [eps-basic](https://haitokutaishi-lgtm.github.io/diagram-site/topics/eps-basic/) | FAR | v1(spec) | 基本EPS—分子は当期純利益から優先配当を引き、分母は加重平均した普通株式数 |  |  |  | — |
@@ -58,3 +58,5 @@
 | [consolidation-intercompany](https://haitokutaishi-lgtm.github.io/diagram-site/topics/consolidation-intercompany/) | FAR | v2 | 連結の内部取引：グループの中で生まれた利益を消す | FAR追加録画ナレッジ詳細版 Ch14（Unit 14-6〜14-12） | ASC 810-10-45 | 2026-12-27 | [ノート](topics/consolidation-intercompany.md) |
 | [aud-revenue-purchase-cycles](https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-revenue-purchase-cycles/) | AUD | v2 | 売上と購買の統制：だれが分かれ、どこからテストするか | AUD論点まとめ.md 7-6〜7-14 | AU-C 315・AU-C 330（非公開会社の財務諸表監査） | 2026-12-27 | [ノート](topics/aud-revenue-purchase-cycles.md) |
 | [aud-cash-kiting](https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-cash-kiting/) | AUD | v2 | 現金の実証手続：4つの日付で、二重に数えた現金を見つける | AUD論点まとめ.md 9-1〜9-3 | AU-C 330・AU-C 505（非公開会社の財務諸表監査） | 2026-12-27 | [ノート](topics/aud-cash-kiting.md) |
+| [aud-attestation-types](https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-attestation-types/) | AUD | v2 | 証明業務：同じ主張を、3つの深さで調べる | AUD論点まとめ.md 16-1〜16-6・16-8〜16-10（16-7 は使わない） | AT-C 105・205・206・210・215 | 2026-12-31 | [ノート](topics/aud-attestation-types.md) |
+| [aud-engagement-acceptance](https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-engagement-acceptance/) | AUD | v2 | 監査契約の締結：引き受ける前に、何を確かめるか | AUD論点まとめ.md 5-1〜5-3・5-6 | AU-C 210・510、PCAOB AS 1301・AS 2610 | 2026-12-31 | [ノート](topics/aud-engagement-acceptance.md) |
