@@ -1,0 +1,587 @@
+{
+  "version": 2,
+  "rich": true,
+  "subject": "AUD",
+  "knowledge": {
+    "aud_text": "AUD論点まとめ.md 16-1〜16-6・16-8〜16-10（16-7 は使わない）",
+    "asc": "AT-C 105・205・206・210・215",
+    "updated": "2026-12-31",
+    "sources": [
+      "AICPA AT-C 205・206（SSAE No. 21）、AT-C 210（SSAE No. 22）、AT-C 215（SSAE No. 19）",
+      "https://www.journalofaccountancy.com/issues/2020/sep/ssae-no-19-flexibility-for-agreed-upon-procedures/",
+      "https://www.journalofaccountancy.com/news/2020/dec/aicpa-auditing-standard-scope-of-review-engagements/",
+      "https://www.journalofaccountancy.com/issues/2022/jul/new-possibilities-performing-attestation-services/",
+      "https://www.journalofaccountancy.com/issues/2026/may/proposed-revisions-to-examination-and-review-engagements-in-the-attestation-standards/"
+    ],
+    "calc_checks": [
+      [
+        "11760/12000*100",
+        98
+      ],
+      [
+        "50-1",
+        49
+      ],
+      [
+        "49/50*100",
+        98
+      ]
+    ]
+  },
+  "post": {
+    "name": "証明業務の3つの種類",
+    "headline": "50件調べて49件が期限内。CPAは「おおむね問題ない」と書いていい？",
+    "story": "Linden社は「注文の98%を2営業日以内に出荷した」と得意先に伝えています。CPAに確かめてもらうとき、頼む業務によって、調べる量も報告書の書き方も変わります。",
+    "highlights": [
+      "同じ「98%」を、検証・レビュー・合意手続で調べたときの報告書の文を比べる",
+      "Nothing came to our attention と書ける業務と、書けない業務",
+      "会社が文書での主張（written assertion）を拒んだ。CPAが辞退するのはどの業務？"
+    ],
+    "start": "「全体図」の3列の表"
+  },
+  "meta": {
+    "page_title": "【復習シート】証明業務：検証・レビュー・合意手続の比較",
+    "badge": "AUD 復習シート｜AT-C 205・206・210・215",
+    "h1_html": "証明業務：同じ主張を、3つの深さで調べる",
+    "lead_html": "出荷の速さをアピールする会社の例で、保証の水準、手続、報告書の書き方を比べます。"
+  },
+  "sections": [
+    {
+      "id": "map",
+      "nav": "全体図",
+      "title_html": "全体図：1つの主張に、3つの頼み方がある",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">会社が「うちの出荷は速い」と言うだけでは、得意先はどこまで信じてよいかわかりません。そこで独立したCPAが、決められたものさし（<b>criteria</b>・規準）と比べて調べ、報告します。これが <b>attestation engagement</b>（証明業務）です。調べる対象は、財務諸表ではなく、出荷の実績、投資の成績、法令を守っているかなどです。</p>"
+        },
+        {
+          "type": "facts",
+          "title_html": "例：Linden社の出荷",
+          "items": [
+            "当年の注文は 12,000件。うち 11,760件（98%）を2営業日以内に出荷した、と主張している",
+            "「2営業日」の数え方（受付の締切時刻、休日の扱い）を文書で決めて、公開している",
+            "得意先に見せる報告書をCPAに頼みたい"
+          ]
+        },
+        {
+          "type": "html",
+          "html": "<svg class=\"diagram-visual\" viewBox=\"0 0 360 236\" style=\"width:100%;max-width:34rem;display:block;margin:1rem auto\" role=\"img\" aria-label=\"責任を負う当事者、業務実施者、利用者の関係\" font-family=\"sans-serif\">\n<rect x=\"6\" y=\"8\" width=\"150\" height=\"58\" rx=\"9\" fill=\"#1e3a5f\"/><text x=\"81\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">Linden社</text><text x=\"81\" y=\"51\" text-anchor=\"middle\" font-size=\"11\" fill=\"#fff\">責任を負う当事者</text>\n<rect x=\"204\" y=\"8\" width=\"150\" height=\"58\" rx=\"9\" fill=\"#cbd5e1\"/><text x=\"279\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f172a\">得意先の小売店</text><text x=\"279\" y=\"51\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f172a\">報告書を読む人</text>\n<rect x=\"6\" y=\"100\" width=\"150\" height=\"58\" rx=\"9\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"81\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">「98%を2営業日</text><text x=\"81\" y=\"142\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">以内に出荷した」</text>\n<rect x=\"6\" y=\"184\" width=\"150\" height=\"46\" rx=\"9\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"81\" y=\"204\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">規準：2営業日の</text><text x=\"81\" y=\"221\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">数え方のルール</text>\n<rect x=\"204\" y=\"126\" width=\"150\" height=\"72\" rx=\"9\" fill=\"#0f766e\"/><text x=\"279\" y=\"156\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\">CPA</text><text x=\"279\" y=\"176\" text-anchor=\"middle\" font-size=\"11\" fill=\"#fff\">独立した業務実施者</text>\n<g stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"><line x1=\"81\" y1=\"66\" x2=\"81\" y2=\"93\"/><path d=\"M81 99l-5-9h10z\"/><line x1=\"203\" y1=\"146\" x2=\"166\" y2=\"134\"/><path d=\"M158 131l11-1l-3 9z\"/><line x1=\"203\" y1=\"182\" x2=\"166\" y2=\"198\"/><path d=\"M158 202l7-9l4 9z\"/><line x1=\"279\" y1=\"126\" x2=\"279\" y2=\"73\"/><path d=\"M279 67l-5 9h10z\"/></g>\n<text x=\"89\" y=\"86\" font-size=\"11\" fill=\"#0f172a\">書いて示す</text><text x=\"288\" y=\"100\" font-size=\"11\" fill=\"#0f172a\">報告書</text><text x=\"166\" y=\"222\" font-size=\"11\" fill=\"#0f172a\">規準と比べて調べる</text></svg>"
+        },
+        {
+          "type": "matrix",
+          "corner_html": "",
+          "col_heads": [
+            "検証<br>Exam",
+            "レビュー<br>Review",
+            "合意手続<br>AUP"
+          ],
+          "row_heads": [
+            "保証",
+            "手続",
+            "報告",
+            "調べた<br>結果の文"
+          ],
+          "cells": [
+            [
+              {
+                "html": "<b>合理的保証</b>",
+                "tone": "ok"
+              },
+              {
+                "html": "<b>限定的保証</b>",
+                "tone": "mid"
+              },
+              {
+                "html": "<b>保証なし</b>",
+                "tone": "ng"
+              }
+            ],
+            [
+              {
+                "html": "リスク評価、詳細テストなど、監査に近い"
+              },
+              {
+                "html": "質問と分析的手続が中心"
+              },
+              {
+                "html": "依頼人と決めた手続だけ"
+              }
+            ],
+            [
+              {
+                "html": "意見<br>opinion",
+                "tone": "ok"
+              },
+              {
+                "html": "結論<br>conclusion",
+                "tone": "mid"
+              },
+              {
+                "html": "手続と発見事項<br>findings",
+                "tone": "ng"
+              }
+            ],
+            [
+              {
+                "html": "「すべての重要な点で、規準に従っている」"
+              },
+              {
+                "html": "「重要な修正が必要な点に気づかなかった」"
+              },
+              {
+                "html": "「50件中1件が4営業日だった」"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">右に行くほど、CPAが自分の判断を述べる度合いが下がります。合意手続では、良いか悪いかを決めるのは<b>報告書を読む人</b>です。</p>"
+        }
+      ]
+    },
+    {
+      "id": "judge",
+      "nav": "業務を決める",
+      "title_html": "どの業務か、どの基準か",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">まず「何を調べるか」を見ます。財務諸表そのものなら、証明業務の基準（SSAE）は使いません。</p>"
+        },
+        {
+          "type": "table",
+          "head": [
+            "調べるもの・頼むこと",
+            "業務と基準"
+          ],
+          "rows": [
+            [
+              "非公開会社の年度の財務諸表に、意見がほしい",
+              "監査：<b>SAS</b>"
+            ],
+            [
+              "非公開会社の財務諸表に、限定的保証がほしい",
+              "レビュー：主に <b>SSARS</b>"
+            ],
+            [
+              "出荷の実績など、財務諸表以外に意見か結論がほしい",
+              "検証・レビュー：<b>SSAE</b>"
+            ],
+            [
+              "決めた手続をして、結果だけ知らせてほしい",
+              "合意手続：<b>SSAE</b>"
+            ],
+            [
+              "会社の資料から財務諸表をまとめてほしい",
+              "調製：<b>SSARS</b>。証明業務ではない"
+            ]
+          ]
+        },
+        {
+          "type": "cards2",
+          "cards": [
+            {
+              "title": "証明業務に共通すること",
+              "tone": "teal",
+              "items": [
+                "CPAは、原則として独立している",
+                "調べる対象に責任を負う人が、CPA以外にいる",
+                "規準が適切で、読む人が見られる",
+                "必要な情報を入手できる見込みがある"
+              ]
+            },
+            {
+              "title": "検証はさらに2種類",
+              "tone": "navy",
+              "items": [
+                "assertion-based：会社が自分で測り、文書で主張する。CPAはそれを調べる",
+                "direct：CPAが規準と比べて自分で測る。会社の文書での主張は求めない",
+                "どちらも合理的保証で、意見を述べる"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "nav": "問題文の読み方",
+      "title_html": "問題文のどこを使うか",
+      "lead_html": "例の会社が3つ目の業務を頼んだ場面です。色のついた言葉から、業務の種類を決めます。",
+      "blocks": [
+        {
+          "type": "read",
+          "stem": "Linden Co. asked a CPA to <mark class=\"k1\">select 50 orders and compare the order date with the shipping date</mark>. Linden <mark class=\"k2\">agreed to the procedures and acknowledged that they are appropriate for its purpose</mark>. The CPA was asked to <mark class=\"k3\">report the results of the comparison</mark> and <mark class=\"k4\">not to express an opinion or a conclusion</mark> on the 98% shipping rate.",
+          "ja_html": "Linden社はCPAに、注文を50件選び、注文日と出荷日を比べるよう頼みました。Linden社は手続に合意し、自社の目的に合っていると認めました。CPAは、比べた結果を報告するよう求められ、98%という出荷率について意見も結論も述べないよう求められています。",
+          "keys": [
+            [
+              1,
+              "select 50 orders and compare",
+              "手続が具体的に決まっています。CPAが「十分かどうか」を考えて手続を増やす業務ではありません。"
+            ],
+            [
+              2,
+              "agreed to the procedures and acknowledged",
+              "合意手続の条件です。<b>依頼人</b>が、報告書の発行前に、目的に合っていると認めます。"
+            ],
+            [
+              3,
+              "report the results",
+              "発見事項を、事実のまま書きます。例では「50件のうち1件は、出荷まで4営業日」です。"
+            ],
+            [
+              4,
+              "not to express an opinion or a conclusion",
+              "保証なしです。opinion なら検証、conclusion や limited assurance ならレビューを考えます。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "nav": "報告書",
+      "title_html": "報告書の文から、業務を見分ける",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "報告書の英語",
+            "業務と理由"
+          ],
+          "rows": [
+            [
+              "In our opinion … in all material respects",
+              "<b>検証</b><br>意見を述べている"
+            ],
+            [
+              "we are not aware of any material modifications that should be made",
+              "<b>レビュー</b><br>気づいた範囲で述べている"
+            ],
+            [
+              "We found one order shipped in four business days",
+              "<b>合意手続</b><br>事実だけを書いている"
+            ],
+            [
+              "We were not engaged to … conduct an examination or review",
+              "<b>合意手続</b><br>意見も結論も述べないことを断っている"
+            ]
+          ]
+        },
+        {
+          "type": "splitbar",
+          "bars": [
+            {
+              "title": "合意手続の結果：選んだ50件",
+              "parts": [
+                {
+                  "label": "2営業日以内",
+                  "amt": "49件",
+                  "pct": 98,
+                  "color": "teal"
+                },
+                {
+                  "label": "4営業日",
+                  "amt": "1件",
+                  "pct": 2,
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">49件が期限内でも、「出荷はおおむね速い」とは書きません。CPAの評価が入るからです。1件の遅れが小さく見えても、<b>そのまま報告</b>します。</p>"
+        }
+      ]
+    },
+    {
+      "id": "points",
+      "nav": "差がつく論点",
+      "title_html": "差がつく論点",
+      "blocks": [
+        {
+          "type": "point",
+          "no": "論点1",
+          "title_html": "合意手続は、証明業務だが保証業務ではない",
+          "rule_html": "合意手続は SSAE に従うので、<b>証明業務</b>に入ります。しかし意見も結論も述べないので、<b>保証はありません</b>。調製（compilation）は、証明業務にも入りません。",
+          "calc_html": "検証：証明業務で、保証あり<br>レビュー：証明業務で、保証あり<br>合意手続：証明業務だが、保証なし<br>調製：証明業務ではなく、保証もなし",
+          "miss_html": "「保証がないので、独立性もいらない」と考えます。合意手続でも、原則として責任を負う当事者から独立している必要があります。"
+        },
+        {
+          "type": "point",
+          "no": "論点2",
+          "title_html": "文書での主張（written assertion）が必要な業務",
+          "rule_html": "会社が自分で測った結果を調べる<b>検証とレビュー</b>では、責任を負う当事者に文書での主張を求めます。依頼人がその当事者なのに拒んだときは、辞退します。<b>直接検証と合意手続</b>では、求める必要がありません。",
+          "calc_html": "Linden社が検証を頼みながら、「98%を2営業日以内に出荷した」と文書にするのを拒んだ → 辞退する<br>合意手続を頼んでいた → 主張がなくても進められる",
+          "miss_html": "合意手続でも主張がなければ辞退する、と答えます。以前の基準の考え方が混ざっています。"
+        },
+        {
+          "type": "point",
+          "no": "論点3",
+          "title_html": "合意手続：手続を決めるのは誰か",
+          "rule_html": "依頼人が手続に合意し、目的に合っていると<b>報告書の発行前に</b>認めます。手続はCPAが作ってもよく、業務の途中で決めたり変えたりもできます。報告書は、利用者を限定しなくても発行できます。",
+          "calc_html": "Linden社は、30件の予定を途中で50件に増やした。最後の手続を認めれば問題ない<br>得意先に配る報告書には、手続が読む人の目的に合わない場合があることを書く",
+          "miss_html": "「報告書は必ず利用者を限定する」「読む人の全員が手続に責任を負う」と答えます。今の基準では、どちらも必要ありません。"
+        },
+        {
+          "type": "point",
+          "no": "論点4",
+          "title_html": "問題が見つかったとき・調べられなかったとき",
+          "rule_html": "重要な誤りがあれば、検証では意見を、レビューでは結論を変えます。証拠を得られないときは、検証なら限定意見や意見差控え（または辞退）、レビューなら<b>辞退</b>です。",
+          "calc_html": "Linden社の記録を調べたら、出荷率は実際には80%だった（重要で、主張の全体に関わる）<br>検証 → 不適正意見<br>レビュー → 不適正の結論<br>合意手続 → 調べた件数と結果をそのまま書く",
+          "miss_html": "レビューで証拠を得られないときに、監査と同じように「差し控える」を選びます。"
+        },
+        {
+          "type": "point",
+          "no": "論点5",
+          "title_html": "レビューは、質問と分析だけで終わるとは限らない",
+          "rule_html": "レビューの中心は質問と分析的手続です。ただし、数字の動きを比べにくい対象や、誤りが疑われる場面では、書類を見る、計算し直すなどの手続を加えます。",
+          "calc_html": "4月だけ出荷率が急に100%になり、担当者の説明が記録と合わない → 出荷記録を直接見る",
+          "miss_html": "「レビューでは書類の閲覧が禁止されている」と考えます。中心ではないだけで、必要なら行います。"
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "nav": "引っかけ",
+      "title_html": "引っかけ一覧：この言葉を見たら確認",
+      "blocks": [
+        {
+          "type": "traps",
+          "rows": [
+            [
+              "reasonable assurance / opinion",
+              "検証",
+              "レビューを選ぶ"
+            ],
+            [
+              "limited assurance / conclusion",
+              "レビュー",
+              "合意手続を選ぶ"
+            ],
+            [
+              "report findings only",
+              "合意手続。保証なし",
+              "限定的保証とする"
+            ],
+            [
+              "nothing came to our attention",
+              "合意手続では使えない",
+              "結果が良ければ書ける"
+            ],
+            [
+              "refuses to provide a written assertion",
+              "会社の主張を調べる検証とレビューでは必要。合意手続は不要",
+              "すべて辞退とする"
+            ],
+            [
+              "practitioner measures the subject matter",
+              "直接検証。文書での主張は不要",
+              "必ず主張を求める"
+            ],
+            [
+              "compilation",
+              "証明業務ではない（SSARS）",
+              "保証なしの証明業務とする"
+            ],
+            [
+              "general use",
+              "合意手続でも発行できる",
+              "必ず利用制限とする"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc",
+      "nav": "確認問題",
+      "title_html": "確認問題（初見の設定）",
+      "lead_html": "選択肢を押すと、その答えが合っているか、どこで間違えたかが出ます。",
+      "blocks": [
+        {
+          "type": "mcq",
+          "label": "問題1｜業務の種類",
+          "ok": 2,
+          "stem": "A nonissuer engages a CPA to compare the serial numbers of 35 leased machines with the lease contracts and to list any differences. The CPA will not provide an opinion or a conclusion. Which statement about this engagement is correct?",
+          "choices": [
+            "A. It is a review engagement that provides limited assurance.",
+            "B. It is a compilation engagement performed under SSARS.",
+            "C. It is an attestation engagement that provides no assurance.",
+            "D. It is not an attestation engagement, because no assurance is provided."
+          ],
+          "ja_html": "ある非公開会社がCPAに、リースした35台の機械の製造番号を契約書と比べ、違いを一覧にするよう頼みました。CPAは意見も結論も述べません。この業務の説明として正しいものはどれですか。<br>1つ目：限定的保証を与えるレビュー　2つ目：SSARSに従う調製　3つ目：保証を与えない証明業務　4つ目：保証がないので証明業務ではない",
+          "why": [
+            "結論を述べないので、限定的保証はありません。レビューではなく合意手続です。",
+            "調製は、会社の資料を財務諸表などの形にまとめる業務です。違いを調べて報告する業務ではありません。",
+            "正解です。合意手続は SSAE に従う証明業務で、保証はありません。",
+            "保証がなくても、合意手続は証明業務に含まれます。"
+          ],
+          "answer_html": "<b>正解：C</b><br>決められた手続をして結果だけを書くので、合意手続です。「証明業務か」と「保証があるか」は別々に考えます。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題2｜報告書の書き方",
+          "ok": 0,
+          "stem": "A CPA performed agreed-upon procedures on 40 warranty claims. Two of the claims were paid after the 10-day limit stated in the policy. Which statement is appropriate in the CPA's report?",
+          "choices": [
+            "A. Two of the 40 claims selected were paid more than 10 days after receipt.",
+            "B. Nothing came to our attention that indicates noncompliance with the policy.",
+            "C. In our opinion, the claims were paid on time in all material respects.",
+            "D. The claims were generally paid within a reasonable time."
+          ],
+          "ja_html": "CPAは、40件の保証請求について合意手続を行いました。うち2件は、会社の方針で決めた受付から10日の期限を過ぎて支払われていました。報告書の文として適切なものはどれですか。<br>1つ目：選んだ40件のうち2件は、受付から10日を過ぎて支払われた　2つ目：方針に反する事項には気づかなかった　3つ目：すべての重要な点で期限内に支払われたと認める　4つ目：おおむね妥当な期間で支払われた",
+          "why": [
+            "正解です。手続の結果を、数字を使って事実のまま書いています。",
+            "気づいた範囲での結論になり、保証を与えたように読めます。しかも、2件の遅れと合いません。",
+            "意見を述べています。これは検証で使う書き方です。",
+            "「おおむね」「妥当な」は、CPAの評価が入るあいまいな言葉です。"
+          ],
+          "answer_html": "<b>正解：A</b><br>合意手続の報告書には、読む人が自分で判断できるように、手続と発見事項をはっきり書きます。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題3｜文書での主張",
+          "ok": 3,
+          "stem": "Pell Co. engaged a CPA to perform an assertion-based examination of its schedule of water usage. Pell is responsible for the schedule but refuses to provide a written assertion about it. Withdrawal is permitted by law. What should the CPA do?",
+          "choices": [
+            "A. Complete the examination and omit any mention of the refusal.",
+            "B. Express an unmodified opinion if other evidence is sufficient.",
+            "C. Prepare the assertion on Pell's behalf and continue.",
+            "D. Withdraw from the engagement."
+          ],
+          "ja_html": "Pell社は、水の使用量の一覧表について、会社の主張に基づく検証をCPAに依頼しました。一覧表に責任を負うのはPell社ですが、それについての文書での主張を拒んでいます。法令上、辞退は認められています。CPAはどうすべきですか。<br>1つ目：検証を終え、拒否には触れない　2つ目：ほかの証拠が十分なら無修正意見を述べる　3つ目：Pell社に代わって主張を作り、続ける　4つ目：業務を辞退する",
+          "why": [
+            "この検証に必要な主張がないまま、報告書を出すことになります。",
+            "ほかの証拠で、責任を負う当事者の主張の代わりにはできません。",
+            "CPAが会社の責任を引き受けることになります。主張するのは会社です。",
+            "正解です。依頼人自身が責任を負う当事者なのに主張を拒んだときは、辞退します。"
+          ],
+          "answer_html": "<b>正解：D</b><br>依頼人と責任を負う当事者が同じ会社かどうかを、先に確かめます。この問題では、どちらもPell社です。"
+        },
+        {
+          "type": "mcq",
+          "label": "問題4｜複合：業務と報告を合わせる",
+          "ok": 1,
+          "stem": "A franchisor wants a CPA's report on its schedule of store openings, which is not part of its financial statements. Prospective franchisees need the CPA to obtain limited assurance. During the work, the CPA finds that the schedule is materially misstated, but the effect is not pervasive, and the franchisor will not correct it. Which engagement and report are appropriate?",
+          "choices": [
+            "A. An examination under SSAE with a qualified opinion",
+            "B. A review under SSAE with a qualified conclusion",
+            "C. A review under SSARS with an adverse conclusion",
+            "D. An agreed-upon procedures engagement with a qualified conclusion"
+          ],
+          "ja_html": "あるフランチャイズ本部が、出店数の一覧表についてCPAの報告書を求めています。一覧表は財務諸表の一部ではありません。加盟を検討する人たちは、CPAが限定的保証を得ることを必要としています。作業中、一覧表に重要な誤りが見つかりましたが、影響は広範ではなく、本部は直しません。適切な業務と報告はどれですか。<br>1つ目：SSAEの検証で限定意見　2つ目：SSAEのレビューで限定結論　3つ目：SSARSのレビューで不適正の結論　4つ目：合意手続で限定結論",
+          "why": [
+            "検証は合理的保証です。求められているのは限定的保証です。",
+            "正解です。限定的保証なのでレビュー、財務諸表以外なので SSAE、広範ではないので限定結論です。",
+            "SSARS は財務諸表のレビューに使います。不適正の結論は、影響が広範なときです。",
+            "合意手続では結論を述べません。限定的保証も得られません。"
+          ],
+          "answer_html": "<b>正解：B</b><br>保証の水準 → 調べる対象 → 誤りの影響の順に決めます。limited assurance、not part of its financial statements、not pervasive の3か所を使います。"
+        },
+        {
+          "type": "tbs",
+          "label": "問題5｜TBS形式：業務を選ぶ",
+          "select": true,
+          "value_head": "選択",
+          "intro_html": "次の依頼や場面に、最も適切なものを選んでください。対象はどれも財務諸表ではありません。",
+          "rows": [
+            {
+              "label": "投資成績の表について、CPAの意見がほしい",
+              "ans": "検証",
+              "options": [
+                "検証",
+                "レビュー",
+                "合意手続"
+              ],
+              "wrong": {
+                "レビュー": "レビューで述べるのは結論です。意見は検証で述べます。",
+                "合意手続": "合意手続では意見を述べません。"
+              }
+            },
+            {
+              "label": "主に質問と分析的手続で調べ、限定的保証を得る",
+              "ans": "レビュー",
+              "options": [
+                "検証",
+                "レビュー",
+                "合意手続"
+              ],
+              "wrong": {
+                "検証": "検証では、合理的保証を得るために詳しい手続を行います。",
+                "合意手続": "合意手続には保証がありません。"
+              }
+            },
+            {
+              "label": "倉庫の在庫カード25枚を台帳と比べ、違いだけを知らせる",
+              "ans": "合意手続",
+              "options": [
+                "検証",
+                "レビュー",
+                "合意手続"
+              ],
+              "wrong": {
+                "検証": "台帳全体が正しいかどうかの意見は求められていません。",
+                "レビュー": "結論も限定的保証も求められていません。"
+              }
+            },
+            {
+              "label": "合意手続で、会社が文書での主張をしていない",
+              "ans": "続けられる",
+              "options": [
+                "続けられる",
+                "辞退する"
+              ],
+              "wrong": {
+                "辞退する": "合意手続では、文書での主張を求める必要がありません。"
+              }
+            },
+            {
+              "label": "レビューで、必要な証拠を得られない",
+              "ans": "辞退する",
+              "options": [
+                "限定意見",
+                "辞退する",
+                "そのまま発行"
+              ],
+              "wrong": {
+                "限定意見": "レビューで述べるのは意見ではなく結論です。証拠を得られないときは辞退します。",
+                "そのまま発行": "証拠が足りないまま、結論は述べられません。"
+              }
+            }
+          ],
+          "explain_html": "意見なら検証、限定的保証ならレビュー、結果だけなら合意手続です。<br>文書での主張は、会社の主張を調べる検証とレビューで求めます。<br>レビューで必要な証拠を得られないときは、辞退します。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "nav": "チェック",
+      "title_html": "最後に、何も見ずに説明してみてください",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"whyq\">1. 合意手続の報告書に「おおむね良好」と書けないのはなぜですか。</p><p class=\"whyq\">2. 合意手続に保証がないのに、CPAの報告書に意味があるのはなぜですか。</p><p class=\"whyq\">3. レビューの保証が、検証より低いのはなぜですか。</p><details><summary>答えの例を見る</summary><div class=\"body\">1. CPAの評価が入り、保証を与えたように読めるからです。合意手続では、評価するのは読む人です。<br>2. 独立したCPAが、決めたとおりの手続をして、結果をそのまま報告するからです。読む人は、その事実を自分の判断に使えます。<br>3. 質問と分析的手続が中心で、検証ほど詳しく証拠を集めないからです。そのため「気づかなかった」という形で結論を述べます。</div></details>"
+        },
+        {
+          "type": "html",
+          "html": "<p class=\"body-text mt-5\"><b>できるようになったこと</b></p>"
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "3つの業務の保証・手続・報告を、表を見ずに言える",
+            "「証明業務か」と「保証があるか」を分けて答えられる",
+            "文書での主張が必要な業務を選べる",
+            "合意手続の報告書に書ける文と書けない文を区別できる",
+            "証拠を得られないときの、検証とレビューの違いを言える"
+          ]
+        }
+      ]
+    }
+  ]
+}

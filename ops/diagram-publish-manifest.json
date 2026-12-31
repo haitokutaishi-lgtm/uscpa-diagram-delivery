@@ -378,5 +378,13 @@
   {
     "slug": "aud-cash-kiting",
     "source": "publish-html/aud-cash-kiting.html"
+  },
+  {
+    "slug": "aud-attestation-types",
+    "source": "publish-html/aud-attestation-types.html"
+  },
+  {
+    "slug": "aud-engagement-acceptance",
+    "source": "publish-html/aud-engagement-acceptance.html"
   }
 ]

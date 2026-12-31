@@ -1,0 +1,640 @@
+{
+  "version": 2,
+  "rich": true,
+  "subject": "FAR",
+  "knowledge": {
+    "far_text": "FAR追加録画ナレッジ詳細版 Unit 12-5〜12-7",
+    "asc": "ASC 505-30",
+    "updated": "2026-12-31",
+    "sources": [
+      "ASC 505-30-30-6・30-8・30-9（取得原価での表示、消却の差額の配分）",
+      "https://viewpoint.pwc.com/dt/us/en/pwc/accounting_guides/financing_transactio/financing_transactio_US/chapter_9_share_repu_US/93_treasury_stock_US.html",
+      "https://viewpoint.pwc.com/dt/us/en/pwc/accounting_guides/financing_transactio/financing_transactio_US/chapter_9_share_repu_US/94_share_retirement_US.html"
+    ],
+    "calc_checks": [
+      [
+        "10000*20",
+        200000
+      ],
+      [
+        "10000*5",
+        50000
+      ],
+      [
+        "200000+300000",
+        500000
+      ],
+      [
+        "1000*26",
+        26000
+      ],
+      [
+        "500000-26000",
+        474000
+      ],
+      [
+        "400*(30-26)",
+        1600
+      ],
+      [
+        "500*(26-21)",
+        2500
+      ],
+      [
+        "2500-1600",
+        900
+      ],
+      [
+        "100*26",
+        2600
+      ],
+      [
+        "100*15",
+        1500
+      ],
+      [
+        "2600-500-1500",
+        600
+      ],
+      [
+        "500000-26000+400*30+500*21",
+        496500
+      ],
+      [
+        "49500+148500+298500",
+        496500
+      ],
+      [
+        "26000-5000-15000",
+        6000
+      ],
+      [
+        "400*(30-5)",
+        10000
+      ],
+      [
+        "500*(21-5)",
+        8000
+      ],
+      [
+        "150000-15000+10000+8000",
+        153000
+      ],
+      [
+        "49500+153000+294000",
+        496500
+      ],
+      [
+        "1200*(18-15)",
+        3600
+      ],
+      [
+        "1500*(22-17)",
+        7500
+      ],
+      [
+        "7500-4000",
+        3500
+      ],
+      [
+        "3000*16-3000*2-3000*10",
+        12000
+      ],
+      [
+        "900000+120000-5000*24+2000*27-(50000-5000+2000)*1",
+        907000
+      ],
+      [
+        "4000*14",
+        56000
+      ],
+      [
+        "1500*(17-14)",
+        4500
+      ],
+      [
+        "1500*(14-10)-4500",
+        1500
+      ],
+      [
+        "1000*14-1000-8000",
+        5000
+      ],
+      [
+        "20000-4000+1500+1500",
+        19000
+      ]
+    ]
+  },
+  "post": {
+    "name": "自己株式（原価法と額面法）",
+    "headline": "$26で買い戻した自社株を$30で売った。1株$4の差額は利益になる？",
+    "story": "Brandt社は自社株を1,000株買い戻し、値上がりした日に400株、値下がりした日に500株を売り、残りの100株を消却しました。同じ取引を原価法と額面法で記録し、資本の動きを並べました。",
+    "highlights": [
+      "資本の合計はどちらの方法でも$496,500。では、どの勘定が違う？",
+      "$21で売った日の不足$2,500を、先に引き受ける勘定はどれか",
+      "問題文の par value method を見落とすと、Treasury stock が$26,000と$5,000で入れ替わる"
+    ],
+    "start": "「全体図」の資本の動きの図"
+  },
+  "meta": {
+    "page_title": "【復習シート】自己株式：原価法と額面法",
+    "badge": "FAR 復習シート｜ASC 505-30",
+    "h1_html": "自己株式：自社の株を売り買いしても、損益は出ない",
+    "lead_html": "買い戻し、再発行、消却までを1つの会社でたどり、原価法と額面法の仕訳を並べて復習します。"
+  },
+  "sections": [
+    {
+      "id": "map",
+      "nav": "全体図",
+      "title_html": "全体図：資本の合計は同じ、内訳だけが違う",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">会社が自社の株を買い戻すのは、株主にお金を返すのと同じです。投資ではないので、資産にはなりません。<b>treasury stock</b>（自己株式）は、株主資本から差し引いて表示します。その株をまた売るのも、株主からお金を受け取る取引です。だから、買った値段と売った値段が違っても、<b>net income には入れません</b>。</p>"
+        },
+        {
+          "type": "facts",
+          "title_html": "例：Brandt社（普通株の額面 $5）",
+          "items": [
+            "これまでに 10,000株を1株 $20 で発行。Common stock $50,000、APIC $150,000",
+            "Retained earnings は $300,000。資本の合計は $500,000",
+            "① 1,000株を1株 $26 で買い戻す",
+            "② 400株を1株 $30 で再発行",
+            "③ 500株を1株 $21 で再発行",
+            "④ 残りの100株を消却（retire）"
+          ]
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"diagram-visual colbars\"><p class=\"cb-title\">資本の合計の動き：どちらの方法でも同じ（千ドル）</p><svg viewBox=\"0 0 360 224\" style=\"width:100%;max-width:34rem;margin:auto;display:block\" role=\"img\" aria-label=\"資本の合計が500から474、486、496.5と動く図\" font-family=\"sans-serif\"><rect x=\"8\" y=\"55.0\" width=\"48\" height=\"120.0\" fill=\"#1e3a5f\"/><text x=\"32\" y=\"49.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">500</text><text x=\"32\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">はじめ</text><text x=\"32\" y=\"215\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\"></text><line x1=\"56\" y1=\"55.0\" x2=\"76\" y2=\"55.0\" stroke=\"#64748b\" stroke-dasharray=\"3 2\"/><rect x=\"76\" y=\"55.0\" width=\"48\" height=\"78.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"49.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">−26</text><text x=\"100\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">①買い戻し</text><text x=\"100\" y=\"215\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">現金を払う</text><line x1=\"124\" y1=\"133.0\" x2=\"144\" y2=\"133.0\" stroke=\"#64748b\" stroke-dasharray=\"3 2\"/><rect x=\"144\" y=\"97.0\" width=\"48\" height=\"36.0\" fill=\"#0f766e\"/><text x=\"168\" y=\"91.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">＋12</text><text x=\"168\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">②再発行</text><text x=\"168\" y=\"215\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">現金を受取</text><line x1=\"192\" y1=\"97.0\" x2=\"212\" y2=\"97.0\" stroke=\"#64748b\" stroke-dasharray=\"3 2\"/><rect x=\"212\" y=\"65.5\" width=\"48\" height=\"31.5\" fill=\"#0f766e\"/><text x=\"236\" y=\"59.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">＋10.5</text><text x=\"236\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">③再発行</text><text x=\"236\" y=\"215\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">現金を受取</text><line x1=\"260\" y1=\"65.5\" x2=\"280\" y2=\"65.5\" stroke=\"#64748b\" stroke-dasharray=\"3 2\"/><rect x=\"300\" y=\"65.5\" width=\"48\" height=\"109.5\" fill=\"#1e3a5f\"/><text x=\"324\" y=\"59.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">496.5</text><text x=\"324\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">④消却後</text><text x=\"324\" y=\"215\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">現金は0</text><line x1=\"4\" y1=\"175\" x2=\"356\" y2=\"175\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg><p style=\"font-size:.72rem;text-align:center;color:#475569\">縦の軸は 460 から始めています</p></div>"
+        },
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\">資本は、払った現金の分だけ減り、受け取った現金の分だけ増えます。消却では現金が動かないので、合計も変わりません。違うのは、その動きを<b>どの勘定に入れるか</b>です。</p>"
+        },
+        {
+          "type": "matrix",
+          "corner_html": "①のあと",
+          "col_heads": [
+            "原価法<br>Cost",
+            "額面法<br>Par value"
+          ],
+          "row_heads": [
+            "Common<br>stock",
+            "APIC",
+            "Retained<br>earnings",
+            "Treasury<br>stock",
+            "合計"
+          ],
+          "cells": [
+            [
+              {
+                "html": "50,000"
+              },
+              {
+                "html": "50,000"
+              }
+            ],
+            [
+              {
+                "html": "150,000"
+              },
+              {
+                "html": "<b>135,000</b><br>発行時の分を消す",
+                "tone": "mid"
+              }
+            ],
+            [
+              {
+                "html": "300,000"
+              },
+              {
+                "html": "<b>294,000</b><br>足りない分",
+                "tone": "mid"
+              }
+            ],
+            [
+              {
+                "html": "<b>(26,000)</b><br>買った値段",
+                "tone": "ng"
+              },
+              {
+                "html": "<b>(5,000)</b><br>額面",
+                "tone": "ng"
+              }
+            ],
+            [
+              {
+                "html": "<b>474,000</b>",
+                "tone": "ok"
+              },
+              {
+                "html": "<b>474,000</b>",
+                "tone": "ok"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "judge",
+      "nav": "2つの方法",
+      "title_html": "何を先に片づけるかが違う",
+      "blocks": [
+        {
+          "type": "cards2",
+          "cards": [
+            {
+              "title": "原価法（cost method）",
+              "tone": "teal",
+              "items": [
+                "買い戻しは「途中」と考える。売るか消却するまで、発行時の記録は残す",
+                "Treasury stock ＝ 買った値段 × 株数",
+                "売値との差は、再発行のときに処理する"
+              ]
+            },
+            {
+              "title": "額面法（par value method）",
+              "tone": "navy",
+              "items": [
+                "買い戻しで「いったん終わり」と考える。発行時の APIC をここで消す",
+                "Treasury stock ＝ 額面 × 株数",
+                "再発行は、新しい株の発行と同じ仕訳になる"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "splitbar",
+          "bars": [
+            {
+              "title": "額面法：買い戻しで払った1株 $26 の行き先",
+              "parts": [
+                {
+                  "label": "Treasury stock（額面）",
+                  "short": "額面 5",
+                  "amt": "5",
+                  "pct": 19.2,
+                  "color": "navy"
+                },
+                {
+                  "label": "APIC（発行時の 20 − 5）",
+                  "short": "APIC 15",
+                  "amt": "15",
+                  "pct": 57.7,
+                  "color": "teal"
+                },
+                {
+                  "label": "Retained earnings（残り）",
+                  "short": "RE 6",
+                  "amt": "6",
+                  "pct": 23.1,
+                  "color": "amber"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ruler",
+          "segments": [
+            {
+              "head": "発行済株式数",
+              "body_html": "issued<br>10,000株<br>消却で減る",
+              "style": "r1"
+            },
+            {
+              "head": "自己株式",
+              "body_html": "treasury<br>1,000株<br>議決権も配当もない",
+              "style": "r2"
+            },
+            {
+              "head": "流通株式数",
+              "body_html": "outstanding<br>9,000株<br>配当とEPSに使う",
+              "style": "r3"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "html": "株数は①のあとの数です。買い戻しで減るのは outstanding だけです。issued は、消却するまで変わりません。株数の動きは、どちらの方法でも同じです。"
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "nav": "問題文の読み方",
+      "title_html": "問題文のどこを使うか",
+      "lead_html": "例の取引を、英語の問題文にしたものです。",
+      "blocks": [
+        {
+          "type": "read",
+          "stem": "Brandt Co. uses the <mark class=\"k1\">cost method</mark> to account for treasury stock. It reacquired 1,000 shares of its $5 par common stock <mark class=\"k2\">at $26 per share</mark>. It later reissued 400 shares at $30 and then <mark class=\"k3\">500 shares at $21</mark>. Brandt had <mark class=\"k4\">no other treasury stock transactions</mark>. By what amount did the second reissuance reduce retained earnings?",
+          "ja_html": "Brandt社は自己株式を原価法で処理しています。額面$5の普通株1,000株を、1株$26で買い戻しました。その後、400株を$30で、続いて500株を$21で再発行しました。ほかに自己株式の取引はありません。2回目の再発行で、利益剰余金はいくら減りましたか。",
+          "keys": [
+            [
+              1,
+              "cost method",
+              "比べる相手は<b>買った値段の $26</b> です。額面 $5 や発行価格 $20 は、再発行では使いません。"
+            ],
+            [
+              2,
+              "at $26 per share",
+              "1回目は 400 ×（30 − 26）＝ 1,600 の差額。APIC（自己株式の分）にためます。"
+            ],
+            [
+              3,
+              "500 shares at $21",
+              "500 ×（26 − 21）＝ 2,500 足りません。先に、ためた 1,600 を使います。"
+            ],
+            [
+              4,
+              "no other treasury stock transactions",
+              "使える APIC が 1,600 だけだと決まります。残りの 2,500 − 1,600 ＝ <b>900</b> が retained earnings の減少です。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "je",
+      "nav": "仕訳",
+      "title_html": "4つの取引を、2つの方法で並べる",
+      "lead_html": "どの仕訳にも、gain と loss は出てきません。",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<div class=\"j-box\"><b>① 1,000株を $26 で買い戻す｜原価法</b><table class=\"journal en\"><tr><td class=\"\">Dr. Treasury stock</td><td>26,000</td><td></td></tr><tr><td class=\"cr\">Cr. Cash</td><td></td><td>26,000</td></tr></table><p>買った値段をそのまま入れます。</p></div><div class=\"j-box\"><b>① 1,000株を $26 で買い戻す｜額面法</b><table class=\"journal en\"><tr><td class=\"\">Dr. Treasury stock</td><td>5,000</td><td></td></tr><tr><td class=\"\">Dr. APIC—common stock</td><td>15,000</td><td></td></tr><tr><td class=\"\">Dr. Retained earnings</td><td>6,000</td><td></td></tr><tr><td class=\"cr\">Cr. Cash</td><td></td><td>26,000</td></tr></table><p>発行時の APIC は1株 $15 です。それでも足りない $6 が retained earnings です。</p></div><div class=\"j-box\"><b>② 400株を $30 で再発行｜原価法</b><table class=\"journal en\"><tr><td class=\"\">Dr. Cash</td><td>12,000</td><td></td></tr><tr><td class=\"cr\">Cr. Treasury stock</td><td></td><td>10,400</td></tr><tr><td class=\"cr\">Cr. APIC—treasury stock</td><td></td><td>1,600</td></tr></table><p>400 × 26 ＝ 10,400 を消し、差額を APIC に入れます。</p></div><div class=\"j-box\"><b>② 400株を $30 で再発行｜額面法</b><table class=\"journal en\"><tr><td class=\"\">Dr. Cash</td><td>12,000</td><td></td></tr><tr><td class=\"cr\">Cr. Treasury stock</td><td></td><td>2,000</td></tr><tr><td class=\"cr\">Cr. APIC—common stock</td><td></td><td>10,000</td></tr></table><p>新しく発行したときと同じように、額面を超えた分を APIC にします。</p></div><div class=\"j-box\"><b>③ 500株を $21 で再発行｜原価法</b><table class=\"journal en\"><tr><td class=\"\">Dr. Cash</td><td>10,500</td><td></td></tr><tr><td class=\"\">Dr. APIC—treasury stock</td><td>1,600</td><td></td></tr><tr><td class=\"\">Dr. Retained earnings</td><td>900</td><td></td></tr><tr><td class=\"cr\">Cr. Treasury stock</td><td></td><td>13,000</td></tr></table><p>不足 2,500 を、APIC、retained earnings の順に引きます。</p></div><div class=\"j-box\"><b>③ 500株を $21 で再発行｜額面法</b><table class=\"journal en\"><tr><td class=\"\">Dr. Cash</td><td>10,500</td><td></td></tr><tr><td class=\"cr\">Cr. Treasury stock</td><td></td><td>2,500</td></tr><tr><td class=\"cr\">Cr. APIC—common stock</td><td></td><td>8,000</td></tr></table><p>$21 は額面より高いので、不足は出ません。</p></div><div class=\"j-box\"><b>④ 100株を消却｜原価法</b><table class=\"journal en\"><tr><td class=\"\">Dr. Common stock</td><td>500</td><td></td></tr><tr><td class=\"\">Dr. APIC—common stock</td><td>1,500</td><td></td></tr><tr><td class=\"\">Dr. Retained earnings</td><td>600</td><td></td></tr><tr><td class=\"cr\">Cr. Treasury stock</td><td></td><td>2,600</td></tr></table><p>発行時の1株 $20 の記録を消し、残りの $6 を retained earnings から引きます。</p></div><div class=\"j-box\"><b>④ 100株を消却｜額面法</b><table class=\"journal en\"><tr><td class=\"\">Dr. Common stock</td><td>500</td><td></td></tr><tr><td class=\"cr\">Cr. Treasury stock</td><td></td><td>500</td></tr></table><p>APIC は①で消してあるので、額面どうしを消すだけです。</p></div>"
+        }
+      ]
+    },
+    {
+      "id": "points",
+      "nav": "差がつく論点",
+      "title_html": "差がつく論点",
+      "blocks": [
+        {
+          "type": "point",
+          "no": "論点1",
+          "title_html": "原価法の不足は、先に APIC、次に Retained earnings",
+          "rule_html": "買った値段より安く再発行したときは、同じ種類の株の自己株式取引でたまった <b>APIC</b> を先に使います。足りない分だけ retained earnings を減らします。",
+          "calc_html": "②→③の順なら：APIC 1,600 ＋ retained earnings 900 ＝ 2,500<br>もし③が先なら：APIC がまだ 0 なので、retained earnings を 2,500 減らす",
+          "miss_html": "不足の 2,500 を全部 retained earnings から引くか、損失として net income に入れます。"
+        },
+        {
+          "type": "point",
+          "no": "論点2",
+          "title_html": "額面法では、買い戻した日に差額を処理する",
+          "rule_html": "Treasury stock は額面で入れます。発行時の APIC を株数の分だけ消し、まだ足りなければ、自己株式取引の APIC、retained earnings の順に引きます。発行価格より<b>安く</b>買えたときは、差額を APIC に足します。",
+          "calc_html": "$26 で買い戻し：1,000 ×（26 − 5 − 15）＝ 6,000 を retained earnings から引く<br>$18 で買い戻したなら：1,000 ×（20 − 18）＝ 2,000 を APIC に足す",
+          "miss_html": "払った現金 26,000 から額面 5,000 を引いた 21,000 を、全部 APIC から引きます。消せるのは、発行時の 15,000 です。"
+        },
+        {
+          "type": "point",
+          "no": "論点3",
+          "title_html": "消却では、その株数の分だけ発行時の記録を消す",
+          "rule_html": "原価法の消却では、<b>消却する株数</b>の額面と、発行時の APIC を消します。買った値段がそれより高ければ、残りを retained earnings から引きます。発行時より安く買っていれば、差額を APIC に足します。",
+          "calc_html": "100株：額面 500 ＋ APIC 1,500 ＋ retained earnings 600 ＝ 2,600<br>$17 で買った株だったなら：100 ×（20 − 17）＝ 300 を APIC に足す",
+          "miss_html": "APIC の残高 150,000 を全部消します。消すのは 100株 × 15 ＝ 1,500 だけです。"
+        },
+        {
+          "type": "html",
+          "html": "<p class=\"body-text\" style=\"margin-bottom:1.2rem\">消却の差額は、額面を超える分を全部 retained earnings から引く方法も認められています。問題文に会社の方針が書かれていれば、それに従います。</p>"
+        },
+        {
+          "type": "point",
+          "no": "論点4",
+          "title_html": "配当とEPSは、流通している株数で計算する",
+          "rule_html": "自己株式には配当を払わず、EPS の株数にも入れません。発行済の株数から引いた <b>outstanding</b> を使います。",
+          "calc_html": "①のあとに1株 $2 の配当を宣言：9,000 × 2 ＝ 18,000<br>③のあとなら：9,900 × 2 ＝ 19,800",
+          "miss_html": "発行済の 10,000株で計算して、20,000 とします。"
+        },
+        {
+          "type": "point",
+          "no": "論点5",
+          "title_html": "最後に残る違いは、APIC と Retained earnings の内訳",
+          "rule_html": "4つの取引が終わると、common stock と合計は同じです。原価法のほうが、retained earnings は多く残ります。",
+          "calc_html": "原価法：49,500 ＋ 148,500 ＋ 298,500 ＝ 496,500<br>額面法：49,500 ＋ 153,000 ＋ 294,000 ＝ 496,500",
+          "miss_html": "方法を変えると資本の合計も変わる、と考えます。払った現金と受け取った現金は、どちらの方法でも同じです。"
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "nav": "引っかけ",
+      "title_html": "引っかけ一覧：この言葉を見たら確認",
+      "blocks": [
+        {
+          "type": "traps",
+          "rows": [
+            [
+              "cost method",
+              "再発行は買った値段と比べる",
+              "額面や発行価格と比べる"
+            ],
+            [
+              "par value method",
+              "買い戻した日に APIC を消す",
+              "買った値段を全額入れる"
+            ],
+            [
+              "reissued above cost",
+              "APIC を増やす",
+              "gain を net income に入れる"
+            ],
+            [
+              "reissued below cost",
+              "APIC の残高を先に使う",
+              "全額を loss にする"
+            ],
+            [
+              "retired the shares",
+              "株数の分の額面とAPICを消す",
+              "APIC の残高を全部消す"
+            ],
+            [
+              "shares issued / outstanding",
+              "買い戻しで減るのは outstanding",
+              "issued も減らす"
+            ],
+            [
+              "dividends declared per share",
+              "自己株式を除いた株数",
+              "発行済の株数を使う"
+            ],
+            [
+              "total stockholders’ equity",
+              "動いた現金の分だけ増減",
+              "方法で合計が変わるとする"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc",
+      "nav": "確認問題",
+      "title_html": "確認問題（初見の数字）",
+      "lead_html": "選択肢を押すと、その答えが合っているか、どこで間違えたかが出ます。",
+      "blocks": [
+        {
+          "type": "mcq",
+          "label": "問題1｜原価法の再発行",
+          "ok": 1,
+          "stem": "Calder Co. uses the cost method for treasury stock. During the year, it purchased 2,000 shares of its $1 par common stock at $15 per share and later reissued 1,200 of those shares at $18 per share. What is the effect of the reissuance?",
+          "choices": [
+            "A. Net income increases by $3,600.",
+            "B. Additional paid-in capital increases by $3,600.",
+            "C. Additional paid-in capital increases by $20,400.",
+            "D. Additional paid-in capital increases by $6,000."
+          ],
+          "ja_html": "Calder社は自己株式を原価法で処理しています。当年、額面$1の普通株2,000株を1株$15で買い戻し、その後、そのうち1,200株を1株$18で再発行しました。再発行の影響はどれですか。<br>1つ目：純利益が$3,600増える　2つ目：APICが$3,600増える　3つ目：APICが$20,400増える　4つ目：APICが$6,000増える",
+          "why": [
+            "差額の計算は合っていますが、自社の株の売買なので net income には入りません。",
+            "正解です。1,200株 ×（$18 − $15）を APIC に入れます。",
+            "額面 $1 と比べています。1,200 ×（18 − 1）は額面法の計算です。",
+            "買い戻した 2,000株の全部に $3 を掛けています。再発行したのは 1,200株です。"
+          ],
+          "answer_html": "<b>正解：B</b><br>1,200 ×（18 − 15）＝ <b>3,600</b><br>仕訳：Dr. Cash 21,600 ／ Cr. Treasury stock 18,000、Cr. APIC 3,600"
+        },
+        {
+          "type": "mcq",
+          "label": "問題2｜不足の行き先",
+          "ok": 0,
+          "stem": "Dorsey Co. accounts for treasury stock under the cost method. It holds treasury shares acquired at $22 per share. Additional paid-in capital from previous treasury stock transactions in the same class has a balance of $4,000. Dorsey reissues 1,500 of the shares at $17 per share. By what amount should retained earnings be reduced?",
+          "choices": [
+            "A. $3,500",
+            "B. $7,500",
+            "C. $4,000",
+            "D. $0"
+          ],
+          "ja_html": "Dorsey社は自己株式を原価法で処理しています。1株$22で取得した自己株式を持っており、同じ種類の株の過去の自己株式取引によるAPICの残高は$4,000です。Dorsey社は、このうち1,500株を1株$17で再発行しました。利益剰余金をいくら減らしますか。",
+          "why": [
+            "正解です。不足 $7,500 のうち、$4,000 は APIC で引き受けます。",
+            "不足の全額です。先に APIC の残高 $4,000 を使います。",
+            "APIC から引く金額です。retained earnings から引くのは、その残りです。",
+            "APIC の残高 $4,000 では、不足 $7,500 の全部をまかなえません。"
+          ],
+          "answer_html": "<b>正解：A</b><br>不足：1,500 ×（22 − 17）＝ 7,500<br>retained earnings：7,500 − 4,000 ＝ <b>3,500</b>"
+        },
+        {
+          "type": "mcq",
+          "label": "問題3｜額面法の買い戻し",
+          "ok": 2,
+          "stem": "Emery Co. originally issued all of its $2 par common stock at $12 per share. It reacquired 3,000 shares at $16 per share and uses the par value method. Emery had no previous treasury stock transactions. What amount should be debited to retained earnings when the shares are reacquired?",
+          "choices": [
+            "A. $42,000",
+            "B. $18,000",
+            "C. $12,000",
+            "D. $0"
+          ],
+          "ja_html": "Emery社は、額面$2の普通株をすべて1株$12で発行しました。その後、3,000株を1株$16で買い戻し、額面法を使っています。過去に自己株式の取引はありません。買い戻したとき、利益剰余金の借方に入る金額はいくらですか。",
+          "why": [
+            "払った $48,000 から額面 $6,000 だけを引いています。発行時の APIC $30,000 も消します。",
+            "払った $48,000 から発行時の APIC $30,000 だけを引いています。額面 $6,000 も引きます。",
+            "正解です。1株あたり $16 − $12 ＝ $4 が、発行時より多く払った分です。",
+            "原価法の考え方です。原価法なら、買い戻した日に retained earnings は動きません。"
+          ],
+          "answer_html": "<b>正解：C</b><br>Treasury stock：3,000 × 2 ＝ 6,000<br>APIC：3,000 ×（12 − 2）＝ 30,000<br>retained earnings：48,000 − 6,000 − 30,000 ＝ <b>12,000</b>"
+        },
+        {
+          "type": "mcq",
+          "label": "問題4｜複合：配当と資本の合計",
+          "ok": 3,
+          "stem": "At January 1, Fulton Co. had stockholders' equity of $900,000 and 50,000 shares issued and outstanding. During the year, in this order, Fulton purchased 5,000 of its own shares at $24 per share, reissued 2,000 of them at $27 per share, and declared a cash dividend of $1 per share. Net income for the year was $120,000. Fulton uses the cost method. What is total stockholders' equity at December 31?",
+          "choices": [
+            "A. $901,000",
+            "B. $904,000",
+            "C. $913,000",
+            "D. $907,000"
+          ],
+          "ja_html": "1月1日、Fulton社の株主資本は$900,000、発行済かつ流通している株式は50,000株でした。当年、次の順に取引がありました。自己株式5,000株を1株$24で買い戻し、うち2,000株を1株$27で再発行し、1株$1の現金配当を宣言しました。当年の純利益は$120,000です。原価法を使っています。12月31日の株主資本の合計はいくらですか。",
+          "why": [
+            "再発行の分を、受け取った $54,000 ではなく取得原価の $48,000 で足しています。",
+            "配当を、発行済の 50,000株で計算しています。自己株式 3,000株には配当がありません。",
+            "再発行の差額 $6,000 を、受け取った現金とは別にもう一度足しています。",
+            "正解です。動いた現金と純利益を順に足し引きし、配当は 47,000株で計算します。"
+          ],
+          "answer_html": "<b>正解：D</b><br>流通株式数：50,000 − 5,000 ＋ 2,000 ＝ 47,000<br>900,000 ＋ 120,000 − 120,000 ＋ 54,000 − 47,000 ＝ <b>907,000</b>"
+        },
+        {
+          "type": "tbs",
+          "label": "問題5｜TBS形式：原価法の1年",
+          "value_head": "金額・株数",
+          "intro_html": "Garnet社は、額面 $1 の普通株 20,000株を1株 $9 で発行しています。自己株式は原価法で、過去に取引はありません。当年の取引から、答えを入力してください。<br>取引1：4,000株を1株 $14 で買い戻す<br>取引2：1,500株を1株 $17 で再発行<br>取引3：1,500株を1株 $10 で再発行<br>取引4：残りの1,000株を消却。発行時の APIC を株数の分だけ消し、不足は retained earnings から引く",
+          "rows": [
+            {
+              "label": "取引1の Treasury stock",
+              "ans": 56000,
+              "wrong": {
+                "4000": "額面で計算しています。それは額面法です。",
+                "36000": "発行価格の $9 を使っています。買った値段の $14 を使います。"
+              }
+            },
+            {
+              "label": "取引2で増える APIC",
+              "ans": 4500,
+              "wrong": {
+                "12000": "発行価格の $9 と比べています。買った値段の $14 と比べます。",
+                "24000": "額面の $1 と比べています。それは額面法です。"
+              }
+            },
+            {
+              "label": "取引3で減る Retained earnings",
+              "ans": 1500,
+              "wrong": {
+                "6000": "不足の全額です。取引2でためた APIC 4,500 を先に使います。",
+                "4500": "APIC から引く金額です。その残りを答えます。"
+              }
+            },
+            {
+              "label": "取引4で減る Retained earnings",
+              "ans": 5000,
+              "wrong": {
+                "13000": "額面 1,000 だけを引いています。発行時の APIC 8,000 も消します。",
+                "14000": "取得原価の全額です。common stock と APIC の分を先に消します。"
+              }
+            },
+            {
+              "label": "期末の流通株式数",
+              "ans": 19000,
+              "wrong": {
+                "20000": "消却した 1,000株を引いていません。",
+                "16000": "買い戻した直後の株数です。再発行した 3,000株を足します。",
+                "18000": "消却の 1,000株を2回引いています。買い戻したときに、もう引いてあります。"
+              }
+            }
+          ],
+          "explain_html": "取引1：4,000 × 14 ＝ <b>56,000</b><br>取引2：1,500 ×（17 − 14）＝ <b>4,500</b><br>取引3：不足は 1,500 ×（14 − 10）＝ 6,000。6,000 − 4,500 ＝ <b>1,500</b><br>取引4：14,000 − 額面 1,000 − APIC 8,000 ＝ <b>5,000</b><br>流通株式数：20,000 − 4,000 ＋ 1,500 ＋ 1,500 ＝ <b>19,000</b>。消却するのは自己株式なので、ここでは変わりません。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "nav": "チェック",
+      "title_html": "最後に、何も見ずに説明してみてください",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p class=\"whyq\">1. 買った値段より高く再発行しても、利益にならないのはなぜですか。</p><p class=\"whyq\">2. 額面法の再発行が、新しい株の発行と同じ仕訳になるのはなぜですか。</p><p class=\"whyq\">3. 消却しても、資本の合計が変わらないのはなぜですか。</p><details><summary>答えの例を見る</summary><div class=\"body\">1. 相手が株主で、会社の持ち主とのお金のやり取りだからです。商品を売ってもうけたわけではないので、資本の中だけで処理します。<br>2. 買い戻した日に、発行時の額面と APIC の記録を実質的に片づけているからです。次に売るときは、額面を超えた分を新しい APIC にします。<br>3. 現金が動かず、マイナスで表示していた treasury stock と、ほかの資本の勘定を消し合うだけだからです。</div></details>"
+        },
+        {
+          "type": "html",
+          "html": "<p class=\"body-text mt-5\"><b>できるようになったこと</b></p>"
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "買い戻し・再発行・消却の仕訳を、2つの方法で書ける",
+            "再発行の不足を、APIC、retained earnings の順に引ける",
+            "額面法の買い戻しで、3つの借方の金額を計算できる",
+            "消却で消す APIC を、株数から計算できる",
+            "issued と outstanding を分けて、配当を計算できる"
+          ]
+        }
+      ]
+    }
+  ]
+}

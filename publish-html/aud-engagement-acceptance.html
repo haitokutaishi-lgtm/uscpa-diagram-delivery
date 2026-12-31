@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【復習シート】監査契約の締結：前任監査人への質問と契約書</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+/* 復習シート型（v2）図解の共通スタイル。ops/generate_diagram_v2.py がインラインで埋め込む */
+body { font-family: 'Noto Sans JP', sans-serif; background: #f1f5f9; color: #0f172a; }
+.header-gradient { background: linear-gradient(90deg, hsl(200, 70%, 38%), hsl(168, 55%, 38%)); }
+.section-card { background: #fff; border-radius: 1rem; box-shadow: 0 1px 3px rgba(15,23,42,.08); border: 1px solid #e2e8f0; padding: 1.5rem 1.25rem; }
+@media (min-width: 768px) { .section-card { padding: 1.75rem 2rem; } }
+.section-card h2 { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.sec-no { display: inline-flex; align-items: center; justify-content: center; min-width: 1.9rem; height: 1.9rem; border-radius: .5rem; background: #0f766e; color: #fff; font-size: .85rem; font-weight: 700; }
+.lead { font-size: .875rem; color: #475569; line-height: 1.75; margin-bottom: 1rem; }
+.term-en { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 600; color: #1e3a5f; }
+.en { font-family: ui-sans-serif, system-ui, sans-serif; }
+
+/* 全体図 */
+.map-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .map-grid { grid-template-columns: 1.25fr 1fr; align-items: stretch; } }
+.taccount { border: 2px solid #0f172a; border-radius: .75rem; overflow: hidden; background: #fff; }
+.taccount-title { background: #0f172a; color: #fff; text-align: center; font-weight: 700; font-size: .9rem; padding: .5rem; }
+.taccount-body { display: grid; grid-template-columns: 1fr 1fr; }
+.t-side { padding: .5rem .6rem .75rem; }
+.t-side + .t-side { border-left: 2px solid #0f172a; }
+.t-head { font-size: .7rem; font-weight: 700; color: #64748b; text-align: center; margin-bottom: .4rem; }
+.t-row { border-radius: .5rem; padding: .45rem .5rem; margin-bottom: .4rem; font-size: .78rem; line-height: 1.45; }
+.t-row .amt { display: block; font-family: ui-sans-serif, system-ui; font-weight: 700; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.t-row .tag { display: inline-block; font-size: .65rem; font-weight: 700; border-radius: .25rem; padding: 0 .3rem; margin-top: .2rem; }
+.row-base { background: #f1f5f9; border: 1px solid #cbd5e1; }
+.row-up { background: #ecfdf5; border: 1px solid #6ee7b7; }
+.row-down { background: #fef2f2; border: 1px solid #fca5a5; }
+.row-cash { background: #fffbeb; border: 1px dashed #f59e0b; }
+.tag-pl { background: #0f766e; color: #fff; }
+.tag-nopl { background: #b45309; color: #fff; }
+.t-balance { border-top: 2px solid #0f172a; display: flex; justify-content: space-between; align-items: center; padding: .55rem .75rem; background: #f8fafc; font-weight: 700; font-size: .9rem; }
+.t-balance .amt { font-family: ui-sans-serif, system-ui; font-size: 1.1rem; color: #0f766e; font-variant-numeric: tabular-nums; }
+.pl-box { border: 2px solid #0f766e; border-radius: .75rem; background: #f0fdfa; padding: .9rem 1rem; }
+.pl-box h3, .cash-box h3 { font-size: .85rem; font-weight: 700; margin-bottom: .5rem; }
+.pl-line { display: flex; justify-content: space-between; font-size: .82rem; padding: .2rem 0; font-variant-numeric: tabular-nums; }
+.pl-line.total { border-top: 1px solid #0f766e; margin-top: .3rem; padding-top: .45rem; font-weight: 700; }
+.cash-box { border: 2px dashed #f59e0b; border-radius: .75rem; background: #fffbeb; padding: .9rem 1rem; margin-top: .75rem; }
+.facts { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .75rem; padding: .85rem 1rem; font-size: .8rem; line-height: 1.7; margin-bottom: 1rem; }
+.facts li { margin-left: 1.1rem; list-style: disc; }
+
+/* 影響力のものさし */
+.ruler { display: grid; grid-template-columns: 1fr 1.4fr 1fr; border-radius: .75rem; overflow: hidden; font-size: .78rem; text-align: center; }
+.ruler > div { padding: .7rem .4rem; line-height: 1.5; }
+.ruler .r1 { background: #e2e8f0; }
+.ruler .r2 { background: #0f766e; color: #fff; }
+.ruler .r3 { background: #1e3a5f; color: #fff; }
+.ruler b { display: block; font-size: .85rem; }
+
+/* 表 */
+table.je { width: 100%; border-collapse: collapse; font-size: .8rem; }
+table.je th, table.je td { border: 1px solid #e2e8f0; padding: .5rem .6rem; vertical-align: top; text-align: left; }
+table.je th { background: #f1f5f9; font-size: .75rem; }
+table.je td.en { white-space: nowrap; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* 差がつく論点 */
+.point { border: 1px solid #e2e8f0; border-radius: .9rem; padding: 1rem 1.1rem; margin-bottom: 1rem; background: #fff; }
+.point-head { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .98rem; margin-bottom: .6rem; }
+.point-no { background: #1e3a5f; color: #fff; border-radius: .4rem; font-size: .75rem; padding: .1rem .45rem; }
+.rule { background: #f0fdfa; border-left: 4px solid #0f766e; padding: .6rem .8rem; font-size: .85rem; line-height: 1.75; border-radius: 0 .5rem .5rem 0; }
+.calc { font-size: .82rem; line-height: 1.8; margin-top: .6rem; }
+.calc .en { font-variant-numeric: tabular-nums; }
+.miss { background: #fef2f2; border-left: 4px solid #dc2626; padding: .6rem .8rem; font-size: .82rem; line-height: 1.75; margin-top: .6rem; border-radius: 0 .5rem .5rem 0; }
+.miss b { color: #b91c1c; }
+
+/* 引っかけ表 */
+table.traps { width: 100%; border-collapse: collapse; font-size: .8rem; }
+table.traps th, table.traps td { border: 1px solid #e2e8f0; padding: .55rem .6rem; vertical-align: top; text-align: left; line-height: 1.6; }
+table.traps th { background: #1e3a5f; color: #fff; font-size: .75rem; }
+table.traps td:first-child { font-family: ui-sans-serif, system-ui; font-weight: 600; color: #1e3a5f; }
+
+/* MC */
+.mc-card { border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1.1rem; margin-bottom: 1.1rem; background: #fafafa; }
+.mc-label { font-size: .75rem; font-weight: 700; color: #0f766e; margin-bottom: .4rem; }
+.en-stem { font-family: ui-sans-serif, system-ui, sans-serif; border-left: 3px solid #64748b; padding-left: .9rem; margin: .5rem 0 .75rem; color: #1e293b; font-size: .875rem; line-height: 1.7; }
+.choices { font-family: ui-sans-serif, system-ui; font-size: .875rem; line-height: 1.9; margin-left: .25rem; }
+details { margin-top: .5rem; }
+details summary { cursor: pointer; font-weight: 600; font-size: .85rem; color: #1d4ed8; }
+details .body { font-size: .82rem; line-height: 1.8; padding: .6rem .8rem; background: #fff; border: 1px solid #e2e8f0; border-radius: .5rem; margin-top: .4rem; }
+
+/* TBS */
+table.tbs { width: 100%; border-collapse: collapse; font-size: .82rem; }
+table.tbs th, table.tbs td { border: 1px solid #cbd5e1; padding: .45rem .6rem; }
+table.tbs th { background: #f1f5f9; text-align: left; }
+table.tbs td.num { text-align: right; font-family: ui-sans-serif, system-ui; font-variant-numeric: tabular-nums; }
+table.tbs input { width: 7.5rem; text-align: right; border: 1px solid #94a3b8; border-radius: .35rem; padding: .2rem .4rem; font-family: ui-sans-serif, system-ui; }
+table.tbs input.ok { border-color: #16a34a; background: #f0fdf4; }
+table.tbs input.ng { border-color: #dc2626; background: #fef2f2; }
+.btn { display: inline-flex; align-items: center; gap: .35rem; background: #0f766e; color: #fff; font-weight: 700; font-size: .82rem; border-radius: .5rem; padding: .5rem .9rem; }
+
+.check li { display: flex; gap: .5rem; align-items: flex-start; font-size: .85rem; line-height: 1.7; margin-bottom: .35rem; }
+.check input { margin-top: .4rem; width: 1rem; height: 1rem; accent-color: #0f766e; flex-shrink: 0; }
+nav.toc a { display: inline-block; font-size: .78rem; background: #fff; border: 1px solid #cbd5e1; border-radius: 9999px; padding: .25rem .7rem; margin: 0 .3rem .4rem 0; color: #334155; }
+nav.toc a:hover { background: #f0fdfa; border-color: #0f766e; }
+
+/* 時系列（timeline block） */
+.tl { display: flex; flex-direction: column; gap: .5rem; }
+@media (min-width: 768px) { .tl { flex-direction: row; } .tl-item { flex: 1; } }
+.tl-item { border: 1px solid #cbd5e1; border-top: 4px solid #94a3b8; border-radius: .6rem; padding: .55rem .65rem; background: #fff; font-size: .78rem; line-height: 1.55; }
+.tl-item .tl-date { display: block; font-family: ui-sans-serif, system-ui; font-weight: 700; font-size: .85rem; color: #0f172a; }
+.tl-item.key { border-top-color: #0f766e; background: #f0fdfa; }
+.tl-item.warn { border-top-color: #dc2626; background: #fef2f2; }
+.tl-item.muted { opacity: .75; }
+.tl-window { margin-top: .5rem; background: #0f766e; color: #fff; font-size: .78rem; font-weight: 700; border-radius: .5rem; padding: .4rem .7rem; text-align: center; }
+
+/* 内訳バー（splitbar block） */
+.split-wrap { margin: .6rem 0; }
+.split-title { font-size: .8rem; font-weight: 700; margin-bottom: .3rem; }
+.split { display: flex; height: 2.6rem; border-radius: .5rem; overflow: hidden; border: 1px solid #cbd5e1; }
+.split > div { display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; padding: 0 .25rem; }
+.split .s-teal { background: #0f766e; } .split .s-navy { background: #1e3a5f; } .split .s-sky { background: #0284c7; }
+.split .s-amber { background: #d97706; } .split .s-red { background: #dc2626; } .split .s-gray { background: #94a3b8; }
+.split-legend { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .76rem; margin-top: .35rem; }
+.split-legend span::before { content: ""; display: inline-block; width: .65rem; height: .65rem; border-radius: .15rem; margin-right: .3rem; vertical-align: middle; background: var(--c); }
+
+/* flow：手順・判定の流れ */
+.flow { display: flex; flex-direction: column; gap: .9rem; margin-bottom: .8rem; }
+.flow-step { position: relative; display: flex; gap: .7rem; align-items: flex-start; border: 1px solid #cbd5e1; border-left: 5px solid #1e3a5f; border-radius: .6rem; padding: .6rem .8rem; background: #fff; }
+.flow-step + .flow-step::before { content: "▼"; position: absolute; top: -1rem; left: 1.1rem; font-size: .6rem; color: #94a3b8; }
+.flow-step.key { border-left-color: #0f766e; background: #f0fdfa; }
+.flow-step.warn { border-left-color: #dc2626; background: #fef2f2; }
+.flow-no { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: #1e3a5f; color: #fff; font-size: .8rem; font-weight: 700; }
+.flow-step.key .flow-no { background: #0f766e; }
+.flow-step b { font-size: .88rem; }
+.flow-step p { font-size: .8rem; line-height: 1.65; color: #334155; margin-top: .15rem; }
+/* matrix：2軸の判定表 */
+.matrix { display: grid; gap: 3px; background: #0f172a; border: 2px solid #0f172a; border-radius: .7rem; overflow: hidden; margin-bottom: .8rem; font-size: .8rem; }
+.matrix > div { background: #fff; padding: .55rem .5rem; line-height: 1.5; }
+.matrix .mx-corner { background: #f1f5f9; font-size: .7rem; color: #475569; }
+.matrix .mx-col, .matrix .mx-row { background: #1e3a5f; color: #fff; font-weight: 700; text-align: center; }
+.matrix .mx-row { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.matrix > div { overflow-wrap: anywhere; min-width: 0; }
+.matrix .en { display: block; font-size: .68rem; font-weight: 500; opacity: .85; }
+@media (max-width: 480px) { .matrix { font-size: .72rem; } .matrix > div { padding: .45rem .3rem; } .matrix .mx-cell b { font-size: .8rem; } }
+.matrix .mx-cell { text-align: center; }
+.matrix .mx-cell.ok { background: #ecfdf5; }
+.matrix .mx-cell.mid { background: #fffbeb; }
+.matrix .mx-cell.ng { background: #fef2f2; }
+.matrix .mx-cell b { display: block; font-size: .92rem; }
+table.tbs select { border: 1px solid #94a3b8; border-radius: .35rem; padding: .25rem .3rem; font-size: .8rem; max-width: 100%; }
+table.tbs select.ok { border-color: #059669; background: #ecfdf5; }
+table.tbs select.ng { border-color: #dc2626; background: #fef2f2; }
+
+.ruler > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .ruler { font-size: .72rem; } .ruler b { font-size: .78rem; } }
+
+.colbars { border: 1px solid #cbd5e1; border-radius: .75rem; padding: .9rem .6rem .7rem; margin: 1rem 0; background: #fff; }
+.cb-title { font-size: .82rem; font-weight: 700; text-align: center; margin-bottom: .6rem; }
+.cb-grid { display: flex; justify-content: space-around; gap: .5rem; }
+.cb-col { flex: 1 1 0; min-width: 0; max-width: 11rem; display: flex; flex-direction: column; }
+.cb-bar { height: 200px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 2px solid #0f172a; }
+.cb-bar > b { font-size: .82rem; margin-bottom: .2rem; font-variant-numeric: tabular-nums; }
+.cb-bar > div { width: 78%; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow: hidden; }
+.cb-hi { background: #f59e0b; color: #1c1917; } .cb-base { background: #cbd5e1; color: #1e293b; } .cb-ng { background: #dc2626; color: #fff; } .cb-navy { background: #1e3a5f; color: #fff; }
+.cb-lab { text-align: center; font-size: .72rem; line-height: 1.6; margin-top: .4rem; color: #334155; } .cb-lab > b { display: block; font-size: .8rem; color: #0f172a; }
+.cb-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1rem; font-size: .74rem; margin-top: .6rem; }
+.cb-key i { display: inline-block; width: .7rem; height: .7rem; border-radius: .15rem; margin-right: .3rem; vertical-align: -1px; }
+mark { color: inherit; border-radius: .2rem; padding: 0 .15rem; } .k1 { background: #dbeafe; } .k2 { background: #fef3c7; } .k3 { background: #dcfce7; } .k4 { background: #fce7f3; }
+.read-keys { margin-top: .9rem; } .read-keys li { padding: .6rem 0; border-top: 1px solid #e2e8f0; font-size: .82rem; line-height: 1.7; } .read-keys mark { font-family: ui-sans-serif, system-ui; font-size: .8rem; } .read-keys span { display: block; margin-top: .15rem; }
+.pick button { display: block; width: 100%; text-align: left; border: 1px solid #cbd5e1; border-radius: .5rem; background: #fff; padding: .55rem .75rem; margin-top: .5rem; font-size: .86rem; line-height: 1.6; font-family: ui-sans-serif, system-ui; }
+.pick button:hover { border-color: #0f766e; } .pick button.ok { border-color: #16a34a; background: #f0fdf4; font-weight: 700; } .pick button.ng { border-color: #dc2626; background: #fef2f2; }
+.pick .why { font-size: .8rem; line-height: 1.7; padding: .35rem .75rem .1rem; } .pick .why[hidden] { display: none; }
+.tbs-msg li { font-size: .8rem; line-height: 1.7; margin-top: .4rem; padding: .45rem .7rem; background: #fef2f2; border-left: 4px solid #dc2626; }
+.body-text { font-size: .88rem; line-height: 1.9; margin: .7rem 0; }
+table.years { width: 100%; border-collapse: collapse; font-size: .78rem; margin: .8rem 0; } table.years th, table.years td { border: 1px solid #e2e8f0; padding: .45rem .35rem; text-align: right; font-variant-numeric: tabular-nums; }
+table.years th { background: #f1f5f9; } table.years th:first-child, table.years td:first-child { text-align: left; } table.years tr.hi td { background: #fffbeb; font-weight: 700; } table.years tr.sub td { background: #f8fafc; font-weight: 700; }
+table.journal { width: 100%; border-collapse: collapse; font-size: .8rem; margin-bottom: .3rem; } table.journal td { padding: .22rem .3rem; } table.journal td:nth-child(n+2) { text-align: right; width: 4.6rem; font-variant-numeric: tabular-nums; } table.journal td.cr { padding-left: 1.5rem; }
+.j-box { border: 1px solid #e2e8f0; border-radius: .6rem; padding: .7rem .8rem; margin-bottom: .7rem; } .j-box > b { font-size: .84rem; } .j-box > p { font-size: .8rem; line-height: 1.7; color: #475569; margin-top: .3rem; }
+.point-no { white-space: nowrap; flex: none; } h1, .section-card h2, .point-head, .flow-step b { text-wrap: balance; word-break: auto-phrase; }
+.whyq { font-size: .88rem; line-height: 1.7; margin-top: .8rem; font-weight: 500; }
+
+  </style>
+</head>
+<body>
+  <header class="header-gradient text-white">
+    <div class="max-w-4xl mx-auto px-4 py-7">
+      <p class="text-xs font-bold bg-white/20 inline-block rounded px-2 py-1 mb-3">AUD 復習シート｜AU-C 210・510（非公開会社の財務諸表監査）</p>
+      <h1 class="text-xl md:text-2xl font-bold leading-snug">監査契約の締結：引き受ける前に、何を確かめるか</h1>
+      <p class="text-sm mt-3 leading-relaxed text-white/90">監査人が途中で代わった会社の例で、前提条件、前任監査人への質問、契約書の中身を復習します。</p>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+    <nav class="toc" aria-label="目次"><a href="#map">1 全体図</a><a href="#judge">2 前提条件</a><a href="#read">3 問題文の読み方</a><a href="#letter">4 契約書</a><a href="#points">5 差がつく論点</a><a href="#traps">6 引っかけ</a><a href="#mc">7 確認問題</a><a href="#check">8 チェック</a></nav>
+
+    <section id="map" class="section-card">
+      <h2><span class="sec-no">1</span>全体図：契約書にサインするまで</h2>
+      
+      <p class="body-text">監査は、会社が正直に資料を見せてくれることを前提に進みます。経営者を信頼できない会社や、必要な資料を見せない会社を引き受けると、後から意見を述べられなくなるおそれがあります。だから、<b>引き受ける前</b>に確かめます。経営者のことをよく知っているのが、前任監査人（predecessor auditor）です。</p>
+      <div class="facts"><p class="font-bold mb-1">例：Marlow社（非公開会社、決算日は12/31）</p><ul><li>前任のVance事務所は、6月に辞任した</li><li>前の年、$240,000 の売上を前年と当年のどちらに入れるかで、経営者と意見が合わなかった</li><li>Vance事務所の主張どおりに直すと、前の年の売上は $1,840,000 ではなく $1,600,000 になる</li><li>8月、Trent事務所に当年の監査を頼んだ</li></ul></div>
+      <svg class="diagram-visual" viewBox="0 0 360 214" style="width:100%;max-width:34rem;display:block;margin:1rem auto" role="img" aria-label="会社の許可を得て、新しい監査人が前任監査人に質問する流れ" font-family="sans-serif">
+<rect x="100" y="6" width="160" height="56" rx="9" fill="#1e3a5f"/><text x="180" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Marlow社の経営者</text><text x="180" y="49" text-anchor="middle" font-size="11" fill="#fff">監査を頼みたい会社</text>
+<rect x="4" y="142" width="136" height="62" rx="9" fill="#0f766e"/><text x="72" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Trent事務所</text><text x="72" y="188" text-anchor="middle" font-size="11" fill="#fff">新しい監査人</text>
+<rect x="220" y="142" width="136" height="62" rx="9" fill="#cbd5e1"/><text x="288" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Vance事務所</text><text x="288" y="188" text-anchor="middle" font-size="11" fill="#0f172a">前任監査人</text>
+<g stroke="#475569" stroke-width="2" fill="#475569"><line x1="84" y1="142" x2="124" y2="71"/><path d="M128 64l-1 11l-8-5z"/><line x1="236" y1="62" x2="273" y2="132"/><path d="M277 140l-9-6l8-5z"/><line x1="140" y1="162" x2="211" y2="162"/><path d="M219 162l-10-5v10z"/><line x1="220" y1="186" x2="149" y2="186"/><path d="M141 186l10-5v10z"/></g>
+<g font-size="11" font-weight="700" fill="#0f172a"><text x="94" y="96" text-anchor="end">① 質問する</text><text x="90" y="111" text-anchor="end">許可を求める</text><text x="266" y="96">② すべて答えて</text><text x="272" y="111">よいと伝える</text><text x="180" y="154" text-anchor="middle">③ 質問</text><text x="180" y="203" text-anchor="middle">④ 回答</text></g></svg>
+      <p class="body-text">前任監査人には守秘義務があるので、会社の許可がないと答えられません。そこで、新しい監査人は<b>まず会社に</b>、前任監査人が質問にすべて答えることを許可するよう求めます。</p>
+      <div class="diagram-visual mb-3"><div class="tl"><div class="tl-item "><span class="tl-date">8/3</span>独立性と前提条件を確かめる</div><div class="tl-item "><span class="tl-date">8/10</span>会社に許可を求める</div><div class="tl-item "><span class="tl-date">8/18</span>前任監査人に質問し、回答を検討する</div><div class="tl-item key"><span class="tl-date">9/1</span>引き受けを決め、契約書を交わす</div><div class="tl-item "><span class="tl-date">9月〜</span>前任監査人の調書を見せてもらう</div></div><div class="tl-window"><b>8/18の質問</b>は契約の前に必ず行います。<b>調書の閲覧</b>は、契約の後でもかまいません。</div></div>
+      
+    </section>
+
+    <section id="judge" class="section-card">
+      <h2><span class="sec-no">2</span>引き受けてよいか、3つの点で決める</h2>
+      
+      <p class="body-text">監査の<b>前提条件</b>（preconditions）は、大きく2つです。会計の枠組みが受け入れられること、経営者が自分の責任を認めることです。これに、調べる範囲の制限がないかを加えて考えます。</p>
+      <div class="matrix diagram-visual" style="grid-template-columns:minmax(4.2rem,.7fr) repeat(2,minmax(0,1fr))"><div class="mx-corner">確かめること</div><div class="mx-col">進めてよい</div><div class="mx-col">引き受けない</div><div class="mx-row">会計の<br>枠組み</div><div class="mx-cell ok">U.S. GAAP など、受け入れられる枠組みを使う</div><div class="mx-cell ng">会社が作った、目的に合わないルールを使う</div><div class="mx-row">経営者の<br>責任</div><div class="mx-cell ok">3つの責任を認め、合意する</div><div class="mx-cell ng">合意しない</div><div class="mx-row">調べる<br>範囲</div><div class="mx-cell ok">必要な資料と人に制限なく接触できる</div><div class="mx-cell ng">制限のため、<b>意見差控え</b>になると見込まれる</div></div>
+      <div class="grid md:grid-cols-2 gap-3 mt-3 text-sm leading-relaxed"><div class="point mb-0"><p class="font-bold text-teal-800 mb-1">経営者が認める3つの責任</p><ul class="list-disc ml-5 text-[13px]"><li>枠組みに従って財務諸表を作り、適正に表示する</li><li>重要な虚偽表示を防ぐための内部統制を整え、続ける</li><li>監査に必要な情報と、会社の人への接触を認める</li></ul></div><div class="point mb-0"><p class="font-bold text-slate-800 mb-1">例外</p><ul class="list-disc ml-5 text-[13px]"><li>法令で監査を受けることが決まっている会社では、扱いが変わることがある</li><li>制限があっても意見差控えにはならないと考えるなら、直ちに断る場面ではない</li></ul></div></div>
+      
+    </section>
+
+    <section id="read" class="section-card">
+      <h2><span class="sec-no">3</span>問題文のどこを使うか</h2>
+      <p class="lead">例の8/10に、会社が許可を一部だけ出した場合の問題文です。</p>
+      <p class="en-stem">Trent, CPAs, was asked to audit Marlow Co., a nonissuer, for the first time. <mark class="k1">Before accepting the engagement</mark>, Trent asked Marlow's management to <mark class="k2">authorize the predecessor auditor to respond fully</mark> to Trent's inquiries. Management <mark class="k3">limited the matters the predecessor could discuss</mark>. <mark class="k4">What should Trent do next?</mark></p><details><summary>和訳を見る</summary><div class="body">Trent事務所は、非公開会社のMarlow社から、初めて監査を頼まれました。Trentは契約を引き受ける前に、前任監査人が質問にすべて答えることを許可するよう、Marlow社の経営者に求めました。経営者は、前任監査人が話してよい内容を制限しました。Trentは次に何をすべきですか。</div></details><ul class="read-keys"><li><mark class="k1">Before accepting the engagement</mark><span>契約の前の場面です。まだ断ることができます。</span></li><li><mark class="k2">authorize the predecessor auditor to respond fully</mark><span>新しい監査人が、<b>会社に</b>頼みます。前任監査人からの連絡を待つのではありません。</span></li><li><mark class="k3">limited the matters</mark><span>全面的に断った場合と同じ考え方です。隠したいことがあるかもしれません。</span></li><li><mark class="k4">do next</mark><span>次にするのは、<b>理由を経営者に尋ね</b>、引き受けるかどうかの判断に使うことです。「必ず断る」でも「気にせず進める」でもありません。</span></li></ul>
+      
+    </section>
+
+    <section id="letter" class="section-card">
+      <h2><span class="sec-no">4</span>質問の中身と、契約書の中身</h2>
+      <p class="lead">契約の前に聞くことと、契約書に書くことを分けて覚えます。</p>
+      <div class="table-wrap"><table class="je"><thead><tr><th>前任監査人に尋ねること</th><th>Marlow社での答えの例</th></tr></thead><tbody><tr><td>経営者の誠実さ</td><td>資料を出すのが、何度も遅れた</td></tr><tr><td>会計や監査手続での意見の不一致</td><td>売上 $240,000 の計上時期でもめた</td></tr><tr><td>不正や、法令違反とその疑い（明らかに小さいものを除く）</td><td>知っている事実の範囲では、なかった</td></tr><tr><td>重要な内部統制の不備について伝えたこと</td><td>売上の締めを確認する人がいない、と伝えた</td></tr><tr><td>監査人が代わった理由についての考え</td><td>意見の不一致が原因だと考えている</td></tr></tbody></table></div>
+      <p class="body-text">質問も回答も、口頭でも文書でもかまいません。答えが限られるときは、前任監査人は<b>限られた回答であること</b>をはっきり伝えます。</p>
+      <div class="grid md:grid-cols-2 gap-3 mt-3 text-sm leading-relaxed"><div class="point mb-0"><p class="font-bold text-teal-800 mb-1">契約書（engagement letter）に必ず入れる</p><ul class="list-disc ml-5 text-[13px]"><li>監査の目的と範囲</li><li>監査人の責任</li><li>経営者の責任</li><li>監査の固有の限界（適切に行っても、見つからない虚偽表示がありうる）</li><li>使う会計の枠組み</li><li>報告書の予定される形と内容。状況により変わりうること</li></ul></div><div class="point mb-0"><p class="font-bold text-slate-800 mb-1">入れてもよい（任意）</p><ul class="list-disc ml-5 text-[13px]"><li>報酬の計算と請求の方法</li><li>専門家や内部監査人の関わり方</li><li>前任監査人とのやり取りの段取り</li><li>日程と、担当チーム</li></ul></div></div>
+      
+    </section>
+
+    <section id="points" class="section-card">
+      <h2><span class="sec-no">5</span>差がつく論点</h2>
+      
+      <div class="point"><div class="point-head"><span class="point-no">論点1</span>連絡を始めるのは、新しい監査人</div><div class="rule">前任監査人に連絡する責任は、<b>新しい監査人</b>（successor auditor）にあります。先に会社の許可を取り、引き受ける前に質問して、答えを検討します。</div><div class="calc">Trentは 8/10 に会社へ許可を求め、8/18 に質問した → 正しい順番<br>9/1 に契約してから初めて質問した → 遅い</div><div class="miss"><b>こう間違える：</b>「前任監査人が、問題を新しい監査人に知らせる義務を負う」と考えます。前任監査人は、許可を得て、質問に答える側です。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点2</span>会社が許可しないとき</div><div class="rule">経営者に<b>理由を尋ね</b>、その意味を考えて、引き受けるかどうかを決めます。前任監査人の回答が限られていたときも、同じように考えます。</div><div class="calc">「Vance事務所と訴訟中で、弁護士に止められている」→ 理由を検討して判断する<br>「聞く必要はない」とだけ言う → 経営者の誠実さを疑う材料になる</div><div class="miss"><b>こう間違える：</b>許可がなければ必ず断る、と答えます。基準が求めているのは、理由を尋ねて検討することです。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点3</span>範囲の制限で意見差控えが見込まれるなら、引き受けない</div><div class="rule">契約の条件として経営者が範囲を制限し、その結果<b>意見差控え</b>になると考えるなら、監査としては引き受けません。法令で監査が求められている会社には、例外があります。</div><div class="calc">Marlow社が「得意先にも銀行にも連絡しないでほしい。別の方法で調べる資料も出せない」と条件をつけた。売掛金と現金が資産の大半なら、意見差控えが見込まれる</div><div class="miss"><b>こう間違える：</b>引き受けておいて、最後に意見差控えを出せばよい、と考えます。初めからわかっている制限なら、契約の時点で判断します。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点4</span>調書を見せてもらっても、意見は自分で作る</div><div class="rule">引き受けたら、会社の許可を得て前任監査人の調書を見ることがあります。期首残高や、会計方針の継続性を確かめるのに役立ちます。ただし、<b>前任監査人の報告書や作業を、自分の意見の根拠として報告書に書きません</b>。</div><div class="calc">Trentは調書で前年末の在庫の実地棚卸を確かめ、自分でも前年末から当年への動きを調べた<br>前の年の売上に $240,000 の誤りがありそうなら、会社に前任監査人へ知らせるよう求め、3者で解決を図る</div><div class="miss"><b>こう間違える：</b>「期首残高は前任監査人の意見に基づく」と報告書に書きます。責任を分けることはできません。</div></div>
+      <div class="point"><div class="point-head"><span class="point-no">論点5</span>2年目からの契約書</div><div class="rule">非公開会社では、毎年新しい契約書を作り直すとは限りません。条件を変える必要があるかを検討し、変えないなら、<b>今の条件を経営者に改めて伝え</b>、そのことを文書に残します。</div><div class="calc">新しい社長が就任した、事業が大きく変わった → 契約書を作り直すことを考える<br>何も変わらない → 今の条件を伝え、記録する<br>公開会社（PCAOB）→ 契約書を毎年、監査委員会に渡す</div><div class="miss"><b>こう間違える：</b>公開会社の決まりを非公開会社にも当てはめ、「毎年必ず新しい契約書」と答えます。</div></div>
+      
+    </section>
+
+    <section id="traps" class="section-card">
+      <h2><span class="sec-no">6</span>引っかけ一覧：この言葉を見たら確認</h2>
+      
+      <div class="table-wrap"><table class="traps"><thead><tr><th>問題文の言葉</th><th>確認すること</th><th>よくある誤答</th></tr></thead><tbody><tr><td>before accepting the engagement</td><td>前任監査人への質問は必須</td><td>調書の閲覧を必須とする</td></tr><tr><td>initiate the communication</td><td>新しい監査人から</td><td>前任監査人から</td></tr><tr><td>client refuses permission</td><td>理由を尋ね、影響を考える</td><td>必ず断る</td></tr><tr><td>inquiries may be oral or written</td><td>どちらでもよい</td><td>文書だけとする</td></tr><tr><td>expected to result in a disclaimer</td><td>監査として引き受けない</td><td>契約して差し控える</td></tr><tr><td>fee arrangements</td><td>契約書に書くのは任意</td><td>必須の項目とする</td></tr><tr><td>refer to the predecessor’s work</td><td>自分の意見の根拠にしない</td><td>責任を分ける</td></tr><tr><td>recurring audit</td><td>条件を見直し、改めて伝える</td><td>必ず新しい契約書</td></tr></tbody></table></div>
+      
+    </section>
+
+    <section id="mc" class="section-card">
+      <h2><span class="sec-no">7</span>確認問題（初見の設定）</h2>
+      <p class="lead">選択肢を押すと、その答えが合っているか、どこで間違えたかが出ます。</p>
+      <div class="mc-card">
+        <p class="mc-label">問題1｜最初にすること</p>
+        <p class="en-stem">A CPA firm has been asked to perform an initial audit of Orson Co., a nonissuer that was audited by another firm last year. Which action must the CPA firm take before accepting the engagement?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">ある会計事務所が、前年に別の事務所の監査を受けたOrson社（非公開会社）から、初めての監査を頼まれました。引き受ける前に必ずすべきことはどれですか。<br>1つ目：前任監査人の調書を見る　2つ目：前任監査人が意見の不一致を知らせてくるのを待つ　3つ目：前任監査人が質問に答えることを許可するよう、経営者に求める　4つ目：前年の財務諸表についての経営者確認書をもらう</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. Review the predecessor auditor's working papers.</button><p class="why" hidden>調書は、引き受けた後に見てもかまいません。引き受ける前の必須の手続ではありません。</p><button type="button" data-ok="0">B. Wait for the predecessor auditor to report any disagreements.</button><p class="why" hidden>連絡を始めるのは新しい監査人です。前任監査人を待つのは誤りです。</p><button type="button" data-ok="1">C. Request that management authorize the predecessor auditor to respond to inquiries.</button><p class="why" hidden>正解です。会社の許可を得てから質問し、答えを引き受けの判断に使います。</p><button type="button" data-ok="0">D. Obtain a written representation letter covering last year's financial statements.</button><p class="why" hidden>経営者確認書は、監査の終わりに向けて入手します。契約の前に必要なものではありません。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：C</b><br>会社に許可を求める → 前任監査人に質問する → 答えを検討する → 引き受けを決める、の順です。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題2｜許可が出ないとき</p>
+        <p class="en-stem">Before accepting an audit of a nonissuer, an auditor asked management for permission to contact the predecessor auditor. Management refused. What should the auditor do?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">非公開会社の監査を引き受ける前に、監査人は、前任監査人に連絡する許可を経営者に求めました。経営者は断りました。監査人はどうすべきですか。<br>1つ目：理由を尋ね、引き受けるかどうかの判断でその意味を考える　2つ目：どんな場合も引き受けは禁止なので断る　3つ目：経営者に知らせずに前任監査人に連絡する　4つ目：引き受けて、断られたことを監査報告書に書く</div></details>
+        <div class="pick"><button type="button" data-ok="1">A. Inquire about the reasons and consider the implications when deciding whether to accept.</button><p class="why" hidden>正解です。理由によって、経営者の誠実さへの見方が変わります。</p><button type="button" data-ok="0">B. Decline the engagement, because acceptance is prohibited in all cases.</button><p class="why" hidden>断ることはありますが、すべての場合に禁止されているわけではありません。</p><button type="button" data-ok="0">C. Contact the predecessor auditor without telling management.</button><p class="why" hidden>前任監査人には守秘義務があり、許可がなければ答えられません。会社との信頼も損ないます。</p><button type="button" data-ok="0">D. Accept the engagement and disclose the refusal in the auditor's report.</button><p class="why" hidden>引き受けの前に検討すべきことです。監査報告書に書いて済ませることはできません。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：A</b><br>in all cases のような言い切りに注意します。求められるのは、理由の質問と、影響の検討です。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題3｜契約書の中身</p>
+        <p class="en-stem">Which item is required to be included in the engagement letter for an audit of a nonissuer's financial statements?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">非公開会社の財務諸表監査の契約書に、必ず入れる項目はどれですか。<br>1つ目：監査報酬の計算方法　2つ目：財務諸表と内部統制に対する経営者の責任　3つ目：財務諸表全体の重要性の計画金額　4つ目：担当するスタッフ全員の名前</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. The method used to compute the audit fee</button><p class="why" hidden>よく書かれますが、必須ではありません。</p><button type="button" data-ok="1">B. Management's responsibilities for the financial statements and internal control</button><p class="why" hidden>正解です。経営者の責任への合意は監査の前提なので、文書に残します。</p><button type="button" data-ok="0">C. The planned materiality amount for the financial statements as a whole</button><p class="why" hidden>重要性は監査人が決める計画の中身です。会社に伝えると、手続を予想されやすくなります。</p><button type="button" data-ok="0">D. The names of all staff assigned to the engagement</button><p class="why" hidden>担当チームの構成は、書いてもよい項目です。全員の名前は必須ではありません。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：B</b><br>必須なのは、目的と範囲、監査人の責任、経営者の責任、固有の限界、会計の枠組み、報告書の予定される形と内容です。</div></details>
+      </div>
+      <div class="mc-card">
+        <p class="mc-label">問題4｜複合：引き受けの判断</p>
+        <p class="en-stem">Pryce Co., a nonissuer not required by law to have an audit, seeks a new auditor. The predecessor auditor responded fully and reported no concerns. However, Pryce states that the new auditor may not observe or test inventory, which is 70% of total assets, and no alternative procedures are possible. The auditor believes this will result in a disclaimer of opinion. What is the most appropriate action?</p>
+        <details class="mb-3"><summary>和訳を見る</summary><div class="body">Pryce社は、法令で監査を求められていない非公開会社で、新しい監査人を探しています。前任監査人は質問にすべて答え、心配な点はないと言いました。しかしPryce社は、総資産の70%を占める在庫について、立会いもテストも認めないと言い、代わりの手続もできません。監査人は、意見差控えになると考えています。最も適切な対応はどれですか。<br>1つ目：前任監査人に心配がないので引き受ける　2つ目：引き受けて、在庫は前任監査人の作業を参照する　3つ目：引き受けて、範囲の制限による限定意見を出す　4つ目：この条件では、監査として引き受けない</div></details>
+        <div class="pick"><button type="button" data-ok="0">A. Accept, because the predecessor auditor reported no concerns.</button><p class="why" hidden>前任監査人の回答は判断材料の1つです。範囲の制限は、別に検討します。</p><button type="button" data-ok="0">B. Accept, and plan to refer to the predecessor auditor's work on inventory.</button><p class="why" hidden>前任監査人の作業を、自分の意見の根拠として参照することはできません。</p><button type="button" data-ok="0">C. Accept, and issue a qualified opinion because of the scope limitation.</button><p class="why" hidden>影響が資産の70%に及びます。監査人は、限定意見ではなく意見差控えを見込んでいます。</p><button type="button" data-ok="1">D. Do not accept the engagement as an audit under these terms.</button><p class="why" hidden>正解です。経営者が課した制限で意見差控えが見込まれ、法令による監査の義務もありません。</p></div>
+        <details><summary>解き方を見る</summary><div class="body"><b>正解：D</b><br>not required by law、may not observe or test、will result in a disclaimer の3つがそろうので、引き受けません。</div></details>
+      </div>
+      <div class="mc-card tbs-block" data-tbs="23">
+        <p class="mc-label">問題5｜TBS形式：時期と対応を選ぶ</p>
+        <p class="text-[13px] leading-relaxed mb-2">Quill社（非公開会社）の初めての監査について、最も適切なものを選んでください。</p>
+        <div class="table-wrap"><table class="tbs"><thead><tr><th>項目</th><th class="text-right">選択</th></tr></thead><tbody><tr><td>前任監査人に、経営者の誠実さを尋ねる時期</td><td class="num"><select data-ans="契約の前" data-wrong="{&quot;契約後でよい&quot;: &quot;答えは引き受けの判断に使うので、契約の前に尋ねます。&quot;}" aria-label="前任監査人に、経営者の誠実さを尋ねる時期"><option value="">選ぶ</option><option value="契約の前">契約の前</option><option value="契約後でよい">契約後でよい</option></select></td></tr><tr><td>前任監査人の調書を見る時期</td><td class="num"><select data-ans="契約後でよい" data-wrong="{&quot;契約の前&quot;: &quot;契約の前に必ず見る必要はありません。引き受けた後に、期首残高などを確かめるために見ます。&quot;}" aria-label="前任監査人の調書を見る時期"><option value="">選ぶ</option><option value="契約の前">契約の前</option><option value="契約後でよい">契約後でよい</option></select></td></tr><tr><td>前任監査人への質問の方法</td><td class="num"><select data-ans="どちらも可" data-wrong="{&quot;口頭のみ&quot;: &quot;文書で質問してもかまいません。&quot;, &quot;文書のみ&quot;: &quot;口頭で質問してもかまいません。&quot;}" aria-label="前任監査人への質問の方法"><option value="">選ぶ</option><option value="口頭のみ">口頭のみ</option><option value="文書のみ">文書のみ</option><option value="どちらも可">どちらも可</option></select></td></tr><tr><td>経営者が、内部統制への責任を認めない</td><td class="num"><select data-ans="引き受けない" data-wrong="{&quot;引き受ける&quot;: &quot;経営者の責任への合意は、監査の前提条件です。&quot;}" aria-label="経営者が、内部統制への責任を認めない"><option value="">選ぶ</option><option value="引き受ける">引き受ける</option><option value="引き受けない">引き受けない</option></select></td></tr><tr><td>契約書に、監査報酬の計算方法を書く</td><td class="num"><select data-ans="任意" data-wrong="{&quot;必須&quot;: &quot;書くことは多いですが、必須の項目ではありません。&quot;}" aria-label="契約書に、監査報酬の計算方法を書く"><option value="">選ぶ</option><option value="必須">必須</option><option value="任意">任意</option></select></td></tr></tbody></table></div>
+        <div class="mt-3 flex flex-wrap items-center gap-3">
+          <button type="button" class="btn tbs-check"><i data-lucide="check-circle" class="w-4 h-4"></i>答え合わせ</button>
+          <span class="tbs-result text-sm font-bold"></span>
+        </div><ul class="tbs-msg"></ul>
+        <details><summary>解説を見る</summary><div class="body">前任監査人への質問は契約の前、調書の閲覧は契約の後でもかまいません。<br>質問は口頭でも文書でもできます。<br>経営者が責任を認めなければ、法令による義務などがない限り引き受けません。<br>報酬は、契約書に書いてもよい項目です。</div></details>
+      </div>
+      
+    </section>
+
+    <section id="check" class="section-card">
+      <h2><span class="sec-no">8</span>最後に、何も見ずに説明してみてください</h2>
+      
+      <p class="whyq">1. 前任監査人に質問する前に、会社の許可が必要なのはなぜですか。</p><p class="whyq">2. 調書の閲覧は契約の後でもよいのに、質問は契約の前に必要なのはなぜですか。</p><p class="whyq">3. 経営者が自分の責任を認めることが、監査の前提になるのはなぜですか。</p><details><summary>答えの例を見る</summary><div class="body">1. 前任監査人には、会社の情報を外に漏らさない義務があるからです。<br>2. 質問の答えは、引き受けるかどうかを決めるために使います。調書は主に、引き受けた後の監査の作業に使います。<br>3. 財務諸表を作り、資料を見せるのは会社だからです。そこに合意がないと、監査人は必要な証拠を集められません。</div></details>
+      <p class="body-text mt-5"><b>できるようになったこと</b></p>
+      <ul class="check"><li><input type="checkbox" id="c26-1"><label for="c26-1">前任監査人とのやり取りを、正しい順番で言える</label></li><li><input type="checkbox" id="c26-2"><label for="c26-2">許可が出ないときの対応を、「必ず断る」と区別できる</label></li><li><input type="checkbox" id="c26-3"><label for="c26-3">前提条件と、経営者の3つの責任を言える</label></li><li><input type="checkbox" id="c26-4"><label for="c26-4">契約書の必須の項目と任意の項目を分けられる</label></li><li><input type="checkbox" id="c26-5"><label for="c26-5">前任監査人の作業を、自分の意見の根拠にしない理由を言える</label></li></ul>
+      <p class="text-xs text-slate-500 mt-4">オリジナル教材。第三者問題・商用テキストの転載なし。</p>
+    </section>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+    document.querySelectorAll('.tbs-block').forEach((box) => {
+      box.querySelector('.tbs-check').addEventListener('click', () => {
+        const inputs = box.querySelectorAll('table.tbs input, table.tbs select');
+        let ok = 0;
+        inputs.forEach((el) => {
+          if (el.tagName === 'SELECT') {
+            const hitSel = el.value !== '' && el.value === el.dataset.ans;
+            el.classList.toggle('ok', hitSel);
+            el.classList.toggle('ng', !hitSel);
+            if (hitSel) ok++;
+            return;
+          }
+          const v = Number(String(el.value).replace(/[,\s$＄]/g, '').replace(/[−ー–]/g, '-').replace(/^\((.*)\)$/, '-$1'));
+          const hit = el.value.trim() !== '' && v === Number(el.dataset.ans);
+          el.classList.toggle('ok', hit);
+          el.classList.toggle('ng', !hit);
+          if (hit) ok++;
+        });
+        box.querySelector('.tbs-result').textContent = `${inputs.length}問中 ${ok}問正解`;
+      });
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.pick button').forEach((btn) => btn.addEventListener('click', () => {
+      btn.classList.add(btn.dataset.ok === '1' ? 'ok' : 'ng');
+      btn.nextElementSibling.hidden = false;
+    }));
+    document.querySelectorAll('.tbs-block').forEach((box) => {
+      const msg = box.querySelector('.tbs-msg');
+      if (!msg) return;
+      box.querySelector('.tbs-check').addEventListener('click', () => {
+        msg.innerHTML = '';
+        box.querySelectorAll('table.tbs input.ng, table.tbs select.ng').forEach((el) => {
+          if (!el.value.trim()) return;
+          const v = el.tagName === 'SELECT' ? el.value : Number(el.value.replace(/[,\s$＄%]/g, '').replace(/[−ー–]/g, '-').replace(/^\((.*)\)$/, '-$1'));
+          const hint = (JSON.parse(el.dataset.wrong || '{}'))[v] || '解説の計算と、どこから違うかを比べてください。';
+          const li = document.createElement('li');
+          li.textContent = `${el.getAttribute('aria-label')}：${hint}`;
+          msg.appendChild(li);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

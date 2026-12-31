@@ -1,8 +1,8 @@
 {
  "_comment": "自動生成（ops/build_daily_bank.py）。手で直さない。追加の問題は daily-extra-questions.json へ。",
  "counts": {
-  "FAR": 90,
-  "AUD": 70
+  "FAR": 98,
+  "AUD": 78
  },
  "questions": [
   {
@@ -87,6 +87,90 @@
     "steps": "Year 2の利益：15,000 ＋ 10,000 ＝ 25,000 過少\n剰余金：Year 1の分は打ち消し済みなので 10,000 過少\nA：向きが逆です。期首在庫の過大と期末在庫の過少は、どちらも売上原価を増やします。\nB：2つの誤りを相殺しています。Year 2の利益には、同じ向きに効きます。\nC：2つの金額が逆です。剰余金に残るのはYear 2末の誤りだけです。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/accounting-changes-error/"
+   }
+  },
+  {
+   "id": "allowance-aging-method#1",
+   "subject": "FAR",
+   "slug": "allowance-aging-method",
+   "topic": "貸倒引当金｜年齢調べ法の費用",
+   "text": "Barlow Co. prepared the following aging of its receivables at year-end: $200,000 not past due, 2% uncollectible; $50,000 past due 1–60 days, 10% uncollectible; $10,000 past due over 60 days, 40% uncollectible. The allowance for credit losses had a credit balance of $4,500 before adjustment. What is credit loss expense for the year?",
+   "choiceA": "$8,500",
+   "choiceB": "$4,500",
+   "choiceC": "$13,000",
+   "choiceD": "$17,500",
+   "correctAnswer": "A",
+   "explanation": "正解：A",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "貸倒引当金｜年齢調べ法の費用",
+    "conceptBody": "【和訳】\nBarlow社は、期末の売掛金を年齢別に分けました。期日前 $200,000（回収不能率2%）、1〜60日遅れ $50,000（10%）、60日超の遅れ $10,000（40%）。調整前の貸倒引当金は $4,500 の貸方残高です。当期の貸倒費用はいくらですか。",
+    "steps": "必要額：200,000 × 2% ＋ 50,000 × 10% ＋ 10,000 × 40% ＝ 13,000\n費用：13,000 − 4,500 ＝ 8,500\nB：調整前の残高です。当期に積む金額ではありません。\nC：期末に必要な引当金の金額です。すでにある $4,500 を引いていません。\nD：貸方残高を足しています。足すのは借方残高のときです。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/allowance-aging-method/"
+   }
+  },
+  {
+   "id": "allowance-aging-method#2",
+   "subject": "FAR",
+   "slug": "allowance-aging-method",
+   "topic": "貸倒引当金｜貸倒れの確定",
+   "text": "Corwin Co. had accounts receivable of $360,000 and an allowance for credit losses with a credit balance of $15,000. Corwin then wrote off a $6,000 customer account as uncollectible. What is the net amount of accounts receivable immediately after the write-off?",
+   "choiceA": "$351,000",
+   "choiceB": "$354,000",
+   "choiceC": "$339,000",
+   "choiceD": "$345,000",
+   "correctAnswer": "D",
+   "explanation": "正解：D",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "貸倒引当金｜貸倒れの確定",
+    "conceptBody": "【和訳】\nCorwin社の売掛金は $360,000、貸倒引当金は $15,000 の貸方残高でした。その後、$6,000 の得意先の売掛金を、回収不能として消しました。直後の売掛金の純額はいくらですか。",
+    "steps": "売掛金：360,000 − 6,000 ＝ 354,000\n引当金：15,000 − 6,000 ＝ 9,000\n純額：354,000 − 9,000 ＝ 345,000（確定前も 345,000）\nA：引当金だけを $6,000 減らし、売掛金を $360,000 のままにしています。\nB：確定後の売掛金の総額です。残った引当金 $9,000 を引いていません。\nC：売掛金だけを $6,000 減らし、引当金を $15,000 のままにしています。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/allowance-aging-method/"
+   }
+  },
+  {
+   "id": "allowance-aging-method#3",
+   "subject": "FAR",
+   "slug": "allowance-aging-method",
+   "topic": "貸倒引当金｜売上高比率法の残高",
+   "text": "Dunmore Co. reported total sales of $900,000 for the year, including cash sales of $150,000. Dunmore estimates credit losses at 2% of credit sales. The allowance had a credit balance of $3,000 before the year-end adjustment. What is the balance of the allowance after the adjustment?",
+   "choiceA": "$12,000",
+   "choiceB": "$15,000",
+   "choiceC": "$21,000",
+   "choiceD": "$18,000",
+   "correctAnswer": "D",
+   "explanation": "正解：D",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "貸倒引当金｜売上高比率法の残高",
+    "conceptBody": "【和訳】\nDunmore社の当年の売上は $900,000 で、うち現金売上が $150,000 です。貸倒れは掛売上の2%と見積もります。期末の調整前、貸倒引当金は $3,000 の貸方残高でした。調整後の残高はいくらですか。",
+    "steps": "掛売上：900,000 − 150,000 ＝ 750,000\n費用：750,000 × 2% ＝ 15,000\n残高：3,000 ＋ 15,000 ＝ 18,000\nA：費用から $3,000 を引いています。売上から見積もる方法では、費用を全額積み増します。\nB：当期の費用です。聞かれているのは、調整前の $3,000 を含めた残高です。\nC：現金売上も含めた $900,000 に2%を掛けています。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/allowance-aging-method/"
+   }
+  },
+  {
+   "id": "allowance-aging-method#4",
+   "subject": "FAR",
+   "slug": "allowance-aging-method",
+   "topic": "貸倒引当金｜複合：純額から逆算する",
+   "text": "At January 1, Elgin Co.'s allowance for credit losses had a credit balance of $20,000. During the year, Elgin wrote off $26,000 of receivables and collected $5,000 on accounts written off in prior years. At December 31, gross receivables were $640,000, and based on an aging analysis, Elgin expects to collect $608,000 of them. What is credit loss expense for the year?",
+   "choiceA": "$38,000",
+   "choiceB": "$33,000",
+   "choiceC": "$12,000",
+   "choiceD": "$31,000",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "貸倒引当金｜複合：純額から逆算する",
+    "conceptBody": "【和訳】\n1月1日、Elgin社の貸倒引当金は $20,000 の貸方残高でした。当年中に $26,000 の売掛金を貸倒れとし、過去に貸倒れとした分から $5,000 を回収しました。12月31日の売掛金の総額は $640,000 で、年齢調べから $608,000 を回収できると見込んでいます。当年の貸倒費用はいくらですか。",
+    "steps": "必要額：640,000 − 608,000 ＝ 32,000\n調整前：20,000 − 26,000 ＋ 5,000 ＝ −1,000（借方）\n費用：32,000 ＋ 1,000 ＝ 33,000\nA：回収した $5,000 を入れずに、調整前を借方 $6,000 としています。\nC：期首の残高 $20,000 との差です。当年の確定と回収を入れていません。\nD：調整前の借方残高 $1,000 を引いています。借方なので足します。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/allowance-aging-method/"
    }
   },
   {
@@ -321,6 +405,90 @@
    }
   },
   {
+   "id": "aud-attestation-types#1",
+   "subject": "AUD",
+   "slug": "aud-attestation-types",
+   "topic": "証明業務の3つの種類｜業務の種類",
+   "text": "A nonissuer engages a CPA to compare the serial numbers of 35 leased machines with the lease contracts and to list any differences. The CPA will not provide an opinion or a conclusion. Which statement about this engagement is correct?",
+   "choiceA": "It is an attestation engagement that provides no assurance.",
+   "choiceB": "It is not an attestation engagement, because no assurance is provided.",
+   "choiceC": "It is a compilation engagement performed under SSARS.",
+   "choiceD": "It is a review engagement that provides limited assurance.",
+   "correctAnswer": "A",
+   "explanation": "正解：A",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "証明業務の3つの種類｜業務の種類",
+    "conceptBody": "【和訳】\nある非公開会社がCPAに、リースした35台の機械の製造番号を契約書と比べ、違いを一覧にするよう頼みました。CPAは意見も結論も述べません。この業務の説明として正しいものはどれですか。",
+    "steps": "決められた手続をして結果だけを書くので、合意手続です。「証明業務か」と「保証があるか」は別々に考えます。\nB：保証がなくても、合意手続は証明業務に含まれます。\nC：調製は、会社の資料を財務諸表などの形にまとめる業務です。違いを調べて報告する業務ではありません。\nD：結論を述べないので、限定的保証はありません。レビューではなく合意手続です。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-attestation-types/"
+   }
+  },
+  {
+   "id": "aud-attestation-types#2",
+   "subject": "AUD",
+   "slug": "aud-attestation-types",
+   "topic": "証明業務の3つの種類｜報告書の書き方",
+   "text": "A CPA performed agreed-upon procedures on 40 warranty claims. Two of the claims were paid after the 10-day limit stated in the policy. Which statement is appropriate in the CPA's report?",
+   "choiceA": "The claims were generally paid within a reasonable time.",
+   "choiceB": "Two of the 40 claims selected were paid more than 10 days after receipt.",
+   "choiceC": "In our opinion, the claims were paid on time in all material respects.",
+   "choiceD": "Nothing came to our attention that indicates noncompliance with the policy.",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "証明業務の3つの種類｜報告書の書き方",
+    "conceptBody": "【和訳】\nCPAは、40件の保証請求について合意手続を行いました。うち2件は、会社の方針で決めた受付から10日の期限を過ぎて支払われていました。報告書の文として適切なものはどれですか。",
+    "steps": "合意手続の報告書には、読む人が自分で判断できるように、手続と発見事項をはっきり書きます。\nA：「おおむね」「妥当な」は、CPAの評価が入るあいまいな言葉です。\nC：意見を述べています。これは検証で使う書き方です。\nD：気づいた範囲での結論になり、保証を与えたように読めます。しかも、2件の遅れと合いません。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-attestation-types/"
+   }
+  },
+  {
+   "id": "aud-attestation-types#3",
+   "subject": "AUD",
+   "slug": "aud-attestation-types",
+   "topic": "証明業務の3つの種類｜文書での主張",
+   "text": "Pell Co. engaged a CPA to perform an assertion-based examination of its schedule of water usage. Pell is responsible for the schedule but refuses to provide a written assertion about it. Withdrawal is permitted by law. What should the CPA do?",
+   "choiceA": "Express an unmodified opinion if other evidence is sufficient.",
+   "choiceB": "Prepare the assertion on Pell's behalf and continue.",
+   "choiceC": "Withdraw from the engagement.",
+   "choiceD": "Complete the examination and omit any mention of the refusal.",
+   "correctAnswer": "C",
+   "explanation": "正解：C",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "証明業務の3つの種類｜文書での主張",
+    "conceptBody": "【和訳】\nPell社は、水の使用量の一覧表について、会社の主張に基づく検証をCPAに依頼しました。一覧表に責任を負うのはPell社ですが、それについての文書での主張を拒んでいます。法令上、辞退は認められています。CPAはどうすべきですか。",
+    "steps": "依頼人と責任を負う当事者が同じ会社かどうかを、先に確かめます。この問題では、どちらもPell社です。\nA：ほかの証拠で、責任を負う当事者の主張の代わりにはできません。\nB：CPAが会社の責任を引き受けることになります。主張するのは会社です。\nD：この検証に必要な主張がないまま、報告書を出すことになります。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-attestation-types/"
+   }
+  },
+  {
+   "id": "aud-attestation-types#4",
+   "subject": "AUD",
+   "slug": "aud-attestation-types",
+   "topic": "証明業務の3つの種類｜複合：業務と報告を合わせる",
+   "text": "A franchisor wants a CPA's report on its schedule of store openings, which is not part of its financial statements. Prospective franchisees need the CPA to obtain limited assurance. During the work, the CPA finds that the schedule is materially misstated, but the effect is not pervasive, and the franchisor will not correct it. Which engagement and report are appropriate?",
+   "choiceA": "A review under SSARS with an adverse conclusion",
+   "choiceB": "A review under SSAE with a qualified conclusion",
+   "choiceC": "An agreed-upon procedures engagement with a qualified conclusion",
+   "choiceD": "An examination under SSAE with a qualified opinion",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "証明業務の3つの種類｜複合：業務と報告を合わせる",
+    "conceptBody": "【和訳】\nあるフランチャイズ本部が、出店数の一覧表についてCPAの報告書を求めています。一覧表は財務諸表の一部ではありません。加盟を検討する人たちは、CPAが限定的保証を得ることを必要としています。作業中、一覧表に重要な誤りが見つかりましたが、影響は広範ではなく、本部は直しません。適切な業務と報告はどれですか。",
+    "steps": "保証の水準 → 調べる対象 → 誤りの影響の順に決めます。limited assurance、not part of its financial statements、not pervasive の3か所を使います。\nA：SSARS は財務諸表のレビューに使います。不適正の結論は、影響が広範なときです。\nC：合意手続では結論を述べません。限定的保証も得られません。\nD：検証は合理的保証です。求められているのは限定的保証です。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-attestation-types/"
+   }
+  },
+  {
    "id": "aud-attribute-sampling#1",
    "subject": "AUD",
    "slug": "aud-attribute-sampling",
@@ -528,6 +696,90 @@
     "steps": "A：内部統制については限定付適正意見では足りません。\nB：内部統制は重大な欠陥が残るため不適正です。財務諸表には無限定適正意見を出せます。\nC：内部統制の欠陥を無視しています。\nD：財務諸表の適正表示と証拠の条件を無視しています。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-control-deficiencies/"
+   }
+  },
+  {
+   "id": "aud-engagement-acceptance#1",
+   "subject": "AUD",
+   "slug": "aud-engagement-acceptance",
+   "topic": "監査契約の締結と前任監査人｜最初にすること",
+   "text": "A CPA firm has been asked to perform an initial audit of Orson Co., a nonissuer that was audited by another firm last year. Which action must the CPA firm take before accepting the engagement?",
+   "choiceA": "Wait for the predecessor auditor to report any disagreements.",
+   "choiceB": "Obtain a written representation letter covering last year's financial statements.",
+   "choiceC": "Review the predecessor auditor's working papers.",
+   "choiceD": "Request that management authorize the predecessor auditor to respond to inquiries.",
+   "correctAnswer": "D",
+   "explanation": "正解：D",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "監査契約の締結と前任監査人｜最初にすること",
+    "conceptBody": "【和訳】\nある会計事務所が、前年に別の事務所の監査を受けたOrson社（非公開会社）から、初めての監査を頼まれました。引き受ける前に必ずすべきことはどれですか。",
+    "steps": "会社に許可を求める → 前任監査人に質問する → 答えを検討する → 引き受けを決める、の順です。\nA：連絡を始めるのは新しい監査人です。前任監査人を待つのは誤りです。\nB：経営者確認書は、監査の終わりに向けて入手します。契約の前に必要なものではありません。\nC：調書は、引き受けた後に見てもかまいません。引き受ける前の必須の手続ではありません。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-engagement-acceptance/"
+   }
+  },
+  {
+   "id": "aud-engagement-acceptance#2",
+   "subject": "AUD",
+   "slug": "aud-engagement-acceptance",
+   "topic": "監査契約の締結と前任監査人｜許可が出ないとき",
+   "text": "Before accepting an audit of a nonissuer, an auditor asked management for permission to contact the predecessor auditor. Management refused. What should the auditor do?",
+   "choiceA": "Contact the predecessor auditor without telling management.",
+   "choiceB": "Inquire about the reasons and consider the implications when deciding whether to accept.",
+   "choiceC": "Accept the engagement and disclose the refusal in the auditor's report.",
+   "choiceD": "Decline the engagement, because acceptance is prohibited in all cases.",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "監査契約の締結と前任監査人｜許可が出ないとき",
+    "conceptBody": "【和訳】\n非公開会社の監査を引き受ける前に、監査人は、前任監査人に連絡する許可を経営者に求めました。経営者は断りました。監査人はどうすべきですか。",
+    "steps": "in all cases のような言い切りに注意します。求められるのは、理由の質問と、影響の検討です。\nA：前任監査人には守秘義務があり、許可がなければ答えられません。会社との信頼も損ないます。\nC：引き受けの前に検討すべきことです。監査報告書に書いて済ませることはできません。\nD：断ることはありますが、すべての場合に禁止されているわけではありません。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-engagement-acceptance/"
+   }
+  },
+  {
+   "id": "aud-engagement-acceptance#3",
+   "subject": "AUD",
+   "slug": "aud-engagement-acceptance",
+   "topic": "監査契約の締結と前任監査人｜契約書の中身",
+   "text": "Which item is required to be included in the engagement letter for an audit of a nonissuer's financial statements?",
+   "choiceA": "Management's responsibilities for the financial statements and internal control",
+   "choiceB": "The names of all staff assigned to the engagement",
+   "choiceC": "The planned materiality amount for the financial statements as a whole",
+   "choiceD": "The method used to compute the audit fee",
+   "correctAnswer": "A",
+   "explanation": "正解：A",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "監査契約の締結と前任監査人｜契約書の中身",
+    "conceptBody": "【和訳】\n非公開会社の財務諸表監査の契約書に、必ず入れる項目はどれですか。",
+    "steps": "必須なのは、目的と範囲、監査人の責任、経営者の責任、固有の限界、会計の枠組み、報告書の予定される形と内容です。\nB：担当チームの構成は、書いてもよい項目です。全員の名前は必須ではありません。\nC：重要性は監査人が決める計画の中身です。会社に伝えると、手続を予想されやすくなります。\nD：よく書かれますが、必須ではありません。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-engagement-acceptance/"
+   }
+  },
+  {
+   "id": "aud-engagement-acceptance#4",
+   "subject": "AUD",
+   "slug": "aud-engagement-acceptance",
+   "topic": "監査契約の締結と前任監査人｜複合：引き受けの判断",
+   "text": "Pryce Co., a nonissuer not required by law to have an audit, seeks a new auditor. The predecessor auditor responded fully and reported no concerns. However, Pryce states that the new auditor may not observe or test inventory, which is 70% of total assets, and no alternative procedures are possible. The auditor believes this will result in a disclaimer of opinion. What is the most appropriate action?",
+   "choiceA": "Accept, because the predecessor auditor reported no concerns.",
+   "choiceB": "Accept, and issue a qualified opinion because of the scope limitation.",
+   "choiceC": "Accept, and plan to refer to the predecessor auditor's work on inventory.",
+   "choiceD": "Do not accept the engagement as an audit under these terms.",
+   "correctAnswer": "D",
+   "explanation": "正解：D",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "監査契約の締結と前任監査人｜複合：引き受けの判断",
+    "conceptBody": "【和訳】\nPryce社は、法令で監査を求められていない非公開会社で、新しい監査人を探しています。前任監査人は質問にすべて答え、心配な点はないと言いました。しかしPryce社は、総資産の70%を占める在庫について、立会いもテストも認めないと言い、代わりの手続もできません。監査人は、意見差控えになると考えています。最も適切な対応はどれですか。",
+    "steps": "not required by law、may not observe or test、will result in a disclaimer の3つがそろうので、引き受けません。\nA：前任監査人の回答は判断材料の1つです。範囲の制限は、別に検討します。\nB：影響が資産の70%に及びます。監査人は、限定意見ではなく意見差控えを見込んでいます。\nC：前任監査人の作業を、自分の意見の根拠として参照することはできません。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-engagement-acceptance/"
    }
   },
   {
@@ -2691,6 +2943,90 @@
     "steps": "進捗度 450 ÷ 1,500 ＝ 30%。収益 600,000\n売掛金 520,000 − 400,000 ＝ 120,000\n契約資産 600,000 − 520,000 ＝ 80,000\nA：収益 $600,000 から回収額 $400,000 を引いています。請求した分と、していない分を分けます。\nC：請求額から原価 $450,000 を引いています。比べる相手は、累計の収益 $600,000 です。\nD：差額の $80,000 は合っていますが、向きが逆です。収益のほうが請求より多いので、契約資産です。",
     "wrongAnswers": "",
     "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/revenue-over-time-poc/"
+   }
+  },
+  {
+   "id": "treasury-stock-par-value#1",
+   "subject": "FAR",
+   "slug": "treasury-stock-par-value",
+   "topic": "自己株式（原価法と額面法）｜原価法の再発行",
+   "text": "Calder Co. uses the cost method for treasury stock. During the year, it purchased 2,000 shares of its $1 par common stock at $15 per share and later reissued 1,200 of those shares at $18 per share. What is the effect of the reissuance?",
+   "choiceA": "Net income increases by $3,600.",
+   "choiceB": "Additional paid-in capital increases by $6,000.",
+   "choiceC": "Additional paid-in capital increases by $20,400.",
+   "choiceD": "Additional paid-in capital increases by $3,600.",
+   "correctAnswer": "D",
+   "explanation": "正解：D",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "自己株式（原価法と額面法）｜原価法の再発行",
+    "conceptBody": "【和訳】\nCalder社は自己株式を原価法で処理しています。当年、額面$1の普通株2,000株を1株$15で買い戻し、その後、そのうち1,200株を1株$18で再発行しました。再発行の影響はどれですか。",
+    "steps": "1,200 ×（18 − 15）＝ 3,600\n仕訳：Dr. Cash 21,600 ／ Cr. Treasury stock 18,000、Cr. APIC 3,600\nA：差額の計算は合っていますが、自社の株の売買なので net income には入りません。\nB：買い戻した 2,000株の全部に $3 を掛けています。再発行したのは 1,200株です。\nC：額面 $1 と比べています。1,200 ×（18 − 1）は額面法の計算です。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/treasury-stock-par-value/"
+   }
+  },
+  {
+   "id": "treasury-stock-par-value#2",
+   "subject": "FAR",
+   "slug": "treasury-stock-par-value",
+   "topic": "自己株式（原価法と額面法）｜不足の行き先",
+   "text": "Dorsey Co. accounts for treasury stock under the cost method. It holds treasury shares acquired at $22 per share. Additional paid-in capital from previous treasury stock transactions in the same class has a balance of $4,000. Dorsey reissues 1,500 of the shares at $17 per share. By what amount should retained earnings be reduced?",
+   "choiceA": "$4,000",
+   "choiceB": "$3,500",
+   "choiceC": "$7,500",
+   "choiceD": "$0",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "自己株式（原価法と額面法）｜不足の行き先",
+    "conceptBody": "【和訳】\nDorsey社は自己株式を原価法で処理しています。1株$22で取得した自己株式を持っており、同じ種類の株の過去の自己株式取引によるAPICの残高は$4,000です。Dorsey社は、このうち1,500株を1株$17で再発行しました。利益剰余金をいくら減らしますか。",
+    "steps": "不足：1,500 ×（22 − 17）＝ 7,500\nretained earnings：7,500 − 4,000 ＝ 3,500\nA：APIC から引く金額です。retained earnings から引くのは、その残りです。\nC：不足の全額です。先に APIC の残高 $4,000 を使います。\nD：APIC の残高 $4,000 では、不足 $7,500 の全部をまかなえません。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/treasury-stock-par-value/"
+   }
+  },
+  {
+   "id": "treasury-stock-par-value#3",
+   "subject": "FAR",
+   "slug": "treasury-stock-par-value",
+   "topic": "自己株式（原価法と額面法）｜額面法の買い戻し",
+   "text": "Emery Co. originally issued all of its $2 par common stock at $12 per share. It reacquired 3,000 shares at $16 per share and uses the par value method. Emery had no previous treasury stock transactions. What amount should be debited to retained earnings when the shares are reacquired?",
+   "choiceA": "$0",
+   "choiceB": "$18,000",
+   "choiceC": "$42,000",
+   "choiceD": "$12,000",
+   "correctAnswer": "D",
+   "explanation": "正解：D",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "自己株式（原価法と額面法）｜額面法の買い戻し",
+    "conceptBody": "【和訳】\nEmery社は、額面$2の普通株をすべて1株$12で発行しました。その後、3,000株を1株$16で買い戻し、額面法を使っています。過去に自己株式の取引はありません。買い戻したとき、利益剰余金の借方に入る金額はいくらですか。",
+    "steps": "Treasury stock：3,000 × 2 ＝ 6,000\nAPIC：3,000 ×（12 − 2）＝ 30,000\nretained earnings：48,000 − 6,000 − 30,000 ＝ 12,000\nA：原価法の考え方です。原価法なら、買い戻した日に retained earnings は動きません。\nB：払った $48,000 から発行時の APIC $30,000 だけを引いています。額面 $6,000 も引きます。\nC：払った $48,000 から額面 $6,000 だけを引いています。発行時の APIC $30,000 も消します。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/treasury-stock-par-value/"
+   }
+  },
+  {
+   "id": "treasury-stock-par-value#4",
+   "subject": "FAR",
+   "slug": "treasury-stock-par-value",
+   "topic": "自己株式（原価法と額面法）｜複合：配当と資本の合計",
+   "text": "At January 1, Fulton Co. had stockholders' equity of $900,000 and 50,000 shares issued and outstanding. During the year, in this order, Fulton purchased 5,000 of its own shares at $24 per share, reissued 2,000 of them at $27 per share, and declared a cash dividend of $1 per share. Net income for the year was $120,000. Fulton uses the cost method. What is total stockholders' equity at December 31?",
+   "choiceA": "$913,000",
+   "choiceB": "$907,000",
+   "choiceC": "$904,000",
+   "choiceD": "$901,000",
+   "correctAnswer": "B",
+   "explanation": "正解：B",
+   "richData": {
+    "questionType": "図解の確認問題",
+    "conceptTitle": "自己株式（原価法と額面法）｜複合：配当と資本の合計",
+    "conceptBody": "【和訳】\n1月1日、Fulton社の株主資本は$900,000、発行済かつ流通している株式は50,000株でした。当年、次の順に取引がありました。自己株式5,000株を1株$24で買い戻し、うち2,000株を1株$27で再発行し、1株$1の現金配当を宣言しました。当年の純利益は$120,000です。原価法を使っています。12月31日の株主資本の合計はいくらですか。",
+    "steps": "流通株式数：50,000 − 5,000 ＋ 2,000 ＝ 47,000\n900,000 ＋ 120,000 − 120,000 ＋ 54,000 − 47,000 ＝ 907,000\nA：再発行の差額 $6,000 を、受け取った現金とは別にもう一度足しています。\nC：配当を、発行済の 50,000株で計算しています。自己株式 3,000株には配当がありません。\nD：再発行の分を、受け取った $54,000 ではなく取得原価の $48,000 で足しています。",
+    "wrongAnswers": "",
+    "memoryTip": "📘 図解で復習：https://haitokutaishi-lgtm.github.io/diagram-site/topics/treasury-stock-par-value/"
    }
   },
   {
