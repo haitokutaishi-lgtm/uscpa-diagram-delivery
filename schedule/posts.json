@@ -731,5 +731,41 @@
     "queue_id": "accounting-changes-error-v2",
     "subject": "FAR",
     "_auto": true
+  },
+  "2027-01-12": {
+    "title": "【AUD図解】証明業務—検証・レビュー・合意手続の比較",
+    "description": "",
+    "url": "https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-attestation-types/",
+    "slug": "aud-attestation-types",
+    "queue_id": "aud-attestation-types-v2",
+    "subject": "AUD",
+    "_auto": true
+  },
+  "2027-01-13": {
+    "title": "【図解】貸倒引当金—売上高比率法と残高比率法（エイジング）",
+    "description": "",
+    "url": "https://haitokutaishi-lgtm.github.io/diagram-site/topics/allowance-aging-method/",
+    "slug": "allowance-aging-method",
+    "queue_id": "allowance-aging-method-v2",
+    "subject": "FAR",
+    "_auto": true
+  },
+  "2027-01-15": {
+    "title": "【AUD図解】監査契約の締結—前任監査人とのコミュニケーションと契約書",
+    "description": "",
+    "url": "https://haitokutaishi-lgtm.github.io/diagram-site/topics/aud-engagement-acceptance/",
+    "slug": "aud-engagement-acceptance",
+    "queue_id": "aud-engagement-acceptance-v2",
+    "subject": "AUD",
+    "_auto": true
+  },
+  "2027-01-16": {
+    "title": "【図解】自己株式—原価法と額面法",
+    "description": "",
+    "url": "https://haitokutaishi-lgtm.github.io/diagram-site/topics/treasury-stock-par-value/",
+    "slug": "treasury-stock-par-value",
+    "queue_id": "treasury-stock-par-value-v2",
+    "subject": "FAR",
+    "_auto": true
   }
 }
